@@ -1,0 +1,120 @@
+# Data contract
+
+The front-end reads only the files below from `site/dist/data/`. A redesign may
+replace `index.html`, `style.css` and `app.js` freely as long as it reads these files.
+All files are strict JSON (no `NaN`/`Infinity`; missing numbers are `null`), UTF-8,
+and carry `"schema_version": "1.0"`. Additive changes keep the version; renames or
+removals bump it. The Python source of truth is `event_radar/site/builder.py`; the
+end-to-end test (`tests/test_e2e.py`) pins the essentials.
+
+## `meta.json`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `generated_at` | ISO datetime | build time (UTC) |
+| `demo` | bool | true for an offline fixture build |
+| `synthetic_components` | string[] | parts of this build that are synthetic (e.g. `"prices"`); show a banner if non-empty |
+| `disclaimer` | string | must be shown on every page |
+| `market` | `{id, name, description}` | |
+| `counts` | `{events, stories, multi_source_stories, signal_pairs}` | |
+| `date_range` | `[date, date]` or null | |
+| `taxonomy` | `{event_types: string[], polarity: {"-1","0","1"}, tiers: {"1".."6"}}` | controlled vocabularies |
+| `entities` | array | companies `{id, type:"company", name, role, ticker}` and drugs `{id, type:"drug", name, brands, sponsor, stage, mechanism}` |
+
+## `events.json` → `{events: Event[]}`
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | string | stable hash of (source, record id) |
+| `date` | date | event date used for all analytics |
+| `published_at` | ISO datetime or null | timestamp stated by the source |
+| `title`, `summary`, `url`, `publisher` | string | display fields; treat as untrusted text (escape) |
+| `source_id` | string | adapter id (see `sources.json`) |
+| `tier`, `tier_label` | int 1–6, string | source authority (1 = regulator) |
+| `type` | string | one of `taxonomy.event_types` |
+| `type_confidence` | number 0–1 | |
+| `type_method` | `structured` \| `rules` \| `model` \| `llm` \| `none` | how the type was decided |
+| `rule_votes` | `{rule name: type}` | labeling functions that fired |
+| `model_probs` | `{type: probability}` | top-3 text-model probabilities |
+| `entities` | `{id, name, type, via}`[] | `via`: `text` \| `structured` \| `inferred_sponsor` |
+| `polarity` | `{entity_id, role, polarity, basis}`[] | `polarity` ∈ −1/0/1 for that entity; `role`: `subject` \| `comparator` \| `mentioned`; `basis` is the rule in words |
+| `cluster_id`, `is_canonical`, `cluster_size` | string, bool, int | story membership; exactly one canonical item per story |
+| `importance` | number 0–100 | |
+| `importance_components`, `importance_weights` | `{component: number}` | decomposition; `score = 100·Σ w·c` |
+| `car` | `{symbol: {window: number}}` or null | subject-company cumulative abnormal returns (log return) |
+| `synthetic` | bool | true only for labeled synthetic records |
+
+## `clusters.json` → `{clusters: Cluster[]}`
+
+Stories with more than one item: `{cluster_id, canonical_id, title, date, type, size,
+importance, members: [{id, title, publisher, url, tier_label, date, is_canonical}]}`,
+members sorted by authority.
+
+## `signals.json`
+
+* `meta`: `{available, reason?, faers_version, window_start, n_total_reports, n_pairs,
+  n_signals, drugs: {drug_id: reports}, background, drug_match, prior: {alpha, beta,
+  converged}, signal_rule, caveats: string[], synthetic}`. **`caveats` must be displayed.**
+* `pairs[]`: `drug, drug_name, reaction` (MedDRA preferred term), `a, b, c, d, n_drug,
+  n_reaction, n_total, expected`, `prr, prr_lo, prr_hi`, `ror, ror_lo, ror_hi`, `chi2,
+  p_value, neg_log10_p, q_value`, `ic, ic025, ic975`, `ebgm, eb05, eb95`, `flag_evans,
+  flag_ror, flag_ic, flag_eb05, n_flags, signal`, `on_watchlist`, `trend`
+  (`newly_emerging` \| `established` \| `receded` \| `none` \| null), `cp_quarter,
+  cp_p_value, cp_direction, cp_share_before, cp_share_after`.
+* `quarterly`: `{"<drug>|<REACTION>": [{quarter, a, n_drug, ic, ic025, ic975, cum_ic,
+  cum_ic025, cum_ic975}]}` for watch-list pairs.
+
+## `eventstudy.json`
+
+* `status`: `{available, reason?, config: {estimation_window, windows, benchmark,
+  sector, min_est_obs}, n_observations, n_subject, n_subject_unconfounded, n_rival,
+  skipped, symbols_without_prices, synthetic_prices, factors, price_range}`.
+* `events[]` (one row per event × symbol × window): `event_id, title, cluster_id,
+  company_id, symbol, role` (`subject` \| `rival`), `event_type, polarity, event_date,
+  day0, shifted, window` (`"[-1,+1]"`, `"[+0,+5]"`), `car, se, t_stat, p_value,
+  placebo_p, scar, alpha, beta_mkt, beta_sector, sigma, r2, n_est, thin_share, flags`
+  (pipe-separated), `n_co_events`.
+* `summary[]`: `sample` (`subject_all`, `subject_unconfounded`,
+  `subject_signed_by_polarity`, `subject_unconfounded_signed_by_polarity`,
+  `rival_spillover`), `group` (event type or `ALL`), `window, n, mean_car, median_car,
+  share_positive, patell_z, patell_p, bmp_t, bmp_p, kp_t, kp_p, mean_resid_corr,
+  sign_z, sign_p, rank_z, rank_p, boot_lo, boot_hi`.
+* `paths`: `{"<event_id>:<symbol>": {event_id, symbol, day0, days: int[], car:
+  number[], ar: number[], sigma}}` for subject observations (relative days −10…+10).
+
+## `sources.json` → `{generated_at, sources: Source[]}`
+
+`{id, name, kind` (`events` \| `dataset`), `tier, tier_label, status` (`live-tested`
+\| `fixture-tested` \| `untested-live` \| `blocked`), `status_note, homepage, docs_url,
+license_note, backfill_note, enabled, n_events, health}` where `health` is null or
+`{run_at, ok, requests, records_seen, records_new, error, skipped_reason,
+last_success_at, consecutive_failures}`.
+
+## `quality.json`
+
+`{classifier, gold, dedup}`: the classifier report (`by_type, by_method, lf_coverage,
+lf_accuracy_est, n_train, model_fitted, model_calibrated, model_skipped_classes, cv`),
+the gold-set evaluation (`n, accuracy, macro_f1, kappa, per_class, confusion,
+polarity_agreement, notes, rows`), and the dedup summary (`n_events, n_clusters,
+n_multi_member, largest, gold_pairs?`). Any of the three may be null.
+
+## `brief.json`
+
+`{market, week_start, week_end, generated_at, summary, summary_source` (`template`
+\| `llm`), `items: [{event_id, date, title, type, importance, what_changed, so_what,
+confidence, sources: [{publisher, url, title}]}], signals_note, eventstudy_note,
+disclaimer}`. The same content is rendered to `brief/latest.md` and `brief/latest.html`.
+
+## Feeds
+
+`feed.xml` (RSS 2.0) and `feed.json` (JSON Feed 1.1): the 100 most recent canonical
+events; `guid`/`id` is the event id, `category`/`tags` carry the event type.
+
+## Derived tables in `data/derived/` (committed)
+
+`events.jsonl.gz` (full `Event` objects), `signals.csv`, `signals_quarterly.csv`,
+`signals_meta.json`, `eventstudy_events.csv`, `eventstudy_summary.csv`,
+`eventstudy_paths.json`, `eventstudy_status.json`, `classifier_report.json`,
+`gold_eval.json`, `clusters.json`, `brief.json`, `brief/*.md`. `radar.sqlite`
+(tables `events`, `event_entities`, `event_polarity`, `signals`, `eventstudy`) is
+rebuilt on every run and git-ignored.

@@ -52,6 +52,14 @@ def is_after_close(dt: datetime | None) -> bool:
     return local.hour >= 16
 
 
+_ABBREV = re.compile(r"\b(Inc|Corp|Co|Ltd|LLC|plc|No|Dr|Mr|Ms|St|vs|U\.S|U\.K|e\.g|i\.e|approx|Jan|Feb|Mar|Apr|Jun|Jul|Aug"
+                     r"|Sep|Sept|Oct|Nov|Dec)\.$")
+
+
 def first_sentence(text: str, max_len: int = 160) -> str:
-    m = re.search(r"(.{20,}?[.!?])(\s|$)", text)
-    return truncate(m.group(1) if m else text, max_len)
+    """First sentence of ``text`` (does not stop at "Inc.", "U.S." and similar)."""
+    for m in re.finditer(r"[.!?](?=\s+[A-Z\"“(]|\s*$)", text):
+        head = text[: m.end()]
+        if len(head) >= 20 and not _ABBREV.search(head):
+            return truncate(head, max_len)
+    return truncate(text, max_len)

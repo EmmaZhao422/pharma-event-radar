@@ -16,7 +16,9 @@ Pipeline:
       * shingle Jaccard >= ``shingle_threshold`` **or** title-token Jaccard >= ``title_threshold``.
    Records from the same *registry* source (two different recalls, two different
    trials) are never merged with each other directly.
-5. Union-find over verified pairs gives clusters; the canonical member is the one with
+5. Registry records are linked *structurally* to reports of the same regulatory action
+   (same type, shared drug, dates within a day; see :func:`registry_links`).
+6. Union-find over all links gives clusters; the canonical member is the one with
    the most authoritative source tier, ties broken by earliest publication.
 """
 
@@ -152,6 +154,10 @@ class DedupConfig:
     bands: int = 64  # 2 rows per band: candidate probability ~ 1-(1-s^2)^64, > 0.99 at s = 0.3
     require_entity_overlap: bool = True
     one_sided_entity_bump: float = 0.1
+    registry_link_days: int = 1
+    registry_link_types: frozenset[str] = frozenset({
+        "regulatory_approval", "regulatory_rejection_crl", "label_change", "shortage_supply",
+    })
     seed: int = 1
 
 
@@ -188,6 +194,46 @@ def same_story(a: Event, b: Event, sets_a: tuple[frozenset[int], frozenset[int]]
             or jaccard(sets_a[0], sets_b[0]) >= cfg.title_threshold + bump)
 
 
+def _application_numbers(ev: Event) -> set[str]:
+    raw = ev.extra.get("application_numbers") or ev.extra.get("application_number") or []
+    return {raw} if isinstance(raw, str) else set(raw)
+
+
+def registry_links(events: list[Event], cfg: DedupConfig) -> list[tuple[int, int]]:
+    """Link a registry record to reports of the same regulatory action.
+
+    A Drugs@FDA row ("FDA approves efficacy supplement S-24 for Wegovy ...") and the
+    sponsor's announcement of that approval share no wording, so text similarity
+    cannot join them. They are joined structurally instead: different sources, at
+    least one of them a registry, same event type (from ``registry_link_types``), a
+    shared *drug* entity and event dates at most ``registry_link_days`` apart. When
+    both sides carry FDA application numbers these must overlap (keeps a Victoza label
+    change apart from a Saxenda one on the same day).
+    """
+    groups: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for i, ev in enumerate(events):
+        etype = ev.classification.event_type.value
+        if etype in cfg.registry_link_types:
+            for drug in ev.drug_ids:
+                groups[(etype, drug)].append(i)
+    links: set[tuple[int, int]] = set()
+    for members in groups.values():
+        for x, i in enumerate(members):
+            for j in members[x + 1 :]:
+                a, b = events[i], events[j]
+                if a.source_id == b.source_id or not ({a.source_id, b.source_id} & REGISTRY_SOURCES):
+                    continue
+                if abs((a.event_date - b.event_date).days) > cfg.registry_link_days:
+                    continue
+                if bool(a.extra.get("generic_entry")) != bool(b.extra.get("generic_entry")):
+                    continue
+                na, nb = _application_numbers(a), _application_numbers(b)
+                if na and nb and not (na & nb):
+                    continue
+                links.add((i, j))
+    return sorted(links)
+
+
 def cluster_events(events: list[Event], cfg: DedupConfig | None = None) -> list[Cluster]:
     """Cluster events into stories; sets ``cluster_id``/``is_canonical``/``cluster_size`` in place."""
     cfg = cfg or DedupConfig()
@@ -211,6 +257,8 @@ def cluster_events(events: list[Event], cfg: DedupConfig | None = None) -> list[
     for i, j in cands:
         if same_story(events[i], events[j], sets[i], sets[j], cfg):
             uf.union(i, j)
+    for i, j in registry_links(events, cfg):
+        uf.union(i, j)
 
     groups: dict[int, list[int]] = defaultdict(list)
     for i in range(n):

@@ -155,3 +155,39 @@ def test_pairwise_scores_hand_computed() -> None:
 def test_empty_and_token_helpers() -> None:
     assert cluster_events([]) == []
     assert token_set("The FDA and the EMA") == token_set("fda ema")
+
+
+def test_registry_record_links_to_announcement_of_same_action(linker) -> None:
+    """ILLUSTRATIVE titles: a registry row and a press release share no wording."""
+    from event_radar.schema import Classification
+    from event_radar.taxonomy import EventType
+
+    def ev(title, source, etype, day, **extra):
+        e = make_event(title, linker=linker, source_id=source, day=day,
+                       tier=SourceTier.REGULATOR if source.startswith("openfda") else SourceTier.COMPANY_PR)
+        e.classification = Classification(event_type=etype, confidence=1, method="rules")
+        e.extra = extra
+        return e
+
+    reg = ev("FDA approves efficacy supplement S-24 for Wegovy (semaglutide), NDA215256", "openfda_drugsfda",
+             EventType.REGULATORY_APPROVAL, date(2025, 8, 15), application_number="NDA215256")
+    pr = ev("Novo Nordisk A/S: Wegovy approved in the US for the treatment of MASH", "nasdaq_nordic",
+            EventType.REGULATORY_APPROVAL, date(2025, 8, 15))
+    late = ev("Wegovy approved in Japan", "nasdaq_nordic", EventType.REGULATORY_APPROVAL, date(2025, 8, 25))
+    other_type = ev("Wegovy shortage resolved", "nasdaq_nordic", EventType.SHORTAGE_SUPPLY, date(2025, 8, 15))
+    generic = ev("FDA approves generic semaglutide (ANDA220314, APOTEX)", "openfda_drugsfda",
+                 EventType.REGULATORY_APPROVAL, date(2025, 8, 15), application_number="ANDA220314", generic_entry=True)
+    label_a = ev("Victoza prescribing information updated (SPL version 31)", "openfda_label",
+                 EventType.LABEL_CHANGE, date(2025, 10, 14), application_numbers=["NDA022341"])
+    label_b = ev("FDA approves labeling supplement S-22 for Saxenda (liraglutide), NDA206321", "openfda_drugsfda",
+                 EventType.LABEL_CHANGE, date(2025, 10, 14), application_number="NDA206321")
+    label_c = ev("FDA approves labeling supplement S-46 for Victoza (liraglutide), NDA022341", "openfda_drugsfda",
+                 EventType.LABEL_CHANGE, date(2025, 10, 14), application_number="NDA022341")
+    evs = [reg, pr, late, other_type, generic, label_a, label_b, label_c]
+    cluster_events(evs)
+    assert reg.cluster_id == pr.cluster_id and sum(e.is_canonical for e in (reg, pr)) == 1 and reg.is_canonical
+    assert late.cluster_id != reg.cluster_id          # ten days apart
+    assert other_type.cluster_id != reg.cluster_id    # different event type
+    assert generic.cluster_id != pr.cluster_id        # a generic's approval is not the brand's news
+    assert label_a.cluster_id == label_c.cluster_id   # same application number
+    assert label_b.cluster_id != label_a.cluster_id   # different product, same day

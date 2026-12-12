@@ -11,7 +11,10 @@ Two combiners:
       abstentions are independent of Y
 
   LFs are assumed conditionally independent given the true class. The accuracies get
-  a Beta prior (mean 0.75) so that rarely firing LFs stay near the prior.
+  a Beta prior (mean 0.75) so that rarely firing LFs stay near the prior. The class
+  prior is uniform by default: how often rules fire for a class says little about how
+  common the class is, and a learned prior would veto single votes for rare but
+  important classes (a deal, a rejection).
 """
 
 from __future__ import annotations
@@ -38,6 +41,7 @@ class LabelModel:
     n_classes: int
     prior_accuracy: float = 0.75
     prior_strength: float = 10.0
+    learn_class_prior: bool = False
     max_iter: int = 200
     tol: float = 1e-6
     accuracies: np.ndarray = field(default_factory=lambda: np.empty(0))
@@ -63,7 +67,10 @@ class LabelModel:
                 a0 = self.prior_accuracy * self.prior_strength
                 new_acc[j] = (correct + a0) / (n_j + self.prior_strength)
             new_acc = np.clip(new_acc, 1.0 / self.n_classes + 1e-3, 0.995)
-            new_prior = (post.sum(axis=0) + 1.0) / (post.shape[0] + self.n_classes)
+            if self.learn_class_prior:
+                new_prior = (post.sum(axis=0) + 1.0) / (post.shape[0] + self.n_classes)
+            else:
+                new_prior = self.class_prior
             delta = max(np.abs(new_acc - self.accuracies).max(), np.abs(new_prior - self.class_prior).max())
             self.accuracies, self.class_prior = new_acc, new_prior
             self.n_iter_ = it + 1

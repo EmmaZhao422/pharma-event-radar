@@ -1,0 +1,84 @@
+# CLAUDE.md — conventions for future Claude Code sessions
+
+Owner: Emma Zhao (GitHub `EmmaZhao422`). This file is the short version of how to
+work in this repository. Read `README.md` and `docs/methodology.md` before changing
+analytics.
+
+## Commands
+
+```bash
+make install     # pip install -e ".[dev]"
+make test        # pytest (all offline, ~15 s); e2e test runs `radar run-all --offline`
+make lint        # ruff check .
+make typecheck   # mypy (clean; keep it clean)
+make demo        # offline pipeline on tests/fixtures -> site/dist
+radar sources    # list adapters and their verification status
+radar <stage> --data-dir <dir> -v   # ingest normalize classify dedup signals eventstudy score brief build-site
+radar run-all --from-stage normalize   # rebuild everything from data/raw without fetching
+```
+
+## Layout
+
+```
+src/event_radar/
+  taxonomy.py schema.py market.py   controlled vocabulary, pydantic models, market YAML
+  entities.py                       alias linker
+  net.py storage.py                 polite HTTP client / replay client, data layout
+  sources/                          one module per source family; registry in __init__.py
+  classify/                         lfs.py (rules) label_model.py model.py evaluate.py polarity.py pipeline.py
+  dedup.py importance.py            story clustering, importance score
+  signals/                          disproportionality.py timeslice.py
+  eventstudy/                       core.py crosssection.py design.py
+  pipeline.py cli.py                stages and the `radar` CLI
+  brief.py llm.py prompts/          weekly brief, optional LLM hook
+  site/builder.py site/static/      JSON contract + front-end
+markets/*.yaml   gold/   tests/ (fixtures are real captures)   docs/   data/ (git scraping)
+```
+
+## Rules that are not negotiable
+
+1. **Never fabricate data.** Real fixtures have provenance in `tests/fixtures/README.md`.
+   Synthetic data is labeled `SYNTHETIC` where it is created and carries
+   `synthetic=True` if it can reach the site.
+2. **All HTTP goes through `PoliteClient`.** robots.txt is always enforced and there is
+   no bypass; do not add one. A blocked host is reported as blocked. No browser
+   spoofing, no CAPTCHA/challenge workarounds, no credentials in URLs.
+3. **No personal data in requests or in the repo** beyond what the owner configured
+   (`RADAR_CONTACT`). Do not hard-code e-mail addresses.
+4. **Stages are idempotent**; raw files are append-only; `to_events` is a pure function
+   of the raw record and the market config.
+5. **Statistics come with a hand-computed test and a reference** in `docs/methodology.md`.
+   Do not tune windows, thresholds or weights after looking at results without
+   recording it.
+6. **Honest status.** `status`/`status_note` on each adapter, the README limitations
+   and `docs/sources.md` must match reality. If you could not run something, write
+   "untested" where a reader will see it.
+7. **The JSON contract** (`docs/data_contract.md`) is an API: additive changes only
+   without a version bump; update the doc and `tests/test_e2e.py` together.
+8. **No medical or investment advice** in any generated text.
+
+## Style
+
+Python ≥ 3.11, type hints everywhere, pydantic models at I/O boundaries, dataclasses
+inside analytics, numpy/pandas/scipy/scikit-learn only (no new heavy dependencies
+without a reason). Line length 100, ruff rules in `pyproject.toml`. Docstrings explain
+*why* and state formulas; comments are for non-obvious choices. Tests use real
+fixtures or seeded synthetic generators (`tests/synth.py`, `tests/helpers.py`).
+
+## Common tasks
+
+* **New labeling rule**: add a `_kw(...)` to `classify/lfs.py`, an illustrative
+  headline to `tests/test_classify.py`, rerun the gold evaluation (`radar classify`)
+  and look at `data/derived/gold_eval.json`.
+* **New source**: see "How to add a source" in `docs/sources.md`.
+* **New market**: copy `markets/alzheimers.yaml`, fill it in, run
+  `radar run-all --market <id> --data-dir data-<id> --site-out site/dist-<id>`.
+  Data of two markets must not share one `--data-dir`.
+* **Changing the taxonomy**: add members, never rename (stored data and the site use
+  the string values).
+
+## History
+
+The initial code base was written by Claude (AI) at Emma's direction on 2026-12-12 in
+one session. See "Who did what" in the README for what has and has not been verified
+by a human.

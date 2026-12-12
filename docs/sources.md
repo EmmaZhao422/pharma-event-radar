@@ -1,0 +1,135 @@
+# Sources
+
+Status of every adapter as of **2026-12-12**. "Live-tested" means the adapter was run
+against the real service from the build sandbox through the project's own polite
+client (generic User-Agent, robots.txt honoured) and its output inspected. Run
+`radar sources` for the current list; the dashboard's *Source health* page shows the
+outcome of the last ingest.
+
+| id | What | Tier | Status | Backfill |
+|---|---|---|---|---|
+| `openfda_drugsfda` | Drugs@FDA approvals and supplements | regulator | live-tested | full history |
+| `openfda_label` | SPL label versions (with "recent major changes") | regulator | live-tested | current versions only |
+| `openfda_enforcement` | recall enforcement reports | regulator | live-tested | since 2012 |
+| `openfda_shortages` | FDA drug shortage list | regulator | live-tested | current list |
+| `faers` | FAERS report counts (dataset for safety signals) | regulator | live-tested | configured window (2018→) |
+| `fda_press`, `fda_medwatch`, `fda_recalls` | FDA RSS feeds | regulator | live-tested | ~20 items each, no history |
+| `ema_news` | EMA news RSS | regulator | live-tested | ~11 items |
+| `federal_register` | Federal Register API | regulator | live-tested | full text since 1994 |
+| `ctgov` | ClinicalTrials.gov API v2, snapshot diffs | regulator | **blocked** (robots.txt), fixture-tested | — |
+| `sec_edgar` | 8-K / 6-K of market companies + filing text | company filing | live-tested | ~1,000 most recent filings per company |
+| `sec_fts` | EDGAR full-text search for market drugs, any registrant | company filing | live-tested (undocumented endpoint) | since 2001 |
+| `nasdaq_nordic` | Nasdaq Nordic issuer announcements (Novo Nordisk, Zealand) | company PR | live-tested (undocumented endpoint) | date-range queries |
+| `company_ir` | IR feeds listed in the market config | company PR | untested-live (Lilly feed answered 403) | feed depth |
+| `prnewswire_pharma` | PR Newswire pharmaceuticals RSS | company PR | live-tested | ~15 hours of items |
+| `europepmc` | Europe PMC REST API (PubMed-indexed literature) | journal | live-tested | any date range |
+| `pubmed` | NCBI E-utilities | journal | **blocked** (robots.txt), fixture-tested, disabled | — |
+| `statnews`, `biopharmadive`, `drugscom_approvals` | trade-press RSS | trade press | live-tested | feed depth (days) |
+| `google_news` | Google News RSS search | aggregator | **blocked** (robots.txt + feed licence), fixture-tested, disabled | — |
+| `gdelt` | GDELT DOC 2.0 API | aggregator | untested-live (HTTP 429), disabled | 3 days per call |
+| `prices` | daily prices, pluggable providers | dataset | untested-live (see below) | provider dependent |
+
+## The polite client
+
+`event_radar/net.py` is the only code that opens network connections:
+
+* honest `User-Agent` (`RADAR_USER_AGENT`, or `RADAR_CONTACT` embedded, or the
+  repository URL in GitHub Actions);
+* per-host minimum interval (0.35–6 s depending on the source);
+* retries with exponential backoff on 429/5xx/connection errors only, `Retry-After`
+  honoured, never on other 4xx;
+* conditional GET with an ETag / Last-Modified disk cache;
+* **robots.txt is always enforced** (RFC 9309: 4xx for robots.txt = no restrictions,
+  5xx or unreachable = disallow all). There is no parameter to skip the check.
+
+## Sources blocked by robots.txt — a decision for the owner
+
+Four hosts publish a robots.txt that disallows the paths this project would use:
+
+| Host | robots.txt (2026-12-12) | Consequence here |
+|---|---|---|
+| `clinicaltrials.gov` | `Disallow: /api/` | `ctgov` fetches nothing live; the adapter (snapshot + diff) is tested on real API responses captured by a GitHub Actions probe |
+| `eutils.ncbi.nlm.nih.gov` | `Disallow: /` | `pubmed` disabled; Europe PMC (same PMIDs) is used instead |
+| `query1.finance.yahoo.com` | `Disallow: /` | Yahoo chart provider fetches nothing; no keyless price source remains |
+| `news.google.com` | `Disallow: /` except a short allow-list that excludes `/rss/` | `google_news` disabled; the feed's own copyright line also limits it to personal feed readers |
+
+ClinicalTrials.gov's API v2 and NCBI's E-utilities are *documented public APIs* whose
+operators publish usage policies for programmatic clients; many practitioners read
+their robots.txt as aimed at crawlers of the web pages, not at API clients. That is a
+reasonable position, but it is a judgment about someone else's server, so this
+project does not make it silently: the shipped client refuses, the adapters stay in
+the code base with tests, and the owner decides. The build environment that produced
+the first version also refused to override robots.txt. Options, in order of
+preference: (1) ask NLM (ClinicalTrials.gov help desk) whether API v2 clients are
+expected to honour `Disallow: /api/`; (2) use the AACT database (CTTI's daily copy of
+ClinicalTrials.gov) or EU CTIS as the trial source; (3) keep Europe PMC for literature.
+
+## Prices
+
+The event study needs daily prices for about a dozen symbols and nothing keyless is
+both free and permitted:
+
+* **Stooq**: since 2026 the CSV endpoint returns a JavaScript browser check / API-key
+  notice to automated clients (captured in `tests/fixtures/prices/`); marked blocked.
+* **Yahoo Finance chart endpoint**: returns data to any client but is unofficial and
+  its robots.txt disallows everything; the parser is tested on real payloads, the
+  provider does not fetch.
+* **Tiingo** (`TIINGO_API_KEY`, free): official end-of-day API. The provider is written
+  from the documentation and **has not been run** (no key was available). Add the key
+  as a repository secret and the event study runs on the next ingest. Non-US listings
+  (`NOVO-B.CO`) are not on Tiingo; the config uses the NVO ADR.
+* **CSV**: drop files into `data/prices/<SYMBOL>.csv`
+  (`date,open,high,low,close,adj_close,volume`).
+
+`data/prices/` is git-ignored (redistribution), cached between workflow runs with
+`actions/cache`. Until a provider is configured the Event-study page says so; the
+offline demo uses clearly labeled synthetic prices.
+
+## Notes per source
+
+* **openFDA.** Query Drugs@FDA by `products.active_ingredients.name`, not by
+  `openfda.generic_name`: the harmonized `openfda.*` fields found 1 of 6 semaglutide
+  applications on 2026-12-12 (a test pins three known application numbers). FAERS is
+  queried by `patient.drug.activesubstance.activesubstancename`. Count queries accept
+  `limit` up to 999 without a key. Limits without a key: 240 requests/minute and
+  1,000/day **per IP** — shared GitHub runners can exhaust this; set
+  `OPENFDA_API_KEY`. The FAERS adapter makes one request and stops when the quarterly
+  data version is unchanged.
+* **Drugs@FDA lags.** Approval letters post days after the action; company
+  announcements are faster. Events keep the action date; `fetched_at` shows when we saw it.
+* **SEC EDGAR.** `data.sec.gov/submissions` is the documented API. For each new 8-K/6-K
+  the primary document is fetched once (≤ 3 requests/second) and the text after the
+  first "Item x.xx" (or after the 6-K cover page) is stored as an excerpt of at most
+  1,200 characters. Filings of diversified companies are kept only if the excerpt
+  mentions a market drug or keyword; earnings releases (Item 2.02) of incumbents are
+  always kept because they confound event windows. 6-Ks of issuers covered by Nasdaq
+  Nordic are skipped (same news, better headlines there). SEC asks for a contact in
+  the User-Agent: set the repository variable `RADAR_CONTACT`.
+* **Nasdaq Nordic.** Undocumented JSON service behind Nasdaq's public news pages, terms
+  not reviewed. Housekeeping categories (buy-backs, managers' transactions, AGM
+  notices) are dropped; "Inside information" items are always kept.
+* **RSS feeds** hold hours to days of items. Run at least daily; nothing can be
+  backfilled. PR Newswire carries translated duplicates, removed by a small language screen.
+* **Europe PMC.** The market config restricts the query to RCTs, meta-analyses and
+  phase II/III trials so the stream is not flooded; widen `europepmc_query` if you
+  want commentary and reviews.
+* **Company IR.** Most corporate newsrooms sit behind bot protection (Lilly, Pfizer,
+  Viking, AstraZeneca, Zealand, GlobeNewswire, Business Wire answered 403 or a
+  challenge page). Not worked around; SEC filings and Nasdaq Nordic cover the issuers.
+* **Not covered:** China (NMPA/CDE are not machine-readable), court dockets (PACER),
+  payer formularies, conference abstracts.
+
+## How to add a source
+
+1. Capture a real response and save it under `tests/fixtures/<area>/`; add a line to
+   `tests/fixtures/README.md` (URL, date, trimmed or not) and a pattern to
+   `tests/fixtures/manifest.yaml`.
+2. Subclass `SourceAdapter` (`sources/base.py`) — or `RssAdapter` for a feed — and set
+   `id`, `name`, `tier`, `status`, `license_note`, `docs_url`.
+3. `fetch(ctx)` yields `self.record(ctx, resp, record_id, kind, payload)`;
+   `to_events(rec, ctx)` returns `self.event(...)` objects. Keep `to_events` a pure
+   function of the record.
+4. Register the class in `sources/__init__.py::ALL_SOURCES`.
+5. Add a test in `tests/test_sources.py` that runs the adapter through `ReplayClient`.
+6. Document it in the table above. If you could not run it live, say so in
+   `status_note` — the dashboard prints it.

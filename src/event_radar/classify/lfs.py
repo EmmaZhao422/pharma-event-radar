@@ -68,7 +68,7 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
     # ---- regulatory approval
     _kw("approval_verb", EventType.REGULATORY_APPROVAL,
         r"\b(approv(es|ed)|clear(s|ed)|authori[sz](es|ed)|green-?lights?|okays?|oks)\b", also=_REG, unless=_NOT_YET
-        + r"|\b(reject|declin|not approv|unapproved|recall|warn)"),
+        + r"|\b(reject|declin|not approv|unapproved|recall|warn|acquisition|merger|takeover|transaction)"),
     _kw("approval_noun", EventType.REGULATORY_APPROVAL,
         r"\b(wins?|gets?|gains?|receiv(es|ed)|secur(es|ed)|grant(s|ed)|scores?|lands?|nabs?)\b.{0,40}\b(approval|"
         r"marketing authori[sz]ation|clearance|nod|positive (CHMP )?opinion)\b",
@@ -78,8 +78,10 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
         r"(US|U\.S\.|EU|Europe|European Union|China|Japan|UK|FDA|EMA|EC|CHMP)\b|\bFDA[- ]approved\b"
         r"|\bCHMP (positive )?(opinion|recommend\w+)|\brecommended for (EU )?(approval|authori[sz]ation)",
         unless=r"\b(not|un|yet to be|if) ?approved|compounded|warn|shareholder"),
-    _kw("approval_fda_approves", EventType.REGULATORY_APPROVAL, r"\bFDA approv(es|ed)\b|\bapproved by (the )?(FDA|EMA|EC)\b",
-        unless=r"\b(not|un|yet to be) ?approved|compounded|warn"),
+    _kw("approval_fda_approves", EventType.REGULATORY_APPROVAL,
+        r"\bFDA approv(es|ed)\b|\bapproved by (the )?(FDA|EMA|EC)\b|\b(FDA|EC|EU|US) (tentative |accelerated |full )?approval of\b"
+        r"|\btentative approval\b",
+        unless=r"\b(not|un|yet to be) ?approved|compounded|warn|\b(seek|await|ahead of|pending)"),
     # ---- rejection / CRL
     _kw("crl", EventType.REGULATORY_REJECTION_CRL,
         r"complete response letter|\bCRL\b|refus(e|al)[- ]to[- ]file|\bRTF\b", field="x"),
@@ -90,7 +92,8 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
     _kw("label_change", EventType.LABEL_CHANGE,
         r"\b(label(l?ing)? (update|change|revision|expan\w+)|updated? (the )?(label|prescribing information)|"
         r"(adds?|added|new|remov(es|ed)) .{0,30}\b(to|from) (the )?label|boxed warning|label to include|"
-        r"labell?ing supplement)\b", field="x"),
+        r"labell?ing supplement|(label|prescribing information) (was |is |has been )?updated|"
+        r"update of the .{0,20}label)\b", field="x"),
     # ---- safety communication
     _kw("safety_comm", EventType.SAFETY_COMMUNICATION,
         r"\b(safety (communication|alert|warning|signal|review|concern)s?|drug safety|MedWatch|PRAC|"
@@ -109,7 +112,8 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
     # ---- shortage / supply
     _kw("shortage", EventType.SHORTAGE_SUPPLY,
         r"\b(shortages?|in short supply|supply (constraint|crunch|shortfall|issue|problem|disruption)s?|"
-        r"out of stock|back in stock|limited availability|discontinu(ed|ation) of (the )?manufactur\w*)\b"),
+        r"out of stock|back in stock|limited availability|discontinu(ed|ation) of (the )?manufactur\w*|"
+        r"to be discontinued)\b"),
     _kw("shortage_compounding", EventType.SHORTAGE_SUPPLY,
         r"\bcompound(ed|ing|ers?)\b", also=r"\b(shortage|503[AB]|supply|grace period|deadline)\b", field="x",
         unless=r"\b(lawsuit|sue[sd]?|court|recall|warning letter)\b"),
@@ -117,14 +121,16 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
     _kw("readout_positive", EventType.TRIAL_READOUT_POSITIVE,
         r"\b(met (its|the|all|both)? ?(co-?)?primary|meets? (its )?(primary|main) (endpoint|goal)|positive (top-?line|"
         r"phase|results|data)|superior(ity)?|outperform(s|ed)?|beats?|tops?|statistically significant|"
-        r"succe(eds|ss|ssful)|hits? (primary|main) (endpoint|goal)|\d{1,2}(\.\d)?% (body )?weight (loss|reduction)|"
+        r"successfully (met|achieved)|hits? (primary|main) (endpoint|goal)|\d{1,2}(\.\d)?% (body )?weight (loss|reduction)|"
         r"(weight loss|reduction) of (up to )?\d{1,2}(\.\d)?%|cuts? (risk|weight)|reduc(es|ed) (the )?risk)\b",
-        also=_TRIAL, unless=r"\b(fail|miss(es|ed)?|disappoint|mixed|did not|lawsuit|price|guidance|forecast)\b"),
+        also=_TRIAL, unless=r"\b(fail|miss(es|ed)?|disappoint|mixed|did not|not (achieved|met|reached)|lawsuit|"
+                            r"price|guidance|forecast|preclinical|dosing of)\b"),
     _kw("readout_positive_verbs", EventType.TRIAL_READOUT_POSITIVE,
         r"\b(demonstrat(es|ed|ing)|show(s|ed)|achiev(es|ed)|deliver(s|ed)|successfully completed)\b.{0,80}\b("
         r"superior\w*|non-?inferior\w*|reduction|weight loss|improv\w+|efficacy|benefit|primary endpoint)\b"
         r"|\bpositive (top-?line )?(results|data)\b",
-        unless=r"\b(fail|miss(es|ed)?|disappoint|did not|not achieved|lawsuit|guidance|forecast|sales|profit)\b"),
+        unless=r"\b(fail|miss(es|ed)?|disappoint|did not|not (achieved|met|reached)|lawsuit|guidance|forecast|"
+               r"sales|profit|preclinical|dosing of)\b"),
     _kw("readout_negative_endpoint", EventType.TRIAL_READOUT_NEGATIVE,
         r"\b(primary endpoint (was )?not (achieved|met)|did not (demonstrate|show|achieve|meet)|"
         r"not statistically significant|failed to (meet|show|demonstrate))\b", field="x"),
@@ -139,15 +145,16 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
         r"short of expectations|less than (expected|hoped))\b", also=_TRIAL),
     # ---- trial status
     _kw("trial_status", EventType.TRIAL_STATUS_CHANGE,
-        r"\b((begins?|start(s|ed)?|initiat(es|ed)|launch(es|ed)|advanc(es|ed)|mov(es|ed) into|enters?|kicks? off)\b.{0,40}\b"
-        r"(phase\s?(1|2|3|i{1,3})|trial|study)|first (patient|participant)s? dosed|"
+        r"\b((begins?|start(s|ed)?|initiat(es|ed)|launch(es|ed)|advanc(e|es|ed|ing)|mov(es|ed) into|enters?|kicks? off)\b.{0,60}\b"
+        r"(phase\s?(1|2|3|i{1,3})|trial|study)|first (patient|participant)s? dosed|dosing of (all|the first)|"
+        r"approval (for|to) (the )?(initiat\w+|start|begin\w*)|"
         r"(complet(es|ed)|finish(es|ed)) enrol?lment|enrol?lment complet\w+|"
         r"(trial|study) (paused|suspended|terminated|withdrawn|on hold)|clinical hold)\b"),
     # ---- deals
     _kw("deal", EventType.DEAL_LICENSING_MNA,
         r"\b(acqui(re|res|red|ring|sition)|merg(er|es|ing)|takeover|buyout|to buy|buys|bid(s|ding)? (for|war)|"
-        r"licens(es|ed|ing) (deal|agreement|pact)|in-?licens\w+|(licensing|collaboration|partnership|option) (deal|"
-        r"agreement|pact)|strikes? (a )?(deal|pact)|inks? (a )?(deal|pact)|signs? (a )?(deal|agreement|pact)|"
+        r"licen[cs](e|es|ed|ing) (deal|agreement|pact)|in-?licens\w+|(licensing|collaboration|partnership|option) (deal|"
+        r"agreement|pact)|collaboration and licen[cs]e|proposal to acquire|strikes? (a )?(deal|pact)|inks? (a )?(deal|pact)|signs? (a )?(deal|agreement|pact)|"
         r"partners? with|collaborat(es|ion) with|tender offer)\b",
         unless=r"\b(lawsuit|sue[sd]?|court|medicare|medicaid|white house|trump|coverage|price deal)\b"),
     # ---- pricing / access / policy
@@ -155,7 +162,10 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
         r"\b(price (cut|cap|reduction|drop|hike|increase|negotiation)s?|(cut|cuts|cutting|slash(es|ed)?|lower(s|ed|ing)?|"
         r"reduc(es|ed|ing)|rais(es|ed|ing)) (the )?(list |cash )?prices?|list price|cash[- ]pay|self[- ]pay|"
         r"direct[- ]to[- ](consumer|patient)|TrumpRx|most[- ]favou?red[- ]nation|\bMFN\b|tariffs?|discount(s|ed)?|"
-        r"\$\d+ (a|per) month)\b"),
+        r"\$\d+ (a|per) month|at (a )?lower costs?|agreement with the (U\.S\. |US )?(Administration|government))\b"),
+    _kw("compounding_policy", EventType.PRICING_ACCESS_POLICY,
+        r"\b(503[AB]|bulk drug substances?|outsourcing facilit\w+)\b",
+        unless=r"\b(recall|lawsuit|sue[sd]?|warning letter)\b"),
     _kw("access_policy", EventType.PRICING_ACCESS_POLICY,
         r"\b(Medicare|Medicaid|CMS|insurers?|PBMs?|formular(y|ies)|payers?|NICE|NHS|employers?|health plans?|"
         r"CVS|Caremark|Express Scripts|Optum|Cigna|UnitedHealth|Aetna|Blue Cross)\b",
@@ -198,7 +208,7 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
     _kw("other_commentary", EventType.OTHER,
         r"\b(analysts?|price target|upgrade[sd]?|downgrade[sd]?|stock (rises|falls|jumps|drops|slides|surges)|"
         r"shares (rise|fall|jump|drop|slide|surge|climb|sink)\w*|appoints?|names? .{0,30}\b(CEO|CFO|chief)|"
-        r"steps? down|resigns?|opinion|podcast|what to know|explainer|how to)\b"),
+        r"steps? down|resigns?|podcast|what to know|explainer|how to)\b"),
 ]
 
 

@@ -1,0 +1,303 @@
+{
+ "n_events": 714,
+ "by_method": {
+  "rules": 81,
+  "structured": 568,
+  "model": 3,
+  "none": 62
+ },
+ "by_type": {
+  "regulatory_rejection_crl": 3,
+  "other": 78,
+  "trial_readout_positive": 28,
+  "financial_guidance": 78,
+  "deal_licensing_mna": 16,
+  "regulatory_approval": 41,
+  "trial_status_change": 5,
+  "label_change": 41,
+  "pricing_access_policy": 8,
+  "scientific_publication": 329,
+  "recall": 77,
+  "manufacturing_capacity": 1,
+  "trial_readout_negative": 3,
+  "shortage_supply": 6
+ },
+ "lf_coverage": {
+  "approval_verb": 0.10224089635854341,
+  "approval_noun": 0.0014005602240896359,
+  "approval_in_region": 0.014005602240896359,
+  "approval_fda_approves": 0.10084033613445378,
+  "crl": 0.004201680672268907,
+  "rejects": 0.0,
+  "label_change": 0.06022408963585434,
+  "safety_comm": 0.0,
+  "safety_warns": 0.0,
+  "safety_risk_terms": 0.0,
+  "recall": 0.10784313725490197,
+  "shortage": 0.008403361344537815,
+  "shortage_compounding": 0.0028011204481792717,
+  "readout_positive": 0.02661064425770308,
+  "readout_positive_verbs": 0.03081232492997199,
+  "readout_negative_endpoint": 0.004201680672268907,
+  "readout_negative": 0.004201680672268907,
+  "readout_mixed": 0.0,
+  "trial_status": 0.0070028011204481795,
+  "deal": 0.018207282913165267,
+  "pricing": 0.004201680672268907,
+  "compounding_policy": 0.0028011204481792717,
+  "access_policy": 0.00980392156862745,
+  "litigation": 0.0,
+  "manufacturing": 0.0014005602240896359,
+  "financial": 0.046218487394957986,
+  "publication": 0.26330532212885155,
+  "other_financing": 0.0070028011204481795,
+  "other_people": 0.0070028011204481795,
+  "other_commentary": 0.0014005602240896359
+ },
+ "lf_accuracy_est": {
+  "approval_verb": 0.9687922341257502,
+  "approval_noun": 0.75,
+  "approval_in_region": 0.8213048167169852,
+  "approval_fda_approves": 0.9694438916348015,
+  "crl": 0.75,
+  "rejects": 0.75,
+  "label_change": 0.16305315284369049,
+  "safety_comm": 0.75,
+  "safety_warns": 0.75,
+  "safety_risk_terms": 0.75,
+  "recall": 0.75,
+  "shortage": 0.75,
+  "shortage_compounding": 0.6940634119969551,
+  "readout_positive": 0.8907736988979649,
+  "readout_positive_verbs": 0.8907736988979645,
+  "readout_negative_endpoint": 0.75,
+  "readout_negative": 0.7253891584358783,
+  "readout_mixed": 0.75,
+  "trial_status": 0.75,
+  "deal": 0.7178586453187393,
+  "pricing": 0.7909420965976556,
+  "compounding_policy": 0.6940634119969551,
+  "access_policy": 0.7909420965976556,
+  "litigation": 0.75,
+  "manufacturing": 0.75,
+  "financial": 0.75,
+  "publication": 0.6589813183771344,
+  "other_financing": 0.75,
+  "other_people": 0.7459363156914622,
+  "other_commentary": 0.7721598170719838
+ },
+ "n_train": 480,
+ "model_fitted": true,
+ "model_calibrated": true,
+ "model_skipped_classes": [
+  "manufacturing_capacity",
+  "regulatory_rejection_crl",
+  "trial_readout_negative"
+ ],
+ "cv": {
+  "n": 473,
+  "classes": [
+   "regulatory_approval",
+   "trial_readout_positive",
+   "trial_status_change",
+   "deal_licensing_mna",
+   "pricing_access_policy",
+   "financial_guidance",
+   "scientific_publication",
+   "other"
+  ],
+  "accuracy": 0.9661733615221987,
+  "macro_f1": 0.8230044135660265,
+  "per_class": {
+   "regulatory_approval": {
+    "precision": 0.9166666666666666,
+    "recall": 0.9166666666666666,
+    "f1": 0.9166666666666666,
+    "support": 12
+   },
+   "trial_readout_positive": {
+    "precision": 0.8518518518518519,
+    "recall": 0.8846153846153846,
+    "f1": 0.8679245283018868,
+    "support": 26
+   },
+   "trial_status_change": {
+    "precision": 1.0,
+    "recall": 0.2,
+    "f1": 0.3333333333333333,
+    "support": 5
+   },
+   "deal_licensing_mna": {
+    "precision": 0.7368421052631579,
+    "recall": 0.875,
+    "f1": 0.8,
+    "support": 16
+   },
+   "pricing_access_policy": {
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333333333333333,
+    "support": 8
+   },
+   "financial_guidance": {
+    "precision": 0.9295774647887324,
+    "recall": 0.9850746268656716,
+    "f1": 0.9565217391304348,
+    "support": 67
+   },
+   "scientific_publication": {
+    "precision": 0.9969604863221885,
+    "recall": 1.0,
+    "f1": 0.9984779299847792,
+    "support": 328
+   },
+   "other": {
+    "precision": 1.0,
+    "recall": 0.6363636363636364,
+    "f1": 0.7777777777777778,
+    "support": 11
+   }
+  },
+  "confusion": [
+   [
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    23,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    14,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    7,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1,
+    0,
+    66,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    328,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    7
+   ]
+  ],
+  "brier": 0.07055675651158679,
+  "ece": 0.08866795950359999,
+  "reliability": [
+   {
+    "bin_lo": 0.30000000000000004,
+    "bin_hi": 0.4,
+    "n": 8,
+    "mean_confidence": 0.3666135359268352,
+    "accuracy": 0.625
+   },
+   {
+    "bin_lo": 0.4,
+    "bin_hi": 0.5,
+    "n": 11,
+    "mean_confidence": 0.4421512678081077,
+    "accuracy": 0.6363636363636364
+   },
+   {
+    "bin_lo": 0.5,
+    "bin_hi": 0.6000000000000001,
+    "n": 10,
+    "mean_confidence": 0.5637007226746762,
+    "accuracy": 0.7
+   },
+   {
+    "bin_lo": 0.6000000000000001,
+    "bin_hi": 0.7000000000000001,
+    "n": 14,
+    "mean_confidence": 0.6527410963134467,
+    "accuracy": 0.9285714285714286
+   },
+   {
+    "bin_lo": 0.7000000000000001,
+    "bin_hi": 0.8,
+    "n": 22,
+    "mean_confidence": 0.7522576579892348,
+    "accuracy": 0.8636363636363636
+   },
+   {
+    "bin_lo": 0.8,
+    "bin_hi": 0.9,
+    "n": 60,
+    "mean_confidence": 0.8621052972249946,
+    "accuracy": 0.9666666666666667
+   },
+   {
+    "bin_lo": 0.9,
+    "bin_hi": 1.0,
+    "n": 348,
+    "mean_confidence": 0.9316440058537226,
+    "accuracy": 1.0
+   }
+  ],
+  "kappa": 0.9310571001712641,
+  "notes": [
+   "classes excluded from CV (too few examples): manufacturing_capacity, regulatory_rejection_crl, trial_readout_negative",
+   "5-fold stratified CV, out-of-fold predictions",
+   "labels are WEAK labels (rules/structured), so this measures how well the model reproduces the rules on held-out text, not accuracy against human truth"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "available": true,
+ "faers_version": "2026-10-28",
+ "caveats": [
+  "Spontaneous reports have no exposure denominator: disproportionality is not incidence or relative risk.",
+  "Reporting is voluntary and biased: notoriety (media/regulatory attention), litigation and the Weber effect (reporting peaks in the first years after launch) inflate counts independent of true risk.",
+  "FAERS contains duplicate and follow-up reports; openFDA counts are not de-duplicated at case level.",
+  "A report lists suspect *and* concomitant drugs and does not establish causation; indication symptoms are often reported as reactions (confounding by indication).",
+  "Drug-name matching relies on openFDA harmonization; compounded and misattributed products are mixed in.",
+  "Masking: a very frequently reported drug-reaction pair in the background can hide signals for other drugs.",
+  "Many pairs are tested; q-values control the false discovery rate under assumptions that correlated reaction terms only approximately satisfy."
+ ],
+ "generated_at": "2026-12-12T10:32:34.933227+00:00",
+ "window_start": "20180101",
+ "n_total_reports": 12437931.0,
+ "n_pairs": 418,
+ "n_signals": 257,
+ "drugs": {
+  "semaglutide": 111174.0,
+  "tirzepatide": 181226.0,
+  "liraglutide": 23450.0,
+  "orforglipron": 3054.0
+ },
+ "background": "all FAERS reports received in the window (any drug)",
+ "drug_match": "patient.drug.activesubstance.activesubstancename, any role (suspect or concomitant)",
+ "prior": {
+  "alpha": 0.622110226591988,
+  "beta": 0.1364345974368442,
+  "converged": true
+ },
+ "signal_rule": "a >= 3 and IC025 > 0 and BH q-value < 0.05",
+ "synthetic": false
+}

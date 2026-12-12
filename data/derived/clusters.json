@@ -1,0 +1,343 @@
+{
+ "summary": {
+  "n_events": 714,
+  "n_clusters": 623,
+  "n_multi_member": 33,
+  "largest": 13,
+  "gold_pairs": {
+   "precision": 0.9090909090909091,
+   "recall": 1.0,
+   "f1": 0.9523809523809523,
+   "tp": 10,
+   "fp": 1,
+   "fn": 0,
+   "tn": 13,
+   "n_pairs": 24,
+   "note": "pairs labeled by an AI assistant; awaiting human check"
+  }
+ },
+ "clusters": [
+  {
+   "cluster_id": "c_064bebb26ac6c882",
+   "canonical_id": "064bebb26ac6c882",
+   "member_ids": [
+    "064bebb26ac6c882",
+    "0c0fcf0082f476ba",
+    "1460a0f89deb4c74",
+    "200218fe67426d18",
+    "296cccfe6eed7c1d",
+    "321d72cb416276d2",
+    "429f6d1fd9620bd1",
+    "5d4f88f33eb61b78",
+    "ab137d770dd58b08",
+    "cb28a2ee8b00b4bb",
+    "ead35926850d0cec"
+   ]
+  },
+  {
+   "cluster_id": "c_0a4dc8fc06a44fe7",
+   "canonical_id": "0a4dc8fc06a44fe7",
+   "member_ids": [
+    "0a4dc8fc06a44fe7",
+    "814d13b4878f83b8"
+   ]
+  },
+  {
+   "cluster_id": "c_0c1a3c7d2a0efff8",
+   "canonical_id": "0c1a3c7d2a0efff8",
+   "member_ids": [
+    "0c1a3c7d2a0efff8",
+    "10816464419b4999",
+    "487d6dc37f7bd279",
+    "e18b4d2b86abfbf8"
+   ]
+  },
+  {
+   "cluster_id": "c_0dbae460c105838b",
+   "canonical_id": "0dbae460c105838b",
+   "member_ids": [
+    "0dbae460c105838b",
+    "d6ff7d9800416128"
+   ]
+  },
+  {
+   "cluster_id": "c_13963619557d4c50",
+   "canonical_id": "13963619557d4c50",
+   "member_ids": [
+    "13963619557d4c50",
+    "2da9ae0421074da8",
+    "67ceec71762180e2",
+    "6980b1d21a7fd414",
+    "6e6ac39f75743748",
+    "cc5185c84efe729a",
+    "d06ace66004e6529",
+    "fc970aa2475a5840"
+   ]
+  },
+  {
+   "cluster_id": "c_1689b5bc72db824d",
+   "canonical_id": "1689b5bc72db824d",
+   "member_ids": [
+    "1689b5bc72db824d",
+    "891370bf841f2835"
+   ]
+  },
+  {
+   "cluster_id": "c_172f3f4bf87b1474",
+   "canonical_id": "172f3f4bf87b1474",
+   "member_ids": [
+    "172f3f4bf87b1474",
+    "ebf3fcd48bc98751"
+   ]
+  },
+  {
+   "cluster_id": "c_1a1643be06e58376",
+   "canonical_id": "1a1643be06e58376",
+   "member_ids": [
+    "1a1643be06e58376",
+    "ee40902c1e8249ff"
+   ]
+  },
+  {
+   "cluster_id": "c_1e85521958de6f06",
+   "canonical_id": "1e85521958de6f06",
+   "member_ids": [
+    "1e85521958de6f06",
+    "5b13894f20cdd4e0",
+    "65484d4df9116da1"
+   ]
+  },
+  {
+   "cluster_id": "c_20388193f6009cd7",
+   "canonical_id": "20388193f6009cd7",
+   "member_ids": [
+    "20388193f6009cd7",
+    "31d1a1eb63093701",
+    "359ac498e17e0876",
+    "43be971c1c0a9518",
+    "52dc353a5a77ff73",
+    "6774fae2a05cb6c8",
+    "6fbd5e9d53dac10a",
+    "7032dff62f815867",
+    "b776a997a4db7862",
+    "b8541193c6d2f99c",
+    "c9a59dc0d8097a7a",
+    "ddf08da5777fe52b",
+    "e64d6fb023e42326"
+   ]
+  },
+  {
+   "cluster_id": "c_204b08e088f8cfc5",
+   "canonical_id": "204b08e088f8cfc5",
+   "member_ids": [
+    "204b08e088f8cfc5",
+    "3469157829fc61b4",
+    "8de1610f59d34819"
+   ]
+  },
+  {
+   "cluster_id": "c_20a8b6f4f4a11a3f",
+   "canonical_id": "20a8b6f4f4a11a3f",
+   "member_ids": [
+    "20a8b6f4f4a11a3f",
+    "38db208df0887948",
+    "572efedcb7005a94",
+    "7c5b7fdf11bae4bb",
+    "8dc179d0a6340c58",
+    "ac86f77ce300291f",
+    "bd42805a8f37f8a4",
+    "d5e9b007c58017cf",
+    "ea014cc101c25d24",
+    "ebbbd90ba3d7a6f4",
+    "ff9c21c803f3feb6"
+   ]
+  },
+  {
+   "cluster_id": "c_2237e2c2f12d6226",
+   "canonical_id": "2237e2c2f12d6226",
+   "member_ids": [
+    "2237e2c2f12d6226",
+    "7dabb3ab3dcf7eab"
+   ]
+  },
+  {
+   "cluster_id": "c_2435118c4399a4e6",
+   "canonical_id": "2435118c4399a4e6",
+   "member_ids": [
+    "2435118c4399a4e6",
+    "ec6aff34c7273ea5"
+   ]
+  },
+  {
+   "cluster_id": "c_2bd50a27f1e97bb7",
+   "canonical_id": "2bd50a27f1e97bb7",
+   "member_ids": [
+    "2bd50a27f1e97bb7",
+    "9c57e1ad2b35d66e",
+    "9dd683c9af399d9b",
+    "a4cf34be88d5160f",
+    "c0e922e490411fba",
+    "e1324c0a351da448",
+    "f45fdcca9870db0c"
+   ]
+  },
+  {
+   "cluster_id": "c_3310711aaeb62c6f",
+   "canonical_id": "3310711aaeb62c6f",
+   "member_ids": [
+    "3310711aaeb62c6f",
+    "524c7cbcfb1899eb"
+   ]
+  },
+  {
+   "cluster_id": "c_3c2c397480ba1d5a",
+   "canonical_id": "3c2c397480ba1d5a",
+   "member_ids": [
+    "3c2c397480ba1d5a",
+    "dc83c1747bb8ae6c"
+   ]
+  },
+  {
+   "cluster_id": "c_4221a7df26b595f8",
+   "canonical_id": "4221a7df26b595f8",
+   "member_ids": [
+    "4221a7df26b595f8",
+    "483406ae53ed0479",
+    "49bcda7a83fd8413",
+    "5c42daa5d3d4e589",
+    "69daed8fa5c9f8cf",
+    "6a303cc6575affcc",
+    "7333b9d32d9dd639",
+    "b426b7c2ab6e5ce3"
+   ]
+  },
+  {
+   "cluster_id": "c_462096449d7eaf76",
+   "canonical_id": "462096449d7eaf76",
+   "member_ids": [
+    "09d4c4fb95fb7a0c",
+    "462096449d7eaf76"
+   ]
+  },
+  {
+   "cluster_id": "c_48f2cd18cecf1ded",
+   "canonical_id": "48f2cd18cecf1ded",
+   "member_ids": [
+    "48f2cd18cecf1ded",
+    "e522acda715c89a8"
+   ]
+  },
+  {
+   "cluster_id": "c_4f80779f762f4e83",
+   "canonical_id": "4f80779f762f4e83",
+   "member_ids": [
+    "4f80779f762f4e83",
+    "6716e59bed7ad967"
+   ]
+  },
+  {
+   "cluster_id": "c_59b24686e0eacdae",
+   "canonical_id": "59b24686e0eacdae",
+   "member_ids": [
+    "59b24686e0eacdae",
+    "5f85e10cfb146a41"
+   ]
+  },
+  {
+   "cluster_id": "c_60bad1258eb0ab9f",
+   "canonical_id": "60bad1258eb0ab9f",
+   "member_ids": [
+    "60bad1258eb0ab9f",
+    "9649e7e86e7ec673",
+    "e5cdd09d2cddd2fe"
+   ]
+  },
+  {
+   "cluster_id": "c_71c265ea838632bd",
+   "canonical_id": "71c265ea838632bd",
+   "member_ids": [
+    "71c265ea838632bd",
+    "f4fcc8d904291c95"
+   ]
+  },
+  {
+   "cluster_id": "c_72443278406d42fe",
+   "canonical_id": "72443278406d42fe",
+   "member_ids": [
+    "315279ab44bc3867",
+    "4238638781e45d4e",
+    "72443278406d42fe",
+    "bdd1def34b34e46e"
+   ]
+  },
+  {
+   "cluster_id": "c_728f98087cd2afd3",
+   "canonical_id": "728f98087cd2afd3",
+   "member_ids": [
+    "728f98087cd2afd3",
+    "c78ca05ab124650d",
+    "f8aa83fa3851cc67"
+   ]
+  },
+  {
+   "cluster_id": "c_7b95dfbbb3788025",
+   "canonical_id": "7b95dfbbb3788025",
+   "member_ids": [
+    "7b95dfbbb3788025",
+    "e3ae7055e3f90c8b"
+   ]
+  },
+  {
+   "cluster_id": "c_7e22260e1db77936",
+   "canonical_id": "7e22260e1db77936",
+   "member_ids": [
+    "7e22260e1db77936",
+    "b9f1b3cfbfe4bc55"
+   ]
+  },
+  {
+   "cluster_id": "c_7f5ca0fde09797c8",
+   "canonical_id": "7f5ca0fde09797c8",
+   "member_ids": [
+    "7f5ca0fde09797c8",
+    "a1b634501f0de7c3"
+   ]
+  },
+  {
+   "cluster_id": "c_89d8e36b1789f2ac",
+   "canonical_id": "89d8e36b1789f2ac",
+   "member_ids": [
+    "11a8a97fe9384608",
+    "7d3504c9268e4a48",
+    "89d8e36b1789f2ac",
+    "9520cf50743a1404",
+    "a119c61772c770f7",
+    "c9dff87e60cd58e0"
+   ]
+  },
+  {
+   "cluster_id": "c_c452da23cf3a26fa",
+   "canonical_id": "c452da23cf3a26fa",
+   "member_ids": [
+    "c452da23cf3a26fa",
+    "e343bdb0ed1d2f7e"
+   ]
+  },
+  {
+   "cluster_id": "c_c8cd7e269459ceb2",
+   "canonical_id": "c8cd7e269459ceb2",
+   "member_ids": [
+    "c8cd7e269459ceb2",
+    "e6edb12a7e84f52c"
+   ]
+  },
+  {
+   "cluster_id": "c_d4ba2b94d813ac2a",
+   "canonical_id": "d4ba2b94d813ac2a",
+   "member_ids": [
+    "638ad550150f2de7",
+    "d4ba2b94d813ac2a"
+   ]
+  }
+ ]
+}

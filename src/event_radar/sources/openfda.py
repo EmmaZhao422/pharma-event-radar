@@ -197,7 +197,8 @@ class DrugLabel(OpenFdaAdapter):
             summary=summary, url=f"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid={p.get('set_id')}",
             event_date=when, publisher="FDA (SPL label)", structured_type=EventType.LABEL_CHANGE,
             structured_entities=[p["drug_id"], company],
-            extra={"set_id": p.get("set_id"), "has_boxed_warning": p.get("has_boxed_warning")},
+            extra={"set_id": p.get("set_id"), "has_boxed_warning": p.get("has_boxed_warning"),
+                   "application_numbers": p.get("application_number") or []},
         )]
 
 

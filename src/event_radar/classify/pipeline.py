@@ -7,7 +7,8 @@ Decision order for each event (first that applies wins):
 2. ``rules``: at least one labeling function fired and the label-model posterior of
    the top class is >= ``rule_threshold``.
 3. ``model``: the calibrated text model's top probability is >= ``model_threshold``
-   (0.6 by default).
+   (0.8 by default: the model only knows the classes the weak labels cover, so it is
+   allowed to decide only when it is very sure).
 4. otherwise ``other`` with method ``none``.
 
 The text model is re-trained on every run from the weak labels of the current corpus
@@ -61,7 +62,7 @@ class ClassifierReport:
 class EventClassifier:
     """Fitted rule layer + label model + text model; see the module docstring."""
 
-    def __init__(self, *, rule_threshold: float = 0.6, model_threshold: float = 0.6,
+    def __init__(self, *, rule_threshold: float = 0.6, model_threshold: float = 0.8,
                  train_threshold: float = 0.7) -> None:
         self.rule_threshold = rule_threshold
         self.model_threshold = model_threshold
@@ -146,7 +147,7 @@ def classify_events(
     market: MarketConfig,
     *,
     rule_threshold: float = 0.6,
-    model_threshold: float = 0.6,
+    model_threshold: float = 0.8,
     train_threshold: float = 0.7,
     run_cv: bool = True,
 ) -> ClassifierReport:

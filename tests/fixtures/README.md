@@ -1,0 +1,44 @@
+# Test fixtures
+
+Real responses captured on **2026-12-12**, replayed by `ReplayClient` through
+`manifest.yaml`. Three capture routes:
+
+* **sandbox** — fetched from the build sandbox through the project's polite client
+  (generic User-Agent, robots.txt honoured); untruncated unless noted.
+* **actions probe** — captured by a GitHub Actions run of the repository owner at
+  2026-12-12T09:23Z; payloads were cut at 30 kB by the probe, so they are repaired
+  here (cut back to the last complete record) and marked REPAIRED.
+* **research** — captured by the project's research pass the same day; some are trimmed
+  by hand and carry a `_fixture_note` field saying exactly how.
+
+Nothing in these files is invented. The only generated data is `prices_synthetic/`.
+
+| File | Source URL (abridged) | Route | Notes |
+|---|---|---|---|
+| `openfda/drugsfda_{semaglutide,tirzepatide,orforglipron}.json` | `api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:"…"&limit=100` | sandbox | full |
+| `openfda/enforcement_semaglutide.json` | `api.fda.gov/drug/enforcement.json?search=product_description:"semaglutide"&sort=report_date:desc&limit=100` | sandbox | full (60 reports) |
+| `openfda/shortages_semaglutide.json` | `api.fda.gov/drug/shortages.json?search=generic_name:"semaglutide"` | sandbox | full |
+| `openfda/label_tirzepatide.json` | `api.fda.gov/drug/label.json?search=openfda.substance_name:"TIRZEPATIDE"&limit=20` | sandbox | TRIMMED to the fields the adapter reads (original 1.6 MB); values verbatim |
+| `faers/faers_all_dates.json`, `faers_bg_reactions.json` | `api.fda.gov/drug/event.json?search=receivedate:[20180101 TO 20991231]&count=…` | sandbox | full |
+| `faers/faers_semaglutide_*.json` | same, with `patient.drug.activesubstance.activesubstancename:"SEMAGLUTIDE"` (+ one reaction) | sandbox | full |
+| `faers/faers_reaction_*_dates.json` | same, one MedDRA term, any drug | sandbox | full |
+| `sec/sec_submissions_{lilly,viking}.json` | `data.sec.gov/submissions/CIK….json` | sandbox | full |
+| `sec/sec_lilly_8k_*.htm`, `sec_viking_8k_20260922.htm`, `sec_fts_exhibit_crbp.htm` | `www.sec.gov/Archives/edgar/data/…` | sandbox | full documents |
+| `sec/sec_fts_search.json` | `efts.sec.gov/LATEST/search-index?q="orforglipron" OR "Zepbound"&forms=8-K,6-K&…` | sandbox | full (12 hits) |
+| `rss/fda_press.xml`, `fda_medwatch.xml`, `fda_recalls.xml` | `www.fda.gov/…/rss-feeds/…/rss.xml` | sandbox | full |
+| `rss/ema_news.xml` | `www.ema.europa.eu/en/news.xml` | sandbox | full |
+| `rss/statnews.xml`, `biopharmadive.xml`, `drugscom_approvals.xml`, `prnewswire_pharma.xml` | publisher feeds | sandbox | full feed documents (headlines + short excerpts) |
+| `rss/google_news_search.xml` | `news.google.com/rss/search?q=Wegovy+OR+Zepbound+when:7d…` | actions probe | REPAIRED: cut after the last complete `<item>` (22 items), closing tags added. Parser test only; the adapter is disabled |
+| `misc/federal_register_glp1.json` | `federalregister.gov/api/v1/documents.json?conditions[term]="GLP-1"&…&per_page=3` | sandbox | full (3 documents) |
+| `misc/nasdaq_nordic_novo.json` | `api.news.eu.nasdaq.com/news/query.action?…company=Novo Nordisk A/S…&limit=200` | sandbox | TRIMMED to the first 80 items |
+| `literature/europepmc_search.json` | `ebi.ac.uk/europepmc/webservices/rest/search?query=…&pageSize=3` | sandbox | full (3 results) |
+| `literature/pubmed_esearch_glp1_obesity.json`, `pubmed_esummary_43158394.json` | NCBI E-utilities | research | full; parser test only (adapter disabled) |
+| `ctgov/ctgov_v2_obesity_page1.json` | `clinicaltrials.gov/api/v2/studies?…&fields=…` | research | 8 studies, field subset requested from the API |
+| `ctgov/ctgov_v2_full_study.json` | `clinicaltrials.gov/api/v2/studies?query.cond=obesity&query.intr=semaglutide&pageSize=2` | actions probe | REPAIRED: first complete study object only |
+| `prices/yahoo_chart_{lly,gspc,novo_cph}.json` | `query1.finance.yahoo.com/v8/finance/chart/…?range=1mo&interval=1d` | research / actions probe | full; parser test only (provider does not fetch) |
+| `prices/stooq_blocked_page.html` | `stooq.com/q/d/l/?s=lly.us&i=d` | actions probe | the browser-check page Stooq returns to automated clients |
+| `prices_synthetic/*.csv` | — | generated | **SYNTHETIC** random walks from `scripts/make_synthetic_prices.py`; used only by the offline demo's event study |
+
+Offline behaviour: a URL with no manifest entry gets an HTTP 404 flagged
+`from_fixture`, which adapters treat as "nothing for this query". That is why the demo
+has FAERS counts for semaglutide only and SEC filings for two companies only.

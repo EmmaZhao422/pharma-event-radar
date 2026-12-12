@@ -345,3 +345,13 @@ def test_prices_adapter_without_any_provider_is_skipped_not_failed(ctx, monkeypa
     monkeypatch.setenv("RADAR_PRICE_PROVIDERS", "tiingo,stooq")
     with pytest.raises(SourceSkipped, match="no price provider available"):
         list(source_by_id("prices").fetch(ctx))
+
+
+def test_first_sentence_skips_abbreviations() -> None:
+    from event_radar.textutil import first_sentence, html_to_text, is_after_close, looks_english
+
+    text = "On August 19, 2025, Viking Therapeutics, Inc. issued a press release on its U.S. trial. More follows."
+    assert first_sentence(text, 200) == "On August 19, 2025, Viking Therapeutics, Inc. issued a press release on its U.S. trial."
+    assert html_to_text("<p>a&amp;b</p><script>x()</script><p>c</p>", keep_lines=True) == "a&b\nc"
+    assert looks_english("FDA approves the first oral GLP-1") and not looks_english("La FDA aprueba una pastilla de Lilly")
+    assert is_after_close(datetime(2026, 12, 2, 23, 7, tzinfo=UTC)) and not is_after_close(datetime(2026, 12, 2, 15, 0, tzinfo=UTC))

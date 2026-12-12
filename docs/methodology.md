@@ -1,0 +1,227 @@
+# Methodology
+
+Everything on the dashboard is computed by code in this repository; this document
+states the formulas, the choices, and the references. Where a choice is a judgment
+call it says so.
+
+## 1. From sources to events
+
+1. **Raw records.** Each adapter stores what the source returned, one record per item,
+   with provenance (request URL, fetch time, HTTP status, SHA-256 of the response body,
+   SHA-256 of the canonicalized item). Raw files are append-only.
+2. **Normalization.** `to_events()` maps a raw record to zero or more events in one
+   schema (`event_radar.schema.Event`). `event_date` is the action date stated by the
+   source (approval date, recall initiation date, publication date). For timestamped
+   news it is the calendar date in New York, the reference clock for US listings.
+3. **Entity linking** (`entities.py`). Alias matching with explicit alphanumeric
+   boundaries, separator-tolerant code names (`AMG 133` = `AMG-133` = `AMG133`),
+   case-sensitive short aliases and tickers, exclusion phrases that are masked before
+   matching, longest-match-wins for overlapping spans, and *ambiguous* aliases
+   (`Lilly`, `Novo`) that count only when another market entity or a market context
+   term occurs in the same text. A linked drug adds its sponsor with
+   `via="inferred_sponsor"`.
+
+## 2. Event type
+
+Decision order (`classify/pipeline.py`):
+
+1. **structured** — the source's structure decides (an enforcement report is a recall,
+   an 8-K with Item 2.02 is a results release). Confidence fixed at 0.97.
+2. **rules** — labeling functions (LFs; small regular expressions in
+   `classify/lfs.py`) vote; a label model combines the votes; the top class is
+   accepted if its posterior is >= 0.6.
+3. **model** — a calibrated text classifier is accepted if its top probability is >= 0.8
+   (it only knows the classes the weak labels cover, so it decides only when very sure).
+4. otherwise `other`.
+
+**Label model.** A Dawid–Skene-style generative model with one accuracy `a_j` per LF,
+fitted by EM without ground truth (Dawid & Skene 1979; Ratner et al. 2017):
+
+    P(λ_j = y | Y = y) = a_j,   P(λ_j = k ≠ y | Y = y) = (1 − a_j)/(K − 1),
+
+abstentions independent of `Y`, LFs conditionally independent given `Y`, a
+Beta prior (mean 0.75, strength 10) on each `a_j`, and a uniform class prior (rule
+coverage says little about class frequency; a learned prior would veto single votes
+for rare classes). The independence assumption is
+false for overlapping patterns; correlated LFs are over-counted.
+
+**Text model.** TF-IDF (word 1–2-grams and character 3–5-grams) into L2-regularized
+multinomial logistic regression with balanced class weights, calibrated by
+cross-validated Platt scaling (Platt 1999). It is re-trained on every run from weak
+labels: structured labels and rule labels with posterior >= 0.7, one example per
+distinct title, excluding sources whose titles are produced by an adapter template.
+
+**Evaluation** (`classify/evaluate.py`), shown on the Quality page:
+
+* stratified 5-fold cross-validation with out-of-fold probabilities: accuracy,
+  macro-F1, per-class precision/recall, confusion matrix;
+* calibration: multiclass Brier score `mean_i Σ_k (p_ik − y_ik)²`, expected calibration
+  error and a reliability table on the top-label confidence (Guo et al. 2017);
+* agreement with the gold set: Cohen's κ `= (p_o − p_e)/(1 − p_e)` (Cohen 1960).
+
+Caveat: cross-validation uses *weak* labels, so it measures how well the model
+reproduces the rules on unseen text, not accuracy against truth. The gold set is
+AI-labeled until a human checks it (see `gold/README.md`).
+
+## 3. Polarity (entity-relative)
+
+Rule-based (`classify/polarity.py`); every assignment stores the rule that produced it.
+
+* Roles: entities in the title are subjects; `X beats / vs / trails Y` makes `Y` a
+  comparator; otherwise the most-mentioned entity is the subject.
+* Subject polarity: the type's default (approval +, CRL −, recall −, …); for types
+  without a fixed direction, directional cue words; supply events are + if the text
+  says the constraint was resolved.
+* Other entities: same sponsor → same sign; rivals → subject sign × transmission of
+  the type (−1 competitive, +1 class-wide, 0 none; table in `taxonomy.py`).
+* Special rules: generic entry is negative for the originator; in supply events,
+  compounders move opposite to brand sponsors.
+
+Polarity is assigned **before** any price is looked at, so the event study can test it.
+It is a prior about direction, not a statement about surprise: a "positive" readout
+that disappoints expectations is a known failure case.
+
+## 4. Story clustering
+
+`dedup.py`: normalized title tokens and word 2-shingles of title + lead; MinHash
+signatures (128 permutations, universal hashing mod 2^61−1; Broder 1997) with LSH
+banding (64 bands × 2 rows; candidate probability `1 − (1 − s²)^64`) propose pairs;
+each pair is verified exactly: within 3 days, entities do not conflict, and Jaccard of
+shingles >= 0.5 or of title tokens >= 0.7 (both +0.1 if only one side names an
+entity). Records from the same registry source are never merged with each other
+unless they share a URL. Registry records are additionally linked *structurally* to reports of
+the same regulatory action (different sources, at least one registry, same event type,
+a shared drug, dates at most one day apart, overlapping FDA application numbers when
+both sides have them), because a Drugs@FDA row and a sponsor's press release share no
+wording. Union-find gives clusters. The canonical item is the one
+with the most authoritative tier (regulator > filing > company PR > journal > trade
+press > aggregator), then the earliest. Evaluation: pairwise precision/recall/F1 on
+labeled pairs.
+
+## 5. Importance score
+
+`score = 100 · Σ_i w_i c_i / Σ_i w_i` over available components, each `c_i ∈ [0, 1]`:
+source tier (0.15), event-type prior × adapter materiality hint (0.30), entity
+centrality (0.15), novelty = 1 − max TF-IDF cosine to earlier stories in 30 days
+(0.15), corroboration = log₂(#publishers)/log₂ 8 (0.10), realized |CAR[−1,+1]|/10 %
+capped at 1 (0.15; dropped and weights renormalized if no event-study result).
+The weights are a judgment, not an estimate. Every event carries the breakdown.
+
+## 6. Safety signals (disproportionality in FAERS)
+
+For each drug–reaction pair, with report counts
+
+|              | reaction R | not R |
+|---|---|---|
+| drug D       | a | b |
+| other drugs  | c | d |
+
+(`N = a+b+c+d`; margins from openFDA count queries restricted to one receive-date
+window, default from 2018-01-01):
+
+* **PRR** `= [a/(a+b)] / [c/(c+d)]`, `SE(ln PRR) = sqrt(1/a − 1/(a+b) + 1/c − 1/(c+d))`,
+  95% CI `PRR·exp(±1.96 SE)` (Evans, Waller & Davis 2001).
+* **ROR** `= ad/(bc)`, `SE(ln ROR) = sqrt(1/a + 1/b + 1/c + 1/d)` (van Puijenbroek et
+  al. 2002). If any cell is zero, 0.5 is added to every cell (Haldane–Anscombe).
+* **χ²** with Yates correction, 1 df; `−log10 p` is computed in log space so it stays
+  finite for very large statistics.
+* **Information Component** with shrinkage: `IC = log₂((a + ½)/(E + ½))`,
+  `E = (a+b)(a+c)/N`; the 95% credibility interval is exact: the posterior of the
+  observed-to-expected ratio is `Gamma(a + ½, rate E + ½)` and `IC025` is `log₂` of
+  its 2.5% quantile (Bate et al. 1998; Norén, Hopstadius & Bate 2013).
+* **Gamma–Poisson shrinkage** (simplified MGPS; DuMouchel 1999): `a | λ ~ Poisson(λE)`,
+  `λ ~ Gamma(α, β)`, with `(α, β)` fitted by maximum likelihood on the zero-truncated
+  negative-binomial marginal over all pairs (only pairs with a >= 1 are observed).
+  Posterior `Gamma(α + a, β + E)`; `EBGM = exp(ψ(α + a) − ln(β + E))`, `EB05` = 5%
+  quantile. DuMouchel's MGPS uses a two-component gamma mixture; this single-gamma
+  version shrinks less flexibly and is labeled as such.
+* **Multiplicity**: Benjamini–Hochberg q-values across all pairs (Benjamini &
+  Hochberg 1995).
+* **Screening rule** used for the `signal` column: `a ≥ 3`, `IC025 > 0`, `q < 0.05`.
+  The conventional single criteria are kept as columns (Evans: PRR ≥ 2, χ² ≥ 4, a ≥ 3;
+  ROR lower bound > 1; IC025 > 0; EB05 ≥ 2).
+* **Time slices**: quarterly and cumulative IC for watch-list pairs. Trend label:
+  `newly_emerging` if cumulative IC025 is > 0 now and first crossed zero within the
+  last four quarters, else `established` / `receded` / `none`. **Change point**: the
+  split maximizing the binomial likelihood ratio of `a_q / n_drug,q`, with a
+  parametric-bootstrap p-value (the maximum over splits is not χ²-distributed).
+
+**What this is not.** Spontaneous reports have no denominator; reporting responds to
+publicity (notoriety bias), to product age (Weber effect), to litigation and to
+indication; FAERS has duplicates; a report lists suspect *and* concomitant drugs
+(openFDA cannot restrict role and drug within the same entry, so counts here include
+any role); the background is "all other reports", not a matched comparator. With
+hundreds of thousands of reports, tiny disproportionalities are "significant": read
+the effect size and the interval, not the p-value. A screen is a reason to look, never
+evidence of causation. See the READUS-PV guideline (Fusaroli et al. 2024) for
+reporting standards.
+
+## 7. Event study
+
+Notation of MacKinlay (1997). Day 0 is the first trading day on or after the event
+date (strictly after if the item is timestamped at or after 16:00 New York).
+
+* **Returns**: log returns of the adjusted close. **Thin trading / foreign calendars**:
+  trade-to-trade returns (Maynes & Rumsey 1993): the return is measured between days
+  the stock actually traded, factor returns are accumulated over the same span, and
+  observations are weighted by 1/√span.
+* **Normal returns**: market model `R_it = α_i + β_i' F_t + e_it` by least squares on
+  trading days [−250, −11] (at least 100 observations), with `F` = benchmark (SPY) and,
+  if available, a sector factor (XBI). Other known event days of the same firm are
+  removed from the estimation window.
+* **Abnormal returns** `AR_it = R_it − α̂_i − β̂_i' F_t`, `CAR_i(t1,t2) = Σ AR_it` for
+  [−1,+1] and [0,+5]. `Var(CAR_i) = σ̂_i² (L + s'(X'X)⁻¹ s)`, `s` = sum of regressor
+  rows in the window (includes estimation error of α, β).
+* **Single event**: t-test with `T − k` df, and the SQ test (Gelbach, Helland & Klick
+  2013): the share of same-length placebo CARs in the estimation window at least as
+  extreme.
+* **Cross-section** over events of a type:
+  * Patell (1976): `SAR_it = AR_it / (σ̂_i √C_it)`, `SCAR_i = Σ_t SAR_it / √(L (T_i−k)/(T_i−k−2))`,
+    `Z = Σ_i SCAR_i / √N`;
+  * BMP (Boehmer, Musumeci & Poulsen 1991): `t = √N · mean(SCAR) / sd(SCAR)`;
+  * Kolari & Pynnönen (2010): `t_KP = t_BMP · √((1 − r̄)/(1 + (N−1) r̄))`, `r̄` = mean
+    pairwise correlation of estimation-window residuals on common dates;
+  * generalized sign test (Cowan 1992); Corrado (1989) rank test, multi-day form;
+  * percentile bootstrap CI of the mean CAR (resampling events).
+* **Design**: one observation per (story, firm); different stories for the same firm
+  within one trading day are flagged `confounded` (and `confounded_earnings`), and
+  windows that intersect are flagged `overlapping`; summaries are reported with and
+  without confounded events. ADRs: Novo Nordisk is analysed through NVO in USD (the
+  return then includes the DKK/USD move; disclosures made overnight Copenhagen time
+  are mapped to the US session by the after-close rule).
+* **Polarity test**: "signed" samples multiply each CAR by the ex-ante polarity; a
+  positive mean says the rules predict direction.
+* **Rival spillover**: for each event, the CAR of every other listed company in the
+  market over the same windows. These share one calendar date, so read the KP-adjusted
+  statistic.
+
+Limits: few events per type; obesity is a small share of value for diversified firms;
+day 0 is uncertain by one day for date-only sources; windows and tests were fixed in
+code before any real price was analysed, and should stay fixed.
+
+## References
+
+Bate A. et al. (1998) A Bayesian neural network method for adverse drug reaction signal generation. *Eur J Clin Pharmacol* 54:315–321.
+Benjamini Y., Hochberg Y. (1995) Controlling the false discovery rate. *JRSS B* 57:289–300.
+Boehmer E., Musumeci J., Poulsen A. (1991) Event-study methodology under conditions of event-induced variance. *J Financ Econ* 30:253–272.
+Broder A. (1997) On the resemblance and containment of documents. *Proc. Compression and Complexity of Sequences*.
+Cohen J. (1960) A coefficient of agreement for nominal scales. *Educ Psychol Meas* 20:37–46.
+Corrado C. (1989) A nonparametric test for abnormal security-price performance in event studies. *J Financ Econ* 23:385–395.
+Cowan A. (1992) Nonparametric event study tests. *Rev Quant Finance Account* 2:343–358.
+Dawid A., Skene A. (1979) Maximum likelihood estimation of observer error-rates using the EM algorithm. *Appl Stat* 28:20–28.
+DuMouchel W. (1999) Bayesian data mining in large frequency tables, with an application to the FDA spontaneous reporting system. *Am Stat* 53:177–190.
+Evans S., Waller P., Davis S. (2001) Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports. *Pharmacoepidemiol Drug Saf* 10:483–486.
+Fusaroli M. et al. (2024) The REporting of A Disproportionality analysis for drUg Safety signal detection using individual case safety reports in PharmacoVigilance (READUS-PV). *Drug Saf* 47:575–584.
+Gelbach J., Helland E., Klick J. (2013) Valid inference in single-firm, single-event studies. *Am Law Econ Rev* 15:495–541.
+Guo C. et al. (2017) On calibration of modern neural networks. *ICML*.
+Kolari J., Pynnönen S. (2010) Event study testing with cross-sectional correlation of abnormal returns. *Rev Financ Stud* 23:3996–4025.
+MacKinlay A.C. (1997) Event studies in economics and finance. *J Econ Lit* 35:13–39.
+Maynes E., Rumsey J. (1993) Conducting event studies with thinly traded stocks. *J Bank Finance* 17:145–157.
+Norén G.N., Hopstadius J., Bate A. (2013) Shrinkage observed-to-expected ratios for robust and transparent large-scale pattern discovery. *Stat Methods Med Res* 22:57–69.
+Patell J. (1976) Corporate forecasts of earnings per share and stock price behavior. *J Account Res* 14:246–276.
+Platt J. (1999) Probabilistic outputs for support vector machines. *Advances in Large Margin Classifiers*.
+Ratner A. et al. (2017) Snorkel: rapid training data creation with weak supervision. *PVLDB* 11:269–282.
+van Puijenbroek E. et al. (2002) A comparison of measures of disproportionality for signal detection in spontaneous reporting systems. *Pharmacoepidemiol Drug Saf* 11:3–10.
+
+The references were written from memory by the AI author; check volume and page
+numbers before citing them.
