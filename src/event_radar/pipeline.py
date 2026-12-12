@@ -45,7 +45,21 @@ from .importance import score_events
 from .market import MarketConfig, find_market
 from .net import Client, FixtureMissing, PoliteClient, ReplayClient, RobotsDisallowed
 from .schema import Event, SourceHealth, stable_hash
-from .signals import analyze_pairs, binomial_changepoint, classify_trend, sliced_ic, to_quarter
+from .signals import (
+    Contingency,
+    analyze_pairs,
+    benjamini_hochberg,
+    binomial_changepoint,
+    calibrate,
+    class_excluded_table,
+    classify_trend,
+    fit_empirical_null,
+    information_component,
+    log_ror_se,
+    ror,
+    sliced_ic,
+    to_quarter,
+)
 from .signals.disproportionality import CAVEATS
 from .sources import FetchContext, NormalizeContext, SourceSkipped, enabled_sources, source_by_id
 from .sources.openfda import FaersCounts, latest_faers
@@ -351,12 +365,20 @@ def stage_signals(s: Settings) -> dict[str, Any]:
             "cp_share_before": cp.p_before if cp else None,
             "cp_share_after": cp.p_after if cp else None,
         }
+    sensitivity: dict[str, Any] = {}
     if not table.empty:
         table["on_watchlist"] = table["reaction"].isin(watch)
         for col in ("trend", "cp_quarter", "cp_p_value", "cp_direction", "cp_share_before", "cp_share_after"):
             table[col] = [trend.get((d, r), {}).get(col) for d, r in zip(table["drug"], table["reaction"], strict=True)]
-        table.to_csv(store.derived("signals.csv"), index=False)
+        # one change-point scan per watch-list pair: control the FDR across them
+        table["cp_q_value"] = benjamini_hochberg(pd.to_numeric(table["cp_p_value"], errors="coerce"))
         prior = table.attrs.get("prior")
+        sensitivity = _signal_sensitivity(table, market, by_kind, bg, drug_dates, pair_dates, n_total)
+        table["caveat"] = [_pair_caveat(r) for r in table.to_dict("records")]
+        table.to_csv(store.derived("signals.csv"), index=False)
+        if sensitivity.get("control_rows"):
+            pd.DataFrame(sensitivity.pop("control_rows")).to_csv(store.derived("signals_negative_controls.csv"),
+                                                                 index=False)
     else:
         prior = None
     if quarterly_rows:
@@ -371,10 +393,198 @@ def stage_signals(s: Settings) -> dict[str, Any]:
         "prior": {"alpha": prior.alpha, "beta": prior.beta, "converged": prior.converged} if prior else None,
         "signal_rule": "a >= 3 and IC025 > 0 and BH q-value < 0.05",
         "synthetic": synthetic,
+        "negative_controls": sensitivity.get("negative_controls"),
+        "class_background": sensitivity.get("class_background"),
     })
+    meta["caveats"] = [*CAVEATS, *_generated_caveats(meta, table)]
+    meta["table_note"] = TABLE_NOTE
     store.write_json("signals_meta.json", meta)
     log.info("signals: %d pairs, %d flagged (FAERS %s)", meta["n_pairs"], meta["n_signals"], version)
     return meta
+
+
+TABLE_NOTE = ("Counts of reports, not of patients. A ratio here is not a risk and does not show that the drug "
+              "caused the reaction: publicity, lawsuits and how a product is reported move these numbers. "
+              "Not medical advice; do not start, stop or change a medicine because of this table.")
+
+
+def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict[str, list[Any]],
+                        bg: dict[str, float], drug_dates: dict[str, Any],
+                        pair_dates: dict[tuple[str, str], Any], n_total: float) -> dict[str, Any]:
+    """Negative-control calibration and class-excluded background (``signals/calibration.py``).
+
+    Adds columns to ``table`` in place and returns the material for ``signals_meta.json``.
+    Both analyses use counts that are already in the FAERS snapshot; a pair for which a
+    needed count is missing keeps NaN in the new columns.
+    """
+    out: dict[str, Any] = {}
+    nan = float("nan")
+
+    # ---- 1. empirical null per drug from the negative-control reactions
+    controls = [t.upper() for t in market.safety.negative_control_reactions]
+    nulls: dict[str, Any] = {}
+    control_rows: list[dict[str, Any]] = []
+    summary: dict[str, Any] = {}
+    for rec in by_kind["faers_drug_reactions"]:
+        drug = rec.payload["drug"]
+        n_drug = _sum(drug_dates.get(drug, []))
+        results = rec.payload["results"]
+        counts = {r["term"]: float(r["count"]) for r in results}
+        list_is_complete = len(results) < FaersCounts.COUNT_LIMIT  # shorter than the cut-off: absent means zero
+        thetas, ses, skipped = [], [], []
+        for term in controls:
+            a = _sum(pair_dates[(drug, term)]) if (drug, term) in pair_dates else counts.get(term)
+            if a is None and list_is_complete:
+                a = 0.0
+            if n_drug <= 0 or term not in bg or a is None:
+                skipped.append(term)  # count unknown (below the top-999 cut-off) rather than zero
+                continue
+            try:
+                t = Contingency.from_margins(a, n_drug, bg[term], n_total)
+            except ValueError:
+                skipped.append(term)
+                continue
+            est = ror(t)
+            theta, se = log_ror_se(t)
+            thetas.append(theta)
+            ses.append(se)
+            ic025 = information_component(t).lower
+            control_rows.append({"drug": drug, "reaction": term, "a": a, "n_drug": n_drug, "n_reaction": bg[term],
+                                 "ror": est.value, "ror_lo": est.lower, "ror_hi": est.upper, "ic025": ic025,
+                                 # the table's own screening rule (the BH condition never binds at this N)
+                                 "screen_positive": bool(a >= 3 and ic025 > 0)})
+        null = fit_empirical_null(thetas, ses) if controls else None
+        n_pos = sum(1 for row in control_rows if row["drug"] == drug and row["screen_positive"])
+        if null is not None:
+            nulls[drug] = null
+            summary[drug] = {"n_controls": null.n, "n_screen_positive": n_pos,
+                             "mu": null.mu, "tau": null.tau, "median_ror": null.median_ror,
+                             "null_ror_lo": math.exp(null.mu - 1.96 * null.tau),
+                             "null_ror_hi": math.exp(null.mu + 1.96 * null.tau), "skipped": skipped}
+        elif controls:
+            summary[drug] = {"n_controls": len(thetas), "skipped": skipped,
+                             "note": "fewer than 5 negative controls with known counts: no calibration"}
+    cal_cols: dict[str, list[float]] = {k: [] for k in ("ror_cal", "ror_cal_lo", "ror_cal_hi", "p_cal")}
+    for r in table.itertuples(index=False):
+        null = nulls.get(str(r.drug))
+        if null is None:
+            for v in cal_cols.values():
+                v.append(nan)
+            continue
+        theta, se = log_ror_se(Contingency(float(r.a), float(r.b), float(r.c), float(r.d)))
+        c = calibrate(theta, se, null)
+        for name, value in (("ror_cal", c.ror.value), ("ror_cal_lo", c.ror.lower), ("ror_cal_hi", c.ror.upper),
+                            ("p_cal", c.p_value)):
+            cal_cols[name].append(value)
+    for name, column in cal_cols.items():
+        table[name] = column
+    table["is_negative_control"] = table["reaction"].isin(controls)
+    if controls:
+        out["negative_controls"] = {
+            "reactions": controls, "per_drug": summary,
+            "method": "empirical null log ROR ~ N(mu, tau^2) by ML (Schuemie et al. 2014); calibrated ROR = "
+                      "ROR / exp(mu) with interval widened by tau",
+            "selected_by": "AI reviewer, 2026-12-12; not reviewed by a clinician",
+        }
+        out["control_rows"] = control_rows
+
+    # ---- 2. background without any report that mentions a watched (class) drug
+    class_dates = by_kind.get("faers_class_dates") or []
+    a_class = {rec.payload["reaction"]: _sum(rec.payload["results"]) for rec in by_kind.get("faers_class_pair_dates") or []}
+    n_class = _sum(class_dates[-1].payload["results"]) if class_dates else 0.0
+    nc_cols: dict[str, list[float]] = {k: [] for k in ("a_class", "ror_noclass", "ror_noclass_lo", "ror_noclass_hi",
+                                                      "ic025_noclass")}
+    for r in table.itertuples(index=False):
+        ac = a_class.get(str(r.reaction), 0.0)
+        vals = dict.fromkeys(nc_cols, nan)
+        if n_class > 0 and ac > 0:
+            try:
+                t = class_excluded_table(float(r.a), float(r.n_drug), float(r.n_reaction), float(r.n_total), ac, n_class)
+                est = ror(t)
+                vals = {"a_class": ac, "ror_noclass": est.value, "ror_noclass_lo": est.lower,
+                        "ror_noclass_hi": est.upper, "ic025_noclass": information_component(t).lower}
+            except ValueError:
+                pass
+        for name in nc_cols:
+            nc_cols[name].append(vals[name])
+    for name, column in nc_cols.items():
+        table[name] = column
+    members = sorted(drug_dates)
+    if n_class > 0:
+        total = sum(_sum(v) for v in drug_dates.values())
+        out["class_background"] = {
+            "members": members, "n_class_reports": n_class, "sum_of_member_reports": total,
+            "reports_naming_two_or_more_members": total - n_class,
+            "reactions": sorted(t for t, v in a_class.items() if v > 0),
+            "definition": "comparator = reports in the window that mention none of the listed drugs",
+        }
+    return out
+
+
+def _pair_caveat(r: dict[str, Any]) -> str:
+    """Short, row-specific warning shown next to the numbers of one drug-reaction pair."""
+    notes: list[str] = []
+
+    def num(key: str) -> float:
+        v = r.get(key)
+        return float(v) if isinstance(v, int | float) and not pd.isna(v) else float("nan")
+
+    cp_p, cp_q = num("cp_p_value"), num("cp_q_value")
+    if r.get("cp_direction") == "up" and cp_p < 0.05 and not (cp_q >= 0.05):
+        notes.append(f"reporting share jumped in {r.get('cp_quarter')}: the pattern publicity or litigation produces")
+    cal, lo, hi = num("ror_cal"), num("ror_cal_lo"), num("ror_cal_hi")
+    raw = num("ror")
+    if math.isfinite(cal) and math.isfinite(raw):
+        if raw < 1 and lo > 1:
+            notes.append(f"raw ratio is below 1 but above what unrelated reactions show for this drug "
+                         f"(calibrated ROR {cal:.2f}, {lo:.2f}-{hi:.2f}): the raw number is not reassurance")
+        elif raw < 1 and hi >= 1:
+            notes.append(f"below 1 and not distinguishable from unrelated reactions for this drug "
+                         f"(calibrated ROR {cal:.2f}, {lo:.2f}-{hi:.2f}): neither a signal nor evidence of safety")
+        elif raw > 1 and lo <= 1 and bool(r.get("signal")):
+            notes.append(f"not distinguishable from unrelated reactions after negative-control calibration "
+                         f"(calibrated ROR {cal:.2f}, {lo:.2f}-{hi:.2f})")
+    if bool(r.get("is_negative_control")):
+        notes.append("negative-control reaction (no known link); shown to illustrate reporting bias")
+    return "; ".join(notes)
+
+
+def _generated_caveats(meta: dict[str, Any], table: pd.DataFrame) -> list[str]:
+    """Caveats that depend on this run's numbers (appended to the fixed list)."""
+    out: list[str] = []
+    prior = meta.get("prior")
+    if prior and prior.get("beta"):
+        out.append(
+            f"EBGM/EB05 use one gamma prior fitted to the {meta.get('n_pairs')} pairs in this table (prior mean "
+            f"{prior['alpha'] / prior['beta']:.1f}), not to the whole database as FDA's MGPS does; the pairs were "
+            "chosen because they are frequently reported, so the shrinkage is weak and 'EB05 >= 2' here is not FDA's threshold.")
+    if not table.empty and meta.get("n_total_reports"):
+        out.append(
+            f"With {meta['n_total_reports']:,.0f} reports almost any difference is statistically significant: "
+            "chi-square p- and q-values measure sample size, not importance, and the q < 0.05 condition removes no pair "
+            "that IC025 > 0 keeps. The pairs were also selected for being frequent, which FDR control does not account for.")
+    nc = (meta.get("negative_controls") or {}).get("per_drug") or {}
+    fitted = {d: v for d, v in nc.items() if "median_ror" in v}
+    if fitted:
+        parts = ", ".join(f"{d} {v['median_ror']:.2f} (95% of the null between {v['null_ror_lo']:.2f} and "
+                          f"{v['null_ror_hi']:.2f}; {v['n_controls']} controls)" for d, v in fitted.items())
+        n_ctrl = sum(v["n_controls"] for v in fitted.values())
+        n_pos = sum(v.get("n_screen_positive", 0) for v in fitted.values())
+        out.append(
+            "Negative-control check: for reactions with no known link to these drugs (colds, sprains, toothache...) the "
+            f"ROR is not 1, and {n_pos} of {n_ctrl} such drug-reaction pairs still meet this page's screening rule "
+            f"(a false-positive rate of {n_pos / max(n_ctrl, 1):.0%} on reactions that should show nothing). "
+            f"Typical value per drug: {parts}. A ROR below 1 is therefore not reassurance and a ROR "
+            "above 1 is not by itself a signal; the 'calibrated ROR' columns in signals.json rescale each pair by its "
+            "drug's negative-control level. The control list was chosen by an AI reviewer and has not been checked by a clinician.")
+    cb = meta.get("class_background")
+    if cb:
+        out.append(
+            f"Masking check: {cb['n_class_reports']:,.0f} reports name at least one of the watched drugs and "
+            f"{cb['reports_naming_two_or_more_members']:,.0f} name two or more. The 'no-class' ROR compares each drug with "
+            "reports that name none of them, because class members otherwise sit in each other's background and hide "
+            "one another.")
+    return out
 
 
 # =========================================================================== event study

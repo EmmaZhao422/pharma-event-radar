@@ -299,6 +299,39 @@ safety:
     - PNEUMONIA ASPIRATION
     - ALOPECIA
   comparator_drugs: []
+  # Negative-control reactions (review round 1, 2026-12-12). Selection rule, written
+  # down before the calibrated numbers were computed: (1) no plausible pharmacological
+  # link to incretin agonists and not in any class label; (2) not a known complication
+  # of obesity or type 2 diabetes, and not a plausible consequence of rapid weight loss,
+  # dehydration or hypoglycaemia (so no falls, fractures of fragile bones, urinary or
+  # skin infections, cataract, osteoarthritis, back pain); (3) not tied to one calendar
+  # period (so no COVID-19); (4) common enough to be among the 999 most reported
+  # reactions in FAERS. Chosen by an AI reviewer, NOT by a clinician or a
+  # pharmacovigilance specialist: treat the list as provisional and have it reviewed.
+  negative_control_reactions:
+    # infections with no known link
+    - NASOPHARYNGITIS
+    - INFLUENZA
+    - SINUSITIS
+    - BRONCHITIS
+    - EAR INFECTION
+    - PHARYNGITIS STREPTOCOCCAL
+    - HERPES ZOSTER
+    - TOOTH INFECTION
+    # accidents and injuries
+    - ROAD TRAFFIC ACCIDENT
+    - SKIN LACERATION
+    - LIGAMENT SPRAIN
+    - JOINT INJURY
+    - LIMB INJURY
+    - CONTUSION
+    - TOOTH FRACTURE
+    # other
+    - TINNITUS
+    - EPISTAXIS
+    - SEASONAL ALLERGY
+    - TOOTHACHE
+    - EAR PAIN
 
 # Per-source switches. Sources not listed use their default (see docs/sources.md).
 sources:

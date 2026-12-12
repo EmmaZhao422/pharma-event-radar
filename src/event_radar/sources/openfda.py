@@ -316,6 +316,13 @@ class FaersCounts(OpenFdaAdapter):
     * ``faers_bg_reactions``     top reactions for the whole database
     * ``faers_reaction_dates``   daily report counts for one reaction (any drug)
     * ``faers_pair_dates``       daily report counts for one drug-reaction pair
+    * ``faers_class_dates``      daily report counts for reports mentioning ANY watched drug
+    * ``faers_class_pair_dates`` the same, for one watch-list reaction
+
+    The two class-level kinds exist because a report can mention two class members
+    (on 2026-12-12 about 1% of all class reports, but 17% of the class's reports of
+    impaired gastric emptying), so per-drug counts cannot simply be added up. They
+    feed the class-excluded background in ``signals/calibration.py``.
 
     Sums of daily counts give the marginal totals; quarterly sums give the time-sliced
     analysis. All queries share the same ``receivedate`` window (``safety`` section of
@@ -336,6 +343,8 @@ class FaersCounts(OpenFdaAdapter):
     status = "live-tested"
     backfill_note = "Counts cover the configured receive-date window (default from 2018-01-01)."
     COUNT_LIMIT: ClassVar[int] = 999  # openFDA rejects limit=1000 on count queries without a key
+    SNAPSHOT_SCHEMA: ClassVar[int] = 2  # 2 = with class-level counts
+    CLASS_ID: ClassVar[str] = "__class__"
 
     @staticmethod
     def drug_clause(name: str) -> str:
@@ -358,7 +367,9 @@ class FaersCounts(OpenFdaAdapter):
         version = (data.get("meta") or {}).get("last_updated", "unknown")
         state_key = f"faers/{market.id}.json"
         state = ctx.store.load_state(state_key, {})
-        if state.get("version") == version and state.get("start") == start and not ctx.options.get("faers_force"):
+        same_snapshot = (state.get("version") == version and state.get("start") == start
+                         and not ctx.options.get("faers_force"))
+        if same_snapshot and int(state.get("schema", 1)) >= self.SNAPSHOT_SCHEMA:
             return
 
         def rec(kind: str, r: Response, d: dict[str, Any], drug: str = "", reaction: str = "") -> RawRecord:
@@ -366,6 +377,25 @@ class FaersCounts(OpenFdaAdapter):
                        "results": d.get("results") or []}
             return self.record(ctx, r, f"{kind}|{drug}|{reaction}|{version}|{start}", kind, payload)
 
+        names = [(d.faers_names or [d.inn or d.id])[0] for d in drugs]
+        if not same_snapshot:
+            yield from self._fetch_snapshot(ctx, rec, resp, data, window)
+        # class-level counts: the only requests made when a stored snapshot merely predates them
+        class_clause = "(" + "+OR+".join(self.drug_clause(n) for n in names) + ")"
+        resp, d = self.fetch_json(ctx, f"{ev}?search={class_clause}+AND+{window}&count=receivedate")
+        yield rec("faers_class_dates", resp, d, drug=self.CLASS_ID)
+        for term in market.safety.watchlist_reactions:
+            resp, d = self.fetch_json(
+                ctx, f"{ev}?search={class_clause}+AND+{self.reaction_clause(term)}+AND+{window}&count=receivedate")
+            yield rec("faers_class_pair_dates", resp, d, drug=self.CLASS_ID, reaction=term.upper())
+        ctx.store.save_state(state_key, {"version": version, "start": start, "schema": self.SNAPSHOT_SCHEMA})
+
+    def _fetch_snapshot(self, ctx: FetchContext, rec: Any, resp: Response, data: dict[str, Any],
+                        window: str) -> Iterator[RawRecord]:
+        """Database, per-drug, per-reaction and per-pair counts of one FAERS data version."""
+        market = ctx.market
+        drugs = [d for d in market.drugs if d.in_faers]
+        ev = f"{BASE}/event.json"
         yield rec("faers_all_dates", resp, data)
         resp, bg = self.fetch_json(ctx, f"{ev}?search={window}&count=patient.reaction.reactionmeddrapt.exact"
                                         f"&limit={self.COUNT_LIMIT}")
@@ -390,7 +420,6 @@ class FaersCounts(OpenFdaAdapter):
         for term in sorted(need_bg):
             resp, d = self.fetch_json(ctx, f"{ev}?search={self.reaction_clause(term)}+AND+{window}&count=receivedate")
             yield rec("faers_reaction_dates", resp, d, reaction=term)
-        ctx.store.save_state(state_key, {"version": version, "start": start})
 
 
 def latest_faers(records: list[RawRecord]) -> tuple[str | None, list[RawRecord]]:

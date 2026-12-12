@@ -33,6 +33,10 @@ import pandas as pd
 from scipy import optimize, special, stats
 
 CAVEATS: list[str] = [
+    "Reports are not risk. A reporting ratio of 100 does not mean a 100-fold risk, and no number on this page "
+    "shows that a drug caused a reaction. This page is not medical advice.",
+    "Publicity generates reports (stimulated reporting): after a widely covered study, a regulator's statement or "
+    "litigation advertising, reports naming that drug and reaction rise sharply although nothing about the drug changed.",
     "Spontaneous reports have no exposure denominator: disproportionality is not incidence or relative risk.",
     "Reporting is voluntary and biased: notoriety (media/regulatory attention), litigation and the Weber "
     "effect (reporting peaks in the first years after launch) inflate counts independent of true risk.",
@@ -112,6 +116,12 @@ def ror(t: Contingency, level: float = 0.95) -> Estimate:
     se = math.sqrt(1 / t.a + 1 / t.b + 1 / t.c + 1 / t.d)
     z = _z(level)
     return Estimate(value, value * math.exp(-z * se), value * math.exp(z * se))
+
+
+def log_ror_se(t: Contingency) -> tuple[float, float]:
+    """``(log ROR, Woolf standard error)`` with the same zero-cell correction as :func:`ror`."""
+    t = t.corrected()
+    return math.log((t.a * t.d) / (t.b * t.c)), math.sqrt(1 / t.a + 1 / t.b + 1 / t.c + 1 / t.d)
 
 
 def chi_square(t: Contingency, yates: bool = True) -> tuple[float, float]:

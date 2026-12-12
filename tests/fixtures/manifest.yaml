@@ -11,6 +11,11 @@ fixtures:
   - {pattern: 'api\.fda\.gov/drug/shortages\.json\?search=generic_name:.semaglutide.', file: openfda/shortages_semaglutide.json}
   - {pattern: 'api\.fda\.gov/drug/label\.json\?search=openfda\.substance_name:.TIRZEPATIDE.', file: openfda/label_tirzepatide.json}
   # ---- FAERS counts (semaglutide and three watch-list reactions)
+  # class-level counts: reports naming ANY watched drug (review round 1; captured 2026-12-12 through the polite client)
+  - {pattern: 'event\.json\?search=\(patient\.drug[^)]*\)\+AND\+receivedate:\[[^\]]+\]&count=receivedate', file: faers/faers_class_dates.json}
+  - {pattern: 'event\.json\?search=\(patient\.drug[^)]*\)\+AND\+patient\.reaction\.reactionmeddrapt\.exact:.PANCREATITIS.', file: faers/faers_class_pancreatitis_dates.json}
+  - {pattern: 'event\.json\?search=\(patient\.drug[^)]*\)\+AND\+patient\.reaction\.reactionmeddrapt\.exact:.OPTIC\+ISCHAEMIC\+NEUROPATHY.', file: faers/faers_class_optic_ischaemic_neuropathy_dates.json}
+  - {pattern: 'event\.json\?search=\(patient\.drug[^)]*\)\+AND\+patient\.reaction\.reactionmeddrapt\.exact:.IMPAIRED\+GASTRIC\+EMPTYING.', file: faers/faers_class_impaired_gastric_emptying_dates.json}
   - {pattern: 'event\.json\?search=receivedate:\[\d+\+TO\+\d+\]&count=receivedate', file: faers/faers_all_dates.json}
   - {pattern: 'event\.json\?search=receivedate:\[\d+\+TO\+\d+\]&count=patient\.reaction', file: faers/faers_bg_reactions.json}
   - {pattern: 'activesubstancename:.SEMAGLUTIDE.\+AND\+receivedate:\[[^\]]+\]&count=receivedate', file: faers/faers_semaglutide_dates.json}

@@ -142,7 +142,7 @@ def test_faers_counts_snapshot_and_skip_when_unchanged(ctx, nctx) -> None:
     assert events == [] and adapter.kind == "dataset"
     kinds = {r.kind for r in records}
     assert kinds == {"faers_all_dates", "faers_bg_reactions", "faers_drug_dates", "faers_drug_reactions",
-                     "faers_pair_dates", "faers_reaction_dates"}
+                     "faers_pair_dates", "faers_reaction_dates", "faers_class_dates", "faers_class_pair_dates"}
     assert {r.payload["last_updated"] for r in records} == {"2026-10-28"}
     sema = next(r for r in records if r.kind == "faers_drug_reactions" and r.payload["drug"] == "semaglutide")
     assert sema.payload["results"][0]["term"] == "NAUSEA"

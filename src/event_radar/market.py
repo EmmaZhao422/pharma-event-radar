@@ -87,6 +87,11 @@ class SafetyConfig(BaseModel):
         default_factory=list, description="MedDRA preferred terms tracked quarterly"
     )
     top_n_reactions: int = 100
+    negative_control_reactions: list[str] = Field(
+        default_factory=list,
+        description="MedDRA preferred terms with no plausible causal link to the drug class; their RORs "
+                    "form the empirical null used to calibrate the watch-list (signals/calibration.py)",
+    )
     comparator_drugs: list[str] = Field(
         default_factory=list,
         description="Generic names forming an optional active-comparator background",

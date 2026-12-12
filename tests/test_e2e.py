@@ -67,6 +67,33 @@ def test_signals_from_real_faers_counts(demo) -> None:
     assert len(sig["quarterly"]["semaglutide|PANCREATITIS"]) >= 20
 
 
+def test_signal_sensitivity_analyses_from_real_counts(demo) -> None:
+    """Negative-control calibration and class-excluded background (review round 1)."""
+    root, _ = demo
+    sig = load(root, "signals.json")
+    meta = sig["meta"]
+    assert meta["caveats"][0].startswith("Reports are not risk") and "medical advice" in meta["table_note"]
+    nc = meta["negative_controls"]["per_drug"]["semaglutide"]
+    assert nc["n_controls"] >= 15 and 0.5 < nc["median_ror"] < 2 and nc["tau"] > 0
+    assert 0 <= nc["n_screen_positive"] <= nc["n_controls"]
+    cb = meta["class_background"]
+    assert cb["n_class_reports"] == 315323 and "semaglutide" in cb["members"]
+    pairs = {(p["drug"], p["reaction"]): p for p in sig["pairs"]}
+    ige = pairs[("semaglutide", "IMPAIRED GASTRIC EMPTYING")]
+    # by hand from the fixture counts: a = 4548, n_drug = 111174, n_R = 10268, N = 12437931,
+    # class: n_C = 315323, a_C = 5766 -> c = 10268-5766 = 4502, d = 12437931-315323-4502 = 12118106
+    # ROR = (4548/106626) / (4502/12118106) = 114.81
+    assert ige["a_class"] == 5766
+    assert abs(ige["ror_noclass"] - (4548 / 106626) / (4502 / 12118106)) < 1e-9 and 114.7 < ige["ror_noclass"] < 114.9
+    assert ige["ror_noclass"] > ige["ror"]  # removing the class from the background unmasks the pair
+    assert ige["ror_cal_lo"] < ige["ror_cal"] < ige["ror_cal_hi"]
+    assert ige["ror_cal_hi"] / ige["ror_cal_lo"] > ige["ror_hi"] / ige["ror_lo"]  # calibration widens the interval
+    assert abs(ige["ror_cal"] - ige["ror"] / nc["median_ror"]) < 1e-6 * ige["ror"]
+    assert all("cp_q_value" in p and "caveat" in p for p in sig["pairs"])
+    controls = [p for p in sig["pairs"] if p["is_negative_control"]]
+    assert all("negative-control" in p["caveat"] for p in controls)
+
+
 def test_event_study_runs_on_labeled_synthetic_prices(demo) -> None:
     root, _ = demo
     es = load(root, "eventstudy.json")
