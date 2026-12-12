@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma Event Radar</title>
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="Events (RSS)" href="feed.xml">
+<link rel="alternate" type="application/feed+json" title="Events (JSON Feed)" href="feed.json">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>Pharma Event Radar</strong> <span id="market-name" class="muted"></span></div>
+  <nav id="tabs" aria-label="Sections">
+    <a href="#events">Events</a><a href="#stories">Stories</a><a href="#signals">Safety signals</a>
+    <a href="#eventstudy">Event study</a><a href="#brief">Weekly brief</a><a href="#sources">Source health</a>
+    <a href="#quality">Quality</a>
+  </nav>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main id="app" class="viz-root"><p class="muted">Loading data…</p></main>
+<footer class="foot">
+  <p id="disclaimer"></p>
+  <p class="muted">Feeds: <a href="feed.xml">RSS</a> · <a href="feed.json">JSON Feed</a> · Data files: <a href="data/events.json">events.json</a>,
+  <a href="data/signals.json">signals.json</a>, <a href="data/eventstudy.json">eventstudy.json</a>, <a href="data/sources.json">sources.json</a>
+  · <span id="generated"></span></p>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

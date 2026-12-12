@@ -1,6 +1,6 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-05 to 2026-12-12 · generated 2026-12-12T10:36Z
+Week 2026-12-05 to 2026-12-12 · generated 2026-12-12T10:37Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 

@@ -1,0 +1,50 @@
+/* Pharma Event Radar - working front-end. A design pass may replace this file and
+   index.html freely; app.js only depends on the element ids used in index.html. */
+:root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --line: #e2e2de;
+  --text-primary: #191919; --text-secondary: #666666;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --neutral: #9a9a96;
+  --band: rgba(37,125,224,.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --surface-0: #111111; --surface-1: #191919; --line: #333333;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --neutral: #777777; --band: rgba(51,140,237,.22); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--surface-0); color: var(--text-primary); }
+a { color: var(--series-1); }
+.muted { color: var(--text-secondary); }
+.top { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: baseline; padding: .8rem 1.2rem; background: var(--surface-1); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+#tabs a { margin-right: 1rem; text-decoration: none; color: var(--text-secondary); padding-bottom: .2rem; }
+#tabs a.active { color: var(--text-primary); border-bottom: 2px solid var(--series-1); }
+.banner { background: #fff3cd; color: #5c4400; padding: .5rem 1.2rem; border-bottom: 1px solid #e6d28a; }
+main { max-width: 76rem; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
+h1 { font-size: 1.35rem; margin: .4rem 0 .2rem; } h2 { font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; align-items: end; }
+.filters label { display: flex; flex-direction: column; font-size: .78rem; color: var(--text-secondary); }
+select, input { font: inherit; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+.card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 8px; padding: .7rem .9rem; margin: .5rem 0; }
+.card h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.card h3 a { color: var(--text-primary); text-decoration: none; } .card h3 a:hover { text-decoration: underline; }
+.meta { font-size: .8rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: .3rem .8rem; }
+.chip { display: inline-block; font-size: .75rem; padding: 0 .45rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+.pol { font-weight: 600; } .pol.p1::before { content: "▲ "; color: var(--series-1); } .pol.p-1::before { content: "▼ "; color: var(--series-2); } .pol.p0::before { content: "● "; color: var(--neutral); }
+details { margin-top: .4rem; } details > summary { cursor: pointer; color: var(--text-secondary); font-size: .85rem; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; background: var(--surface-1); }
+th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; cursor: default; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.clickable { cursor: pointer; } tr.clickable:hover, tr.sel { background: var(--band); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--series-1); vertical-align: middle; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; }
+svg text { fill: var(--text-secondary); font-size: 11px; } svg .lbl { fill: var(--text-primary); }
+.legend { font-size: .8rem; color: var(--text-secondary); display: flex; gap: 1rem; flex-wrap: wrap; margin: .2rem 0; }
+.legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--line); border-radius: 6px; padding: .35rem .5rem; font-size: .8rem; max-width: 22rem; box-shadow: 0 2px 10px rgba(0,0,0,.15); z-index: 20; }
+.ok::before { content: "✓ "; } .bad::before { content: "✕ "; } .skip::before { content: "– "; }
+.note { font-size: .85rem; color: var(--text-secondary); border-left: 3px solid var(--line); padding-left: .7rem; margin: .6rem 0; }
+.foot { max-width: 76rem; margin: 0 auto; padding: 1rem 1.2rem 2rem; font-size: .8rem; }
+.brief h3 { margin-top: 1.2rem; }

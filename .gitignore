@@ -7,11 +7,10 @@ __pycache__/
 .coverage
 htmlcov/
 .venv/
-build/
-dist/
+/build/
+/dist/
 data/cache/
 # Raw vendor prices are not redistributed; the event-study outputs are derived data.
 data/prices/
-build/
 data/derived/radar.sqlite
 .env

@@ -1,0 +1,1 @@
+{"schema_version":"1.0","status":{"available":false,"generated_at":"2026-12-12T10:37:04.969790+00:00","config":{"estimation_window":[-250,-11],"windows":[[-1,1],[0,5]],"benchmark":"SPY","sector":"XBI","min_est_obs":100},"reason":"no price data: no price provider is available without configuration (see docs/sources.md, 'Prices')"},"events":[],"summary":[],"paths":{}}
