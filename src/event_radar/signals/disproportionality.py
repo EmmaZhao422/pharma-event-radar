@@ -33,8 +33,8 @@ import pandas as pd
 from scipy import optimize, special, stats
 
 CAVEATS: list[str] = [
-    "Reports are not risk. A reporting ratio of 100 does not mean a 100-fold risk, and no number on this page "
-    "shows that a drug caused a reaction. This page is not medical advice.",
+    "A reporting ratio of 100 does not mean a 100-fold risk, and no number on this page shows that a drug caused "
+    "a reaction. This is not medical advice: do not start, stop or change a medicine because of it.",
     "Publicity generates reports (stimulated reporting): after a widely covered study, a regulator's statement or "
     "litigation advertising, reports naming that drug and reaction rise sharply although nothing about the drug changed.",
     "Spontaneous reports have no exposure denominator: disproportionality is not incidence or relative risk.",

@@ -429,12 +429,13 @@ function pageSignals() {
     <form class="filters" role="search" aria-label="Filter the signal table" onsubmit="return false"><label class="grow">Search<input type="search" id="s-q" placeholder="Drug or reaction" autocomplete="off"></label>
     <label>Drug<select id="s-drug"><option value="">All drugs</option>${drugs.map((d) => `<option>${esc(d)}</option>`).join("")}</select></label>
     <label class="check"><input type="checkbox" id="s-sig"> Meets the screening rule</label><label class="check"><input type="checkbox" id="s-watch"> On the watch-list</label></form>
+    ${meta.table_note ? `<p class="note" style="margin-top:.7rem"><strong>Before reading any row.</strong> ${esc(meta.table_note)}</p>` : ""}
     <p class="count" id="s-count" aria-live="polite"></p><div id="s-table" style="margin-top:.6rem"></div>
     <p class="note" style="margin-top:.7rem">Flags out of 4: Evans (PRR at least 2, chi-square at least 4, at least 3 reports), lower bound of ROR above 1, lower bound of IC (IC025) above 0, lower bound of EBGM (EB05) at least 2. A filled mark is on the market watch-list. PRR, ROR, IC and EBGM are four views of the same reporting ratio, not four independent tests.</p></div></div></section>`;
   volcano($("#volcano"), pairs);
   const tb = table($("#s-table"), { pageSize: 50, sort: 5, dir: -1, rows: pairs, empty: "No pair matches these filters.", cols: [
     { h: "Drug", w: "7.5rem", val: (p) => p.drug_name, cls: "name", cell: (p) => esc(p.drug_name) },
-    { h: "Reaction <small>MedDRA preferred term</small>", w: "13rem", val: (p) => p.reaction, cell: (p) => `${p.on_watchlist ? '<span class="lede-mark" title="On the watch-list"></span><span class="vh">Watch-list: </span> ' : ""}${esc(String(p.reaction).toLowerCase())}` },
+    { h: "Reaction <small>MedDRA preferred term</small>", w: "13rem", val: (p) => p.reaction, cell: (p) => `${p.on_watchlist ? '<span class="lede-mark" title="On the watch-list"></span><span class="vh">Watch-list: </span> ' : ""}${esc(String(p.reaction).toLowerCase())}${p.caveat ? `<small>Caveat: ${esc(p.caveat)}.</small>` : ""}` },
     { h: "Reports <small>expected</small>", num: true, val: (p) => p.a, cell: (p) => `${int(p.a)}<small>${fmt(p.expected, 1)}</small>` },
     { h: "PRR <small>95% interval</small>", num: true, val: (p) => p.prr, cell: (p) => `${fmt(p.prr)}<small>${fmt(p.prr_lo)} to ${fmt(p.prr_hi)}</small>` },
     { h: "ROR <small>95% interval</small>", num: true, val: (p) => p.ror, cell: (p) => `${fmt(p.ror)}<small>${fmt(p.ror_lo)} to ${fmt(p.ror_hi)}</small>` },

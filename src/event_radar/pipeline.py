@@ -14,6 +14,7 @@ re-run alone and an interrupted run can be resumed from the failed stage.
 from __future__ import annotations
 
 import csv
+import json
 import logging
 import math
 import os
@@ -237,7 +238,18 @@ def stage_classify(s: Settings) -> dict[str, Any]:
         y_true = [r["event_type"].strip() for r in gold]
         y_pred = [e.classification.event_type.value for e in gold_events]
         rep = score_predictions(y_true, y_pred, EVENT_TYPES).to_dict()
+        n_gold, acc = len(y_true), float(rep["accuracy"])
+        lo, hi = _wilson(round(acc * n_gold), n_gold)
+        rep["accuracy_ci95"] = [lo, hi]
+        rep["evaluation_status"] = {"set": "development", "labels": "AI-assigned", "held_out": False,
+                                    "tuned_on_this_set": True, "first_run": {"accuracy": 0.51, "kappa": 0.45}}
         rep["notes"] = [
+            f"DEVELOPMENT SET, AI-LABELLED, NOT HELD-OUT. The first run on these {n_gold} items scored accuracy 0.51 "
+            "and kappa 0.45; the label model's prior and about a dozen rules were then changed after reading the "
+            "errors, which is how the figures here were reached. They say the rules fit this set, not that they "
+            "generalise.",
+            f"Sample size alone: {n_gold} items give a 95% interval of {lo:.2f} to {hi:.2f} for accuracy (Wilson), "
+            "before any allowance for the tuning.",
             "Gold labels were assigned by an AI assistant (Claude) and still await a human check; "
             "treat kappa as agreement between two automated labelers until then.",
             "Text-only evaluation: gold titles are classified by rules + model without structured source hints.",
@@ -254,10 +266,60 @@ def stage_classify(s: Settings) -> dict[str, Any]:
         rep["rows"] = [{"id": r["id"], "title": r["title"], "gold": t, "predicted": p,
                         "method": e.classification.method}
                        for r, t, p, e in zip(gold, y_true, y_pred, gold_events, strict=True)]
+        held = _heldout_status(s, events)
+        if held is not None:
+            store.write_json("heldout_eval.json", held)
+            rep["notes"].append(held["summary"])
         store.write_json("gold_eval.json", rep)
         out["gold"] = {k: rep[k] for k in ("n", "accuracy", "macro_f1", "kappa")}
     log.info("classify: %s", report.by_method)
     return out
+
+
+def _wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score interval for a binomial proportion ``k/n``."""
+    if n <= 0:
+        return float("nan"), float("nan")
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def _heldout_status(s: Settings, events: list[Event]) -> dict[str, Any] | None:
+    """Score the frozen held-out sheet if it exists (``docs/evaluation_protocol.md``)."""
+    from .classify import heldout
+
+    base = s.gold_dir / "heldout" / s.market_id
+    sheet_path = base / "labeling_sheet.csv"
+    if not sheet_path.exists():
+        return None
+    with open(sheet_path, encoding="utf-8", newline="") as fh:
+        sheet = list(csv.DictReader(fh))
+    preds = {e.event_id: e.classification.event_type.value for e in events}
+    res = heldout.score(sheet, preds)
+    manifest: dict[str, Any] = {}
+    if (base / "manifest.json").exists():
+        manifest = json.loads((base / "manifest.json").read_text("utf-8"))
+    now_fp = heldout.classifier_fingerprint(Path(__file__).parent)
+    frozen_fp = manifest.get("classifier_fingerprint")
+    res["classifier_fingerprint"] = {"at_draw": frozen_fp, "now": now_fp,
+                                     "unchanged": frozen_fp == now_fp if frozen_fp else None}
+    res["manifest"] = {k: manifest.get(k) for k in ("created_at", "seed", "frame", "sample", "code_commit_at_draw")}
+    if res["n_labeled"] == 0:
+        res["summary"] = (f"Held-out set: {res['n_sheet']} items were drawn at random and frozen on "
+                          f"{str(manifest.get('created_at', ''))[:10]}; none has been labelled by a person yet, so "
+                          "there is no held-out result.")
+    else:
+        o = res["overall"]
+        ci = o.get("accuracy_ci95") or [float("nan"), float("nan")]
+        res["summary"] = (f"Held-out set ({res['status']}): {res['n_labeled']} of {res['n_sheet']} items labelled by "
+                          f"{', '.join(res['labelers']) or 'a person'}; accuracy {o['accuracy']:.2f} "
+                          f"(95% interval {ci[0]:.2f} to {ci[1]:.2f}), kappa {o['kappa']:.2f}.")
+    if frozen_fp and frozen_fp != now_fp:
+        res["summary"] += (" PROTOCOL DEVIATION: the classifier's rules changed after the sample was frozen; "
+                           "the result is no longer a clean held-out test.")
+    return res
 
 
 # =========================================================================== dedup

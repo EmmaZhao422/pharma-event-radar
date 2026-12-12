@@ -72,7 +72,8 @@ def test_signal_sensitivity_analyses_from_real_counts(demo) -> None:
     root, _ = demo
     sig = load(root, "signals.json")
     meta = sig["meta"]
-    assert meta["caveats"][0].startswith("Reports are not risk") and "medical advice" in meta["table_note"]
+    assert "100-fold risk" in meta["caveats"][0] and "medical advice" in meta["caveats"][0]
+    assert "not a risk" in meta["table_note"] and "medical advice" in meta["table_note"]
     nc = meta["negative_controls"]["per_drug"]["semaglutide"]
     assert nc["n_controls"] >= 15 and 0.5 < nc["median_ror"] < 2 and nc["tau"] > 0
     assert 0 <= nc["n_screen_positive"] <= nc["n_controls"]
