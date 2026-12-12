@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -21,7 +22,11 @@ def make_base_pipeline(C: float = 4.0) -> Pipeline:
         ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2,
                                  sublinear_tf=True, lowercase=True)),
     ])
-    clf = LogisticRegression(C=C, max_iter=2000, class_weight="balanced")
+    # scikit-learn 1.10 renamed the inverse regularization strength C to alpha = 1/C and
+    # deprecates C; older releases (>= 1.4 is supported) only know C.
+    reg: dict[str, float] = ({"alpha": 1.0 / C} if "alpha" in inspect.signature(LogisticRegression).parameters
+                             else {"C": C})
+    clf = LogisticRegression(max_iter=2000, class_weight="balanced", **reg)
     return make_pipeline(feats, clf)
 
 

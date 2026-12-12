@@ -83,7 +83,8 @@ def score_predictions(
     """
     labels = list(classes)
     present = [c for c in labels if c in set(y_true) | set(y_pred)]
-    prec, rec, f1, sup = precision_recall_fscore_support(y_true, y_pred, labels=present, zero_division=0)
+    prec, rec, f1, sup = precision_recall_fscore_support(
+        y_true, y_pred, labels=present, average=None, zero_division=0)
     per_class = {c: {"precision": float(p), "recall": float(r), "f1": float(f), "support": int(s)}
                  for c, p, r, f, s in zip(present, prec, rec, f1, sup, strict=True)}
     truth_classes = [c for c in present if c in set(y_true)]

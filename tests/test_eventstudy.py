@@ -80,7 +80,7 @@ def test_event_on_weekend_maps_to_next_trading_day() -> None:
     firm, fac = synthetic_prices(seed=4, jumps={320: 0.1})
     rets = prepare_returns(firm, fac)
     # find a planted day that is a Monday so the Saturday before maps onto it
-    mondays = [i for i in range(300, 340) if firm.index[i].dayofweek == 0]
+    mondays = [i for i in range(300, 340) if firm.index[i].day_of_week == 0]
     i = mondays[0]
     firm, fac = synthetic_prices(seed=4, jumps={i: 0.1})
     rets = prepare_returns(firm, fac)

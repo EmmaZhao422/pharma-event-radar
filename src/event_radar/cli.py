@@ -68,7 +68,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data-dir", type=Path, default=None)
     p.add_argument("--markets-dir", type=Path, default=Path("markets"))
     p.add_argument("--gold-dir", type=Path, default=Path("gold"))
-    p.add_argument("--site-out", type=Path, default=Path("site/dist"))
+    p.add_argument("--site-out", type=Path, default=None,
+                   help="site output folder (default: site/dist, or build/demo-site with --offline)")
     p.add_argument("--fixtures", type=Path, default=Path("tests/fixtures"))
     p.add_argument("--offline", action="store_true", help="replay fixtures instead of using the network")
     p.add_argument("--since", type=date.fromisoformat, default=None, help="ingest lookback start (YYYY-MM-DD)")
@@ -92,10 +93,12 @@ def settings_from_args(a: argparse.Namespace) -> Settings:
     if now.tzinfo is None:
         now = now.replace(tzinfo=UTC)
     data_dir = a.data_dir or (Path("build/demo-data") if a.offline else Path("data"))
+    # The demo never touches the tracked real build in site/dist (review round 1, O1).
+    site_out = a.site_out or (Path("build/demo-site") if a.offline else Path("site/dist"))
     if a.offline and a.since is None:
         a.since = date(2024, 12, 1)  # the demo replays everything the fixtures contain
     return Settings(market_id=a.market, data_dir=data_dir, markets_dir=a.markets_dir, gold_dir=a.gold_dir,
-                    site_out=a.site_out, offline=a.offline, fixtures_dir=a.fixtures, now=now, since=a.since,
+                    site_out=site_out, offline=a.offline, fixtures_dir=a.fixtures, now=now, since=a.since,
                     only_sources=a.only, use_llm=a.llm)
 
 
@@ -122,6 +125,11 @@ def main(argv: list[str] | None = None) -> int:
                 raise
             return 1
         print(f"[radar] {name}: {_brief(result)}")
+    if "build-site" in todo:
+        kind = "DEMO site (saved fixtures, synthetic prices)" if s.offline else "site"
+        print(f"[radar] {kind} written to {s.site_out}/ - preview with:\n"
+              f"        python -m http.server 8000 --bind 127.0.0.1 --directory {s.site_out}\n"
+              f"        then open http://127.0.0.1:8000")
     return 0
 
 

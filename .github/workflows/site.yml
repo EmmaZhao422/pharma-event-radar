@@ -1,0 +1,57 @@
+name: site
+
+# Rebuild the dashboard from the data already committed in this repository and publish
+# it to gh-pages. This workflow NEVER contacts a data source: RADAR_NO_NETWORK=1 turns
+# any attempted fetch into an error, and only the stages after ingest are run.
+# (The `ingest` workflow, on its schedule, is the only place where sources are fetched.)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "markets/**"
+      - "gold/**"
+      - "data/raw/**"
+      - "data/state/**"
+      - "pyproject.toml"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e .
+      - name: Rebuild derived data and site from committed raw data (no source is fetched)
+        env:
+          RADAR_NO_NETWORK: "1"
+        run: |
+          radar run-all --market obesity --from-stage normalize --site-out build/site -v
+          test -f build/site/index.html && test -f build/site/data/events.json
+          python - <<'PY'
+          import json
+          m = json.load(open("build/site/data/meta.json"))
+          assert not m["demo"], "refusing to publish a demo build"
+          print("publishing", m["generated_at"], m["counts"])
+          PY
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: build/site
+          publish_branch: gh-pages
+          commit_message: "site (rebuilt from committed data): ${{ github.sha }}"
