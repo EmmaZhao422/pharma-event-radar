@@ -17,6 +17,12 @@ static dashboard, a weekly brief and feeds.
 > is not ingested. See [Honest limitations](#honest-limitations) and
 > [`docs/first_results.md`](docs/first_results.md).
 >
+> An independent review the same day (also by an AI) found and fixed two critical
+> problems and corrected one headline reading:
+> [`docs/reviews/2026-12-12-round1.md`](docs/reviews/2026-12-12-round1.md).
+> All quality numbers are **development-set numbers on AI-assigned labels**; a frozen
+> held-out sheet is waiting for a human ([`gold/heldout/`](gold/heldout/README.md)).
+>
 > Not medical advice. Not investment advice.
 
 ## Why, and for whom
@@ -70,23 +76,35 @@ flowchart LR
 Stages are separate CLI commands, each idempotent: it reads from `data/`, recomputes
 its output in full, and overwrites it. Raw files are never rewritten.
 
-## Quickstart
+## Quickstart (about two minutes, no network needed after the install)
 
 ```bash
 git clone https://github.com/EmmaZhao422/pharma-event-radar && cd pharma-event-radar
-python -m venv .venv && source .venv/bin/activate      # Python 3.11+
-pip install -e ".[dev]"
+python -m venv .venv && source .venv/bin/activate      # Python 3.11+; Windows: .venv\Scripts\activate
+pip install -e ".[dev]"                                # ~15 s with a warm cache
 
-make test        # 184 tests, all offline
-make demo        # whole pipeline on saved real fixtures -> site/dist (no network)
-make serve       # http://127.0.0.1:8000
+make demo          # whole pipeline on saved real fixtures -> build/demo-site   (~15 s)
+make serve-demo    # open http://127.0.0.1:8000
+make test          # all offline, under a minute
 ```
 
-The demo replays real captured responses (`tests/fixtures/`), so its events and
-FAERS counts are real; only its prices are synthetic, and the site says so in a
-banner. `make demo` writes its data to `build/demo-data/` but its site to
-`site/dist/`, replacing the committed real build; `make site` rebuilds the real one
-from `data/` without any network access.
+No `make`? The same three steps are `python -m event_radar run-all --offline`,
+`python -m http.server 8000 --directory build/demo-site` and `python -m pytest`.
+
+What you should see: nine `[radar] <stage>: …` lines ending with
+`DEMO site … written to build/demo-site/`, then a dashboard with a banner saying it
+is a demo. The demo replays real captured responses (`tests/fixtures/`), so its
+events and FAERS counts are real; only its prices are synthetic, and the site says so.
+The demo writes only under `build/`; the committed real build in `site/dist/` and the
+data in `data/` are not touched.
+
+Work with the real data that is already in the repository (no fetching):
+
+```bash
+make site && make serve                                   # rebuild site/dist from data/raw and preview it
+radar events --entity retatrutide --from 2026-07-01 --to 2026-09-30
+radar events --entity "Eli Lilly" --type regulatory_approval --format md
+```
 
 Live run (writes `data/` and `site/dist/`):
 
@@ -105,16 +123,22 @@ Optional environment variables (none is required):
 | `RADAR_CONTACT` / `RADAR_USER_AGENT` | contact or full User-Agent string |
 | `OPENFDA_API_KEY` | lifts openFDA's 1,000 requests/day-per-IP limit |
 | `TIINGO_API_KEY` | enables the price provider and therefore the event study |
+| `RADAR_NO_NETWORK=1` | every live request becomes an error (used by `make site` and the `site` workflow) |
 | `ANTHROPIC_API_KEY` + `--llm` | optional LLM adjudication of low-confidence labels and a drafted brief summary, with a call/spend cap (`RADAR_LLM_MAX_CALLS`, `RADAR_LLM_MAX_USD`). Off by default; the pipeline is complete without it |
 
 ### GitHub Actions
 
 * `.github/workflows/ci.yml` — ruff, pytest on Python 3.11–3.13, offline demo build.
-* `.github/workflows/ingest.yml` — twice a day, on manual dispatch (with an optional
-  backfill date) and on pushes to `main`: run the pipeline, commit `data/` and
-  `site/dist/` back to `main`, publish `site/dist` to the `gh-pages` branch with the
-  built-in `GITHUB_TOKEN`. No secrets needed. Enable Pages for the `gh-pages` branch
-  once in the repository settings.
+* `.github/workflows/ingest.yml` — twice a day and on manual dispatch (with an optional
+  backfill date): fetch the sources, commit `data/` and `site/dist/` back to `main`,
+  publish `site/dist` to the `gh-pages` branch with the built-in `GITHUB_TOKEN`. It is
+  the **only** workflow that contacts a data source, and it has no push trigger.
+* `.github/workflows/site.yml` — on pushes that change code, market config, gold
+  labels or raw data: rebuild everything after ingest from the committed data with
+  `RADAR_NO_NETWORK=1` and publish to `gh-pages`. It cannot fetch a source.
+* No secrets needed. One setting is needed in practice: the repository **variable**
+  `RADAR_CONTACT` (a contact for the User-Agent). Without it SEC EDGAR answers 403 to
+  the runner and SEC filings are not refreshed.
 
 ## What is in the box
 
@@ -127,7 +151,9 @@ Optional environment variables (none is required):
 | Classifier | `classify/` | labeling functions + label model (EM) + TF-IDF/logistic regression with Platt calibration; CV, Brier, reliability, confusion matrix, Cohen's κ against `gold/` |
 | Story clustering | `dedup.py` | MinHash + LSH, exact verification, registry-to-announcement linking, union-find, canonical item by authority |
 | Importance | `importance.py` | six documented components, weights in one place, breakdown stored per event |
-| Safety signals | `signals/` | PRR, ROR, χ², IC/IC025, EBGM/EB05, BH FDR, quarterly IC, change point |
+| Safety signals | `signals/` | PRR, ROR, χ², IC/IC025, EBGM/EB05, BH FDR, quarterly IC, change point; negative-control calibration and a class-excluded background (`calibration.py`) |
+| Held-out evaluation | `classify/heldout.py`, `gold/heldout/`, [`docs/evaluation_protocol.md`](docs/evaluation_protocol.md) | seeded blind sample, classifier fingerprint, scoring with bootstrap intervals |
+| Politeness and privacy | `net.py`, `robots.py`, `privacy.py` | RFC 9309 robots rules (no bypass), rate limits, personal data dropped at ingest |
 | Event study | `eventstudy/` | market model, CARs, Patell, BMP, Kolari–Pynnönen, sign, rank, bootstrap, SQ test, thin trading, confound flags, spillovers |
 | Outputs | `brief.py`, `site/` | static dashboard, weekly brief (Markdown/HTML), RSS + JSON Feed, SQLite |
 | Methods | [`docs/methodology.md`](docs/methodology.md) | formulas and references |
@@ -185,9 +211,27 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
 * **The weights and thresholds are judgments** (importance weights, rule thresholds,
   dedup thresholds, type priors). They are in one place each and documented, not
   estimated.
-* **Single-author, single-day code.** Tests cover the core logic (184 tests) but not
+* **Single-author, single-day code.** Tests cover the core logic but not
   every path; two endpoints used are undocumented (EDGAR full-text search, Nasdaq
   Nordic) and can change without notice.
+
+### Added by the review of 2026-12-12
+
+* **The safety screen flags things that should show nothing.** 13 of 79 pairs of a
+  watched drug with a reaction that has no known link to it (colds, sprains,
+  toothache) meet the screening rule. The "no effect" level of the ROR is not 1 and
+  differs up to fivefold between drugs (0.23 to 1.21), so a raw ratio below 1 is not
+  reassurance. Calibrated and class-excluded ratios are in `signals.json`; the
+  negative-control list was chosen by an AI and needs a clinician.
+* **SEC filings are not refreshed by the scheduled run** until `RADAR_CONTACT` is set
+  (HTTP 403 from the runner).
+* **robots.txt was once not honoured**: a standard-library parser bug on Python 3.12
+  let the first Actions run fetch ClinicalTrials.gov's API. Fixed, data removed, see
+  the review (C1).
+* **One set of numbers in the first results could not be reproduced** (weak-label
+  cross-validation); the addendum in `docs/first_results.md` has the reproducible ones.
+* **The event study is still not real.** It is verified against textbook formulas on
+  synthetic data and has never seen a market price; more tests do not change that.
 
 ## Who did what
 
@@ -198,6 +242,11 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
   real payloads captured the same day. A separate AI research pass collected the
   source notes and the 37 dated seed events. Claude also ran the first live ingest
   and produced the numbers in `docs/first_results.md`.
+* **A second AI session (Claude) reviewed the result the same day** without having
+  written it: re-derived the statistics independently, fixed what
+  `docs/reviews/2026-12-12-round1.md` lists as fixed, added the calibration analyses,
+  the held-out protocol and the documentation addenda. A separate AI session
+  redesigned the front-end. None of this is a human review.
 * **Not yet verified by a human — Emma's checklist:**
   1. `markets/obesity.yaml`: every alias, code name, CIK, ticker and stage (several
      code names came from memory).
@@ -212,20 +261,26 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
   6. Licences in `DATA_LICENSE.md`, in particular the Nasdaq Nordic endpoint and the
      trade-press excerpts.
   7. Read ten random events on the dashboard and follow their links.
+  8. Label the held-out sheet blind (`gold/heldout/README.md`, about 2–3 hours) and
+     find a second person for 40 rows.
+  9. Read "Decisions that are the owner's" at the end of the review; set
+     `RADAR_CONTACT`; have a clinician look at `negative_control_reactions` in
+     `markets/obesity.yaml`.
 
 ## Repository layout
 
 ```
 src/event_radar/     package (see CLAUDE.md for a module map)
 markets/             market definitions (YAML)
-gold/                AI-labeled seed labels + labeling guide
+gold/                AI-labeled development labels + labeling guide; gold/heldout = frozen blind sheet
 tests/               tests; tests/fixtures = real captured payloads with provenance
 data/raw/            append-only raw records, one gzip JSONL per source and day
 data/derived/        events, signals, event study, reports, briefs
 data/state/          seen-indexes, source health, adapter state
 site/dist/           last built site (also published to gh-pages)
-docs/                methodology, sources, data contract, roadmap, first results
-scripts/             synthetic demo price generator
+docs/                methodology, sources, data contract, roadmap, first results, evaluation protocol, reviews/
+scripts/             synthetic demo price generator, held-out sheet drawer
+build/               demo output (git-ignored)
 ```
 
 ## Licence

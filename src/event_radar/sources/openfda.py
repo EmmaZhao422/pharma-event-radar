@@ -319,10 +319,11 @@ class FaersCounts(OpenFdaAdapter):
     * ``faers_class_dates``      daily report counts for reports mentioning ANY watched drug
     * ``faers_class_pair_dates`` the same, for one watch-list reaction
 
-    The two class-level kinds exist because a report can mention two class members
-    (on 2026-12-12 about 1% of all class reports, but 17% of the class's reports of
-    impaired gastric emptying), so per-drug counts cannot simply be added up. They
-    feed the class-excluded background in ``signals/calibration.py``.
+    The two class-level kinds exist because a report can mention two class members,
+    so per-drug counts cannot simply be added up: on 2026-12-12 the four per-drug totals
+    summed to 318,904 for 315,323 distinct reports (1% more), but for impaired gastric
+    emptying to 6,988 for 5,766 distinct reports (21% more). They feed the
+    class-excluded background in ``signals/calibration.py``.
 
     Sums of daily counts give the marginal totals; quarterly sums give the time-sliced
     analysis. All queries share the same ``receivedate`` window (``safety`` section of

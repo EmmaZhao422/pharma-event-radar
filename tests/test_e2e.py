@@ -151,3 +151,20 @@ def test_second_market_runs_without_code_changes(tmp_path, repo_root) -> None:
     assert main(["run-all", *args]) == 0
     meta = json.loads((tmp_path / "site" / "data" / "meta.json").read_text())
     assert meta["market"]["id"] == "alzheimers" and "donanemab" in {e["id"] for e in meta["entities"]}
+
+
+def test_events_query_command(demo, capsys) -> None:
+    """`radar events` answers "what happened to X between two dates" from stored events."""
+    root, _ = demo
+    base = ["events", "--data-dir", str(root / "data")]
+    assert main([*base, "--entity", "Semaglutide", "--from", "2026-01-01", "--format", "json", "--limit", "200"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert rows and all(r["date"] >= "2026-01-01" and r["url"].startswith("http") for r in rows)
+    assert [r["date"] for r in rows] == sorted((r["date"] for r in rows), reverse=True)
+    assert main([*base, "--entity", "semaglutide", "--type", "recall", "--format", "tsv"]) == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert lines[0].startswith("date\ttype") and all(ln.split("\t")[1] == "recall" for ln in lines[1:])
+    assert main([*base, "--grep", "no such words anywhere zzz"]) == 0
+    assert "0 stories" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        main([*base, "--entity", "not-a-drug"])

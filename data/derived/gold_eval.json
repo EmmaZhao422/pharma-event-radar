@@ -335,9 +335,26 @@
  "reliability": [],
  "kappa": 0.8433530906011855,
  "notes": [
+  "DEVELOPMENT SET, AI-LABELLED, NOT HELD-OUT. The first run on these 37 items scored accuracy 0.51 and kappa 0.45; the label model's prior and about a dozen rules were then changed after reading the errors, which is how the figures here were reached. They say the rules fit this set, not that they generalise.",
+  "Sample size alone: 37 items give a 95% interval of 0.72 to 0.94 for accuracy (Wilson), before any allowance for the tuning.",
   "Gold labels were assigned by an AI assistant (Claude) and still await a human check; treat kappa as agreement between two automated labelers until then.",
-  "Text-only evaluation: gold titles are classified by rules + model without structured source hints."
+  "Text-only evaluation: gold titles are classified by rules + model without structured source hints.",
+  "Held-out set: 120 items were drawn at random and frozen on 2026-12-12; none has been labelled by a person yet, so there is no held-out result."
  ],
+ "accuracy_ci95": [
+  0.7202258808047923,
+  0.9408670561168389
+ ],
+ "evaluation_status": {
+  "set": "development",
+  "labels": "AI-assigned",
+  "held_out": false,
+  "tuned_on_this_set": true,
+  "first_run": {
+   "accuracy": 0.51,
+   "kappa": 0.45
+  }
+ },
  "polarity_agreement": {
   "n": 30,
   "accuracy": 0.6333333333333333

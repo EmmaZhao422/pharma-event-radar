@@ -42,3 +42,33 @@ Ordered by value for the research question, not by effort.
 
 Scraping sites that block automated clients, paid data, anything presented as medical
 or investment advice.
+
+## After review round 1 (2026-12-12) — appended
+
+Done in that round: negative-control calibration and class-excluded background for
+the safety screen; FDR across change-point scans; a frozen blind held-out sheet with
+scoring code; a robots.txt parser that does not depend on the Python version; a
+site-only publish workflow; `radar events`.
+
+Still the owner's decisions (blocking): `RADAR_CONTACT` for SEC (the scheduled run gets
+403 from SEC without it); ClinicalTrials.gov; purging personal data from git history.
+
+Next, by rigor per unit of effort:
+
+1. Label the held-out sheet (`gold/heldout/README.md`), with a second annotator on 40
+   rows. Then the same for 200 randomly drawn dedup pairs.
+2. Positive controls for the safety screen (labelled reactions) and an ROC curve of
+   the screening rule on positive vs. negative controls; have a clinician revise the
+   negative-control list.
+3. Active-comparator background (other antidiabetic classes via
+   `patient.drug.openfda.pharm_class_epc`) next to the class-excluded one.
+4. Pre-register the event study (windows, tests, samples) in `docs/` *before* the
+   first real price is loaded; replace the i.i.d. bootstrap by a date-block bootstrap;
+   floor the Kolari–Pynnönen correlation at zero and report how many pairs entered it.
+5. Interrupted-time-series test of notoriety with publicity dates fixed in advance
+   and other class members as controls.
+6. Front-end: filters in the URL, export of a filtered list, a per-asset timeline,
+   calibrated and no-class columns in the signal table.
+7. Make the ingest workflow's commit step safe against a concurrent push
+   (re-stage `data/` and `site/dist/` on the new upstream instead of failing the rebase).
+

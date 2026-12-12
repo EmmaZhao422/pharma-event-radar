@@ -2,15 +2,21 @@
  "available": true,
  "faers_version": "2026-10-28",
  "caveats": [
+  "A reporting ratio of 100 does not mean a 100-fold risk, and no number on this page shows that a drug caused a reaction. This is not medical advice: do not start, stop or change a medicine because of it.",
+  "Publicity generates reports (stimulated reporting): after a widely covered study, a regulator's statement or litigation advertising, reports naming that drug and reaction rise sharply although nothing about the drug changed.",
   "Spontaneous reports have no exposure denominator: disproportionality is not incidence or relative risk.",
   "Reporting is voluntary and biased: notoriety (media/regulatory attention), litigation and the Weber effect (reporting peaks in the first years after launch) inflate counts independent of true risk.",
   "FAERS contains duplicate and follow-up reports; openFDA counts are not de-duplicated at case level.",
   "A report lists suspect *and* concomitant drugs and does not establish causation; indication symptoms are often reported as reactions (confounding by indication).",
   "Drug-name matching relies on openFDA harmonization; compounded and misattributed products are mixed in.",
   "Masking: a very frequently reported drug-reaction pair in the background can hide signals for other drugs.",
-  "Many pairs are tested; q-values control the false discovery rate under assumptions that correlated reaction terms only approximately satisfy."
+  "Many pairs are tested; q-values control the false discovery rate under assumptions that correlated reaction terms only approximately satisfy.",
+  "EBGM/EB05 use one gamma prior fitted to the 418 pairs in this table (prior mean 4.6), not to the whole database as FDA's MGPS does; the pairs were chosen because they are frequently reported, so the shrinkage is weak and 'EB05 >= 2' here is not FDA's threshold.",
+  "With 12,437,931 reports almost any difference is statistically significant: chi-square p- and q-values measure sample size, not importance, and the q < 0.05 condition removes no pair that IC025 > 0 keeps. The pairs were also selected for being frequent, which FDR control does not account for.",
+  "Negative-control check: for reactions with no known link to these drugs (colds, sprains, toothache...) the ROR is not 1, and 13 of 79 such drug-reaction pairs still meet this page's screening rule (a false-positive rate of 16% on reactions that should show nothing). Typical value per drug: semaglutide 1.02 (95% of the null between 0.62 and 1.68; 20 controls), tirzepatide 0.40 (95% of the null between 0.23 and 0.69; 20 controls), liraglutide 1.21 (95% of the null between 0.78 and 1.90; 19 controls), orforglipron 0.23 (95% of the null between 0.11 and 0.48; 20 controls). A ROR below 1 is therefore not reassurance and a ROR above 1 is not by itself a signal; the 'calibrated ROR' columns in signals.json rescale each pair by its drug's negative-control level. The control list was chosen by an AI reviewer and has not been checked by a clinician.",
+  "Masking check: 315,323 reports name at least one of the watched drugs and 3,581 name two or more. The 'no-class' ROR compares each drug with reports that name none of them, because class members otherwise sit in each other's background and hide one another."
  ],
- "generated_at": "2026-12-12T15:17:22.237399+00:00",
+ "generated_at": "2026-12-12T15:46:38.008515+00:00",
  "window_start": "20180101",
  "n_total_reports": 12437931.0,
  "n_pairs": 418,
@@ -29,5 +35,100 @@
   "converged": true
  },
  "signal_rule": "a >= 3 and IC025 > 0 and BH q-value < 0.05",
- "synthetic": false
+ "synthetic": false,
+ "negative_controls": {
+  "reactions": [
+   "NASOPHARYNGITIS",
+   "INFLUENZA",
+   "SINUSITIS",
+   "BRONCHITIS",
+   "EAR INFECTION",
+   "PHARYNGITIS STREPTOCOCCAL",
+   "HERPES ZOSTER",
+   "TOOTH INFECTION",
+   "ROAD TRAFFIC ACCIDENT",
+   "SKIN LACERATION",
+   "LIGAMENT SPRAIN",
+   "JOINT INJURY",
+   "LIMB INJURY",
+   "CONTUSION",
+   "TOOTH FRACTURE",
+   "TINNITUS",
+   "EPISTAXIS",
+   "SEASONAL ALLERGY",
+   "TOOTHACHE",
+   "EAR PAIN"
+  ],
+  "per_drug": {
+   "semaglutide": {
+    "n_controls": 20,
+    "n_screen_positive": 6,
+    "mu": 0.022653249259243977,
+    "tau": 0.25211689844779156,
+    "median_ror": 1.0229117826263057,
+    "null_ror_lo": 0.6240680439921661,
+    "null_ror_hi": 1.6766577380604695,
+    "skipped": []
+   },
+   "tirzepatide": {
+    "n_controls": 20,
+    "n_screen_positive": 0,
+    "mu": -0.9197609234550237,
+    "tau": 0.278899160561907,
+    "median_ror": 0.39861432903006644,
+    "null_ror_lo": 0.23075395219127473,
+    "null_ror_hi": 0.6885835835062164,
+    "skipped": []
+   },
+   "liraglutide": {
+    "n_controls": 19,
+    "n_screen_positive": 7,
+    "mu": 0.1927518491461228,
+    "tau": 0.22788964891308217,
+    "median_ror": 1.2125818529591275,
+    "null_ror_lo": 0.7757601724222427,
+    "null_ror_hi": 1.8953728257726075,
+    "skipped": [
+     "TOOTH FRACTURE"
+    ]
+   },
+   "orforglipron": {
+    "n_controls": 20,
+    "n_screen_positive": 0,
+    "mu": -1.48085594207534,
+    "tau": 0.3845780406871449,
+    "median_ror": 0.22744292707248318,
+    "null_ror_lo": 0.10703184180560876,
+    "null_ror_hi": 0.4833167794052489,
+    "skipped": []
+   }
+  },
+  "method": "empirical null log ROR ~ N(mu, tau^2) by ML (Schuemie et al. 2014); calibrated ROR = ROR / exp(mu) with interval widened by tau",
+  "selected_by": "AI reviewer, 2026-12-12; not reviewed by a clinician"
+ },
+ "class_background": {
+  "members": [
+   "liraglutide",
+   "orforglipron",
+   "semaglutide",
+   "tirzepatide"
+  ],
+  "n_class_reports": 315323.0,
+  "sum_of_member_reports": 318904.0,
+  "reports_naming_two_or_more_members": 3581.0,
+  "reactions": [
+   "ALOPECIA",
+   "CHOLELITHIASIS",
+   "ILEUS",
+   "IMPAIRED GASTRIC EMPTYING",
+   "INTESTINAL OBSTRUCTION",
+   "MEDULLARY THYROID CANCER",
+   "OPTIC ISCHAEMIC NEUROPATHY",
+   "PANCREATITIS",
+   "PNEUMONIA ASPIRATION",
+   "SUICIDAL IDEATION"
+  ],
+  "definition": "comparator = reports in the window that mention none of the listed drugs"
+ },
+ "table_note": "Counts of reports, not of patients. A ratio here is not a risk and does not show that the drug caused the reaction: publicity, lawsuits and how a product is reported move these numbers. Not medical advice; do not start, stop or change a medicine because of this table."
 }

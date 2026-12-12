@@ -25,3 +25,25 @@ addresses and no reviewer names. PubMed/Europe PMC author names (public bibliogr
 data) are kept in raw records only.
 
 If you are a rights holder and want something removed, open an issue.
+
+## Addendum 2026-12-12 (review round 1)
+
+* The sentence above, "the pipeline stores no author e-mail addresses … and no
+  reviewer names", was true of the pipeline's output but not of the test fixtures:
+  one ClinicalTrials.gov fixture held investigator names, phone numbers and an e-mail
+  address, and the STAT feed fixture held bylines, e-mail addresses and article
+  bodies. They were removed (`docs/reviews/2026-12-12-round1.md`, H2/H3) and
+  `tests/test_hygiene.py` now fails the build if such data returns. The earlier
+  versions remain in git history.
+* Trade-press, wire and company feeds (STAT, BioPharma Dive, Drugs.com, PR Newswire):
+  from this date only items relevant to the market are stored, with an excerpt of at
+  most **300** characters (not 1,200). Raw files of 2026-12-12 still contain 89
+  off-topic headline-plus-teaser records from the first runs.
+* The three Yahoo chart fixtures now contain synthetic values in the real response
+  structure; no vendor price is in the repository.
+* ClinicalTrials.gov records fetched on 2026-12-12 by a robots-parser bug were
+  removed from `main` (finding C1). The fixture files from the research probe remain,
+  redacted.
+* FAERS: class-level count responses (reports naming any watched drug) were added as
+  fixtures; public domain like the other openFDA counts.
+

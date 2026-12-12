@@ -172,11 +172,21 @@ def test_atom_feed_is_supported() -> None:
 
 
 def test_feed_adapters_keep_only_market_items(ctx, nctx) -> None:
-    for sid in ("fda_press", "fda_medwatch", "fda_recalls", "ema_news", "statnews", "biopharmadive",
-                "drugscom_approvals", "prnewswire_pharma"):
-        _, records, events = run(sid, ctx, nctx)
-        assert records, sid
-        assert len(events) < len(records), sid
+    for sid in ("fda_press", "fda_medwatch", "fda_recalls", "ema_news"):
+        adapter, records, events = run(sid, ctx, nctx)
+        assert records and not adapter.copyrighted, sid
+        assert len(events) < len(records), sid  # public-domain feeds: everything is stored, events are filtered
+    for sid in ("statnews", "biopharmadive", "drugscom_approvals", "prnewswire_pharma"):
+        adapter, records, events = run(sid, ctx, nctx)
+        assert adapter.copyrighted and records and events, sid
+        # copyrighted feeds: off-topic items are not stored at all, and the stored excerpt is short
+        assert all(ctx.linker.is_relevant(r.payload["title"], r.payload["description"]) for r in records), sid
+        assert max(len(r.payload["description"]) for r in records) <= adapter.PRESS_EXCERPT_CHARS, sid
+        assert max(len(e.summary) for e in events) <= adapter.PRESS_EXCERPT_CHARS, sid
+        assert len(events) <= len(records), sid
+    stat_feed = parse_feed((ctx.client.dir / "rss" / "statnews.xml").read_bytes())
+    _, stat_records, _ = run("statnews", ctx, nctx)
+    assert len(stat_records) < len(stat_feed)  # most of a general feed is off-topic and is dropped
     _, _, events = run("drugscom_approvals", ctx, nctx)
     foundayo = [e for e in events if "Foundayo" in e.title]
     assert foundayo and foundayo[0].source_tier == SourceTier.TRADE_PRESS

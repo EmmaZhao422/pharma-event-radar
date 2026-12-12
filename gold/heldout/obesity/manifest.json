@@ -1,0 +1,19 @@
+{
+ "market": "obesity",
+ "created_at": "2026-12-12T15:37:13+00:00",
+ "seed": 20261212,
+ "frame": {
+  "canonical_events": 623,
+  "text": 140,
+  "structured": 483
+ },
+ "sample": {
+  "text": 90,
+  "structured": 30
+ },
+ "excluded_development_titles": 37,
+ "code_commit_at_draw": "76995369f9ecc92b3ccccc4489cb011df974f194",
+ "classifier_fingerprint": "907dd41e394ba28120f8a72e1641e080c24cc6bd999e272867d6cd817b8015e4",
+ "sealed_predictions_sha256": "c4eb8f4a8258d8c1b30da6698eef4329338f1ee434926eb61f289e7596cd68cb",
+ "note": "The sheet contains no prediction. The sealed hash commits to the pipeline's labels at draw time without showing them; `radar classify` reports a protocol deviation if the fingerprint changes before the sheet is scored."
+}

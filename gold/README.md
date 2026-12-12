@@ -39,3 +39,11 @@ taxonomy is recorded in each row's `notes` column.
 
 Until a human has gone through the files, the reported kappa is agreement between two
 automated labelers (rules/model vs. an AI annotator), not accuracy against truth.
+
+## Addendum 2026-12-12 (review round 1): this folder's numbers are development numbers
+
+The files above form a **development set**: AI-labelled, and used to revise the rules
+(first run: accuracy 0.51, κ 0.45; after rule changes: 0.865, 0.843). They must not be
+quoted as the classifier's accuracy. The frozen, blind, not-yet-labelled held-out
+sample is in [`heldout/`](heldout/README.md); the protocol is
+[`docs/evaluation_protocol.md`](../docs/evaluation_protocol.md).

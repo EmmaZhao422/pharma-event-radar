@@ -11,7 +11,9 @@ make install     # pip install -e ".[dev]"
 make test        # pytest (all offline, ~15 s); e2e test runs `radar run-all --offline`
 make lint        # ruff check .
 make typecheck   # mypy (clean; keep it clean)
-make demo        # offline pipeline on tests/fixtures -> site/dist
+make demo        # offline pipeline on tests/fixtures -> build/demo-site (never touches site/dist)
+make site        # rebuild derived data + site/dist from data/raw, RADAR_NO_NETWORK=1
+radar events --entity retatrutide --from 2026-07-01   # query stored events
 radar sources    # list adapters and their verification status
 radar <stage> --data-dir <dir> -v   # ingest normalize classify dedup signals eventstudy score brief build-site
 radar run-all --from-stage normalize   # rebuild everything from data/raw without fetching
@@ -27,7 +29,8 @@ src/event_radar/
   sources/                          one module per source family; registry in __init__.py
   classify/                         lfs.py (rules) label_model.py model.py evaluate.py polarity.py pipeline.py
   dedup.py importance.py            story clustering, importance score
-  signals/                          disproportionality.py timeslice.py
+  signals/                          disproportionality.py timeslice.py calibration.py
+  robots.py privacy.py              RFC 9309 robots rules; data minimisation at ingest
   eventstudy/                       core.py crosssection.py design.py
   pipeline.py cli.py                stages and the `radar` CLI
   brief.py llm.py prompts/          weekly brief, optional LLM hook
@@ -41,10 +44,14 @@ markets/*.yaml   gold/   tests/ (fixtures are real captures)   docs/   data/ (gi
    Synthetic data is labeled `SYNTHETIC` where it is created and carries
    `synthetic=True` if it can reach the site.
 2. **All HTTP goes through `PoliteClient`.** robots.txt is always enforced and there is
-   no bypass; do not add one. A blocked host is reported as blocked. No browser
+   no bypass; do not add one. Rules are parsed by `event_radar/robots.py`, never by
+   `urllib.robotparser` (its answer differs between Python versions; that bug fetched a
+   disallowed API once — `docs/reviews/2026-12-12-round1.md`, C1). A blocked host is reported as blocked. No browser
    spoofing, no CAPTCHA/challenge workarounds, no credentials in URLs.
 3. **No personal data in requests or in the repo** beyond what the owner configured
-   (`RADAR_CONTACT`). Do not hard-code e-mail addresses.
+   (`RADAR_CONTACT`). Do not hard-code e-mail addresses. New adapters inherit
+   `privacy.strip_personal`; redact fixtures before committing them
+   (`tests/test_hygiene.py` scans fixtures, raw data, events and the built site).
 4. **Stages are idempotent**; raw files are append-only; `to_events` is a pure function
    of the raw record and the market config.
 5. **Statistics come with a hand-computed test and a reference** in `docs/methodology.md`.
@@ -56,6 +63,11 @@ markets/*.yaml   gold/   tests/ (fixtures are real captures)   docs/   data/ (gi
 7. **The JSON contract** (`docs/data_contract.md`) is an API: additive changes only
    without a version bump; update the doc and `tests/test_e2e.py` together.
 8. **No medical or investment advice** in any generated text.
+9. **The held-out set is frozen** (`docs/evaluation_protocol.md`). Do not read its
+   disagreements to change rules; changing `classify/` before it is scored is a
+   protocol deviation that `radar classify` reports.
+10. **Only the `ingest` workflow fetches sources.** `site.yml` rebuilds from committed
+    data with `RADAR_NO_NETWORK=1`; do not add a push trigger that fetches.
 
 ## Style
 
@@ -82,3 +94,7 @@ fixtures or seeded synthetic generators (`tests/synth.py`, `tests/helpers.py`).
 The initial code base was written by Claude (AI) at Emma's direction on 2026-12-12 in
 one session. See "Who did what" in the README for what has and has not been verified
 by a human.
+
+An independent review on the same day (also by an AI) is in
+`docs/reviews/2026-12-12-round1.md`; read its "Decisions that are the owner's".
+

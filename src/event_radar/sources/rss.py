@@ -100,6 +100,12 @@ class RssAdapter(SourceAdapter):
     publisher: ClassVar[str | None] = None
     relevance_filter: ClassVar[bool] = True
     backfill_note: ClassVar[str] = "RSS feeds expose only the most recent items (days to weeks); no backfill."
+    # Copyrighted feeds (trade press, wire services, company newsrooms) set ``copyrighted``:
+    # only items relevant to the market are stored at all, and the stored excerpt is capped at
+    # ``PRESS_EXCERPT_CHARS``. Public-domain regulator feeds keep the longer description.
+    copyrighted: ClassVar[bool] = False
+    PRESS_EXCERPT_CHARS: ClassVar[int] = 300
+    PUBLIC_EXCERPT_CHARS: ClassVar[int] = 1200
 
     def urls(self, ctx: FetchContext) -> list[str]:
         return list(self.feed_urls)
@@ -114,11 +120,14 @@ class RssAdapter(SourceAdapter):
             for item in parse_feed(resp.content):
                 if not item.title or not item.link:
                     continue
+                if self.copyrighted and self.relevance_filter and not ctx.linker.is_relevant(item.title, item.description):
+                    continue  # an off-topic article of a copyrighted feed is not stored, not even its headline
+                limit = self.PRESS_EXCERPT_CHARS if self.copyrighted else self.PUBLIC_EXCERPT_CHARS
                 payload = {
                     "title": item.title,
                     "link": item.link,
                     "guid": item.guid,
-                    "description": truncate(item.description, 1200),
+                    "description": truncate(item.description, limit),
                     "published": item.published.isoformat() if item.published else None,
                     "source_name": item.source_name,
                     "source_url": item.source_url,
@@ -142,6 +151,8 @@ class RssAdapter(SourceAdapter):
         p = rec.payload
         title = self.clean_title(p)
         desc = p.get("description") or ""
+        if self.copyrighted:
+            desc = truncate(desc, self.PRESS_EXCERPT_CHARS)  # also applies to records stored before the cap existed
         if desc.casefold().startswith(title.casefold()[:60]):
             desc = ""  # aggregator descriptions that just repeat the headline
         if not looks_english(title):
@@ -208,6 +219,7 @@ class EmaNews(RssAdapter):
 class StatNews(RssAdapter):
     id = "statnews"
     name = "STAT News (RSS)"
+    copyrighted = True
     tier = SourceTier.TRADE_PRESS
     publisher = "STAT"
     homepage = "https://www.statnews.com/"
@@ -220,6 +232,7 @@ class StatNews(RssAdapter):
 class BioPharmaDive(RssAdapter):
     id = "biopharmadive"
     name = "BioPharma Dive (RSS)"
+    copyrighted = True
     tier = SourceTier.TRADE_PRESS
     publisher = "BioPharma Dive"
     homepage = "https://www.biopharmadive.com/"
@@ -232,6 +245,7 @@ class BioPharmaDive(RssAdapter):
 class DrugsComApprovals(RssAdapter):
     id = "drugscom_approvals"
     name = "Drugs.com new drug approvals (RSS)"
+    copyrighted = True
     tier = SourceTier.TRADE_PRESS
     publisher = "Drugs.com"
     homepage = "https://www.drugs.com/newdrugs.html"
@@ -244,6 +258,7 @@ class DrugsComApprovals(RssAdapter):
 class PrNewswirePharma(RssAdapter):
     id = "prnewswire_pharma"
     name = "PR Newswire pharmaceuticals releases (RSS)"
+    copyrighted = True
     tier = SourceTier.COMPANY_PR
     publisher = "PR Newswire"
     homepage = "https://www.prnewswire.com/news-releases/health-latest-news/pharmaceuticals-list/"
@@ -258,6 +273,7 @@ class CompanyIrFeeds(RssAdapter):
 
     id = "company_ir"
     name = "Company investor-relations feeds (from market config)"
+    copyrighted = True
     tier = SourceTier.COMPANY_PR
     homepage = ""
     license_note = "Press releases © their issuers. Headline, link and short excerpt only."

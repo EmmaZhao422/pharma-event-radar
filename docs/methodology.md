@@ -225,3 +225,92 @@ van Puijenbroek E. et al. (2002) A comparison of measures of disproportionality 
 
 The references were written from memory by the AI author; check volume and page
 numbers before citing them.
+
+## Addendum 2026-12-12 (review round 1): sensitivity analyses for the safety screen
+
+*Appended after an independent review; sections 1–7 above are unchanged.
+Code: `signals/calibration.py`; tests: `tests/test_calibration.py`.*
+
+### A. What the review established about section 6
+
+Counts are report-level. `N` is every FAERS report received in the window (any drug);
+the comparator row is the reports that do not mention the drug. Numerator and margins
+use the same window and fields. PRR, ROR, χ², IC, EBGM and BH were re-derived
+independently and match. Three properties of the screen are worth stating next to
+the formulas:
+
+* The Gamma–Poisson prior is fitted to the pairs in the table only. Those pairs are
+  selected for being frequently reported, so the prior mean is about 4.6 rather than
+  about 1, the shrinkage is weak, and EB05 ≥ 2 does not mean what it means in a
+  database-wide MGPS analysis.
+* At N ≈ 12 million the χ² test rejects for almost any pair; the BH condition removes
+  no pair that IC025 > 0 keeps. The q-value is retained as a column, not as evidence.
+* The change-point scan is run once per watch-list pair; its bootstrap p-values (499
+  draws, so never below 0.002) are now adjusted across pairs by Benjamini–Hochberg
+  (`cp_q_value`).
+
+### B. Negative-control calibration
+
+A negative control is a reaction with no plausible causal link to the drug class
+(here: common infections, accidental injuries, a few unrelated complaints; the list
+and its selection rule are in `markets/obesity.yaml`, chosen by an AI reviewer and
+awaiting a clinician's revision). If the screen were unbiased their ROR would scatter
+around 1. It does not: on 2026-12-12 the median negative-control ROR was 1.02 for
+semaglutide, 1.21 for liraglutide, 0.40 for tirzepatide and 0.23 for orforglipron.
+A drug whose reports are dominated by product-use and consumer reports that list one
+event has every unrelated clinical event "under-reported".
+
+Following Schuemie et al. (2014), for each drug the log RORs θᵢ of its controls, with
+Woolf standard errors sᵢ, are modelled as θᵢ ~ N(μ, τ² + sᵢ²) and (μ, τ) estimated by
+maximum likelihood (μ profiled out as the precision-weighted mean; bounded search
+over τ). A pair with estimate θ and standard error s is then judged against that
+empirical null:
+
+    z_cal = (θ − μ) / √(τ² + s²)        ROR_cal = exp(θ − μ)
+    95% interval: exp(θ − μ ∓ 1.96 √(τ² + s²))
+
+The interval is the simplest form of confidence-interval calibration (Schuemie et al.
+2018): it assumes the systematic error measured at the null applies unchanged to real
+effects, which cannot be checked without positive controls. A control whose count is
+unknown (below the 999 most reported reactions of a drug) is left out, not set to
+zero; fewer than five usable controls means no calibration. The share of negative
+controls that meet the page's own screening rule is reported as an empirical
+false-positive rate (16% on 2026-12-12).
+
+What calibration does not do: it does not remove notoriety bias for a specific
+reaction (publicity about optic neuropathy raises that pair, not the controls), it
+does not de-duplicate, and it inherits whatever is wrong with the control list.
+
+### C. Class-excluded background (masking)
+
+When most reports of a reaction name a member of the drug's own class, the class is
+in every member's comparator and hides the others ("masking", "competition bias").
+The remedy is to compare the drug with reports that name no class member:
+
+                        reaction R        not R
+        drug D              a            n_D − a
+        no class drug   n_R − a_C    (N − n_C) − (n_R − a_C)
+
+`n_C` and `a_C` count reports naming at least one watched drug and are queried
+directly (`faers_class_dates`, `faers_class_pair_dates`), because a report can name
+two members: the per-drug counts for impaired gastric emptying add up to 6,988 for
+5,766 distinct reports. Reports of other class members without D are in neither row.
+Available for watch-list reactions only (`ror_noclass`, `ic025_noclass`).
+
+This is not an active-comparator analysis: the comparator is still all of FAERS minus
+the class, so confounding by indication (diabetes itself raises the risk of
+gastroparesis and of ischaemic optic neuropathy) is untouched.
+
+### D. Held-out evaluation
+
+See `docs/evaluation_protocol.md`. Accuracy on the development set carries a Wilson
+score interval; held-out metrics carry percentile-bootstrap intervals over items.
+
+### Additional references
+
+Schuemie M., Ryan P., DuMouchel W., Suchard M., Madigan D. (2014) Interpreting observational studies: why empirical calibration is needed to correct p-values. *Stat Med* 33:209–218.
+Schuemie M., Hripcsak G., Ryan P., Madigan D., Suchard M. (2018) Empirical confidence interval calibration for population-level effect estimation studies in observational healthcare data. *PNAS* 115:2571–2577.
+Wilson E.B. (1927) Probable inference, the law of succession, and statistical inference. *J Am Stat Assoc* 22:209–212.
+Wisniewski A. et al. (2016) Good signal detection practices: evidence from IMI PROTECT. *Drug Saf* 39:469–490 (masking, subgrouping).
+
+These references, too, were written from memory by an AI and need checking before citation.

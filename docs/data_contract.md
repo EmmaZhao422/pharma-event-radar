@@ -118,3 +118,28 @@ events; `guid`/`id` is the event id, `category`/`tags` carry the event type.
 `gold_eval.json`, `clusters.json`, `brief.json`, `brief/*.md`. `radar.sqlite`
 (tables `events`, `event_entities`, `event_polarity`, `signals`, `eventstudy`) is
 rebuilt on every run and git-ignored.
+
+## Additions of 2026-12-12 (review round 1) — additive, `schema_version` unchanged
+
+* `signals.json` → `meta` gains `table_note` (one sentence to show directly above the
+  table), `negative_controls: {reactions[], method, selected_by, per_drug: {drug_id:
+  {n_controls, n_screen_positive, mu, tau, median_ror, null_ror_lo, null_ror_hi,
+  skipped[]}}}` and `class_background: {members[], n_class_reports,
+  sum_of_member_reports, reports_naming_two_or_more_members, reactions[], definition}`
+  (either may be `null`). `caveats` now ends with sentences generated from the run's
+  own numbers; it must still be displayed in full.
+* `signals.json` → `pairs[]` gains `ror_cal, ror_cal_lo, ror_cal_hi, p_cal`
+  (negative-control calibration; null when the drug has fewer than five usable
+  controls), `is_negative_control`, `a_class, ror_noclass, ror_noclass_lo,
+  ror_noclass_hi, ic025_noclass` (class-excluded background; watch-list reactions
+  only, otherwise null), `cp_q_value` (BH-adjusted change-point p-value) and `caveat`
+  (a short row-specific warning, possibly empty; **show it next to the row's numbers**).
+* `quality.json` gains `heldout` (null until a sheet exists): `{n_sheet, n_labeled,
+  complete, status, summary, labelers[], classifier_fingerprint: {at_draw, now,
+  unchanged}, manifest, overall?: {n, accuracy, macro_f1, kappa, *_ci95},
+  by_stratum?, relevance?, inter_annotator?, disagreements?}`. `gold` gains
+  `accuracy_ci95` and `evaluation_status`; `gold.notes[0]` states that the set is a
+  development set.
+* New committed table: `data/derived/signals_negative_controls.csv` (one row per drug
+  and negative-control reaction: `a, n_drug, n_reaction, ror, ror_lo, ror_hi, ic025,
+  screen_positive`), and `data/derived/heldout_eval.json`.
