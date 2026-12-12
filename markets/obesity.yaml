@@ -1,0 +1,275 @@
+# Market definition: obesity / GLP-1 & incretin-based weight-management drugs.
+#
+# Maintained by hand. Every entry should be checkable against a public source
+# (FDA label, company pipeline page, SEC EDGAR company page). See docs/sources.md
+# and the "who did what" section of the README: the first version of this file was
+# drafted by Claude (AI) on 2026-12-12 and still needs a human pass.
+id: obesity
+name: "Obesity / GLP-1 & incretins"
+description: >
+  Prescription medicines for chronic weight management built on incretin biology
+  (GLP-1, GIP, glucagon, amylin), their sponsors, and the adjacent compounding /
+  telehealth channel.
+
+keywords:
+  - GLP-1
+  - GLP1
+  - GIP
+  - incretin
+  - anti-obesity
+  - obesity drug
+  - obesity drugs
+  - weight-loss drug
+  - weight-loss drugs
+  - weight loss drug
+  - weight loss drugs
+  - weight management
+  - amylin
+context_terms:
+  - obesity
+  - overweight
+  - weight loss
+  - diabetes
+  - glucagon
+  - incretin
+exclusion_terms:
+  - Lilly Pulitzer
+  - Lilly Singh
+  - Lilly Endowment
+  - Novo Nordisk Foundation
+  - Novo Holdings
+  - Novo Nordisk Fonden
+
+news_queries:
+  - '"GLP-1" obesity'
+  - 'Wegovy OR Zepbound OR Ozempic OR Mounjaro'
+  - 'orforglipron OR retatrutide OR CagriSema OR MariTide'
+pubmed_query: >-
+  (semaglutide[tiab] OR tirzepatide[tiab] OR orforglipron[tiab] OR retatrutide[tiab]
+  OR cagrilintide[tiab] OR survodutide[tiab]) AND (obesity[mh] OR overweight[tiab])
+ctgov_query:
+  query.cond: "Obesity OR Overweight"
+  query.intr: "semaglutide OR tirzepatide OR orforglipron OR retatrutide OR cagrilintide OR survodutide OR maridebart"
+federal_register_terms:
+  - '"GLP-1"'
+  - '"anti-obesity"'
+
+benchmark_symbol: SPY
+sector_symbol: XBI
+
+companies:
+  - id: novo_nordisk
+    name: Novo Nordisk
+    aliases: ["Novo Nordisk A/S", "Novo Nordisk Inc", "NVO"]
+    ambiguous_aliases: ["Novo"]
+    country: DK
+    sec_cik: "0000353278"
+    role: incumbent
+    listings:
+      - {ticker: NVO, exchange: NYSE, symbol: NVO, currency: USD, kind: adr}
+      - {ticker: NOVO-B, exchange: CPH, symbol: NOVO-B.CO, currency: DKK, kind: primary, use_for_event_study: false}
+  - id: eli_lilly
+    name: Eli Lilly
+    aliases: ["Eli Lilly and Company", "Eli Lilly & Company", "Eli Lilly and Co", "Lilly USA", "LLY"]
+    ambiguous_aliases: ["Lilly"]
+    country: US
+    sec_cik: "0000059478"
+    role: incumbent
+    listings:
+      - {ticker: LLY, exchange: NYSE, symbol: LLY}
+  - id: amgen
+    name: Amgen
+    aliases: ["Amgen Inc", "AMGN"]
+    country: US
+    sec_cik: "0000318154"
+    role: challenger
+    listings:
+      - {ticker: AMGN, exchange: NASDAQ, symbol: AMGN}
+  - id: pfizer
+    name: Pfizer
+    aliases: ["Pfizer Inc", "PFE", "Metsera"]
+    country: US
+    sec_cik: "0000078003"
+    role: challenger
+    listings:
+      - {ticker: PFE, exchange: NYSE, symbol: PFE}
+  - id: roche
+    name: Roche
+    aliases: ["Roche Holding", "Genentech", "Carmot Therapeutics", "RHHBY"]
+    country: CH
+    role: challenger
+    listings:
+      - {ticker: RHHBY, exchange: OTC, symbol: RHHBY, kind: adr}
+  - id: astrazeneca
+    name: AstraZeneca
+    aliases: ["AstraZeneca PLC", "AZN"]
+    country: GB
+    sec_cik: "0000901832"
+    role: challenger
+    listings:
+      - {ticker: AZN, exchange: NASDAQ, symbol: AZN, kind: adr}
+  - id: viking
+    name: Viking Therapeutics
+    aliases: ["VKTX"]
+    ambiguous_aliases: ["Viking"]
+    country: US
+    sec_cik: "0001607678"
+    role: challenger
+    listings:
+      - {ticker: VKTX, exchange: NASDAQ, symbol: VKTX}
+  - id: structure
+    name: Structure Therapeutics
+    aliases: ["GPCR"]
+    country: US
+    sec_cik: "0001888886"
+    role: challenger
+    listings:
+      - {ticker: GPCR, exchange: NASDAQ, symbol: GPCR, kind: adr}
+  - id: zealand
+    name: Zealand Pharma
+    aliases: ["Zealand Pharma A/S"]
+    country: DK
+    role: challenger
+    listings:
+      - {ticker: ZEAL, exchange: CPH, symbol: ZEAL.CO, currency: DKK, use_for_event_study: false}
+  - id: boehringer
+    name: Boehringer Ingelheim
+    aliases: []
+    ambiguous_aliases: ["Boehringer"]
+    country: DE
+    role: challenger
+  - id: hims_hers
+    name: Hims & Hers
+    aliases: ["Hims & Hers Health", "Hims and Hers", "HIMS"]
+    ambiguous_aliases: ["Hims"]
+    country: US
+    sec_cik: "0001773751"
+    role: compounder_telehealth
+    listings:
+      - {ticker: HIMS, exchange: NYSE, symbol: HIMS}
+
+drugs:
+  - id: semaglutide
+    inn: semaglutide
+    brands: [Wegovy, Ozempic, Rybelsus]
+    code_names: [NN9535, NN9536]
+    sponsor: novo_nordisk
+    mechanism: GLP-1 receptor agonist
+    route: subcutaneous weekly; oral daily
+    stage: approved
+    in_faers: true
+    faers_names: [SEMAGLUTIDE]
+  - id: tirzepatide
+    inn: tirzepatide
+    brands: [Zepbound, Mounjaro]
+    code_names: [LY3298176]
+    sponsor: eli_lilly
+    mechanism: GIP/GLP-1 receptor dual agonist
+    route: subcutaneous weekly
+    stage: approved
+    in_faers: true
+    faers_names: [TIRZEPATIDE]
+  - id: liraglutide
+    inn: liraglutide
+    brands: [Saxenda, Victoza]
+    sponsor: novo_nordisk
+    mechanism: GLP-1 receptor agonist
+    route: subcutaneous daily
+    stage: approved
+    in_faers: true
+    faers_names: [LIRAGLUTIDE]
+  - id: orforglipron
+    inn: orforglipron
+    brands: []
+    code_names: [LY3502970]
+    sponsor: eli_lilly
+    mechanism: oral non-peptide GLP-1 receptor agonist
+    route: oral daily
+    stage: filed
+  - id: retatrutide
+    inn: retatrutide
+    code_names: [LY3437943]
+    sponsor: eli_lilly
+    mechanism: GIP/GLP-1/glucagon triple agonist
+    route: subcutaneous weekly
+    stage: phase3
+  - id: cagrisema
+    inn: null
+    brands: []
+    aliases: [CagriSema, "cagrilintide/semaglutide", "cagrilintide and semaglutide"]
+    sponsor: novo_nordisk
+    mechanism: amylin analogue + GLP-1 RA fixed combination
+    route: subcutaneous weekly
+    stage: phase3
+  - id: cagrilintide
+    inn: cagrilintide
+    sponsor: novo_nordisk
+    mechanism: long-acting amylin analogue
+    stage: phase3
+  - id: amycretin
+    inn: amycretin
+    sponsor: novo_nordisk
+    mechanism: unimolecular GLP-1/amylin agonist
+    stage: phase2
+  - id: maritide
+    inn: maridebart cafraglutide
+    aliases: [MariTide]
+    code_names: ["AMG 133"]
+    sponsor: amgen
+    mechanism: GIPR antagonist antibody conjugated to GLP-1 agonist peptides
+    route: subcutaneous monthly
+    stage: phase3
+  - id: survodutide
+    inn: survodutide
+    code_names: ["BI 456906"]
+    sponsor: boehringer
+    partners: [zealand]
+    mechanism: glucagon/GLP-1 dual agonist
+    stage: phase3
+  - id: petrelintide
+    inn: petrelintide
+    sponsor: zealand
+    partners: [roche]
+    mechanism: long-acting amylin analogue
+    stage: phase2
+  - id: vk2735
+    inn: null
+    code_names: [VK2735]
+    sponsor: viking
+    mechanism: GLP-1/GIP dual agonist (injectable and oral)
+    stage: phase3
+  - id: aleniglipron
+    inn: aleniglipron
+    code_names: ["GSBR-1290"]
+    sponsor: structure
+    mechanism: oral non-peptide GLP-1 receptor agonist
+    stage: phase2
+  - id: danuglipron
+    inn: danuglipron
+    code_names: ["PF-06882961"]
+    sponsor: pfizer
+    mechanism: oral GLP-1 receptor agonist
+    stage: discontinued
+  - id: ct388
+    inn: null
+    code_names: ["CT-388"]
+    sponsor: roche
+    mechanism: GLP-1/GIP dual agonist
+    stage: phase2
+
+safety:
+  top_n_reactions: 100
+  # MedDRA preferred terms (as spelled in FAERS) for topics that have been the subject
+  # of regulator reviews or label discussions for the GLP-1 class.
+  watchlist_reactions:
+    - PANCREATITIS
+    - IMPAIRED GASTRIC EMPTYING
+    - INTESTINAL OBSTRUCTION
+    - ILEUS
+    - SUICIDAL IDEATION
+    - OPTIC ISCHAEMIC NEUROPATHY
+    - CHOLELITHIASIS
+    - MEDULLARY THYROID CANCER
+    - PNEUMONIA ASPIRATION
+    - ALOPECIA
+  comparator_drugs: []

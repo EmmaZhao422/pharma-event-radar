@@ -1,0 +1,93 @@
+# Second, deliberately small market to prove that nothing in the code is obesity-specific.
+# Drafted by Claude (AI) on 2026-12-12; verify identifiers before relying on it.
+id: alzheimers
+name: "Alzheimer's disease (anti-amyloid antibodies)"
+description: Disease-modifying anti-amyloid antibodies for early Alzheimer's disease and their sponsors.
+keywords:
+  - Alzheimer's
+  - Alzheimer
+  - anti-amyloid
+  - amyloid beta
+context_terms:
+  - dementia
+  - amyloid
+  - cognitive decline
+exclusion_terms:
+  - Lilly Pulitzer
+  - Lilly Endowment
+news_queries:
+  - 'Leqembi OR Kisunla OR lecanemab OR donanemab'
+pubmed_query: "(lecanemab[tiab] OR donanemab[tiab]) AND Alzheimer Disease[mh]"
+ctgov_query:
+  query.cond: "Alzheimer Disease"
+  query.intr: "lecanemab OR donanemab OR remternetug OR trontinemab"
+federal_register_terms:
+  - '"anti-amyloid"'
+benchmark_symbol: SPY
+sector_symbol: XBI
+companies:
+  - id: eisai
+    name: Eisai
+    aliases: ["Eisai Co"]
+    country: JP
+    listings:
+      - {ticker: ESAIY, exchange: OTC, symbol: ESAIY, kind: adr}
+  - id: biogen
+    name: Biogen
+    aliases: ["Biogen Inc", "BIIB"]
+    country: US
+    sec_cik: "0000875045"
+    listings:
+      - {ticker: BIIB, exchange: NASDAQ, symbol: BIIB}
+  - id: eli_lilly
+    name: Eli Lilly
+    aliases: ["Eli Lilly and Company", "LLY"]
+    ambiguous_aliases: ["Lilly"]
+    country: US
+    sec_cik: "0000059478"
+    listings:
+      - {ticker: LLY, exchange: NYSE, symbol: LLY}
+  - id: roche
+    name: Roche
+    aliases: ["Genentech", "RHHBY"]
+    country: CH
+    listings:
+      - {ticker: RHHBY, exchange: OTC, symbol: RHHBY, kind: adr}
+drugs:
+  - id: lecanemab
+    inn: lecanemab
+    brands: [Leqembi]
+    code_names: [BAN2401]
+    sponsor: eisai
+    partners: [biogen]
+    mechanism: anti-amyloid-beta protofibril antibody
+    stage: approved
+    in_faers: true
+    faers_names: [LECANEMAB]
+  - id: donanemab
+    inn: donanemab
+    brands: [Kisunla]
+    code_names: [LY3002813]
+    sponsor: eli_lilly
+    mechanism: anti-N3pG amyloid antibody
+    stage: approved
+    in_faers: true
+    faers_names: [DONANEMAB]
+  - id: remternetug
+    inn: remternetug
+    code_names: [LY3372993]
+    sponsor: eli_lilly
+    mechanism: anti-N3pG amyloid antibody
+    stage: phase3
+  - id: trontinemab
+    inn: trontinemab
+    sponsor: roche
+    mechanism: brain-shuttle anti-amyloid antibody
+    stage: phase3
+safety:
+  top_n_reactions: 50
+  watchlist_reactions:
+    - AMYLOID RELATED IMAGING ABNORMALITY-OEDEMA/EFFUSION
+    - AMYLOID RELATED IMAGING ABNORMALITY-MICROHAEMORRHAGES AND HAEMOSIDERIN DEPOSITS
+    - CEREBRAL HAEMORRHAGE
+    - INFUSION RELATED REACTION
