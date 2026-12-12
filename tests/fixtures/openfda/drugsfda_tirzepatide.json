@@ -1,0 +1,1514 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-11",
+    "results": {
+      "skip": 0,
+      "limit": 100,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "41",
+          "submission_status": "AP",
+          "submission_status_date": "20260826",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87059",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217806Orig1s041correctedltr.pdf",
+              "date": "20260910",
+              "type": "Letter"
+            },
+            {
+              "id": "87180",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+              "date": "20260910",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "19",
+          "submission_status": "AP",
+          "submission_status_date": "20241018",
+          "review_priority": "901 REQUIRED",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "79930",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s005, 006, 011, 015, 019ltr.pdf",
+              "date": "20241021",
+              "type": "Letter"
+            },
+            {
+              "id": "79938",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf",
+              "date": "20241021",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20241018",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "79925",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s005, 006, 011, 015, 019ltr.pdf",
+              "date": "20241021",
+              "type": "Letter"
+            },
+            {
+              "id": "79936",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf",
+              "date": "20241021",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "31",
+          "submission_status": "AP",
+          "submission_status_date": "20250925",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "83542",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/217806Orig1s031ltr.pdf",
+              "date": "20250926",
+              "type": "Letter"
+            },
+            {
+              "id": "83555",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/217806s031lbl.pdf",
+              "date": "20250926",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20241018",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "79929",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s005, 006, 011, 015, 019ltr.pdf",
+              "date": "20241021",
+              "type": "Letter"
+            },
+            {
+              "id": "79952",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf",
+              "date": "20241021",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20260120",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "84790",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217806Orig1s002ltr.pdf",
+              "date": "20260121",
+              "type": "Letter"
+            },
+            {
+              "id": "84791",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217806Orig1s002ltr.pdf",
+              "date": "20260121",
+              "type": "Letter"
+            },
+            {
+              "id": "84795",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s002lbl.pdf",
+              "date": "20260121",
+              "type": "Label"
+            },
+            {
+              "id": "84796",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s002lbl.pdf#page=34",
+              "date": "20260121",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "87886",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/217806Orig1s002.pdf",
+              "date": "20261202",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "13",
+          "submission_status": "AP",
+          "submission_status_date": "20241220",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "80674",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s013lbl.pdf",
+              "date": "20241220",
+              "type": "Label"
+            },
+            {
+              "id": "80675",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s013lbl.pdf#page=32",
+              "date": "20241220",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "80713",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s013ltr.pdf",
+              "date": "20241226",
+              "type": "Letter"
+            },
+            {
+              "id": "85860",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/217806Orig1s013.pdf",
+              "date": "20260511",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20241018",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "79928",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s005, 006, 011, 015, 019ltr.pdf",
+              "date": "20241021",
+              "type": "Letter"
+            },
+            {
+              "id": "79937",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf",
+              "date": "20241021",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "50",
+          "submission_status": "AP",
+          "submission_status_date": "20260422",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87077",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s050lbl.pdf",
+              "date": "20260901",
+              "type": "Label"
+            },
+            {
+              "id": "87081",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s052,217806Orig1s050ltr.pdf",
+              "date": "20260901",
+              "type": "Letter"
+            },
+            {
+              "id": "87091",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s041lbl.pdf#page=34",
+              "date": "20260901",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "42",
+          "submission_status": "AP",
+          "submission_status_date": "20260225",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "85180",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217806Orig1s042ltr.pdf",
+              "date": "20260227",
+              "type": "Letter"
+            },
+            {
+              "id": "85191",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s042lbl.pdf",
+              "date": "20260302",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20241018",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "79926",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s005, 006, 011, 015, 019ltr.pdf",
+              "date": "20241021",
+              "type": "Letter"
+            },
+            {
+              "id": "79927",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s005, 006, 011, 015, 019ltr.pdf",
+              "date": "20241021",
+              "type": "Letter"
+            },
+            {
+              "id": "79935",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf",
+              "date": "20241021",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20240328",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "78015",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s003lbl.pdf",
+              "date": "20240401",
+              "type": "Label"
+            },
+            {
+              "id": "78043",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/217806Orig1s003Corrected_ltr.pdf",
+              "date": "20240403",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "20",
+          "submission_status": "AP",
+          "submission_status_date": "20250207",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "81181",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/217806Orig1s020ltr.pdf",
+              "date": "20250210",
+              "type": "Letter"
+            },
+            {
+              "id": "81191",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/217806Orig1s020lbl.pdf",
+              "date": "20250210",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20231108",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 10",
+          "submission_class_code_description": "Type 10 - New Indication Submitted as Distinct NDA - Not Consolidated",
+          "application_docs": [
+            {
+              "id": "76538",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf",
+              "date": "20231108",
+              "type": "Label"
+            },
+            {
+              "id": "76547",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/217806Orig1s000ltr.pdf",
+              "date": "20231113",
+              "type": "Letter"
+            },
+            {
+              "id": "78149",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/217806Orig1s000TOC.html",
+              "date": "20240416",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "37",
+          "submission_status": "AP",
+          "submission_status_date": "20260107",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "84715",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/217806Orig1s037ltr.pdf",
+              "date": "20260108",
+              "type": "Letter"
+            },
+            {
+              "id": "84723",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s037lbl.pdf",
+              "date": "20260108",
+              "type": "Label"
+            },
+            {
+              "id": "84724",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806s037lbl.pdf#page=32",
+              "date": "20260108",
+              "type": "Medication Guide"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA217806",
+      "sponsor_name": "ELI LILLY AND CO",
+      "products": [
+        {
+          "product_number": "018",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "60MG/2.4ML (25MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "024",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "60MG/2.4ML (25MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "016",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "40MG/2.4ML (16.7MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "008",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "5MG/0.5ML (5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "022",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "40MG/2.4ML (16.7MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "014",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "20MG/2.4ML (8.33MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "006",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "15MG/0.5ML (15MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "020",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "20MG/2.4ML (8.33MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "012",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "15MG/0.5ML (15MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/0.5ML (10MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "010",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/0.5ML (10MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "5MG/0.5ML (5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "019",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/2.4ML (4.17MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "017",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "50MG/2.4ML (20.8MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "009",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "7.5MG/0.5ML (7.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "023",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "50MG/2.4ML (20.8MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "015",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "30MG/2.4ML (12.5MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "007",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "2.5MG/0.5ML (2.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "021",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "30MG/2.4ML (12.5MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "013",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/2.4ML (4.17MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "12.5MG/0.5ML (12.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "011",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "12.5MG/0.5ML (12.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "7.5MG/0.5ML (7.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "ZEPBOUND (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "2.5MG/0.5ML (2.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        }
+      ]
+    },
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "15",
+          "submission_status": "AP",
+          "submission_status_date": "20241101",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "80131",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215866Orig1s010, s015, s022ltr.pdf",
+              "date": "20241105",
+              "type": "Letter"
+            },
+            {
+              "id": "80137",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215866s010s015s022lbl.pdf",
+              "date": "20241105",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20230728",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "74957",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/215866Orig1s002,s006ltr.pdf",
+              "date": "20230731",
+              "type": "Letter"
+            },
+            {
+              "id": "74960",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215866Orig1s002s006lbl.pdf",
+              "date": "20230731",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20220513",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "71068",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf",
+              "date": "20220513",
+              "type": "Label"
+            },
+            {
+              "id": "71073",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2022/215866Orig1s000ltr.pdf",
+              "date": "20220516",
+              "type": "Letter"
+            },
+            {
+              "id": "71307",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2022/215866Orig1s000TOC.html",
+              "date": "20220615",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20230728",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "74956",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/215866Orig1s002,s006ltr.pdf",
+              "date": "20230731",
+              "type": "Letter"
+            },
+            {
+              "id": "74959",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/215866Orig1s002s006lbl.pdf",
+              "date": "20230731",
+              "type": "Label"
+            },
+            {
+              "id": "80489",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/215866Orig1s002.pdf",
+              "date": "20241204",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "52",
+          "submission_status": "AP",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "87076",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866Orig1s052lbl.pdf",
+              "date": "20260901",
+              "type": "Label"
+            },
+            {
+              "id": "87080",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s052,217806Orig1s050ltr.pdf",
+              "date": "20260901",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "44",
+          "submission_status": "AP",
+          "submission_status_date": "20260827",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87069",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s044,215866Orig1s045ltr.pdf",
+              "date": "20260828",
+              "type": "Letter"
+            },
+            {
+              "id": "87100",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+              "date": "20260901",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "34",
+          "submission_status": "AP",
+          "submission_status_date": "20250925",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "83541",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215866Orig1s034ltr.pdf",
+              "date": "20250926",
+              "type": "Letter"
+            },
+            {
+              "id": "83557",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215866s034lbl.pdf",
+              "date": "20250926",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "22",
+          "submission_status": "AP",
+          "submission_status_date": "20241101",
+          "review_priority": "901 REQUIRED",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "80132",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215866Orig1s010, s015, s022ltr.pdf",
+              "date": "20241105",
+              "type": "Letter"
+            },
+            {
+              "id": "80136",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215866s010s015s022lbl.pdf",
+              "date": "20241105",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20260120",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "84787",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s009ltr.pdf",
+              "date": "20260121",
+              "type": "Letter"
+            },
+            {
+              "id": "84788",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s009ltr.pdf",
+              "date": "20260121",
+              "type": "Letter"
+            },
+            {
+              "id": "84797",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s009lbl.pdf",
+              "date": "20260121",
+              "type": "Label"
+            },
+            {
+              "id": "84798",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s009lbl.pdf#page=25",
+              "date": "20260121",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "87885",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/215866Orig1s009.pdf",
+              "date": "20261202",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "10",
+          "submission_status": "AP",
+          "submission_status_date": "20241101",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "80130",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/215866Orig1s010, s015, s022ltr.pdf",
+              "date": "20241105",
+              "type": "Letter"
+            },
+            {
+              "id": "80138",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2024/215866s010s015s022lbl.pdf",
+              "date": "20241105",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "39",
+          "submission_status": "AP",
+          "submission_status_date": "20251219",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "84507",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215866s039lbl.pdf",
+              "date": "20251223",
+              "type": "Label"
+            },
+            {
+              "id": "84514",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215866Orig1s039ltr.pdf",
+              "date": "20251223",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "45",
+          "submission_status": "AP",
+          "submission_status_date": "20260827",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "87070",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s044,215866Orig1s045ltr.pdf",
+              "date": "20260828",
+              "type": "Letter"
+            },
+            {
+              "id": "87101",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+              "date": "20260901",
+              "type": "Label"
+            },
+            {
+              "id": "87102",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf#page=27",
+              "date": "20260901",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "41",
+          "submission_status": "AP",
+          "submission_status_date": "20260107",
+          "review_priority": "STANDARD",
+          "submission_class_code": "MANUF (CMC)",
+          "submission_class_code_description": "Manufacturing (CMC)",
+          "application_docs": [
+            {
+              "id": "84716",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/215866Orig1s041ltr.pdf",
+              "date": "20260108",
+              "type": "Letter"
+            },
+            {
+              "id": "84721",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s041lbl.pdf",
+              "date": "20260108",
+              "type": "Label"
+            },
+            {
+              "id": "84722",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s041lbl.pdf#page=24",
+              "date": "20260108",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "31",
+          "submission_status": "AP",
+          "submission_status_date": "20250528",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "82350",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/215866Orig1s031ltr.pdf",
+              "date": "20250529",
+              "type": "Letter"
+            },
+            {
+              "id": "82379",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2025/215866s031lbl.pdf",
+              "date": "20250602",
+              "type": "Label"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA215866",
+      "sponsor_name": "ELI LILLY AND CO",
+      "openfda": {},
+      "products": [
+        {
+          "product_number": "018",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "60MG/2.4ML (25MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "024",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "60MG/2.4ML (25MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "016",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "40MG/2.4ML (16.7MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "008",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "5MG/0.5ML (5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "022",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "40MG/2.4ML (16.7MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "014",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "20MG/2.4ML (8.33MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "006",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "15MG/0.5ML (15MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "020",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "20MG/2.4ML (8.33MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "012",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "15MG/0.5ML (15MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/0.5ML (10MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "010",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/0.5ML (10MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "5MG/0.5ML (5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "019",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/2.4ML (4.17MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "017",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "50MG/2.4ML (20.8MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "009",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "7.5MG/0.5ML (7.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "023",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "50MG/2.4ML (20.8MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "015",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "30MG/2.4ML (12.5MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "007",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "2.5MG/0.5ML (2.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "021",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO KWIKPEN",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "30MG/2.4ML (12.5MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "013",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "10MG/2.4ML (4.17MG/ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "12.5MG/0.5ML (12.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "011",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "12.5MG/0.5ML (12.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "7.5MG/0.5ML (7.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "MOUNJARO (AUTOINJECTOR)",
+          "active_ingredients": [
+            {
+              "name": "TIRZEPATIDE",
+              "strength": "2.5MG/0.5ML (2.5MG/0.5ML)"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "SOLUTION",
+          "route": "SUBCUTANEOUS",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}

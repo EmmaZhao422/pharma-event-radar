@@ -1,0 +1,4006 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28"
+  },
+  "results": [
+    {
+      "term": "NAUSEA",
+      "count": 15609
+    },
+    {
+      "term": "VOMITING",
+      "count": 10406
+    },
+    {
+      "term": "OFF LABEL USE",
+      "count": 9559
+    },
+    {
+      "term": "DIARRHOEA",
+      "count": 8789
+    },
+    {
+      "term": "CONSTIPATION",
+      "count": 6480
+    },
+    {
+      "term": "DECREASED APPETITE",
+      "count": 6102
+    },
+    {
+      "term": "WEIGHT DECREASED",
+      "count": 5502
+    },
+    {
+      "term": "FATIGUE",
+      "count": 4782
+    },
+    {
+      "term": "IMPAIRED GASTRIC EMPTYING",
+      "count": 4548
+    },
+    {
+      "term": "WEIGHT INCREASED",
+      "count": 4472
+    },
+    {
+      "term": "HEADACHE",
+      "count": 4468
+    },
+    {
+      "term": "PRODUCT USE IN UNAPPROVED INDICATION",
+      "count": 4196
+    },
+    {
+      "term": "ABDOMINAL PAIN UPPER",
+      "count": 4101
+    },
+    {
+      "term": "DIZZINESS",
+      "count": 3881
+    },
+    {
+      "term": "BLOOD GLUCOSE INCREASED",
+      "count": 3721
+    },
+    {
+      "term": "WRONG TECHNIQUE IN PRODUCT USAGE PROCESS",
+      "count": 3643
+    },
+    {
+      "term": "INAPPROPRIATE SCHEDULE OF PRODUCT ADMINISTRATION",
+      "count": 3460
+    },
+    {
+      "term": "DRUG INEFFECTIVE",
+      "count": 3423
+    },
+    {
+      "term": "ABDOMINAL PAIN",
+      "count": 3304
+    },
+    {
+      "term": "MALAISE",
+      "count": 2793
+    },
+    {
+      "term": "DEHYDRATION",
+      "count": 2766
+    },
+    {
+      "term": "ILLNESS",
+      "count": 2696
+    },
+    {
+      "term": "ASTHENIA",
+      "count": 2678
+    },
+    {
+      "term": "PAIN",
+      "count": 2401
+    },
+    {
+      "term": "DYSPEPSIA",
+      "count": 2317
+    },
+    {
+      "term": "ABDOMINAL DISTENSION",
+      "count": 2233
+    },
+    {
+      "term": "ABDOMINAL DISCOMFORT",
+      "count": 2139
+    },
+    {
+      "term": "PRODUCT DOSE OMISSION ISSUE",
+      "count": 2139
+    },
+    {
+      "term": "DYSPNOEA",
+      "count": 2030
+    },
+    {
+      "term": "ANXIETY",
+      "count": 2021
+    },
+    {
+      "term": "WEIGHT LOSS POOR",
+      "count": 1964
+    },
+    {
+      "term": "VISUAL IMPAIRMENT",
+      "count": 1951
+    },
+    {
+      "term": "ARTHRALGIA",
+      "count": 1901
+    },
+    {
+      "term": "INJECTION SITE PAIN",
+      "count": 1845
+    },
+    {
+      "term": "DEPRESSION",
+      "count": 1800
+    },
+    {
+      "term": "CONDITION AGGRAVATED",
+      "count": 1776
+    },
+    {
+      "term": "HUNGER",
+      "count": 1771
+    },
+    {
+      "term": "PANCREATITIS",
+      "count": 1733
+    },
+    {
+      "term": "PRURITUS",
+      "count": 1697
+    },
+    {
+      "term": "FALL",
+      "count": 1690
+    },
+    {
+      "term": "PRODUCT USE ISSUE",
+      "count": 1623
+    },
+    {
+      "term": "GASTROINTESTINAL DISORDER",
+      "count": 1614
+    },
+    {
+      "term": "DEVICE MALFUNCTION",
+      "count": 1613
+    },
+    {
+      "term": "INCREASED APPETITE",
+      "count": 1598
+    },
+    {
+      "term": "VISION BLURRED",
+      "count": 1598
+    },
+    {
+      "term": "RASH",
+      "count": 1593
+    },
+    {
+      "term": "EMOTIONAL DISTRESS",
+      "count": 1561
+    },
+    {
+      "term": "BLOOD GLUCOSE DECREASED",
+      "count": 1544
+    },
+    {
+      "term": "ERUCTATION",
+      "count": 1531
+    },
+    {
+      "term": "INTESTINAL OBSTRUCTION",
+      "count": 1489
+    },
+    {
+      "term": "FEELING ABNORMAL",
+      "count": 1468
+    },
+    {
+      "term": "COVID-19",
+      "count": 1466
+    },
+    {
+      "term": "BACK PAIN",
+      "count": 1422
+    },
+    {
+      "term": "GLYCOSYLATED HAEMOGLOBIN INCREASED",
+      "count": 1382
+    },
+    {
+      "term": "FLATULENCE",
+      "count": 1367
+    },
+    {
+      "term": "GASTROOESOPHAGEAL REFLUX DISEASE",
+      "count": 1359
+    },
+    {
+      "term": "INSOMNIA",
+      "count": 1289
+    },
+    {
+      "term": "ACUTE KIDNEY INJURY",
+      "count": 1244
+    },
+    {
+      "term": "INCORRECT DOSE ADMINISTERED",
+      "count": 1230
+    },
+    {
+      "term": "PAIN IN EXTREMITY",
+      "count": 1217
+    },
+    {
+      "term": "DEVICE LEAKAGE",
+      "count": 1212
+    },
+    {
+      "term": "COUGH",
+      "count": 1181
+    },
+    {
+      "term": "ALOPECIA",
+      "count": 1168
+    },
+    {
+      "term": "MUSCLE SPASMS",
+      "count": 1139
+    },
+    {
+      "term": "OPTIC ISCHAEMIC NEUROPATHY",
+      "count": 1136
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "count": 1083
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "count": 1080
+    },
+    {
+      "term": "HYPERTENSION",
+      "count": 1062
+    },
+    {
+      "term": "PRODUCT COMMUNICATION ISSUE",
+      "count": 1035
+    },
+    {
+      "term": "ADVERSE DRUG REACTION",
+      "count": 997
+    },
+    {
+      "term": "CHOLELITHIASIS",
+      "count": 963
+    },
+    {
+      "term": "UNEVALUABLE EVENT",
+      "count": 935
+    },
+    {
+      "term": "CHEST PAIN",
+      "count": 917
+    },
+    {
+      "term": "FOOD CRAVING",
+      "count": 892
+    },
+    {
+      "term": "BLOOD PRESSURE INCREASED",
+      "count": 870
+    },
+    {
+      "term": "DRUG INTERACTION",
+      "count": 857
+    },
+    {
+      "term": "PYREXIA",
+      "count": 853
+    },
+    {
+      "term": "TREMOR",
+      "count": 839
+    },
+    {
+      "term": "ILEUS",
+      "count": 833
+    },
+    {
+      "term": "MEMORY IMPAIRMENT",
+      "count": 832
+    },
+    {
+      "term": "SUICIDAL IDEATION",
+      "count": 825
+    },
+    {
+      "term": "PALPITATIONS",
+      "count": 818
+    },
+    {
+      "term": "MYALGIA",
+      "count": 812
+    },
+    {
+      "term": "HYPOTENSION",
+      "count": 807
+    },
+    {
+      "term": "HYPOGLYCAEMIA",
+      "count": 788
+    },
+    {
+      "term": "LOSS OF CONSCIOUSNESS",
+      "count": 780
+    },
+    {
+      "term": "INJECTION SITE HAEMORRHAGE",
+      "count": 772
+    },
+    {
+      "term": "HYPERHIDROSIS",
+      "count": 764
+    },
+    {
+      "term": "INFLUENZA",
+      "count": 762
+    },
+    {
+      "term": "SURGERY",
+      "count": 753
+    },
+    {
+      "term": "PERIPHERAL SWELLING",
+      "count": 750
+    },
+    {
+      "term": "SOMNOLENCE",
+      "count": 750
+    },
+    {
+      "term": "DRUG INTOLERANCE",
+      "count": 748
+    },
+    {
+      "term": "PNEUMONIA",
+      "count": 731
+    },
+    {
+      "term": "HEART RATE INCREASED",
+      "count": 725
+    },
+    {
+      "term": "HOSPITALISATION",
+      "count": 723
+    },
+    {
+      "term": "PARAESTHESIA",
+      "count": 705
+    },
+    {
+      "term": "INJECTION SITE BRUISING",
+      "count": 691
+    },
+    {
+      "term": "MIGRAINE",
+      "count": 662
+    },
+    {
+      "term": "FEEDING DISORDER",
+      "count": 659
+    },
+    {
+      "term": "URTICARIA",
+      "count": 659
+    },
+    {
+      "term": "INJECTION SITE DISCHARGE",
+      "count": 649
+    },
+    {
+      "term": "DRY MOUTH",
+      "count": 635
+    },
+    {
+      "term": "CATARACT",
+      "count": 631
+    },
+    {
+      "term": "CEREBROVASCULAR ACCIDENT",
+      "count": 622
+    },
+    {
+      "term": "DIABETES MELLITUS INADEQUATE CONTROL",
+      "count": 622
+    },
+    {
+      "term": "STRESS",
+      "count": 622
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "count": 612
+    },
+    {
+      "term": "CHILLS",
+      "count": 611
+    },
+    {
+      "term": "GAIT DISTURBANCE",
+      "count": 608
+    },
+    {
+      "term": "INCORRECT DOSE ADMINISTERED BY DEVICE",
+      "count": 599
+    },
+    {
+      "term": "HYPOAESTHESIA",
+      "count": 592
+    },
+    {
+      "term": "ASTHMA",
+      "count": 586
+    },
+    {
+      "term": "DIABETIC KETOACIDOSIS",
+      "count": 584
+    },
+    {
+      "term": "DEATH",
+      "count": 576
+    },
+    {
+      "term": "SYNCOPE",
+      "count": 575
+    },
+    {
+      "term": "ATRIAL FIBRILLATION",
+      "count": 572
+    },
+    {
+      "term": "DEPRESSED MOOD",
+      "count": 568
+    },
+    {
+      "term": "OROPHARYNGEAL PAIN",
+      "count": 567
+    },
+    {
+      "term": "LACTIC ACIDOSIS",
+      "count": 538
+    },
+    {
+      "term": "GASTROINTESTINAL HYPOMOTILITY",
+      "count": 533
+    },
+    {
+      "term": "TASTE DISORDER",
+      "count": 529
+    },
+    {
+      "term": "DRUG DOSE OMISSION BY DEVICE",
+      "count": 527
+    },
+    {
+      "term": "BLINDNESS",
+      "count": 518
+    },
+    {
+      "term": "MYOCARDIAL INFARCTION",
+      "count": 517
+    },
+    {
+      "term": "MUSCULAR WEAKNESS",
+      "count": 516
+    },
+    {
+      "term": "CONFUSIONAL STATE",
+      "count": 513
+    },
+    {
+      "term": "SINUSITIS",
+      "count": 511
+    },
+    {
+      "term": "CYCLIC VOMITING SYNDROME",
+      "count": 489
+    },
+    {
+      "term": "LETHARGY",
+      "count": 488
+    },
+    {
+      "term": "NEUROPATHY PERIPHERAL",
+      "count": 487
+    },
+    {
+      "term": "PRODUCT DISPENSING ERROR",
+      "count": 485
+    },
+    {
+      "term": "DYSGEUSIA",
+      "count": 478
+    },
+    {
+      "term": "NEPHROLITHIASIS",
+      "count": 477
+    },
+    {
+      "term": "PRODUCT STORAGE ERROR",
+      "count": 477
+    },
+    {
+      "term": "PANCREATITIS ACUTE",
+      "count": 472
+    },
+    {
+      "term": "CHOLECYSTITIS",
+      "count": 470
+    },
+    {
+      "term": "DISABILITY",
+      "count": 470
+    },
+    {
+      "term": "LOSS OF PERSONAL INDEPENDENCE IN DAILY ACTIVITIES",
+      "count": 469
+    },
+    {
+      "term": "APPETITE DISORDER",
+      "count": 467
+    },
+    {
+      "term": "DIABETES MELLITUS",
+      "count": 467
+    },
+    {
+      "term": "CHEST DISCOMFORT",
+      "count": 464
+    },
+    {
+      "term": "ARTHRITIS",
+      "count": 456
+    },
+    {
+      "term": "BLOOD PRESSURE DECREASED",
+      "count": 448
+    },
+    {
+      "term": "CARDIAC DISORDER",
+      "count": 444
+    },
+    {
+      "term": "CONTUSION",
+      "count": 441
+    },
+    {
+      "term": "PRODUCT LABEL CONFUSION",
+      "count": 440
+    },
+    {
+      "term": "RETCHING",
+      "count": 435
+    },
+    {
+      "term": "INTENTIONAL PRODUCT USE ISSUE",
+      "count": 433
+    },
+    {
+      "term": "DYSPHAGIA",
+      "count": 432
+    },
+    {
+      "term": "HYPOACUSIS",
+      "count": 418
+    },
+    {
+      "term": "DRUG HYPERSENSITIVITY",
+      "count": 417
+    },
+    {
+      "term": "ERYTHEMA",
+      "count": 414
+    },
+    {
+      "term": "ACCIDENTAL EXPOSURE TO PRODUCT",
+      "count": 413
+    },
+    {
+      "term": "BURNING SENSATION",
+      "count": 412
+    },
+    {
+      "term": "VERTIGO",
+      "count": 410
+    },
+    {
+      "term": "HOT FLUSH",
+      "count": 407
+    },
+    {
+      "term": "NERVOUSNESS",
+      "count": 402
+    },
+    {
+      "term": "SLEEP DISORDER",
+      "count": 398
+    },
+    {
+      "term": "NASAL CONGESTION",
+      "count": 397
+    },
+    {
+      "term": "RHINORRHOEA",
+      "count": 397
+    },
+    {
+      "term": "INJECTION SITE ERYTHEMA",
+      "count": 395
+    },
+    {
+      "term": "INJECTION SITE SWELLING",
+      "count": 389
+    },
+    {
+      "term": "SEPSIS",
+      "count": 384
+    },
+    {
+      "term": "BALANCE DISORDER",
+      "count": 380
+    },
+    {
+      "term": "DRUG EFFECT LESS THAN EXPECTED",
+      "count": 379
+    },
+    {
+      "term": "MATERNAL EXPOSURE DURING PREGNANCY",
+      "count": 378
+    },
+    {
+      "term": "RENAL FAILURE",
+      "count": 378
+    },
+    {
+      "term": "DRY SKIN",
+      "count": 373
+    },
+    {
+      "term": "DRUG DOSE TITRATION NOT PERFORMED",
+      "count": 372
+    },
+    {
+      "term": "SWELLING",
+      "count": 368
+    },
+    {
+      "term": "ILL-DEFINED DISORDER",
+      "count": 367
+    },
+    {
+      "term": "RENAL IMPAIRMENT",
+      "count": 367
+    },
+    {
+      "term": "THERAPY INTERRUPTED",
+      "count": 367
+    },
+    {
+      "term": "BRAIN FOG",
+      "count": 366
+    },
+    {
+      "term": "DEVICE ISSUE",
+      "count": 365
+    },
+    {
+      "term": "SENSITIVE SKIN",
+      "count": 365
+    },
+    {
+      "term": "INFECTION",
+      "count": 356
+    },
+    {
+      "term": "CHRONIC KIDNEY DISEASE",
+      "count": 354
+    },
+    {
+      "term": "INTENTIONAL PRODUCT MISUSE",
+      "count": 354
+    },
+    {
+      "term": "INJECTION SITE EXTRAVASATION",
+      "count": 351
+    },
+    {
+      "term": "HYPOPHAGIA",
+      "count": 348
+    },
+    {
+      "term": "PSORIASIS",
+      "count": 346
+    },
+    {
+      "term": "POLLAKIURIA",
+      "count": 344
+    },
+    {
+      "term": "TACHYCARDIA",
+      "count": 343
+    },
+    {
+      "term": "EYE PAIN",
+      "count": 338
+    },
+    {
+      "term": "DISCOMFORT",
+      "count": 333
+    },
+    {
+      "term": "SEIZURE",
+      "count": 333
+    },
+    {
+      "term": "PRODUCT QUALITY ISSUE",
+      "count": 329
+    },
+    {
+      "term": "ABNORMAL LOSS OF WEIGHT",
+      "count": 325
+    },
+    {
+      "term": "EUGLYCAEMIC DIABETIC KETOACIDOSIS",
+      "count": 322
+    },
+    {
+      "term": "HAEMATOCHEZIA",
+      "count": 320
+    },
+    {
+      "term": "CHOLECYSTECTOMY",
+      "count": 316
+    },
+    {
+      "term": "DIVERTICULITIS",
+      "count": 316
+    },
+    {
+      "term": "HEPATIC ENZYME INCREASED",
+      "count": 316
+    },
+    {
+      "term": "MUSCLE ATROPHY",
+      "count": 316
+    },
+    {
+      "term": "NECK PAIN",
+      "count": 314
+    },
+    {
+      "term": "CORRECTIVE LENS USER",
+      "count": 313
+    },
+    {
+      "term": "PANCREATIC CARCINOMA",
+      "count": 313
+    },
+    {
+      "term": "COLITIS",
+      "count": 312
+    },
+    {
+      "term": "WRONG TECHNIQUE IN DEVICE USAGE PROCESS",
+      "count": 312
+    },
+    {
+      "term": "EXTRA DOSE ADMINISTERED",
+      "count": 311
+    },
+    {
+      "term": "DYSPHONIA",
+      "count": 309
+    },
+    {
+      "term": "BRONCHITIS",
+      "count": 304
+    },
+    {
+      "term": "MALNUTRITION",
+      "count": 303
+    },
+    {
+      "term": "BLOOD GLUCOSE ABNORMAL",
+      "count": 302
+    },
+    {
+      "term": "PRODUCTIVE COUGH",
+      "count": 300
+    },
+    {
+      "term": "THERAPY CESSATION",
+      "count": 297
+    },
+    {
+      "term": "DEVICE DIFFICULT TO USE",
+      "count": 295
+    },
+    {
+      "term": "INFLUENZA LIKE ILLNESS",
+      "count": 295
+    },
+    {
+      "term": "PULMONARY EMBOLISM",
+      "count": 295
+    },
+    {
+      "term": "ANAEMIA",
+      "count": 294
+    },
+    {
+      "term": "GASTRITIS",
+      "count": 293
+    },
+    {
+      "term": "COUNTERFEIT PRODUCT ADMINISTERED",
+      "count": 292
+    },
+    {
+      "term": "ALLODYNIA",
+      "count": 289
+    },
+    {
+      "term": "THROAT IRRITATION",
+      "count": 288
+    },
+    {
+      "term": "JOINT SWELLING",
+      "count": 287
+    },
+    {
+      "term": "RENAL DISORDER",
+      "count": 287
+    },
+    {
+      "term": "SKIN BURNING SENSATION",
+      "count": 285
+    },
+    {
+      "term": "OVERDOSE",
+      "count": 283
+    },
+    {
+      "term": "PANIC ATTACK",
+      "count": 282
+    },
+    {
+      "term": "DRY EYE",
+      "count": 277
+    },
+    {
+      "term": "RHEUMATOID ARTHRITIS",
+      "count": 277
+    },
+    {
+      "term": "KNEE ARTHROPLASTY",
+      "count": 276
+    },
+    {
+      "term": "BLOOD CHOLESTEROL INCREASED",
+      "count": 275
+    },
+    {
+      "term": "RASH PRURITIC",
+      "count": 272
+    },
+    {
+      "term": "BLOOD CREATININE INCREASED",
+      "count": 271
+    },
+    {
+      "term": "MUSCULOSKELETAL STIFFNESS",
+      "count": 270
+    },
+    {
+      "term": "NEEDLE ISSUE",
+      "count": 269
+    },
+    {
+      "term": "BLOOD GLUCOSE FLUCTUATION",
+      "count": 267
+    },
+    {
+      "term": "WHEEZING",
+      "count": 266
+    },
+    {
+      "term": "HYPERGLYCAEMIA",
+      "count": 264
+    },
+    {
+      "term": "INJECTION SITE MASS",
+      "count": 264
+    },
+    {
+      "term": "NEOPLASM MALIGNANT",
+      "count": 264
+    },
+    {
+      "term": "WEIGHT FLUCTUATION",
+      "count": 263
+    },
+    {
+      "term": "CATARACT OPERATION",
+      "count": 258
+    },
+    {
+      "term": "FUNGAL INFECTION",
+      "count": 257
+    },
+    {
+      "term": "GASTROENTERITIS VIRAL",
+      "count": 256
+    },
+    {
+      "term": "PRODUCT PRESCRIBING ERROR",
+      "count": 255
+    },
+    {
+      "term": "OXYGEN SATURATION DECREASED",
+      "count": 252
+    },
+    {
+      "term": "PAIN OF SKIN",
+      "count": 249
+    },
+    {
+      "term": "SUSPECTED COUNTERFEIT PRODUCT",
+      "count": 247
+    },
+    {
+      "term": "GALLBLADDER DISORDER",
+      "count": 245
+    },
+    {
+      "term": "HICCUPS",
+      "count": 245
+    },
+    {
+      "term": "OEDEMA PERIPHERAL",
+      "count": 245
+    },
+    {
+      "term": "GASTROINTESTINAL SOUNDS ABNORMAL",
+      "count": 244
+    },
+    {
+      "term": "BLOOD POTASSIUM DECREASED",
+      "count": 243
+    },
+    {
+      "term": "SKIN EXFOLIATION",
+      "count": 243
+    },
+    {
+      "term": "IRRITABILITY",
+      "count": 242
+    },
+    {
+      "term": "AGEUSIA",
+      "count": 241
+    },
+    {
+      "term": "INTENTIONAL DOSE OMISSION",
+      "count": 240
+    },
+    {
+      "term": "LIMB INJURY",
+      "count": 240
+    },
+    {
+      "term": "THIRST",
+      "count": 240
+    },
+    {
+      "term": "HEPATIC STEATOSIS",
+      "count": 239
+    },
+    {
+      "term": "SWELLING FACE",
+      "count": 239
+    },
+    {
+      "term": "THROMBOSIS",
+      "count": 239
+    },
+    {
+      "term": "GENERAL PHYSICAL HEALTH DETERIORATION",
+      "count": 236
+    },
+    {
+      "term": "TOXICITY TO VARIOUS AGENTS",
+      "count": 234
+    },
+    {
+      "term": "PRESYNCOPE",
+      "count": 233
+    },
+    {
+      "term": "SLEEP APNOEA SYNDROME",
+      "count": 233
+    },
+    {
+      "term": "SMALL INTESTINAL OBSTRUCTION",
+      "count": 232
+    },
+    {
+      "term": "FEELING HOT",
+      "count": 231
+    },
+    {
+      "term": "CELLULITIS",
+      "count": 229
+    },
+    {
+      "term": "ROAD TRAFFIC ACCIDENT",
+      "count": 228
+    },
+    {
+      "term": "TYPE 2 DIABETES MELLITUS",
+      "count": 228
+    },
+    {
+      "term": "EATING DISORDER",
+      "count": 225
+    },
+    {
+      "term": "EYE IRRITATION",
+      "count": 225
+    },
+    {
+      "term": "ALANINE AMINOTRANSFERASE INCREASED",
+      "count": 224
+    },
+    {
+      "term": "BLINDNESS UNILATERAL",
+      "count": 224
+    },
+    {
+      "term": "PRODUCT DOSE OMISSION IN ERROR",
+      "count": 224
+    },
+    {
+      "term": "AMNESIA",
+      "count": 223
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "count": 223
+    },
+    {
+      "term": "HYPOKALAEMIA",
+      "count": 223
+    },
+    {
+      "term": "FREQUENT BOWEL MOVEMENTS",
+      "count": 222
+    },
+    {
+      "term": "LOWER RESPIRATORY TRACT INFECTION",
+      "count": 221
+    },
+    {
+      "term": "EYE DISORDER",
+      "count": 219
+    },
+    {
+      "term": "THERAPEUTIC PRODUCT EFFECT INCOMPLETE",
+      "count": 219
+    },
+    {
+      "term": "DYSPNOEA EXERTIONAL",
+      "count": 216
+    },
+    {
+      "term": "THERAPEUTIC PRODUCT EFFECT DECREASED",
+      "count": 215
+    },
+    {
+      "term": "ARTHROPATHY",
+      "count": 214
+    },
+    {
+      "term": "BOWEL MOVEMENT IRREGULARITY",
+      "count": 213
+    },
+    {
+      "term": "INJECTION SITE VESICLES",
+      "count": 213
+    },
+    {
+      "term": "GASTROINTESTINAL PAIN",
+      "count": 212
+    },
+    {
+      "term": "METABOLIC ACIDOSIS",
+      "count": 212
+    },
+    {
+      "term": "SLEEP DISORDER DUE TO A GENERAL MEDICAL CONDITION",
+      "count": 211
+    },
+    {
+      "term": "FLUSHING",
+      "count": 210
+    },
+    {
+      "term": "FLUID RETENTION",
+      "count": 209
+    },
+    {
+      "term": "NEURALGIA",
+      "count": 209
+    },
+    {
+      "term": "OSTEOARTHRITIS",
+      "count": 209
+    },
+    {
+      "term": "DEVICE FAILURE",
+      "count": 208
+    },
+    {
+      "term": "DERMATITIS ATOPIC",
+      "count": 207
+    },
+    {
+      "term": "SPINAL OPERATION",
+      "count": 207
+    },
+    {
+      "term": "HAEMATEMESIS",
+      "count": 206
+    },
+    {
+      "term": "INFLAMMATION",
+      "count": 205
+    },
+    {
+      "term": "HAEMORRHAGE",
+      "count": 204
+    },
+    {
+      "term": "HEAD INJURY",
+      "count": 204
+    },
+    {
+      "term": "UPPER RESPIRATORY TRACT INFECTION",
+      "count": 203
+    },
+    {
+      "term": "FAECES DISCOLOURED",
+      "count": 202
+    },
+    {
+      "term": "RECTAL HAEMORRHAGE",
+      "count": 200
+    },
+    {
+      "term": "BREAST CANCER",
+      "count": 199
+    },
+    {
+      "term": "HERPES ZOSTER",
+      "count": 199
+    },
+    {
+      "term": "TINNITUS",
+      "count": 199
+    },
+    {
+      "term": "DISTURBANCE IN ATTENTION",
+      "count": 198
+    },
+    {
+      "term": "PRESCRIPTION DRUG USED WITHOUT A PRESCRIPTION",
+      "count": 198
+    },
+    {
+      "term": "MOBILITY DECREASED",
+      "count": 195
+    },
+    {
+      "term": "INJURY ASSOCIATED WITH DEVICE",
+      "count": 193
+    },
+    {
+      "term": "THYROID MASS",
+      "count": 193
+    },
+    {
+      "term": "URINARY INCONTINENCE",
+      "count": 193
+    },
+    {
+      "term": "BILIARY COLIC",
+      "count": 192
+    },
+    {
+      "term": "HYPERPHAGIA",
+      "count": 192
+    },
+    {
+      "term": "FEELING COLD",
+      "count": 191
+    },
+    {
+      "term": "DIABETIC RETINOPATHY",
+      "count": 188
+    },
+    {
+      "term": "ECZEMA",
+      "count": 188
+    },
+    {
+      "term": "GLOMERULAR FILTRATION RATE DECREASED",
+      "count": 188
+    },
+    {
+      "term": "INJURY",
+      "count": 188
+    },
+    {
+      "term": "FEELING JITTERY",
+      "count": 186
+    },
+    {
+      "term": "GAIT INABILITY",
+      "count": 186
+    },
+    {
+      "term": "CARDIAC FAILURE",
+      "count": 185
+    },
+    {
+      "term": "EPISTAXIS",
+      "count": 185
+    },
+    {
+      "term": "MENTAL DISORDER",
+      "count": 185
+    },
+    {
+      "term": "ACCIDENTAL OVERDOSE",
+      "count": 182
+    },
+    {
+      "term": "GLYCOSYLATED HAEMOGLOBIN DECREASED",
+      "count": 181
+    },
+    {
+      "term": "SKIN DISCOLOURATION",
+      "count": 181
+    },
+    {
+      "term": "INJECTION SITE INDENTATION",
+      "count": 180
+    },
+    {
+      "term": "VIRAL INFECTION",
+      "count": 180
+    },
+    {
+      "term": "HYPERKALAEMIA",
+      "count": 179
+    },
+    {
+      "term": "INJECTION SITE REACTION",
+      "count": 179
+    },
+    {
+      "term": "FEAR OF INJECTION",
+      "count": 178
+    },
+    {
+      "term": "DRUG TITRATION ERROR",
+      "count": 177
+    },
+    {
+      "term": "CARDIAC FAILURE CONGESTIVE",
+      "count": 176
+    },
+    {
+      "term": "DEVICE DEFECTIVE",
+      "count": 176
+    },
+    {
+      "term": "BLISTER",
+      "count": 173
+    },
+    {
+      "term": "LIP SWELLING",
+      "count": 173
+    },
+    {
+      "term": "CARDIAC ARREST",
+      "count": 172
+    },
+    {
+      "term": "GALLBLADDER INJURY",
+      "count": 172
+    },
+    {
+      "term": "LIPASE INCREASED",
+      "count": 172
+    },
+    {
+      "term": "OCULAR HYPERAEMIA",
+      "count": 172
+    },
+    {
+      "term": "VAGINAL HAEMORRHAGE",
+      "count": 172
+    },
+    {
+      "term": "HAEMOGLOBIN DECREASED",
+      "count": 171
+    },
+    {
+      "term": "PSORIATIC ARTHROPATHY",
+      "count": 171
+    },
+    {
+      "term": "DEEP VEIN THROMBOSIS",
+      "count": 170
+    },
+    {
+      "term": "PRODUCT USE COMPLAINT",
+      "count": 170
+    },
+    {
+      "term": "ABORTION SPONTANEOUS",
+      "count": 169
+    },
+    {
+      "term": "INJECTION SITE PRURITUS",
+      "count": 169
+    },
+    {
+      "term": "KETOACIDOSIS",
+      "count": 169
+    },
+    {
+      "term": "LIMB DISCOMFORT",
+      "count": 169
+    },
+    {
+      "term": "DYSURIA",
+      "count": 168
+    },
+    {
+      "term": "MOOD ALTERED",
+      "count": 168
+    },
+    {
+      "term": "JOINT INJURY",
+      "count": 167
+    },
+    {
+      "term": "FOOD AVERSION",
+      "count": 166
+    },
+    {
+      "term": "GASTROENTERITIS",
+      "count": 165
+    },
+    {
+      "term": "IRRITABLE BOWEL SYNDROME",
+      "count": 165
+    },
+    {
+      "term": "LYMPHADENOPATHY",
+      "count": 165
+    },
+    {
+      "term": "BLOOD PRESSURE FLUCTUATION",
+      "count": 164
+    },
+    {
+      "term": "CHOLECYSTITIS ACUTE",
+      "count": 163
+    },
+    {
+      "term": "KIDNEY INFECTION",
+      "count": 162
+    },
+    {
+      "term": "ERECTILE DYSFUNCTION",
+      "count": 161
+    },
+    {
+      "term": "THERAPEUTIC RESPONSE SHORTENED",
+      "count": 160
+    },
+    {
+      "term": "TRANSIENT ISCHAEMIC ATTACK",
+      "count": 160
+    },
+    {
+      "term": "EAR INFECTION",
+      "count": 159
+    },
+    {
+      "term": "LIVER DISORDER",
+      "count": 159
+    },
+    {
+      "term": "RASH ERYTHEMATOUS",
+      "count": 158
+    },
+    {
+      "term": "COLD SWEAT",
+      "count": 157
+    },
+    {
+      "term": "COLITIS ISCHAEMIC",
+      "count": 157
+    },
+    {
+      "term": "CHROMATURIA",
+      "count": 155
+    },
+    {
+      "term": "RENAL PAIN",
+      "count": 155
+    },
+    {
+      "term": "ANGINA PECTORIS",
+      "count": 154
+    },
+    {
+      "term": "RHABDOMYOLYSIS",
+      "count": 154
+    },
+    {
+      "term": "DIPLOPIA",
+      "count": 153
+    },
+    {
+      "term": "LACRIMATION INCREASED",
+      "count": 153
+    },
+    {
+      "term": "HYPERSOMNIA",
+      "count": 152
+    },
+    {
+      "term": "INCORRECT DOSE ADMINISTERED BY PRODUCT",
+      "count": 152
+    },
+    {
+      "term": "VOMITING PROJECTILE",
+      "count": 150
+    },
+    {
+      "term": "BONE PAIN",
+      "count": 149
+    },
+    {
+      "term": "KNEE OPERATION",
+      "count": 149
+    },
+    {
+      "term": "WHITE BLOOD CELL COUNT DECREASED",
+      "count": 149
+    },
+    {
+      "term": "THERAPEUTIC RESPONSE DECREASED",
+      "count": 147
+    },
+    {
+      "term": "WHITE BLOOD CELL COUNT INCREASED",
+      "count": 147
+    },
+    {
+      "term": "APPENDICITIS",
+      "count": 146
+    },
+    {
+      "term": "THROAT TIGHTNESS",
+      "count": 146
+    },
+    {
+      "term": "ABDOMINAL PAIN LOWER",
+      "count": 145
+    },
+    {
+      "term": "COGNITIVE DISORDER",
+      "count": 145
+    },
+    {
+      "term": "ARRHYTHMIA",
+      "count": 144
+    },
+    {
+      "term": "COLITIS ULCERATIVE",
+      "count": 144
+    },
+    {
+      "term": "NIGHTMARE",
+      "count": 144
+    },
+    {
+      "term": "ANAL INCONTINENCE",
+      "count": 143
+    },
+    {
+      "term": "CYSTITIS",
+      "count": 143
+    },
+    {
+      "term": "EYE HAEMORRHAGE",
+      "count": 143
+    },
+    {
+      "term": "IMPAIRED WORK ABILITY",
+      "count": 142
+    },
+    {
+      "term": "URINARY RETENTION",
+      "count": 142
+    },
+    {
+      "term": "HYPONATRAEMIA",
+      "count": 141
+    },
+    {
+      "term": "MIDDLE INSOMNIA",
+      "count": 141
+    },
+    {
+      "term": "OEDEMA",
+      "count": 141
+    },
+    {
+      "term": "PLATELET COUNT DECREASED",
+      "count": 141
+    },
+    {
+      "term": "EYE SWELLING",
+      "count": 140
+    },
+    {
+      "term": "HEPATIC CIRRHOSIS",
+      "count": 140
+    },
+    {
+      "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+      "count": 139
+    },
+    {
+      "term": "SWOLLEN TONGUE",
+      "count": 139
+    },
+    {
+      "term": "INFUSION RELATED REACTION",
+      "count": 138
+    },
+    {
+      "term": "HERNIA",
+      "count": 137
+    },
+    {
+      "term": "SCIATICA",
+      "count": 137
+    },
+    {
+      "term": "ADVERSE EVENT",
+      "count": 136
+    },
+    {
+      "term": "CROHN^S DISEASE",
+      "count": 136
+    },
+    {
+      "term": "DEVICE USE ERROR",
+      "count": 136
+    },
+    {
+      "term": "BLOOD PRESSURE ABNORMAL",
+      "count": 135
+    },
+    {
+      "term": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE",
+      "count": 135
+    },
+    {
+      "term": "HAEMORRHOIDS",
+      "count": 135
+    },
+    {
+      "term": "MUSCULOSKELETAL DISCOMFORT",
+      "count": 135
+    },
+    {
+      "term": "SEASONAL ALLERGY",
+      "count": 135
+    },
+    {
+      "term": "PRODUCT AVAILABILITY ISSUE",
+      "count": 134
+    },
+    {
+      "term": "SPEECH DISORDER",
+      "count": 134
+    },
+    {
+      "term": "AGITATION",
+      "count": 133
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "count": 133
+    },
+    {
+      "term": "PRODUCT STORAGE ISSUE",
+      "count": 133
+    },
+    {
+      "term": "BLOOD PRESSURE SYSTOLIC INCREASED",
+      "count": 132
+    },
+    {
+      "term": "HALLUCINATION",
+      "count": 132
+    },
+    {
+      "term": "IMPAIRED QUALITY OF LIFE",
+      "count": 132
+    },
+    {
+      "term": "LOCALISED INFECTION",
+      "count": 132
+    },
+    {
+      "term": "DISEASE RECURRENCE",
+      "count": 130
+    },
+    {
+      "term": "HYPERAESTHESIA",
+      "count": 130
+    },
+    {
+      "term": "HIP ARTHROPLASTY",
+      "count": 128
+    },
+    {
+      "term": "GLAUCOMA",
+      "count": 127
+    },
+    {
+      "term": "HEART RATE DECREASED",
+      "count": 127
+    },
+    {
+      "term": "POOR QUALITY SLEEP",
+      "count": 127
+    },
+    {
+      "term": "RETINOPATHY",
+      "count": 127
+    },
+    {
+      "term": "DEVICE MECHANICAL ISSUE",
+      "count": 126
+    },
+    {
+      "term": "MUSCULOSKELETAL CHEST PAIN",
+      "count": 126
+    },
+    {
+      "term": "RETINAL DETACHMENT",
+      "count": 126
+    },
+    {
+      "term": "SKIN IRRITATION",
+      "count": 126
+    },
+    {
+      "term": "DRUG-INDUCED LIVER INJURY",
+      "count": 125
+    },
+    {
+      "term": "EYE PRURITUS",
+      "count": 125
+    },
+    {
+      "term": "GASTROINTESTINAL HAEMORRHAGE",
+      "count": 124
+    },
+    {
+      "term": "INTERVERTEBRAL DISC PROTRUSION",
+      "count": 124
+    },
+    {
+      "term": "JAUNDICE",
+      "count": 124
+    },
+    {
+      "term": "PRODUCT PACKAGING QUANTITY ISSUE",
+      "count": 124
+    },
+    {
+      "term": "DEMENTIA",
+      "count": 123
+    },
+    {
+      "term": "VITREOUS FLOATERS",
+      "count": 123
+    },
+    {
+      "term": "FLANK PAIN",
+      "count": 122
+    },
+    {
+      "term": "SUNBURN",
+      "count": 122
+    },
+    {
+      "term": "TREATMENT NONCOMPLIANCE",
+      "count": 122
+    },
+    {
+      "term": "FIBROMYALGIA",
+      "count": 121
+    },
+    {
+      "term": "PHARYNGEAL SWELLING",
+      "count": 121
+    },
+    {
+      "term": "PRODUCT ADMINISTRATION INTERRUPTED",
+      "count": 121
+    },
+    {
+      "term": "HIATUS HERNIA",
+      "count": 120
+    },
+    {
+      "term": "MEDICATION ERROR",
+      "count": 120
+    },
+    {
+      "term": "INSURANCE ISSUE",
+      "count": 119
+    },
+    {
+      "term": "PROCEDURAL PAIN",
+      "count": 119
+    },
+    {
+      "term": "BLOOD TRIGLYCERIDES INCREASED",
+      "count": 118
+    },
+    {
+      "term": "THYROID DISORDER",
+      "count": 118
+    },
+    {
+      "term": "GOUT",
+      "count": 117
+    },
+    {
+      "term": "INJECTION SITE URTICARIA",
+      "count": 117
+    },
+    {
+      "term": "CARDIAC OPERATION",
+      "count": 116
+    },
+    {
+      "term": "PRODUCT DISPENSING ISSUE",
+      "count": 116
+    },
+    {
+      "term": "ACNE",
+      "count": 115
+    },
+    {
+      "term": "DEVICE BREAKAGE",
+      "count": 115
+    },
+    {
+      "term": "PSYCHOTIC DISORDER",
+      "count": 115
+    },
+    {
+      "term": "SUICIDE ATTEMPT",
+      "count": 115
+    },
+    {
+      "term": "BLOOD IRON DECREASED",
+      "count": 114
+    },
+    {
+      "term": "CONTRAINDICATED PRODUCT ADMINISTERED",
+      "count": 114
+    },
+    {
+      "term": "DYSAESTHESIA",
+      "count": 114
+    },
+    {
+      "term": "OSTEOPOROSIS",
+      "count": 114
+    },
+    {
+      "term": "PANCREATITIS NECROTISING",
+      "count": 114
+    },
+    {
+      "term": "ASPIRATION",
+      "count": 113
+    },
+    {
+      "term": "HYPOTHYROIDISM",
+      "count": 113
+    },
+    {
+      "term": "LUNG DISORDER",
+      "count": 113
+    },
+    {
+      "term": "APHONIA",
+      "count": 112
+    },
+    {
+      "term": "DEVICE DELIVERY SYSTEM ISSUE",
+      "count": 112
+    },
+    {
+      "term": "EXPIRED PRODUCT ADMINISTERED",
+      "count": 112
+    },
+    {
+      "term": "INJECTION SITE DISCOLOURATION",
+      "count": 112
+    },
+    {
+      "term": "PRODUCT ADMINISTRATION ERROR",
+      "count": 112
+    },
+    {
+      "term": "SNEEZING",
+      "count": 112
+    },
+    {
+      "term": "BLOOD URINE PRESENT",
+      "count": 111
+    },
+    {
+      "term": "DYSSTASIA",
+      "count": 111
+    },
+    {
+      "term": "EXPOSURE VIA SKIN CONTACT",
+      "count": 111
+    },
+    {
+      "term": "MOOD SWINGS",
+      "count": 111
+    },
+    {
+      "term": "LIVER FUNCTION TEST INCREASED",
+      "count": 110
+    },
+    {
+      "term": "SLUGGISHNESS",
+      "count": 110
+    },
+    {
+      "term": "THERAPY CHANGE",
+      "count": 110
+    },
+    {
+      "term": "THERAPY NON-RESPONDER",
+      "count": 110
+    },
+    {
+      "term": "ANGER",
+      "count": 109
+    },
+    {
+      "term": "HEART RATE IRREGULAR",
+      "count": 109
+    },
+    {
+      "term": "HYPERTHYROIDISM",
+      "count": 109
+    },
+    {
+      "term": "NOCTURIA",
+      "count": 109
+    },
+    {
+      "term": "FOOT FRACTURE",
+      "count": 108
+    },
+    {
+      "term": "NIGHT SWEATS",
+      "count": 108
+    },
+    {
+      "term": "PAROSMIA",
+      "count": 108
+    },
+    {
+      "term": "RASH MACULAR",
+      "count": 108
+    },
+    {
+      "term": "SEPTIC SHOCK",
+      "count": 108
+    },
+    {
+      "term": "EARLY SATIETY",
+      "count": 107
+    },
+    {
+      "term": "THYROID CANCER",
+      "count": 107
+    },
+    {
+      "term": "DEAFNESS",
+      "count": 106
+    },
+    {
+      "term": "OROPHARYNGEAL DISCOMFORT",
+      "count": 106
+    },
+    {
+      "term": "ACUTE MYOCARDIAL INFARCTION",
+      "count": 105
+    },
+    {
+      "term": "APATHY",
+      "count": 105
+    },
+    {
+      "term": "C-REACTIVE PROTEIN INCREASED",
+      "count": 105
+    },
+    {
+      "term": "PANCREATIC DISORDER",
+      "count": 105
+    },
+    {
+      "term": "PHOTOPHOBIA",
+      "count": 105
+    },
+    {
+      "term": "BILE DUCT STONE",
+      "count": 104
+    },
+    {
+      "term": "INJECTION SITE RASH",
+      "count": 104
+    },
+    {
+      "term": "NEAR DEATH EXPERIENCE",
+      "count": 104
+    },
+    {
+      "term": "OBSTRUCTIVE PANCREATITIS",
+      "count": 104
+    },
+    {
+      "term": "NO ADVERSE EVENT",
+      "count": 103
+    },
+    {
+      "term": "SINUS DISORDER",
+      "count": 102
+    },
+    {
+      "term": "UPPER-AIRWAY COUGH SYNDROME",
+      "count": 102
+    },
+    {
+      "term": "FOOD POISONING",
+      "count": 101
+    },
+    {
+      "term": "HEAVY MENSTRUAL BLEEDING",
+      "count": 101
+    },
+    {
+      "term": "GLUCOSE TOLERANCE IMPAIRED",
+      "count": 100
+    },
+    {
+      "term": "LIQUID PRODUCT PHYSICAL ISSUE",
+      "count": 100
+    },
+    {
+      "term": "OPTIC NEURITIS",
+      "count": 100
+    },
+    {
+      "term": "THROMBOCYTOPENIA",
+      "count": 100
+    },
+    {
+      "term": "GLYCOSYLATED HAEMOGLOBIN ABNORMAL",
+      "count": 98
+    },
+    {
+      "term": "MACULAR DEGENERATION",
+      "count": 98
+    },
+    {
+      "term": "MULTIPLE SCLEROSIS",
+      "count": 98
+    },
+    {
+      "term": "OBESITY",
+      "count": 98
+    },
+    {
+      "term": "RED BLOOD CELL COUNT DECREASED",
+      "count": 98
+    },
+    {
+      "term": "CARPAL TUNNEL SYNDROME",
+      "count": 97
+    },
+    {
+      "term": "POST-TRAUMATIC STRESS DISORDER",
+      "count": 97
+    },
+    {
+      "term": "ANKLE FRACTURE",
+      "count": 96
+    },
+    {
+      "term": "BEDRIDDEN",
+      "count": 95
+    },
+    {
+      "term": "GASTRIC DISORDER",
+      "count": 95
+    },
+    {
+      "term": "HEAD DISCOMFORT",
+      "count": 95
+    },
+    {
+      "term": "THERAPEUTIC RESPONSE UNEXPECTED",
+      "count": 95
+    },
+    {
+      "term": "AGGRESSION",
+      "count": 94
+    },
+    {
+      "term": "BLOOD POTASSIUM INCREASED",
+      "count": 94
+    },
+    {
+      "term": "GASTRIC HYPOMOTILITY",
+      "count": 94
+    },
+    {
+      "term": "ORTHOSTATIC HYPOTENSION",
+      "count": 94
+    },
+    {
+      "term": "PLEURAL EFFUSION",
+      "count": 94
+    },
+    {
+      "term": "VITAMIN D DEFICIENCY",
+      "count": 94
+    },
+    {
+      "term": "BACK DISORDER",
+      "count": 93
+    },
+    {
+      "term": "PRODUCT PRESCRIBING ISSUE",
+      "count": 93
+    },
+    {
+      "term": "PRODUCT SUBSTITUTION ISSUE",
+      "count": 93
+    },
+    {
+      "term": "BLOOD ALKALINE PHOSPHATASE INCREASED",
+      "count": 92
+    },
+    {
+      "term": "DISORIENTATION",
+      "count": 92
+    },
+    {
+      "term": "MULTIPLE ORGAN DYSFUNCTION SYNDROME",
+      "count": 92
+    },
+    {
+      "term": "ROTATOR CUFF SYNDROME",
+      "count": 92
+    },
+    {
+      "term": "RESTLESS LEGS SYNDROME",
+      "count": 91
+    },
+    {
+      "term": "DYSARTHRIA",
+      "count": 90
+    },
+    {
+      "term": "INTENTIONAL OVERDOSE",
+      "count": 90
+    },
+    {
+      "term": "MUSCULOSKELETAL PAIN",
+      "count": 90
+    },
+    {
+      "term": "NERVE INJURY",
+      "count": 90
+    },
+    {
+      "term": "BIPOLAR DISORDER",
+      "count": 89
+    },
+    {
+      "term": "BLOOD UREA INCREASED",
+      "count": 89
+    },
+    {
+      "term": "OCULAR DISCOMFORT",
+      "count": 89
+    },
+    {
+      "term": "RALES",
+      "count": 89
+    },
+    {
+      "term": "SKIN ULCER",
+      "count": 89
+    },
+    {
+      "term": "BLOOD SODIUM DECREASED",
+      "count": 88
+    },
+    {
+      "term": "DIZZINESS POSTURAL",
+      "count": 88
+    },
+    {
+      "term": "EYE OPERATION",
+      "count": 88
+    },
+    {
+      "term": "FAECALOMA",
+      "count": 88
+    },
+    {
+      "term": "FAECES SOFT",
+      "count": 88
+    },
+    {
+      "term": "INCORRECT ROUTE OF PRODUCT ADMINISTRATION",
+      "count": 88
+    },
+    {
+      "term": "NECK MASS",
+      "count": 88
+    },
+    {
+      "term": "RESPIRATORY TRACT INFECTION",
+      "count": 88
+    },
+    {
+      "term": "ABNORMAL DREAMS",
+      "count": 87
+    },
+    {
+      "term": "FOETAL EXPOSURE DURING PREGNANCY",
+      "count": 87
+    },
+    {
+      "term": "HYPOMAGNESAEMIA",
+      "count": 87
+    },
+    {
+      "term": "PAIN IN JAW",
+      "count": 87
+    },
+    {
+      "term": "PARAESTHESIA ORAL",
+      "count": 87
+    },
+    {
+      "term": "PERIPHERAL COLDNESS",
+      "count": 87
+    },
+    {
+      "term": "PULMONARY MASS",
+      "count": 87
+    },
+    {
+      "term": "ACCIDENT",
+      "count": 86
+    },
+    {
+      "term": "COLONOSCOPY",
+      "count": 86
+    },
+    {
+      "term": "HIP FRACTURE",
+      "count": 86
+    },
+    {
+      "term": "PROTEINURIA",
+      "count": 86
+    },
+    {
+      "term": "WOUND",
+      "count": 86
+    },
+    {
+      "term": "FEAR",
+      "count": 85
+    },
+    {
+      "term": "HYSTERECTOMY",
+      "count": 85
+    },
+    {
+      "term": "PALLOR",
+      "count": 85
+    },
+    {
+      "term": "POST PROCEDURAL COMPLICATION",
+      "count": 85
+    },
+    {
+      "term": "PRODUCT PACKAGING ISSUE",
+      "count": 85
+    },
+    {
+      "term": "RESPIRATORY DISORDER",
+      "count": 85
+    },
+    {
+      "term": "DISEASE PROGRESSION",
+      "count": 84
+    },
+    {
+      "term": "INFUSION SITE PAIN",
+      "count": 84
+    },
+    {
+      "term": "PULMONARY OEDEMA",
+      "count": 84
+    },
+    {
+      "term": "DEPRESSIVE SYMPTOM",
+      "count": 83
+    },
+    {
+      "term": "PRODUCT PACKAGING DIFFICULT TO OPEN",
+      "count": 83
+    },
+    {
+      "term": "RIB FRACTURE",
+      "count": 83
+    },
+    {
+      "term": "SKIN DISORDER",
+      "count": 83
+    },
+    {
+      "term": "ULCER",
+      "count": 83
+    },
+    {
+      "term": "BACTERIAL INFECTION",
+      "count": 82
+    },
+    {
+      "term": "BLOOD CREATINE PHOSPHOKINASE INCREASED",
+      "count": 82
+    },
+    {
+      "term": "GASTRIC ULCER",
+      "count": 82
+    },
+    {
+      "term": "INFREQUENT BOWEL MOVEMENTS",
+      "count": 82
+    },
+    {
+      "term": "LOWER LIMB FRACTURE",
+      "count": 82
+    },
+    {
+      "term": "MULTIPLE USE OF SINGLE-USE PRODUCT",
+      "count": 82
+    },
+    {
+      "term": "RESTLESSNESS",
+      "count": 82
+    },
+    {
+      "term": "VENTRICULAR EXTRASYSTOLES",
+      "count": 82
+    },
+    {
+      "term": "JOINT STIFFNESS",
+      "count": 81
+    },
+    {
+      "term": "PRODUCT PREPARATION ERROR",
+      "count": 81
+    },
+    {
+      "term": "REGURGITATION",
+      "count": 81
+    },
+    {
+      "term": "UNDERDOSE",
+      "count": 81
+    },
+    {
+      "term": "DIABETIC NEUROPATHY",
+      "count": 80
+    },
+    {
+      "term": "HEPATITIS",
+      "count": 80
+    },
+    {
+      "term": "HYPOCALCAEMIA",
+      "count": 80
+    },
+    {
+      "term": "HYPOXIA",
+      "count": 80
+    },
+    {
+      "term": "INTESTINAL ISCHAEMIA",
+      "count": 80
+    },
+    {
+      "term": "LIVER INJURY",
+      "count": 80
+    },
+    {
+      "term": "PAPILLARY THYROID CANCER",
+      "count": 80
+    },
+    {
+      "term": "ABNORMAL FAECES",
+      "count": 79
+    },
+    {
+      "term": "BLOOD MAGNESIUM DECREASED",
+      "count": 79
+    },
+    {
+      "term": "EAR PAIN",
+      "count": 79
+    },
+    {
+      "term": "HAEMATURIA",
+      "count": 79
+    },
+    {
+      "term": "INABILITY TO AFFORD MEDICATION",
+      "count": 79
+    },
+    {
+      "term": "RESPIRATION ABNORMAL",
+      "count": 79
+    },
+    {
+      "term": "CRYING",
+      "count": 78
+    },
+    {
+      "term": "MENSTRUATION IRREGULAR",
+      "count": 78
+    },
+    {
+      "term": "PROSTATE CANCER",
+      "count": 78
+    },
+    {
+      "term": "STAPHYLOCOCCAL INFECTION",
+      "count": 78
+    },
+    {
+      "term": "STOMATITIS",
+      "count": 78
+    },
+    {
+      "term": "CEREBRAL HAEMORRHAGE",
+      "count": 77
+    },
+    {
+      "term": "COMA",
+      "count": 77
+    },
+    {
+      "term": "GASTROINTESTINAL MOTILITY DISORDER",
+      "count": 77
+    },
+    {
+      "term": "INITIAL INSOMNIA",
+      "count": 77
+    },
+    {
+      "term": "UPPER LIMB FRACTURE",
+      "count": 77
+    },
+    {
+      "term": "DEFAECATION URGENCY",
+      "count": 76
+    },
+    {
+      "term": "DIARRHOEA HAEMORRHAGIC",
+      "count": 76
+    },
+    {
+      "term": "ORAL PAIN",
+      "count": 76
+    },
+    {
+      "term": "PRODUCT DOSE CONFUSION",
+      "count": 76
+    },
+    {
+      "term": "SYSTEMIC LUPUS ERYTHEMATOSUS",
+      "count": 76
+    },
+    {
+      "term": "TOOTH EXTRACTION",
+      "count": 76
+    },
+    {
+      "term": "CORONARY ARTERY OCCLUSION",
+      "count": 75
+    },
+    {
+      "term": "TOOTHACHE",
+      "count": 75
+    },
+    {
+      "term": "CLOSTRIDIUM DIFFICILE INFECTION",
+      "count": 74
+    },
+    {
+      "term": "INJECTION SITE DISCOMFORT",
+      "count": 74
+    },
+    {
+      "term": "LARYNGITIS",
+      "count": 74
+    },
+    {
+      "term": "BLINDNESS TRANSIENT",
+      "count": 73
+    },
+    {
+      "term": "BLOOD TEST ABNORMAL",
+      "count": 73
+    },
+    {
+      "term": "FAECES HARD",
+      "count": 73
+    },
+    {
+      "term": "OESOPHAGITIS",
+      "count": 73
+    },
+    {
+      "term": "CHOKING",
+      "count": 72
+    },
+    {
+      "term": "COLON CANCER",
+      "count": 72
+    },
+    {
+      "term": "CONCUSSION",
+      "count": 72
+    },
+    {
+      "term": "DRY THROAT",
+      "count": 72
+    },
+    {
+      "term": "EMOTIONAL DISORDER",
+      "count": 72
+    },
+    {
+      "term": "FLUID INTAKE REDUCED",
+      "count": 72
+    },
+    {
+      "term": "FOOD INTOLERANCE",
+      "count": 72
+    },
+    {
+      "term": "FRUSTRATION TOLERANCE DECREASED",
+      "count": 72
+    },
+    {
+      "term": "HYPOAESTHESIA ORAL",
+      "count": 72
+    },
+    {
+      "term": "NEUTROPENIA",
+      "count": 72
+    },
+    {
+      "term": "RETINAL HAEMORRHAGE",
+      "count": 72
+    },
+    {
+      "term": "SCAR",
+      "count": 72
+    },
+    {
+      "term": "INCORRECT PRODUCT ADMINISTRATION DURATION",
+      "count": 71
+    },
+    {
+      "term": "LABORATORY TEST ABNORMAL",
+      "count": 71
+    },
+    {
+      "term": "MEDULLARY THYROID CANCER",
+      "count": 71
+    },
+    {
+      "term": "MUSCLE TWITCHING",
+      "count": 71
+    },
+    {
+      "term": "TOOTH DISORDER",
+      "count": 71
+    },
+    {
+      "term": "APHASIA",
+      "count": 70
+    },
+    {
+      "term": "CYST",
+      "count": 70
+    },
+    {
+      "term": "HYPERLIPIDAEMIA",
+      "count": 70
+    },
+    {
+      "term": "MENSTRUAL DISORDER",
+      "count": 70
+    },
+    {
+      "term": "MENTAL IMPAIRMENT",
+      "count": 70
+    },
+    {
+      "term": "SHOCK",
+      "count": 70
+    },
+    {
+      "term": "SKIN FISSURES",
+      "count": 70
+    },
+    {
+      "term": "TENDERNESS",
+      "count": 70
+    },
+    {
+      "term": "MENISCUS INJURY",
+      "count": 69
+    },
+    {
+      "term": "OBSTRUCTIVE SLEEP APNOEA SYNDROME",
+      "count": 69
+    },
+    {
+      "term": "PARALYSIS",
+      "count": 69
+    },
+    {
+      "term": "SENSATION OF FOREIGN BODY",
+      "count": 69
+    },
+    {
+      "term": "IMPAIRED HEALING",
+      "count": 68
+    },
+    {
+      "term": "MEDICAL PROCEDURE",
+      "count": 68
+    },
+    {
+      "term": "SINUS CONGESTION",
+      "count": 68
+    },
+    {
+      "term": "SUPRAVENTRICULAR TACHYCARDIA",
+      "count": 68
+    },
+    {
+      "term": "TREATMENT FAILURE",
+      "count": 68
+    },
+    {
+      "term": "ABSCESS",
+      "count": 67
+    },
+    {
+      "term": "ANHEDONIA",
+      "count": 67
+    },
+    {
+      "term": "BACK INJURY",
+      "count": 67
+    },
+    {
+      "term": "BLOOD BILIRUBIN INCREASED",
+      "count": 67
+    },
+    {
+      "term": "HEPATIC FUNCTION ABNORMAL",
+      "count": 67
+    },
+    {
+      "term": "HIDRADENITIS",
+      "count": 67
+    },
+    {
+      "term": "HYPOVOLAEMIA",
+      "count": 67
+    },
+    {
+      "term": "LIMB OPERATION",
+      "count": 67
+    },
+    {
+      "term": "OVERWEIGHT",
+      "count": 67
+    },
+    {
+      "term": "PARKINSON^S DISEASE",
+      "count": 67
+    },
+    {
+      "term": "PRODUCT DISTRIBUTION ISSUE",
+      "count": 67
+    },
+    {
+      "term": "SHOULDER OPERATION",
+      "count": 67
+    },
+    {
+      "term": "TOOTH INFECTION",
+      "count": 67
+    },
+    {
+      "term": "VISUAL FIELD DEFECT",
+      "count": 67
+    },
+    {
+      "term": "ADVERSE REACTION",
+      "count": 66
+    },
+    {
+      "term": "DIALYSIS",
+      "count": 66
+    },
+    {
+      "term": "ELECTROLYTE IMBALANCE",
+      "count": 66
+    },
+    {
+      "term": "SPINAL STENOSIS",
+      "count": 66
+    },
+    {
+      "term": "AMYLASE INCREASED",
+      "count": 65
+    },
+    {
+      "term": "CHOLANGITIS",
+      "count": 65
+    },
+    {
+      "term": "FOURNIER^S GANGRENE",
+      "count": 65
+    },
+    {
+      "term": "ILEUS PARALYTIC",
+      "count": 65
+    },
+    {
+      "term": "PRODUCT COMPLAINT",
+      "count": 65
+    },
+    {
+      "term": "COMPLETED SUICIDE",
+      "count": 64
+    },
+    {
+      "term": "DEVICE USE CONFUSION",
+      "count": 64
+    },
+    {
+      "term": "MOVEMENT DISORDER",
+      "count": 64
+    },
+    {
+      "term": "URINE ODOUR ABNORMAL",
+      "count": 64
+    },
+    {
+      "term": "WRONG PRODUCT ADMINISTERED",
+      "count": 64
+    },
+    {
+      "term": "APHTHOUS ULCER",
+      "count": 63
+    },
+    {
+      "term": "BLOOD PRESSURE DIASTOLIC DECREASED",
+      "count": 63
+    },
+    {
+      "term": "BODY TEMPERATURE INCREASED",
+      "count": 63
+    },
+    {
+      "term": "DRUG INEFFECTIVE FOR UNAPPROVED INDICATION",
+      "count": 63
+    },
+    {
+      "term": "LIGAMENT SPRAIN",
+      "count": 63
+    },
+    {
+      "term": "MUSCLE TIGHTNESS",
+      "count": 63
+    },
+    {
+      "term": "PAPILLOEDEMA",
+      "count": 63
+    },
+    {
+      "term": "ADRENAL INSUFFICIENCY",
+      "count": 62
+    },
+    {
+      "term": "CHOLECYSTITIS INFECTIVE",
+      "count": 62
+    },
+    {
+      "term": "INSULIN RESISTANCE",
+      "count": 62
+    },
+    {
+      "term": "PHARYNGITIS",
+      "count": 62
+    },
+    {
+      "term": "POOR VENOUS ACCESS",
+      "count": 62
+    },
+    {
+      "term": "WITHDRAWAL SYNDROME",
+      "count": 62
+    },
+    {
+      "term": "CIRCULATORY COLLAPSE",
+      "count": 61
+    },
+    {
+      "term": "DEPRESSED LEVEL OF CONSCIOUSNESS",
+      "count": 61
+    },
+    {
+      "term": "INTESTINAL PERFORATION",
+      "count": 61
+    },
+    {
+      "term": "IRON DEFICIENCY ANAEMIA",
+      "count": 61
+    },
+    {
+      "term": "METABOLIC SURGERY",
+      "count": 61
+    },
+    {
+      "term": "MUSCLE STRAIN",
+      "count": 61
+    },
+    {
+      "term": "NERVE COMPRESSION",
+      "count": 61
+    },
+    {
+      "term": "SARS-COV-2 TEST POSITIVE",
+      "count": 61
+    },
+    {
+      "term": "SKIN LACERATION",
+      "count": 61
+    },
+    {
+      "term": "SKIN LAXITY",
+      "count": 61
+    },
+    {
+      "term": "ANAPHYLACTIC SHOCK",
+      "count": 60
+    },
+    {
+      "term": "DECREASED ACTIVITY",
+      "count": 60
+    },
+    {
+      "term": "DERMATITIS CONTACT",
+      "count": 60
+    },
+    {
+      "term": "EAR DISCOMFORT",
+      "count": 60
+    },
+    {
+      "term": "HIP SURGERY",
+      "count": 60
+    },
+    {
+      "term": "INTERMENSTRUAL BLEEDING",
+      "count": 60
+    },
+    {
+      "term": "LACK OF SATIETY",
+      "count": 60
+    },
+    {
+      "term": "SPINAL FRACTURE",
+      "count": 60
+    },
+    {
+      "term": "VISUAL ACUITY REDUCED",
+      "count": 60
+    },
+    {
+      "term": "WALKING AID USER",
+      "count": 60
+    },
+    {
+      "term": "BURSITIS",
+      "count": 59
+    },
+    {
+      "term": "CORONARY ARTERY DISEASE",
+      "count": 59
+    },
+    {
+      "term": "FOOT OPERATION",
+      "count": 59
+    },
+    {
+      "term": "GALLBLADDER OPERATION",
+      "count": 59
+    },
+    {
+      "term": "INFUSION SITE ERYTHEMA",
+      "count": 59
+    },
+    {
+      "term": "MASS",
+      "count": 59
+    },
+    {
+      "term": "MELAENA",
+      "count": 59
+    },
+    {
+      "term": "POLYP",
+      "count": 59
+    },
+    {
+      "term": "VITAMIN B12 DEFICIENCY",
+      "count": 59
+    },
+    {
+      "term": "AUTOIMMUNE DISORDER",
+      "count": 58
+    },
+    {
+      "term": "BLOOD CALCIUM INCREASED",
+      "count": 58
+    },
+    {
+      "term": "HEPATIC CYTOLYSIS",
+      "count": 58
+    },
+    {
+      "term": "LUNG NEOPLASM MALIGNANT",
+      "count": 58
+    },
+    {
+      "term": "PNEUMONIA ASPIRATION",
+      "count": 58
+    },
+    {
+      "term": "POSTMENOPAUSAL HAEMORRHAGE",
+      "count": 58
+    },
+    {
+      "term": "BRADYCARDIA",
+      "count": 57
+    },
+    {
+      "term": "BREAST PAIN",
+      "count": 57
+    },
+    {
+      "term": "CANDIDA INFECTION",
+      "count": 57
+    },
+    {
+      "term": "DYSKINESIA",
+      "count": 57
+    },
+    {
+      "term": "INCONTINENCE",
+      "count": 57
+    },
+    {
+      "term": "PANCREATIC CARCINOMA METASTATIC",
+      "count": 57
+    },
+    {
+      "term": "PANIC REACTION",
+      "count": 57
+    },
+    {
+      "term": "RESPIRATORY TRACT CONGESTION",
+      "count": 57
+    },
+    {
+      "term": "SCRATCH",
+      "count": 57
+    },
+    {
+      "term": "SKIN HAEMORRHAGE",
+      "count": 57
+    },
+    {
+      "term": "SPINAL DISORDER",
+      "count": 57
+    },
+    {
+      "term": "STENT PLACEMENT",
+      "count": 57
+    },
+    {
+      "term": "THINKING ABNORMAL",
+      "count": 57
+    },
+    {
+      "term": "TOOTH ABSCESS",
+      "count": 57
+    },
+    {
+      "term": "TRIGGER FINGER",
+      "count": 57
+    },
+    {
+      "term": "WRIST FRACTURE",
+      "count": 57
+    },
+    {
+      "term": "ABNORMAL BEHAVIOUR",
+      "count": 56
+    },
+    {
+      "term": "DIVERTICULUM INTESTINAL",
+      "count": 56
+    },
+    {
+      "term": "INJECTION SITE INJURY",
+      "count": 56
+    },
+    {
+      "term": "LARGE INTESTINE POLYP",
+      "count": 56
+    },
+    {
+      "term": "ORAL HERPES",
+      "count": 56
+    },
+    {
+      "term": "PERICARDIAL EFFUSION",
+      "count": 56
+    },
+    {
+      "term": "POLYURIA",
+      "count": 56
+    },
+    {
+      "term": "THROAT CLEARING",
+      "count": 56
+    },
+    {
+      "term": "URINE ABNORMALITY",
+      "count": 56
+    },
+    {
+      "term": "VITAMIN B12 DECREASED",
+      "count": 56
+    },
+    {
+      "term": "ANOSMIA",
+      "count": 55
+    },
+    {
+      "term": "BELL^S PALSY",
+      "count": 55
+    },
+    {
+      "term": "DRUG LEVEL INCREASED",
+      "count": 55
+    },
+    {
+      "term": "HAEMOPTYSIS",
+      "count": 55
+    },
+    {
+      "term": "LYMPHOMA",
+      "count": 55
+    },
+    {
+      "term": "MAJOR DEPRESSION",
+      "count": 55
+    },
+    {
+      "term": "TEMPERATURE INTOLERANCE",
+      "count": 55
+    },
+    {
+      "term": "BREATH ODOUR",
+      "count": 54
+    },
+    {
+      "term": "CHOLESTASIS",
+      "count": 54
+    },
+    {
+      "term": "HYPOGLYCAEMIC UNCONSCIOUSNESS",
+      "count": 54
+    },
+    {
+      "term": "HYPOKINESIA",
+      "count": 54
+    },
+    {
+      "term": "MYASTHENIA GRAVIS",
+      "count": 54
+    },
+    {
+      "term": "NEUTROPHIL COUNT INCREASED",
+      "count": 54
+    },
+    {
+      "term": "PHARYNGITIS STREPTOCOCCAL",
+      "count": 54
+    },
+    {
+      "term": "PRODUCT LABEL ISSUE",
+      "count": 54
+    },
+    {
+      "term": "RESPIRATORY FAILURE",
+      "count": 54
+    },
+    {
+      "term": "DENTAL CARIES",
+      "count": 53
+    },
+    {
+      "term": "HAEMATOMA",
+      "count": 53
+    },
+    {
+      "term": "INTERSTITIAL LUNG DISEASE",
+      "count": 53
+    },
+    {
+      "term": "MACULAR OEDEMA",
+      "count": 53
+    },
+    {
+      "term": "ORAL DISCOMFORT",
+      "count": 53
+    },
+    {
+      "term": "PANCREATIC CYST",
+      "count": 53
+    },
+    {
+      "term": "PRODUCT LEAKAGE",
+      "count": 53
+    },
+    {
+      "term": "PRODUCT PHYSICAL ISSUE",
+      "count": 53
+    },
+    {
+      "term": "DEPRESSION SUICIDAL",
+      "count": 52
+    },
+    {
+      "term": "FEBRILE NEUTROPENIA",
+      "count": 52
+    },
+    {
+      "term": "FULL BLOOD COUNT ABNORMAL",
+      "count": 52
+    },
+    {
+      "term": "HERNIA REPAIR",
+      "count": 52
+    },
+    {
+      "term": "INFUSION SITE SWELLING",
+      "count": 52
+    },
+    {
+      "term": "PANCREATIC FAILURE",
+      "count": 52
+    },
+    {
+      "term": "TOOTH LOSS",
+      "count": 52
+    },
+    {
+      "term": "TUBULOINTERSTITIAL NEPHRITIS",
+      "count": 52
+    },
+    {
+      "term": "CARDIAC FLUTTER",
+      "count": 51
+    },
+    {
+      "term": "LEUKOCYTOSIS",
+      "count": 51
+    },
+    {
+      "term": "LYMPHOEDEMA",
+      "count": 51
+    },
+    {
+      "term": "MENSTRUATION DELAYED",
+      "count": 51
+    },
+    {
+      "term": "PRODUCT ODOUR ABNORMAL",
+      "count": 51
+    },
+    {
+      "term": "PULMONARY HYPERTENSION",
+      "count": 51
+    },
+    {
+      "term": "TOOTH FRACTURE",
+      "count": 51
+    },
+    {
+      "term": "ARTERIOSCLEROSIS",
+      "count": 50
+    },
+    {
+      "term": "ENERGY INCREASED",
+      "count": 50
+    },
+    {
+      "term": "EYE INFECTION",
+      "count": 50
+    },
+    {
+      "term": "MULTIPLE ALLERGIES",
+      "count": 50
+    },
+    {
+      "term": "PARANOIA",
+      "count": 50
+    },
+    {
+      "term": "POLYCYSTIC OVARIAN SYNDROME",
+      "count": 50
+    },
+    {
+      "term": "POOR QUALITY PRODUCT ADMINISTERED",
+      "count": 50
+    },
+    {
+      "term": "RENAL INJURY",
+      "count": 50
+    },
+    {
+      "term": "SKIN PRESSURE MARK",
+      "count": 50
+    },
+    {
+      "term": "SPINAL FUSION SURGERY",
+      "count": 50
+    },
+    {
+      "term": "ACUTE RESPIRATORY FAILURE",
+      "count": 49
+    },
+    {
+      "term": "AUTOIMMUNE THYROIDITIS",
+      "count": 49
+    },
+    {
+      "term": "BLOOD PRESSURE SYSTOLIC DECREASED",
+      "count": 49
+    },
+    {
+      "term": "GASTRIC BYPASS",
+      "count": 49
+    },
+    {
+      "term": "NEPHROPATHY",
+      "count": 49
+    },
+    {
+      "term": "NODULE",
+      "count": 49
+    },
+    {
+      "term": "ORAL CANDIDIASIS",
+      "count": 49
+    },
+    {
+      "term": "SELF-INJURIOUS IDEATION",
+      "count": 49
+    },
+    {
+      "term": "SKIN SWELLING",
+      "count": 49
+    },
+    {
+      "term": "SYMPTOM RECURRENCE",
+      "count": 49
+    },
+    {
+      "term": "ACCIDENTAL UNDERDOSE",
+      "count": 48
+    },
+    {
+      "term": "ANAL FISSURE",
+      "count": 48
+    },
+    {
+      "term": "DYSCHEZIA",
+      "count": 48
+    },
+    {
+      "term": "FACIAL PAIN",
+      "count": 48
+    },
+    {
+      "term": "GASTROINTESTINAL INFLAMMATION",
+      "count": 48
+    },
+    {
+      "term": "HEART SOUNDS",
+      "count": 48
+    },
+    {
+      "term": "HEPATIC FAILURE",
+      "count": 48
+    },
+    {
+      "term": "LIVER FUNCTION TEST ABNORMAL",
+      "count": 48
+    },
+    {
+      "term": "PANCREATIC ENZYMES INCREASED",
+      "count": 48
+    },
+    {
+      "term": "PHOTOPSIA",
+      "count": 48
+    },
+    {
+      "term": "PROLONGED EXPIRATION",
+      "count": 48
+    },
+    {
+      "term": "SKIN LESION",
+      "count": 48
+    },
+    {
+      "term": "URINE OUTPUT DECREASED",
+      "count": 48
+    },
+    {
+      "term": "ABDOMINAL TENDERNESS",
+      "count": 47
+    },
+    {
+      "term": "ASTHENOPIA",
+      "count": 47
+    },
+    {
+      "term": "CARDIOVASCULAR DISORDER",
+      "count": 47
+    },
+    {
+      "term": "FOOD ALLERGY",
+      "count": 47
+    },
+    {
+      "term": "FRACTURE",
+      "count": 47
+    },
+    {
+      "term": "HAEMATOCRIT DECREASED",
+      "count": 47
+    },
+    {
+      "term": "HYPERTENSIVE CRISIS",
+      "count": 47
+    },
+    {
+      "term": "KETOSIS",
+      "count": 47
+    },
+    {
+      "term": "LIPOMA",
+      "count": 47
+    },
+    {
+      "term": "MENTAL STATUS CHANGES",
+      "count": 47
+    },
+    {
+      "term": "NERVOUS SYSTEM DISORDER",
+      "count": 47
+    },
+    {
+      "term": "OESOPHAGEAL PAIN",
+      "count": 47
+    },
+    {
+      "term": "POST PROCEDURAL INFECTION",
+      "count": 47
+    },
+    {
+      "term": "PRODUCT DOSE OMISSION",
+      "count": 47
+    },
+    {
+      "term": "RED BLOOD CELL SEDIMENTATION RATE INCREASED",
+      "count": 47
+    },
+    {
+      "term": "RENAL CANCER",
+      "count": 47
+    },
+    {
+      "term": "VENTRICULAR TACHYCARDIA",
+      "count": 47
+    },
+    {
+      "term": "VITREOUS HAEMORRHAGE",
+      "count": 47
+    },
+    {
+      "term": "ENTERITIS",
+      "count": 46
+    },
+    {
+      "term": "HEPATOMEGALY",
+      "count": 46
+    },
+    {
+      "term": "MYOPATHY",
+      "count": 46
+    },
+    {
+      "term": "BONE DISORDER",
+      "count": 45
+    },
+    {
+      "term": "BREAST MASS",
+      "count": 45
+    },
+    {
+      "term": "DISCOURAGEMENT",
+      "count": 45
+    },
+    {
+      "term": "ELECTROCARDIOGRAM QT PROLONGED",
+      "count": 45
+    },
+    {
+      "term": "EPILEPSY",
+      "count": 45
+    },
+    {
+      "term": "FEMUR FRACTURE",
+      "count": 45
+    },
+    {
+      "term": "HORMONE LEVEL ABNORMAL",
+      "count": 45
+    },
+    {
+      "term": "INTERVERTEBRAL DISC DEGENERATION",
+      "count": 45
+    },
+    {
+      "term": "METASTASES TO LIVER",
+      "count": 45
+    },
+    {
+      "term": "NEOPLASM",
+      "count": 45
+    },
+    {
+      "term": "OBSTRUCTIVE AIRWAYS DISORDER",
+      "count": 45
+    },
+    {
+      "term": "PANCREATITIS CHRONIC",
+      "count": 45
+    },
+    {
+      "term": "PHOTOSENSITIVITY REACTION",
+      "count": 45
+    },
+    {
+      "term": "PROTEIN URINE PRESENT",
+      "count": 45
+    },
+    {
+      "term": "QUALITY OF LIFE DECREASED",
+      "count": 45
+    },
+    {
+      "term": "RESPIRATORY SYNCYTIAL VIRUS INFECTION",
+      "count": 45
+    },
+    {
+      "term": "SCAB",
+      "count": 45
+    },
+    {
+      "term": "SKIN CANCER",
+      "count": 45
+    },
+    {
+      "term": "TENDON RUPTURE",
+      "count": 45
+    },
+    {
+      "term": "COVID-19 PNEUMONIA",
+      "count": 44
+    },
+    {
+      "term": "EYELID PTOSIS",
+      "count": 44
+    },
+    {
+      "term": "GASTROINTESTINAL INFECTION",
+      "count": 44
+    },
+    {
+      "term": "HEPATIC PAIN",
+      "count": 44
+    },
+    {
+      "term": "HEREDITARY ANGIOEDEMA",
+      "count": 44
+    },
+    {
+      "term": "HYPERVOLAEMIA",
+      "count": 44
+    },
+    {
+      "term": "METABOLIC DYSFUNCTION-ASSOCIATED STEATOHEPATITIS",
+      "count": 44
+    },
+    {
+      "term": "OSTEOPENIA",
+      "count": 44
+    },
+    {
+      "term": "PARANASAL SINUS DISCOMFORT",
+      "count": 44
+    },
+    {
+      "term": "SECRETION DISCHARGE",
+      "count": 44
+    },
+    {
+      "term": "SUBSTANCE USE",
+      "count": 44
+    },
+    {
+      "term": "VASCULITIS",
+      "count": 44
+    },
+    {
+      "term": "VITREOUS DETACHMENT",
+      "count": 44
+    },
+    {
+      "term": "VULVOVAGINAL PRURITUS",
+      "count": 44
+    },
+    {
+      "term": "APPENDICECTOMY",
+      "count": 43
+    },
+    {
+      "term": "BINGE EATING",
+      "count": 43
+    },
+    {
+      "term": "DECREASED INTEREST",
+      "count": 43
+    },
+    {
+      "term": "DELIRIUM",
+      "count": 43
+    },
+    {
+      "term": "DYSMENORRHOEA",
+      "count": 43
+    },
+    {
+      "term": "INTRAOCULAR PRESSURE INCREASED",
+      "count": 43
+    },
+    {
+      "term": "PEMPHIGOID",
+      "count": 43
+    },
+    {
+      "term": "PYELONEPHRITIS",
+      "count": 43
+    },
+    {
+      "term": "RETINAL TEAR",
+      "count": 43
+    },
+    {
+      "term": "SKIN ODOUR ABNORMAL",
+      "count": 43
+    },
+    {
+      "term": "VOLVULUS",
+      "count": 43
+    },
+    {
+      "term": "ALTERED STATE OF CONSCIOUSNESS",
+      "count": 42
+    },
+    {
+      "term": "ARTHROPOD BITE",
+      "count": 42
+    },
+    {
+      "term": "ATTENTION DEFICIT HYPERACTIVITY DISORDER",
+      "count": 42
+    },
+    {
+      "term": "BLOOD URIC ACID INCREASED",
+      "count": 42
+    },
+    {
+      "term": "CEREBRAL DISORDER",
+      "count": 42
+    },
+    {
+      "term": "DERMATITIS",
+      "count": 42
+    },
+    {
+      "term": "DEVICE USE ISSUE",
+      "count": 42
+    },
+    {
+      "term": "DISTRIBUTIVE SHOCK",
+      "count": 42
+    },
+    {
+      "term": "DRUG ABUSE",
+      "count": 42
+    },
+    {
+      "term": "GOITRE",
+      "count": 42
+    },
+    {
+      "term": "IMMUNODEFICIENCY",
+      "count": 42
+    },
+    {
+      "term": "LIBIDO DECREASED",
+      "count": 42
+    },
+    {
+      "term": "MICTURITION URGENCY",
+      "count": 42
+    },
+    {
+      "term": "MUCOUS STOOLS",
+      "count": 42
+    },
+    {
+      "term": "PROCTALGIA",
+      "count": 42
+    },
+    {
+      "term": "RENAL CYST",
+      "count": 42
+    },
+    {
+      "term": "RHINITIS",
+      "count": 42
+    },
+    {
+      "term": "STARVATION KETOACIDOSIS",
+      "count": 42
+    },
+    {
+      "term": "THIRST DECREASED",
+      "count": 42
+    },
+    {
+      "term": "ANKYLOSING SPONDYLITIS",
+      "count": 41
+    },
+    {
+      "term": "BLOOD THYROID STIMULATING HORMONE INCREASED",
+      "count": 41
+    },
+    {
+      "term": "CHOLECYSTITIS CHRONIC",
+      "count": 41
+    },
+    {
+      "term": "EPIGASTRIC DISCOMFORT",
+      "count": 41
+    },
+    {
+      "term": "EYE DISCHARGE",
+      "count": 41
+    },
+    {
+      "term": "IMPAIRED DRIVING ABILITY",
+      "count": 41
+    },
+    {
+      "term": "MALIGNANT NEOPLASM PROGRESSION",
+      "count": 41
+    },
+    {
+      "term": "NEEDLE TRACK MARKS",
+      "count": 41
+    },
+    {
+      "term": "OSTEOMYELITIS",
+      "count": 41
+    },
+    {
+      "term": "PRODUCT CONFUSION",
+      "count": 41
+    },
+    {
+      "term": "SENSORY DISTURBANCE",
+      "count": 41
+    },
+    {
+      "term": "UPPER GASTROINTESTINAL HAEMORRHAGE",
+      "count": 41
+    },
+    {
+      "term": "ADENOCARCINOMA PANCREAS",
+      "count": 40
+    },
+    {
+      "term": "ARTERIAL OCCLUSIVE DISEASE",
+      "count": 40
+    },
+    {
+      "term": "CEREBRAL INFARCTION",
+      "count": 40
+    },
+    {
+      "term": "END STAGE RENAL DISEASE",
+      "count": 40
+    },
+    {
+      "term": "GINGIVAL BLEEDING",
+      "count": 40
+    },
+    {
+      "term": "INJECTION SITE IRRITATION",
+      "count": 40
+    },
+    {
+      "term": "LOW DENSITY LIPOPROTEIN INCREASED",
+      "count": 40
+    },
+    {
+      "term": "MALIGNANT MELANOMA",
+      "count": 40
+    },
+    {
+      "term": "ONYCHOCLASIS",
+      "count": 40
+    },
+    {
+      "term": "PELVIC PAIN",
+      "count": 40
+    },
+    {
+      "term": "PRODUCT SUPPLY ISSUE",
+      "count": 40
+    },
+    {
+      "term": "SENSORY LOSS",
+      "count": 40
+    },
+    {
+      "term": "SKIN REACTION",
+      "count": 40
+    },
+    {
+      "term": "SUDDEN DEATH",
+      "count": 40
+    },
+    {
+      "term": "TENDONITIS",
+      "count": 40
+    },
+    {
+      "term": "UVEITIS",
+      "count": 40
+    },
+    {
+      "term": "AMENORRHOEA",
+      "count": 39
+    },
+    {
+      "term": "CARDIAC ABLATION",
+      "count": 39
+    },
+    {
+      "term": "COMPLICATION ASSOCIATED WITH DEVICE",
+      "count": 39
+    },
+    {
+      "term": "DEAFNESS UNILATERAL",
+      "count": 39
+    },
+    {
+      "term": "DERMATITIS ALLERGIC",
+      "count": 39
+    },
+    {
+      "term": "FOREIGN BODY SENSATION IN EYES",
+      "count": 39
+    },
+    {
+      "term": "GLOMERULAR FILTRATION RATE INCREASED",
+      "count": 39
+    },
+    {
+      "term": "MANIA",
+      "count": 39
+    },
+    {
+      "term": "MULTIPLE SCLEROSIS RELAPSE",
+      "count": 39
+    },
+    {
+      "term": "NECROTISING FASCIITIS",
+      "count": 39
+    },
+    {
+      "term": "PNEUMOTHORAX",
+      "count": 39
+    },
+    {
+      "term": "PRODUCT AFTER TASTE",
+      "count": 39
+    },
+    {
+      "term": "PRODUCT TASTE ABNORMAL",
+      "count": 39
+    },
+    {
+      "term": "RASH PAPULAR",
+      "count": 39
+    },
+    {
+      "term": "RENAL TUBULAR NECROSIS",
+      "count": 39
+    },
+    {
+      "term": "SHOULDER FRACTURE",
+      "count": 39
+    },
+    {
+      "term": "SINUS TACHYCARDIA",
+      "count": 39
+    },
+    {
+      "term": "ACIDOSIS",
+      "count": 38
+    },
+    {
+      "term": "ACUTE CHOLECYSTITIS NECROTIC",
+      "count": 38
+    },
+    {
+      "term": "ACUTE HEPATIC FAILURE",
+      "count": 38
+    },
+    {
+      "term": "APPENDICITIS PERFORATED",
+      "count": 38
+    },
+    {
+      "term": "BLOOD CHOLESTEROL ABNORMAL",
+      "count": 38
+    },
+    {
+      "term": "CONJUNCTIVITIS",
+      "count": 38
+    },
+    {
+      "term": "DISCOLOURED VOMIT",
+      "count": 38
+    },
+    {
+      "term": "FACIAL PARALYSIS",
+      "count": 38
+    },
+    {
+      "term": "GASTROINTESTINAL NECROSIS",
+      "count": 38
+    },
+    {
+      "term": "INTERVERTEBRAL DISCITIS",
+      "count": 38
+    },
+    {
+      "term": "ISCHAEMIC STROKE",
+      "count": 38
+    },
+    {
+      "term": "SALIVARY HYPERSECRETION",
+      "count": 38
+    },
+    {
+      "term": "SHOULDER ARTHROPLASTY",
+      "count": 38
+    },
+    {
+      "term": "STARVATION",
+      "count": 38
+    },
+    {
+      "term": "THERAPEUTIC REACTION TIME DECREASED",
+      "count": 38
+    },
+    {
+      "term": "UROSEPSIS",
+      "count": 38
+    },
+    {
+      "term": "VITAMIN B12 INCREASED",
+      "count": 38
+    },
+    {
+      "term": "ASCITES",
+      "count": 37
+    },
+    {
+      "term": "BLADDER CANCER",
+      "count": 37
+    },
+    {
+      "term": "BLADDER DISORDER",
+      "count": 37
+    },
+    {
+      "term": "EJECTION FRACTION DECREASED",
+      "count": 37
+    },
+    {
+      "term": "EMERGENCY CARE",
+      "count": 37
+    },
+    {
+      "term": "EXPOSURE DURING PREGNANCY",
+      "count": 37
+    },
+    {
+      "term": "EXTRASYSTOLES",
+      "count": 37
+    },
+    {
+      "term": "FUNCTIONAL GASTROINTESTINAL DISORDER",
+      "count": 37
+    },
+    {
+      "term": "GENERALISED OEDEMA",
+      "count": 37
+    },
+    {
+      "term": "HELICOBACTER INFECTION",
+      "count": 37
+    },
+    {
+      "term": "HEPATIC CANCER",
+      "count": 37
+    },
+    {
+      "term": "JOINT DISLOCATION",
+      "count": 37
+    },
+    {
+      "term": "POSTOPERATIVE WOUND INFECTION",
+      "count": 37
+    },
+    {
+      "term": "PULMONARY CONGESTION",
+      "count": 37
+    },
+    {
+      "term": "SEROTONIN SYNDROME",
+      "count": 37
+    },
+    {
+      "term": "SKIN WRINKLING",
+      "count": 37
+    }
+  ]
+}

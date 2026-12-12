@@ -128,6 +128,15 @@ def chi_square(t: Contingency, yates: bool = True) -> tuple[float, float]:
     return float(stat), float(stats.chi2.sf(stat, df=1))
 
 
+def neg_log10_p_chi2(stat: float) -> float:
+    """``-log10`` of the 1-df chi-square tail probability, accurate for huge statistics.
+
+    Uses ``P(chi2_1 > x) = 2 * Phi(-sqrt(x))`` in log space, so it stays finite where
+    the ordinary p-value underflows to zero.
+    """
+    return float(-(math.log(2.0) + special.log_ndtr(-math.sqrt(max(stat, 0.0)))) / math.log(10.0))
+
+
 def information_component(t: Contingency, level: float = 0.95) -> Estimate:
     """Shrunk Information Component ``log2((O + 1/2) / (E + 1/2))``.
 
@@ -248,7 +257,7 @@ def benjamini_hochberg(p_values: Iterable[float]) -> np.ndarray:
 
 SIGNAL_COLUMNS = [
     "drug", "reaction", "a", "b", "c", "d", "n_drug", "n_reaction", "n_total", "expected",
-    "prr", "prr_lo", "prr_hi", "ror", "ror_lo", "ror_hi", "chi2", "p_value", "q_value",
+    "prr", "prr_lo", "prr_hi", "ror", "ror_lo", "ror_hi", "chi2", "p_value", "neg_log10_p", "q_value",
     "ic", "ic025", "ic975", "ebgm", "eb05", "eb95",
     "flag_evans", "flag_ror", "flag_ic", "flag_eb05", "n_flags", "signal",
 ]
@@ -293,6 +302,8 @@ def analyze_pairs(
             "prr": p_.value, "prr_lo": p_.lower, "prr_hi": p_.upper,
             "ror": r_.value, "ror_lo": r_.lower, "ror_hi": r_.upper,
             "chi2": chi2, "p_value": pval,
+            # log-space tail probability: stays finite when p underflows to 0 (used for plotting)
+            "neg_log10_p": neg_log10_p_chi2(chi2),
             "ic": ic_.value, "ic025": ic_.lower, "ic975": ic_.upper,
         })
     if not rows:

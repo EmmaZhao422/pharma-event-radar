@@ -114,6 +114,8 @@ def assign_polarity(ev: Event, market: MarketConfig) -> list[EntityPolarity]:
         subj_pol, basis = default, f"type default for {etype.value}"
     else:
         subj_pol, basis = _cue_polarity(ev.text)
+    if ev.extra.get("generic_entry"):
+        subj_pol, basis = Polarity.NEGATIVE, "generic entry: negative for the originator"
     if comp and comparators and _SUBJECT_LOSES.search(comp.group(0)) and subj_pol != Polarity.NEUTRAL:
         subj_pol, basis = Polarity(-int(subj_pol)), basis + "; subject loses comparison"
 

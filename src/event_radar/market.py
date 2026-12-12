@@ -38,6 +38,14 @@ class Company(BaseModel):
     sec_cik: str | None = None
     country: str | None = None
     ir_feeds: list[str] = Field(default_factory=list)
+    nasdaq_nordic_name: str | None = Field(
+        default=None, description="Issuer name on Nasdaq Nordic, e.g. 'Novo Nordisk A/S'"
+    )
+    pure_play: bool = Field(
+        default=False,
+        description="True if (nearly) every filing of the company is relevant to this market; "
+        "filings of other companies are kept only when their text mentions the market",
+    )
     role: Literal["incumbent", "challenger", "compounder_telehealth", "payer_pbm", "other"] = "other"
 
     @property
@@ -99,6 +107,7 @@ class MarketConfig(BaseModel):
     exclusion_terms: list[str] = Field(default_factory=list)
     news_queries: list[str] = Field(default_factory=list)
     pubmed_query: str | None = None
+    europepmc_query: str | None = None
     ctgov_query: dict[str, str] = Field(default_factory=dict)
     federal_register_terms: list[str] = Field(default_factory=list)
     benchmark_symbol: str = "SPY"

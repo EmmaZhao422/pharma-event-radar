@@ -229,3 +229,13 @@ def test_changepoint_null_is_not_significant() -> None:
 
 def test_changepoint_too_short() -> None:
     assert binomial_changepoint([1, 2, 3], [10, 10, 10]) is None
+
+
+def test_neg_log10_p_matches_p_value_and_survives_underflow() -> None:
+    from event_radar.signals.disproportionality import neg_log10_p_chi2
+
+    stat, p = chi_square(Contingency(12, 88, 100, 9800), yates=False)
+    assert neg_log10_p_chi2(stat) == pytest.approx(-math.log10(p), rel=1e-9)
+    assert neg_log10_p_chi2(0.0) == pytest.approx(0.0)
+    big = neg_log10_p_chi2(200_000.0)  # the plain p-value is exactly 0.0 here
+    assert math.isfinite(big) and big > 40_000

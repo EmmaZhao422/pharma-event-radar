@@ -1,0 +1,53 @@
+# Offline replay manifest for `radar run-all --offline` and the test-suite.
+# `pattern` is a regular expression searched in the request URL; first match wins.
+# Provenance of every file: tests/fixtures/README.md
+captured_at: "2026-12-12T09:30:00+00:00"
+fixtures:
+  # ---- openFDA
+  - {pattern: 'api\.fda\.gov/drug/drugsfda\.json\?search=products\.active_ingredients\.name:.SEMAGLUTIDE.', file: openfda/drugsfda_semaglutide.json}
+  - {pattern: 'api\.fda\.gov/drug/drugsfda\.json\?search=products\.active_ingredients\.name:.TIRZEPATIDE.', file: openfda/drugsfda_tirzepatide.json}
+  - {pattern: 'api\.fda\.gov/drug/drugsfda\.json\?search=products\.active_ingredients\.name:.ORFORGLIPRON.', file: openfda/drugsfda_orforglipron.json}
+  - {pattern: 'api\.fda\.gov/drug/enforcement\.json\?search=product_description:.semaglutide.', file: openfda/enforcement_semaglutide.json}
+  - {pattern: 'api\.fda\.gov/drug/shortages\.json\?search=generic_name:.semaglutide.', file: openfda/shortages_semaglutide.json}
+  - {pattern: 'api\.fda\.gov/drug/label\.json\?search=openfda\.substance_name:.TIRZEPATIDE.', file: openfda/label_tirzepatide.json}
+  # ---- FAERS counts (semaglutide and three watch-list reactions)
+  - {pattern: 'event\.json\?search=receivedate:\[\d+\+TO\+\d+\]&count=receivedate', file: faers/faers_all_dates.json}
+  - {pattern: 'event\.json\?search=receivedate:\[\d+\+TO\+\d+\]&count=patient\.reaction', file: faers/faers_bg_reactions.json}
+  - {pattern: 'activesubstancename:.SEMAGLUTIDE.\+AND\+receivedate:\[[^\]]+\]&count=receivedate', file: faers/faers_semaglutide_dates.json}
+  - {pattern: 'activesubstancename:.SEMAGLUTIDE.\+AND\+receivedate:\[[^\]]+\]&count=patient\.reaction', file: faers/faers_semaglutide_reactions.json}
+  - {pattern: 'activesubstancename:.SEMAGLUTIDE.\+AND\+patient\.reaction\.reactionmeddrapt\.exact:.PANCREATITIS.', file: faers/faers_semaglutide_pancreatitis_dates.json}
+  - {pattern: 'activesubstancename:.SEMAGLUTIDE.\+AND\+patient\.reaction\.reactionmeddrapt\.exact:.OPTIC\+ISCHAEMIC\+NEUROPATHY.', file: faers/faers_semaglutide_optic_ischaemic_neuropathy_dates.json}
+  - {pattern: 'activesubstancename:.SEMAGLUTIDE.\+AND\+patient\.reaction\.reactionmeddrapt\.exact:.IMPAIRED\+GASTRIC\+EMPTYING.', file: faers/faers_semaglutide_impaired_gastric_emptying_dates.json}
+  - {pattern: 'event\.json\?search=patient\.reaction\.reactionmeddrapt\.exact:.PANCREATITIS.\+AND\+receivedate', file: faers/faers_reaction_pancreatitis_dates.json}
+  - {pattern: 'event\.json\?search=patient\.reaction\.reactionmeddrapt\.exact:.OPTIC\+ISCHAEMIC\+NEUROPATHY.\+AND\+receivedate', file: faers/faers_reaction_optic_ischaemic_neuropathy_dates.json}
+  - {pattern: 'event\.json\?search=patient\.reaction\.reactionmeddrapt\.exact:.IMPAIRED\+GASTRIC\+EMPTYING.\+AND\+receivedate', file: faers/faers_reaction_impaired_gastric_emptying_dates.json}
+  # ---- SEC EDGAR
+  - {pattern: 'data\.sec\.gov/submissions/CIK0000059478\.json', file: sec/sec_submissions_lilly.json}
+  - {pattern: 'data\.sec\.gov/submissions/CIK0001607678\.json', file: sec/sec_submissions_viking.json}
+  - {pattern: 'Archives/edgar/data/59478/000005947826000127/lly-20261207\.htm', file: sec/sec_lilly_8k_20261207.htm}
+  - {pattern: 'Archives/edgar/data/59478/000005947826000104/lly-20261029\.htm', file: sec/sec_lilly_8k_20261029.htm}
+  - {pattern: 'Archives/edgar/data/1607678/000119312526397219/vktx-20260922\.htm', file: sec/sec_viking_8k_20260922.htm}
+  - {pattern: 'Archives/edgar/data/1595097/000119312526422437/crbp-ex99_1\.htm', file: sec/sec_fts_exhibit_crbp.htm}
+  - {pattern: 'efts\.sec\.gov/LATEST/search-index', file: sec/sec_fts_search.json}
+  # ---- feeds
+  - {pattern: 'fda\.gov/.*/rss-feeds/press-releases/rss\.xml', file: rss/fda_press.xml}
+  - {pattern: 'fda\.gov/.*/rss-feeds/medwatch/rss\.xml', file: rss/fda_medwatch.xml}
+  - {pattern: 'fda\.gov/.*/rss-feeds/recalls/rss\.xml', file: rss/fda_recalls.xml}
+  - {pattern: 'ema\.europa\.eu/en/news\.xml', file: rss/ema_news.xml}
+  - {pattern: 'statnews\.com/feed', file: rss/statnews.xml}
+  - {pattern: 'biopharmadive\.com/feeds/news', file: rss/biopharmadive.xml}
+  - {pattern: 'drugs\.com/feeds/new_drug_approvals\.xml', file: rss/drugscom_approvals.xml}
+  - {pattern: 'prnewswire\.com/rss/health-latest-news/pharmaceuticals-list\.rss', file: rss/prnewswire_pharma.xml}
+  - {pattern: 'news\.google\.com/rss/search', file: rss/google_news_search.xml}
+  # ---- other APIs
+  - {pattern: 'federalregister\.gov/api/v1/documents\.json\?conditions\[term\]=%22GLP-1%22', file: misc/federal_register_glp1.json}
+  - {pattern: 'api\.news\.eu\.nasdaq\.com/news/query\.action\?.*company=Novo', file: misc/nasdaq_nordic_novo.json}
+  - {pattern: 'ebi\.ac\.uk/europepmc/webservices/rest/search', file: literature/europepmc_search.json}
+  - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esearch\.fcgi', file: literature/pubmed_esearch_glp1_obesity.json}
+  - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esummary\.fcgi', file: literature/pubmed_esummary_43158394.json}
+  - {pattern: 'clinicaltrials\.gov/api/v2/studies\?.*pageToken=', file: ctgov/ctgov_v2_full_study.json}
+  - {pattern: 'clinicaltrials\.gov/api/v2/studies\?', file: ctgov/ctgov_v2_obesity_page1.json}
+  # ---- prices (parser tests only; the offline demo uses prices_synthetic/)
+  - {pattern: 'query1\.finance\.yahoo\.com/v8/finance/chart/LLY', file: prices/yahoo_chart_lly.json}
+  - {pattern: 'query1\.finance\.yahoo\.com/v8/finance/chart/%5EGSPC', file: prices/yahoo_chart_gspc.json}
+  - {pattern: 'stooq\.com/q/d/l/', file: prices/stooq_blocked_page.html}

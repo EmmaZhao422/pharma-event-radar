@@ -18,6 +18,7 @@ exclusion_terms:
 news_queries:
   - 'Leqembi OR Kisunla OR lecanemab OR donanemab'
 pubmed_query: "(lecanemab[tiab] OR donanemab[tiab]) AND Alzheimer Disease[mh]"
+europepmc_query: '(TITLE_ABS:lecanemab OR TITLE_ABS:donanemab) AND PUB_TYPE:"Randomized Controlled Trial"'
 ctgov_query:
   query.cond: "Alzheimer Disease"
   query.intr: "lecanemab OR donanemab OR remternetug OR trontinemab"

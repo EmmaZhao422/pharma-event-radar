@@ -93,6 +93,7 @@ class EntityLinker:
         self._exclusions = [
             re.compile(_alias_pattern(t), re.IGNORECASE) for t in market.exclusion_terms if t.strip()
         ]
+        self._keywords = [re.compile(_alias_pattern(t), re.IGNORECASE) for t in _unique(market.keywords)]
         ctx = [*market.context_terms, *market.keywords]
         self._context = [re.compile(_alias_pattern(t), re.IGNORECASE) for t in _unique(ctx)]
 
@@ -177,11 +178,20 @@ class EntityLinker:
         ]
 
     def is_relevant(self, title: str, body: str = "") -> bool:
-        """In-market test for keyword-searched sources (news, literature)."""
+        """In-market test for keyword-searched and general-interest sources.
+
+        True if the text names a market drug, or contains a market keyword, or names a
+        market company together with a context term. A company name alone is not
+        enough (diversified companies publish mostly about other therapy areas), and a
+        context term alone ("diabetes") is not enough either.
+        """
         text = self.mask_exclusions(f"{title} \n {body}")
-        if any(not h.alias.ambiguous for h in self._find_all(text)):
+        hits = [h for h in self._find_all(text) if not h.alias.ambiguous]
+        if any(h.alias.entity_type == "drug" for h in hits):
             return True
-        return self.has_context(text)
+        if any(rx.search(text) for rx in self._keywords):
+            return True
+        return bool(hits) and self.has_context(text)
 
     def resolve_name(self, name: str) -> str | None:
         """Map an exact name (e.g. a registry sponsor or generic name) to an entity id."""

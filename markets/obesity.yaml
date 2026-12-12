@@ -47,12 +47,22 @@ news_queries:
 pubmed_query: >-
   (semaglutide[tiab] OR tirzepatide[tiab] OR orforglipron[tiab] OR retatrutide[tiab]
   OR cagrilintide[tiab] OR survodutide[tiab]) AND (obesity[mh] OR overweight[tiab])
+# Europe PMC syntax. Restricted to higher-evidence publication types so that the
+# event stream is not flooded with commentary; widen it here if you want everything.
+europepmc_query: >-
+  (TITLE_ABS:semaglutide OR TITLE_ABS:tirzepatide OR TITLE_ABS:orforglipron OR TITLE_ABS:retatrutide
+  OR TITLE_ABS:cagrilintide OR TITLE_ABS:survodutide OR TITLE_ABS:liraglutide)
+  AND (TITLE_ABS:obesity OR TITLE_ABS:overweight OR TITLE_ABS:"weight management")
+  AND (PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Clinical Trial, Phase III"
+  OR PUB_TYPE:"Clinical Trial, Phase II")
 ctgov_query:
   query.cond: "Obesity OR Overweight"
   query.intr: "semaglutide OR tirzepatide OR orforglipron OR retatrutide OR cagrilintide OR survodutide OR maridebart"
 federal_register_terms:
   - '"GLP-1"'
   - '"anti-obesity"'
+  - semaglutide
+  - tirzepatide
 
 benchmark_symbol: SPY
 sector_symbol: XBI
@@ -60,20 +70,25 @@ sector_symbol: XBI
 companies:
   - id: novo_nordisk
     name: Novo Nordisk
-    aliases: ["Novo Nordisk A/S", "Novo Nordisk Inc", "NVO"]
+    aliases: ["Novo Nordisk A/S", "Novo Nordisk Inc", "Novo Nordisk Pharmaceutical Industries", "NVO"]
     ambiguous_aliases: ["Novo"]
     country: DK
     sec_cik: "0000353278"
+    nasdaq_nordic_name: "Novo Nordisk A/S"
+    pure_play: true
     role: incumbent
     listings:
       - {ticker: NVO, exchange: NYSE, symbol: NVO, currency: USD, kind: adr}
       - {ticker: NOVO-B, exchange: CPH, symbol: NOVO-B.CO, currency: DKK, kind: primary, use_for_event_study: false}
   - id: eli_lilly
     name: Eli Lilly
-    aliases: ["Eli Lilly and Company", "Eli Lilly & Company", "Eli Lilly and Co", "Lilly USA", "LLY"]
+    aliases: ["Eli Lilly and Company", "Eli Lilly & Company", "Eli Lilly and Co", "Eli Lilly & Co", "Lilly USA", "LLY"]
     ambiguous_aliases: ["Lilly"]
     country: US
     sec_cik: "0000059478"
+    # 403 "Access Denied" from the build sandbox on 2026-12-12; the research probe got
+    # 200 on a second attempt. Kept because it carries Lilly's most material news.
+    ir_feeds: ["https://investor.lilly.com/rss/news-releases.xml"]
     role: incumbent
     listings:
       - {ticker: LLY, exchange: NYSE, symbol: LLY}
@@ -114,14 +129,16 @@ companies:
     ambiguous_aliases: ["Viking"]
     country: US
     sec_cik: "0001607678"
+    pure_play: true
     role: challenger
     listings:
       - {ticker: VKTX, exchange: NASDAQ, symbol: VKTX}
   - id: structure
     name: Structure Therapeutics
-    aliases: ["GPCR"]
+    aliases: ["GPCR", "Gasherbrum Bio"]
     country: US
     sec_cik: "0001888886"
+    pure_play: true
     role: challenger
     listings:
       - {ticker: GPCR, exchange: NASDAQ, symbol: GPCR, kind: adr}
@@ -129,6 +146,8 @@ companies:
     name: Zealand Pharma
     aliases: ["Zealand Pharma A/S"]
     country: DK
+    nasdaq_nordic_name: "Zealand Pharma A/S"
+    pure_play: true
     role: challenger
     listings:
       - {ticker: ZEAL, exchange: CPH, symbol: ZEAL.CO, currency: DKK, use_for_event_study: false}
@@ -180,12 +199,14 @@ drugs:
     faers_names: [LIRAGLUTIDE]
   - id: orforglipron
     inn: orforglipron
-    brands: []
+    brands: [Foundayo]   # NDA220934, original approval 2026-04-01 (Drugs@FDA)
     code_names: [LY3502970]
     sponsor: eli_lilly
     mechanism: oral non-peptide GLP-1 receptor agonist
     route: oral daily
-    stage: filed
+    stage: approved
+    in_faers: true
+    faers_names: [ORFORGLIPRON]
   - id: retatrutide
     inn: retatrutide
     code_names: [LY3437943]
@@ -228,6 +249,7 @@ drugs:
     stage: phase3
   - id: petrelintide
     inn: petrelintide
+    code_names: [ZP8396]
     sponsor: zealand
     partners: [roche]
     mechanism: long-acting amylin analogue
@@ -273,3 +295,9 @@ safety:
     - PNEUMONIA ASPIRATION
     - ALOPECIA
   comparator_drugs: []
+
+# Per-source switches. Sources not listed use their default (see docs/sources.md).
+sources:
+  google_news: {enabled: false}   # robots.txt disallows /rss/; feed is licensed for personal readers only
+  gdelt: {enabled: false}         # HTTP 429 from shared IP ranges (GitHub runners)
+  pubmed: {enabled: false}        # robots.txt on eutils disallows all; Europe PMC is used instead

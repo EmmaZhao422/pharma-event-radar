@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-11",
+    "results": {
+      "skip": 0,
+      "limit": 100,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "3",
+          "submission_status": "AP",
+          "submission_status_date": "20260804",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "86808",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s003lbl.pdf",
+              "date": "20260804",
+              "type": "Label"
+            },
+            {
+              "id": "86810",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934s003lbl.pdf#page=24",
+              "date": "20260804",
+              "type": "Medication Guide"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20260401",
+          "review_priority": "STANDARD",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "85635",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/220934Orig1s000lbl.pdf",
+              "date": "20260402",
+              "type": "Label"
+            },
+            {
+              "id": "85636",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s000ltr.pdf",
+              "date": "20260402",
+              "type": "Letter"
+            },
+            {
+              "id": "85914",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2026/220934Orig1s000TOC.html",
+              "date": "20260515",
+              "type": "Review"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA220934",
+      "sponsor_name": "ELI LILLY AND CO",
+      "openfda": {
+        "application_number": [
+          "NDA220934"
+        ],
+        "brand_name": [
+          "FOUNDAYO"
+        ],
+        "generic_name": [
+          "ORFORGLIPRON"
+        ],
+        "manufacturer_name": [
+          "Eli Lilly and Company"
+        ],
+        "product_ndc": [
+          "0002-4178",
+          "0002-4503",
+          "0002-4794",
+          "0002-4803",
+          "0002-4839",
+          "0002-4953"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "ORFORGLIPRON CALCIUM"
+        ],
+        "rxcui": [
+          "2739844",
+          "2739850",
+          "2739852",
+          "2739854",
+          "2739856",
+          "2739858",
+          "2739860",
+          "2739862",
+          "2739864",
+          "2739866",
+          "2739868",
+          "2739870"
+        ],
+        "spl_id": [
+          "ebe44919-a00d-4ea1-a511-18e6a87da34c"
+        ],
+        "spl_set_id": [
+          "8ac446c5-feba-474f-a103-23facb9b5c62"
+        ],
+        "package_ndc": [
+          "0002-4178-01",
+          "0002-4178-31",
+          "0002-4178-62",
+          "0002-4503-01",
+          "0002-4503-31",
+          "0002-4794-01",
+          "0002-4794-31",
+          "0002-4803-01",
+          "0002-4803-31",
+          "0002-4839-01",
+          "0002-4839-31",
+          "0002-4953-01",
+          "0002-4953-31"
+        ],
+        "unii": [
+          "VI5M9OZV2X"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 2.5MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "005",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 14.5MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "003",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 5.5MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 0.8MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "006",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 17.2MG BASE"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "004",
+          "reference_drug": "Yes",
+          "brand_name": "FOUNDAYO",
+          "active_ingredients": [
+            {
+              "name": "ORFORGLIPRON CALCIUM",
+              "strength": "EQ 9MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+ "meta": {
+  "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+  "terms": "https://open.fda.gov/terms/",
+  "license": "https://open.fda.gov/license/",
+  "last_updated": "2026-12-11",
+  "results": {
+   "skip": 0,
+   "limit": 20,
+   "total": 6
+  }
+ },
+ "results": [
+  {
+   "recent_major_changes": [
+    "Indications and Usage ( 1 ) 12/2025 Dosage and Administration ( 2 ) Recommended Dosage ( 2.1 ) 12/2025 Important Administration Instructions ( 2.2 ) 01/2026 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 12/2025 Never Share a MOUNJARO KwikPen Between Patients ( 5.10 ) 01/2026"
+   ],
+   "boxed_warning": [
+    "WARNING: RISK OF THYROID C-CELL TUMORS In both male and female rats, tirzepatide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )]. MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of MOUNJARO and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with MOUNJARO [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )]. WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. Tirzepatide causes thyroid C-cell tumors in rats. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined ( 5.1 , 13.1 ). MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Counsel patients regarding the potential risk of MTC and symptoms of thyroid tumors ( 4 , 5.1 )."
+   ],
+   "set_id": "0818426a-53eb-4db7-9609-bbae1e7a3964",
+   "id": "b14e7744-9d67-48f7-92ad-dafdfacbc793",
+   "effective_time": "20260729",
+   "version": "1",
+   "openfda": {
+    "application_number": [
+     "NDA215866"
+    ],
+    "brand_name": [
+     "MOUNJARO"
+    ],
+    "generic_name": [
+     "TIRZEPATIDE"
+    ],
+    "manufacturer_name": [
+     "A-S Medication Solutions"
+    ],
+    "product_ndc": [
+     "50090-8026"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "SUBCUTANEOUS"
+    ],
+    "substance_name": [
+     "TIRZEPATIDE"
+    ],
+    "rxcui": [
+     "2601755",
+     "2601758"
+    ],
+    "spl_id": [
+     "b14e7744-9d67-48f7-92ad-dafdfacbc793"
+    ],
+    "spl_set_id": [
+     "0818426a-53eb-4db7-9609-bbae1e7a3964"
+    ],
+    "package_ndc": [
+     "50090-8026-0"
+    ],
+    "original_packager_product_ndc": [
+     "0002-1457"
+    ],
+    "nui": [
+     "N0000194015",
+     "N0000000152",
+     "N0000178480",
+     "N0000020058"
+    ],
+    "pharm_class_epc": [
+     "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+     "GLP-1 Receptor Agonist [EPC]"
+    ],
+    "pharm_class_moa": [
+     "G-Protein-linked Receptor Interactions [MoA]",
+     "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+    ],
+    "unii": [
+     "OYN3CCI6QE"
+    ]
+   }
+  },
+  {
+   "recent_major_changes": [
+    "Indications and Usage ( 1 ) 12/2025 Dosage and Administration ( 2 ) Recommended Dosage ( 2.1 ) 12/2025 Important Administration Instructions ( 2.2 ) 01/2026 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 12/2025 Never Share a MOUNJARO KwikPen Between Patients ( 5.10 ) 01/2026"
+   ],
+   "boxed_warning": [
+    "WARNING: RISK OF THYROID C-CELL TUMORS In both male and female rats, tirzepatide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )]. MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of MOUNJARO and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with MOUNJARO [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )]. WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. Tirzepatide causes thyroid C-cell tumors in rats. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined ( 5.1 , 13.1 ). MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Counsel patients regarding the potential risk of MTC and symptoms of thyroid tumors ( 4 , 5.1 )."
+   ],
+   "set_id": "78aad975-4971-49fa-b4b0-6aa39f76d2e7",
+   "id": "7d192f25-180e-4206-9a68-8d7cfd492d10",
+   "effective_time": "20260729",
+   "version": "1",
+   "openfda": {
+    "application_number": [
+     "NDA215866"
+    ],
+    "brand_name": [
+     "MOUNJARO"
+    ],
+    "generic_name": [
+     "TIRZEPATIDE"
+    ],
+    "manufacturer_name": [
+     "A-S Medication Solutions"
+    ],
+    "product_ndc": [
+     "50090-8021"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "SUBCUTANEOUS"
+    ],
+    "substance_name": [
+     "TIRZEPATIDE"
+    ],
+    "rxcui": [
+     "2601767",
+     "2601770"
+    ],
+    "spl_id": [
+     "7d192f25-180e-4206-9a68-8d7cfd492d10"
+    ],
+    "spl_set_id": [
+     "78aad975-4971-49fa-b4b0-6aa39f76d2e7"
+    ],
+    "package_ndc": [
+     "50090-8021-0"
+    ],
+    "original_packager_product_ndc": [
+     "0002-1471"
+    ],
+    "nui": [
+     "N0000194015",
+     "N0000000152",
+     "N0000178480",
+     "N0000020058"
+    ],
+    "pharm_class_epc": [
+     "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+     "GLP-1 Receptor Agonist [EPC]"
+    ],
+    "pharm_class_moa": [
+     "G-Protein-linked Receptor Interactions [MoA]",
+     "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+    ],
+    "unii": [
+     "OYN3CCI6QE"
+    ]
+   }
+  },
+  {
+   "recent_major_changes": [
+    "Indications and Usage ( 1 ) 12/2025 Dosage and Administration ( 2 ) Recommended Dosage ( 2.1 ) 12/2025 Important Administration Instructions ( 2.2 ) 01/2026 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 12/2025 Never Share a MOUNJARO KwikPen Between Patients ( 5.10 ) 01/2026"
+   ],
+   "boxed_warning": [
+    "WARNING: RISK OF THYROID C-CELL TUMORS In both male and female rats, tirzepatide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )]. MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of MOUNJARO and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with MOUNJARO [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )]. WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. Tirzepatide causes thyroid C-cell tumors in rats. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined ( 5.1 , 13.1 ). MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Counsel patients regarding the potential risk of MTC and symptoms of thyroid tumors ( 4 , 5.1 )."
+   ],
+   "set_id": "78b268b4-9215-44b4-b565-fcec315d027c",
+   "id": "617be39d-c5c3-461c-9267-2d0b0a57aa60",
+   "effective_time": "20260729",
+   "version": "1",
+   "openfda": {
+    "application_number": [
+     "NDA215866"
+    ],
+    "brand_name": [
+     "MOUNJARO"
+    ],
+    "generic_name": [
+     "TIRZEPATIDE"
+    ],
+    "manufacturer_name": [
+     "A-S Medication Solutions"
+    ],
+    "product_ndc": [
+     "50090-8022"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "SUBCUTANEOUS"
+    ],
+    "substance_name": [
+     "TIRZEPATIDE"
+    ],
+    "rxcui": [
+     "2601773",
+     "2601776"
+    ],
+    "spl_id": [
+     "617be39d-c5c3-461c-9267-2d0b0a57aa60"
+    ],
+    "spl_set_id": [
+     "78b268b4-9215-44b4-b565-fcec315d027c"
+    ],
+    "package_ndc": [
+     "50090-8022-0"
+    ],
+    "original_packager_product_ndc": [
+     "0002-1460"
+    ],
+    "nui": [
+     "N0000194015",
+     "N0000000152",
+     "N0000178480",
+     "N0000020058"
+    ],
+    "pharm_class_epc": [
+     "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+     "GLP-1 Receptor Agonist [EPC]"
+    ],
+    "pharm_class_moa": [
+     "G-Protein-linked Receptor Interactions [MoA]",
+     "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+    ],
+    "unii": [
+     "OYN3CCI6QE"
+    ]
+   }
+  },
+  {
+   "recent_major_changes": [
+    "Indications and Usage ( 1 ) 12/2025 Dosage and Administration ( 2 ) Recommended Dosage ( 2.1 ) 12/2025 Important Administration Instructions ( 2.2 ) 01/2026 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 12/2025 Never Share a MOUNJARO KwikPen Between Patients ( 5.10 ) 01/2026"
+   ],
+   "boxed_warning": [
+    "WARNING: RISK OF THYROID C-CELL TUMORS In both male and female rats, tirzepatide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )]. MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of MOUNJARO and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with MOUNJARO [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )]. WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. Tirzepatide causes thyroid C-cell tumors in rats. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined ( 5.1 , 13.1 ). MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Counsel patients regarding the potential risk of MTC and symptoms of thyroid tumors ( 4 , 5.1 )."
+   ],
+   "set_id": "7dd5ae1d-2156-44c1-a2d0-4be1bc76420e",
+   "id": "9a8571eb-fe53-48bc-ab4c-de929b625051",
+   "effective_time": "20260729",
+   "version": "1",
+   "openfda": {
+    "application_number": [
+     "NDA215866"
+    ],
+    "brand_name": [
+     "MOUNJARO"
+    ],
+    "generic_name": [
+     "TIRZEPATIDE"
+    ],
+    "manufacturer_name": [
+     "A-S Medication Solutions"
+    ],
+    "product_ndc": [
+     "50090-8024"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "SUBCUTANEOUS"
+    ],
+    "substance_name": [
+     "TIRZEPATIDE"
+    ],
+    "rxcui": [
+     "2601743",
+     "2601746"
+    ],
+    "spl_id": [
+     "9a8571eb-fe53-48bc-ab4c-de929b625051"
+    ],
+    "spl_set_id": [
+     "7dd5ae1d-2156-44c1-a2d0-4be1bc76420e"
+    ],
+    "package_ndc": [
+     "50090-8024-0"
+    ],
+    "original_packager_product_ndc": [
+     "0002-1495"
+    ],
+    "nui": [
+     "N0000194015",
+     "N0000000152",
+     "N0000178480",
+     "N0000020058"
+    ],
+    "pharm_class_epc": [
+     "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+     "GLP-1 Receptor Agonist [EPC]"
+    ],
+    "pharm_class_moa": [
+     "G-Protein-linked Receptor Interactions [MoA]",
+     "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+    ],
+    "unii": [
+     "OYN3CCI6QE"
+    ]
+   }
+  },
+  {
+   "recent_major_changes": [
+    "Indications and Usage ( 1 ) 12/2025 Dosage and Administration ( 2 ) Recommended Dosage ( 2.1 ) 12/2025 Important Administration Instructions ( 2.2 ) 01/2026 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 12/2025 Never Share a MOUNJARO KwikPen Between Patients ( 5.10 ) 01/2026"
+   ],
+   "boxed_warning": [
+    "WARNING: RISK OF THYROID C-CELL TUMORS In both male and female rats, tirzepatide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )]. MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of MOUNJARO and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with MOUNJARO [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )]. WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. Tirzepatide causes thyroid C-cell tumors in rats. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined ( 5.1 , 13.1 ). MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Counsel patients regarding the potential risk of MTC and symptoms of thyroid tumors ( 4 , 5.1 )."
+   ],
+   "set_id": "c1ceb7ca-9976-4ac1-b45c-3975de8aac4c",
+   "id": "760c09dc-b1fa-4e2c-806a-dc2277ea8937",
+   "effective_time": "20260729",
+   "version": "1",
+   "openfda": {
+    "application_number": [
+     "NDA215866"
+    ],
+    "brand_name": [
+     "MOUNJARO"
+    ],
+    "generic_name": [
+     "TIRZEPATIDE"
+    ],
+    "manufacturer_name": [
+     "A-S Medication Solutions"
+    ],
+    "product_ndc": [
+     "50090-8025"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "SUBCUTANEOUS"
+    ],
+    "substance_name": [
+     "TIRZEPATIDE"
+    ],
+    "rxcui": [
+     "2601761",
+     "2601764"
+    ],
+    "spl_id": [
+     "760c09dc-b1fa-4e2c-806a-dc2277ea8937"
+    ],
+    "spl_set_id": [
+     "c1ceb7ca-9976-4ac1-b45c-3975de8aac4c"
+    ],
+    "package_ndc": [
+     "50090-8025-0"
+    ],
+    "original_packager_product_ndc": [
+     "0002-1506"
+    ],
+    "nui": [
+     "N0000194015",
+     "N0000000152",
+     "N0000178480",
+     "N0000020058"
+    ],
+    "pharm_class_epc": [
+     "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+     "GLP-1 Receptor Agonist [EPC]"
+    ],
+    "pharm_class_moa": [
+     "G-Protein-linked Receptor Interactions [MoA]",
+     "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+    ],
+    "unii": [
+     "OYN3CCI6QE"
+    ]
+   }
+  },
+  {
+   "recent_major_changes": [
+    "Indications and Usage ( 1 ) 12/2025 Dosage and Administration ( 2 ) Recommended Dosage ( 2.1 ) 12/2025 Important Administration Instructions ( 2.2 ) 01/2026 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 12/2025 Never Share a MOUNJARO KwikPen Between Patients ( 5.10 ) 01/2026"
+   ],
+   "boxed_warning": [
+    "WARNING: RISK OF THYROID C-CELL TUMORS In both male and female rats, tirzepatide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )]. MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of MOUNJARO and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with MOUNJARO [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )]. WARNING: RISK OF THYROID C-CELL TUMORS See full prescribing information for complete boxed warning. Tirzepatide causes thyroid C-cell tumors in rats. It is unknown whether MOUNJARO causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as the human relevance of tirzepatide-induced rodent thyroid C-cell tumors has not been determined ( 5.1 , 13.1 ). MOUNJARO is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2). Counsel patients regarding the potential risk of MTC and symptoms of thyroid tumors ( 4 , 5.1 )."
+   ],
+   "set_id": "f4edc99a-ecdb-4a68-bcb4-69fbba2190e8",
+   "id": "a25091b7-2095-4ee2-9a60-ff506fd2e8ad",
+   "effective_time": "20260729",
+   "version": "1",
+   "openfda": {
+    "application_number": [
+     "NDA215866"
+    ],
+    "brand_name": [
+     "MOUNJARO"
+    ],
+    "generic_name": [
+     "TIRZEPATIDE"
+    ],
+    "manufacturer_name": [
+     "A-S Medication Solutions"
+    ],
+    "product_ndc": [
+     "50090-8023"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "SUBCUTANEOUS"
+    ],
+    "substance_name": [
+     "TIRZEPATIDE"
+    ],
+    "rxcui": [
+     "2601784",
+     "2601785"
+    ],
+    "spl_id": [
+     "a25091b7-2095-4ee2-9a60-ff506fd2e8ad"
+    ],
+    "spl_set_id": [
+     "f4edc99a-ecdb-4a68-bcb4-69fbba2190e8"
+    ],
+    "package_ndc": [
+     "50090-8023-0"
+    ],
+    "original_packager_product_ndc": [
+     "0002-1484"
+    ],
+    "nui": [
+     "N0000194015",
+     "N0000000152",
+     "N0000178480",
+     "N0000020058"
+    ],
+    "pharm_class_epc": [
+     "Glucose-dependent Insulinotropic Polypeptide Receptor Agonist [EPC]",
+     "GLP-1 Receptor Agonist [EPC]"
+    ],
+    "pharm_class_moa": [
+     "G-Protein-linked Receptor Interactions [MoA]",
+     "Glucagon-like Peptide-1 (GLP-1) Agonists [MoA]"
+    ],
+    "unii": [
+     "OYN3CCI6QE"
+    ]
+   }
+  }
+ ],
+ "_fixture_note": "TRIMMED: each label keeps only set_id, id, version, effective_time, openfda, recent_major_changes, boxed_warning (the fields the adapter reads). Values are verbatim. Original response: 1.59 MB."
+}

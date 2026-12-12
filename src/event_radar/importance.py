@@ -6,7 +6,9 @@ Each component ``c_i`` is in [0, 1]:
 
 ==================  ===========================================================
 ``source_tier``     authority of the best source in the story cluster
-``type_prior``      prior materiality of the event type (approval > publication)
+``type_prior``      prior materiality of the event type (approval > publication),
+                    scaled by an optional adapter hint ``extra["materiality"]`` in
+                    [0, 1] (e.g. a generic's ANDA approval, a compounder's recall)
 ``entity_centrality`` how central the linked entities are to the market
                     (marketed incumbents and late-stage assets score highest)
 ``novelty``         1 - max TF-IDF cosine similarity to any *earlier* story in the
@@ -164,7 +166,8 @@ def score_events(
             shared["realized_car"] = min(1.0, max(cars) / cfg.car_cap)
         for ev in members:
             comps = dict(shared)
-            comps["type_prior"] = TYPE_PRIOR[ev.classification.event_type]
+            materiality = float(ev.extra.get("materiality", 1.0))  # adapter hint in [0, 1]
+            comps["type_prior"] = TYPE_PRIOR[ev.classification.event_type] * min(1.0, max(0.0, materiality))
             comps["entity_centrality"] = entity_centrality(ev, market)
             w = {k: v for k, v in cfg.weights.items() if k in comps}
             total = sum(w.values())

@@ -58,16 +58,26 @@ def _two_sided_norm(z: float) -> float:
     return float(2 * stats.norm.sf(abs(z))) if math.isfinite(z) else float("nan")
 
 
-def mean_residual_correlation(results: Sequence[EventResult], min_overlap: int = 30) -> float:
-    """Average pairwise correlation of estimation-window residuals on common dates."""
-    series = [pd.Series(r.est_resid, index=pd.Index(r.est_dates)) for r in results]
-    cors: list[float] = []
-    for i in range(len(series)):
-        for j in range(i + 1, len(series)):
-            both = pd.concat([series[i], series[j]], axis=1, join="inner").dropna()
-            if len(both) >= min_overlap and both.iloc[:, 0].std() > 0 and both.iloc[:, 1].std() > 0:
-                cors.append(float(np.corrcoef(both.iloc[:, 0], both.iloc[:, 1])[0, 1]))
-    return float(np.mean(cors)) if cors else 0.0
+def mean_residual_correlation(results: Sequence[EventResult], min_overlap: int = 30, max_series: int = 400) -> float:
+    """Average pairwise correlation of estimation-window residuals on common dates.
+
+    Residual series are aligned by calendar date in one matrix; pairs with fewer than
+    ``min_overlap`` common dates are ignored. With more than ``max_series`` events an
+    evenly spaced subsample is used (the mean correlation is a nuisance parameter and
+    does not need every pair).
+    """
+    res = list(results)
+    if len(res) > max_series:
+        step = len(res) / max_series
+        res = [res[int(i * step)] for i in range(max_series)]
+    if len(res) < 2:
+        return 0.0
+    frame = pd.DataFrame({i: pd.Series(np.asarray(r.est_resid, dtype=float), index=pd.Index(r.est_dates))
+                          for i, r in enumerate(res)})
+    corr = frame.corr(min_periods=min_overlap).to_numpy()
+    upper = corr[np.triu_indices_from(corr, k=1)]
+    upper = upper[np.isfinite(upper)]
+    return float(upper.mean()) if upper.size else 0.0
 
 
 def _rank_test(results: Sequence[EventResult], window: tuple[int, int]) -> float:

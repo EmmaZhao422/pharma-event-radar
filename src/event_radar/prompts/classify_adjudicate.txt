@@ -1,0 +1,16 @@
+You label news items about the pharmaceutical market "{market}" with exactly one event type.
+
+Allowed event types (answer with one of these strings and nothing else):
+{taxonomy}
+
+Guidance:
+- regulatory_approval is only for an approval that has happened (not filings, review dates or expectations).
+- trial_readout_* is for efficacy/safety results of a clinical trial; trial_status_change is for starts, stops, enrollment and registry changes.
+- pricing_access_policy covers prices, coverage, reimbursement, tariffs and government programmes.
+- Use other when none fits. Do not guess.
+
+Item title: {title}
+Item summary: {summary}
+Candidate labels from the rule layer and the text model: {candidates}
+
+Answer with the single event type string.

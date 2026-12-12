@@ -71,7 +71,13 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
         + r"|\b(reject|declin|not approv|unapproved|recall|warn)"),
     _kw("approval_noun", EventType.REGULATORY_APPROVAL,
         r"\b(wins?|gets?|gains?|receiv(es|ed)|secur(es|ed)|grant(s|ed)|scores?|lands?|nabs?)\b.{0,40}\b(approval|"
-        r"marketing authori[sz]ation|clearance|nod|positive (CHMP )?opinion)\b"),
+        r"marketing authori[sz]ation|clearance|nod|positive (CHMP )?opinion)\b",
+        unless=r"\b(initiat\w+|to (begin|start)|IND|clinical trial application|CTA|study|trial|shareholder)\b"),
+    _kw("approval_in_region", EventType.REGULATORY_APPROVAL,
+        r"\b(approved|authori[sz]ed|recommended for (approval|authori[sz]ation))\b.{0,25}\b(in|by) (the )?"
+        r"(US|U\.S\.|EU|Europe|European Union|China|Japan|UK|FDA|EMA|EC|CHMP)\b|\bFDA[- ]approved\b"
+        r"|\bCHMP (positive )?(opinion|recommend\w+)|\brecommended for (EU )?(approval|authori[sz]ation)",
+        unless=r"\b(not|un|yet to be|if) ?approved|compounded|warn|shareholder"),
     _kw("approval_fda_approves", EventType.REGULATORY_APPROVAL, r"\bFDA approv(es|ed)\b|\bapproved by (the )?(FDA|EMA|EC)\b",
         unless=r"\b(not|un|yet to be) ?approved|compounded|warn"),
     # ---- rejection / CRL
@@ -114,6 +120,14 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
         r"succe(eds|ss|ssful)|hits? (primary|main) (endpoint|goal)|\d{1,2}(\.\d)?% (body )?weight (loss|reduction)|"
         r"(weight loss|reduction) of (up to )?\d{1,2}(\.\d)?%|cuts? (risk|weight)|reduc(es|ed) (the )?risk)\b",
         also=_TRIAL, unless=r"\b(fail|miss(es|ed)?|disappoint|mixed|did not|lawsuit|price|guidance|forecast)\b"),
+    _kw("readout_positive_verbs", EventType.TRIAL_READOUT_POSITIVE,
+        r"\b(demonstrat(es|ed|ing)|show(s|ed)|achiev(es|ed)|deliver(s|ed)|successfully completed)\b.{0,80}\b("
+        r"superior\w*|non-?inferior\w*|reduction|weight loss|improv\w+|efficacy|benefit|primary endpoint)\b"
+        r"|\bpositive (top-?line )?(results|data)\b",
+        unless=r"\b(fail|miss(es|ed)?|disappoint|did not|not achieved|lawsuit|guidance|forecast|sales|profit)\b"),
+    _kw("readout_negative_endpoint", EventType.TRIAL_READOUT_NEGATIVE,
+        r"\b(primary endpoint (was )?not (achieved|met)|did not (demonstrate|show|achieve|meet)|"
+        r"not statistically significant|failed to (meet|show|demonstrate))\b", field="x"),
     _kw("readout_negative", EventType.TRIAL_READOUT_NEGATIVE,
         r"\b(fail(s|ed|ure)?|miss(es|ed)|did(n't| not) meet|does not meet|disappoint(s|ed|ing)?|falls? short|"
         r"no (significant )?benefit|flops?|setback|scraps?|ditch(es|ed)|abandon(s|ed)|"
@@ -171,6 +185,15 @@ LABELING_FUNCTIONS: list[LabelingFunction] = [
         r"\b(published in|study (finds|shows|suggests|links)|researchers|meta-analysis|systematic review|cohort|"
         r"NEJM|New England Journal|Lancet|JAMA|Nature Medicine|peer-reviewed|real-world (study|data|evidence))\b",
         field="x", unless=r"\b(top-?line|press release|announc(es|ed) (results|data))\b"),
+    _kw("other_financing", EventType.OTHER,
+        r"\b(public offering|private placement|directed issue|at-the-market|notes? offering|senior notes|"
+        r"share (repurchase|buy-?back)|dividend|capital increase|warrants?|annual general meeting|"
+        r"admission of (further )?securities|holding\(s\) in company|total voting rights|"
+        r"director/PDMR shareholding|block listing)\b"),
+    _kw("other_people", EventType.OTHER,
+        r"\b(to step down|steps? down|resign(s|ed|ation)?|appoint(s|ed|ment)|elect(s|ed|ion) of directors|"
+        r"departure of (directors?|officers?)|new (CEO|CFO|chair\w*)|succeed(s|ed) .{0,30} as (CEO|CFO)|"
+        r"(CEO|CFO|chief \w+ officer) (transition|change|to retire)|joins? .{0,20}board|board of directors)\b"),
     # ---- other (market commentary, people moves)
     _kw("other_commentary", EventType.OTHER,
         r"\b(analysts?|price target|upgrade[sd]?|downgrade[sd]?|stock (rises|falls|jumps|drops|slides|surges)|"

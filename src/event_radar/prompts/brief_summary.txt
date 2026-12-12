@@ -1,0 +1,9 @@
+Write one neutral paragraph (at most 110 words) summarising the week {week_start} to {week_end} in the market "{market}".
+
+Rules:
+- Use only the facts listed below. Do not add numbers, names, causes or forecasts that are not in them.
+- No investment or medical advice, no adjectives of praise, no speculation about share prices.
+- Mention at most four items, most important first.
+
+Facts (JSON):
+{facts}
