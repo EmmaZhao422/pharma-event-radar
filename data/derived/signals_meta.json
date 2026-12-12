@@ -10,7 +10,7 @@
   "Masking: a very frequently reported drug-reaction pair in the background can hide signals for other drugs.",
   "Many pairs are tested; q-values control the false discovery rate under assumptions that correlated reaction terms only approximately satisfy."
  ],
- "generated_at": "2026-12-12T10:32:34.933227+00:00",
+ "generated_at": "2026-12-12T10:36:00.978549+00:00",
  "window_start": "20180101",
  "n_total_reports": 12437931.0,
  "n_pairs": 418,

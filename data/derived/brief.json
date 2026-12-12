@@ -2,7 +2,7 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-05",
  "week_end": "2026-12-12",
- "generated_at": "2026-12-12T10:32:34.933227+00:00",
+ "generated_at": "2026-12-12T10:36:00.978549+00:00",
  "summary": "4 items in 3 stories entered the radar between 2026-12-05 and 2026-12-12. Most frequent types: other (2), regulatory approval (1).",
  "summary_source": "template",
  "items": [
@@ -29,23 +29,6 @@
    ]
   },
   {
-   "event_id": "c692b4e7b178f93e",
-   "date": "2026-12-11",
-   "title": "OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO",
-   "type": "other",
-   "importance": 46.19,
-   "what_changed": "The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.",
-   "so_what": "Rule-based reading: neutral for Novo Nordisk (type default for other).",
-   "confidence": "no rule or model was confident (confidence 0.66); best source tier: trade press; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "BioPharma Dive",
-     "url": "https://www.biopharmadive.com/news/orbimed-backed-pinnacle-reverse-merges-novo-foundation-taps-new-ceo/877071/",
-     "title": "OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO"
-    }
-   ]
-  },
-  {
    "event_id": "5947112cd15fcd28",
    "date": "2026-12-11",
    "title": "STAT+: NIH to study Ozempic as long Covid treatment",
@@ -59,6 +42,23 @@
      "publisher": "STAT",
      "url": "https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss",
      "title": "STAT+: NIH to study Ozempic as long Covid treatment"
+    }
+   ]
+  },
+  {
+   "event_id": "c692b4e7b178f93e",
+   "date": "2026-12-11",
+   "title": "OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO",
+   "type": "other",
+   "importance": 28.54,
+   "what_changed": "The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.",
+   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
+   "confidence": "no rule or model was confident (confidence 0.66); best source tier: trade press; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "BioPharma Dive",
+     "url": "https://www.biopharmadive.com/news/orbimed-backed-pinnacle-reverse-merges-novo-foundation-taps-new-ceo/877071/",
+     "title": "OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO"
     }
    ]
   }

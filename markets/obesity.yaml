@@ -39,6 +39,7 @@ exclusion_terms:
   - Novo Nordisk Foundation
   - Novo Holdings
   - Novo Nordisk Fonden
+  - Novo Foundation
 
 news_queries:
   - '"GLP-1" obesity'
