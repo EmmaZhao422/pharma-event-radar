@@ -17,9 +17,8 @@ on:
         description: "Backfill start date (YYYY-MM-DD). Empty = last 30 days."
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths-ignore: ["data/**", "site/dist/**", "**.md", "docs/**"]
+  # No push trigger on purpose: a code push must not cause extra fetches against the sources
+  # (openFDA allows 1,000 keyless requests a day per IP, shared by all runners). Use workflow_dispatch.
 
 permissions:
   contents: write
