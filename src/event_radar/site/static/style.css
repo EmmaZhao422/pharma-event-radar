@@ -83,7 +83,7 @@ main:focus { outline: none; }
 .btn.link { border: 0; padding: 0.3rem 0; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
 @media (max-width: 63.99rem) {
   .bar { gap: 0 1rem; padding-block: 0.7rem 0.3rem; align-items: flex-start; }
-  .brand { flex-direction: column; gap: 0; }
+  .brand { flex: 1 1 10rem; min-width: 0; flex-direction: column; gap: 0; }
   #tabs { order: 3; width: 100%; margin-top: 0.15rem; }
   #tabs ul { gap: 0 1.05rem; }
   #tabs a { padding-block: 0.5rem 0.3rem; }
@@ -130,6 +130,7 @@ main:focus { outline: none; }
 .callout h2, .callout h3 { font-family: var(--sans); font-stretch: 82%; font-weight: 700; font-size: 1.12rem; margin-bottom: 0.35rem; }
 .callout ul { display: grid; gap: 0.35rem; }
 .callout li { position: relative; padding-left: 1.1em; font-size: 0.98rem; line-height: 1.45; }
+.callout.slim { padding: 0.7rem 1rem 0.75rem; font-family: var(--sans); font-stretch: 90%; font-size: 0.95rem; line-height: 1.45; max-width: none; }
 .callout li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.5em; border-top: 2px solid var(--ink); }
 .empty { border: 1px dashed var(--axis); padding: 1.1rem 1.25rem; max-width: 60rem; }
 .empty h3 { font-family: var(--sans); font-stretch: 82%; font-weight: 700; font-size: 1.12rem; margin-bottom: 0.25rem; }
@@ -158,6 +159,7 @@ main:focus { outline: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.3rem 0.45rem; align-items: center; font-family: var(--sans); }
 .chip { display: inline-flex; align-items: center; gap: 0.32em; font-stretch: 86%; font-size: 0.86rem; font-weight: 560; line-height: 1.25; padding: 0.12rem 0.5rem; border: 1px solid var(--muted); border-radius: 2px; white-space: nowrap; }
 .chip.type { background: var(--sheet); }
+td .chip { font-size: 0.78rem; padding: 0 0.35rem; }
 .chip.syn { background: var(--mark); border-color: var(--ink); font-weight: 700; }
 .pol { display: inline-flex; align-items: center; gap: 0.3em; font-stretch: 86%; font-size: 0.9rem; font-weight: 540; white-space: nowrap; padding: 0.1rem 0.1rem; }
 .pm { width: 0.7em; height: 0.7em; flex: none; }
@@ -219,7 +221,7 @@ main:focus { outline: none; }
 .forest .pt { fill: var(--accent-fill); stroke: var(--paper); stroke-width: 2; }
 .forest text { font-family: var(--sans); font-stretch: 86%; font-size: 11px; fill: var(--muted); }
 @media (min-width: 48rem) {
-  .watch li, .watch .watch-head { grid-template-columns: minmax(0, 1.25fr) 14rem minmax(0, 0.95fr) minmax(0, 1.15fr); }
+  .watch li, .watch .watch-head { grid-template-columns: minmax(0, 1.1fr) 12.5rem minmax(0, 0.8fr) minmax(0, 1.5fr); }
   .watch .watch-head { display: grid; }
 }
 
@@ -240,7 +242,7 @@ main:focus { outline: none; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem 0.8rem; align-items: flex-end; font-stretch: 88%; }
 .filters label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.84rem; font-weight: 580; color: var(--muted); }
 .filters label.check { flex-direction: row; align-items: center; gap: 0.4rem; font-size: 0.92rem; color: var(--ink); padding-bottom: 0.4rem; }
-select, input[type="search"], input[type="date"], input[type="text"] { font: inherit; font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--axis); border-radius: 3px; padding: 0.36rem 0.5rem; min-height: 2.2rem; max-width: 100%; }
+select, input[type="search"], input[type="date"], input[type="text"] { font: inherit; font-family: var(--sans); font-stretch: 88%; font-size: 0.95rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--deemph); border-radius: 3px; padding: 0.36rem 0.5rem; min-height: 2.2rem; max-width: 100%; }
 select:hover, input:hover { border-color: var(--ink); }
 input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--ink); margin: 0; }
 .filters .grow { flex: 1 1 14rem; }
@@ -393,7 +395,7 @@ th[aria-sort="descending"] button::before { content: "↓ "; }
 .foot p + p { margin-top: 0.5rem; }
 .foot-notes p:first-child { color: var(--ink); font-weight: 560; }
 .foot a { color: var(--ink); }
-.foot .sep { margin-inline: 0.5rem; color: var(--axis); }
+.foot .sep { margin-inline: 0.5rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
   a, .btn, .theme, select, input { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }

@@ -294,13 +294,15 @@ function pickWeek(from, to) {
 }
 
 /* safety signals to watch: newest and rising first, each with its IC interval on one shared scale */
+/* a change point counts when its FDR-adjusted q (or, in older builds, its p) is below 0.05 */
+const cpSig = (p) => (isNum(p.cp_q_value) ? p.cp_q_value < 0.05 : isNum(p.cp_p_value) && p.cp_p_value < 0.05);
 function watchList() {
   const ps = (D.signals.pairs || []).filter((p) => p.on_watchlist && p.signal && isNum(p.ic));
-  const rising = (p) => p.cp_direction === "up" && isNum(p.cp_p_value) && p.cp_p_value < 0.05;
+  const rising = (p) => p.cp_direction === "up" && cpSig(p);
   const rank = (p) => (p.trend === "newly_emerging" ? 0 : rising(p) ? 1 : 2);
   return ps.sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? String(b.cp_quarter).localeCompare(String(a.cp_quarter)) : 0) || (b.ic025 || 0) - (a.ic025 || 0));
 }
-const trendText = (p) => { const bits = []; if (p.trend && p.trend !== "none") bits.push(cap(lab(p.trend))); if (p.cp_quarter && isNum(p.cp_p_value) && p.cp_p_value < 0.05) bits.push(`share of reports shifted ${esc(p.cp_direction)} in ${esc(String(p.cp_quarter).replace("Q", " Q"))}`); return bits.join("; ") || "No trend call"; };
+const trendText = (p) => { const bits = []; if (p.trend && p.trend !== "none") bits.push(cap(lab(p.trend))); if (p.caveat) bits.push(esc(cap(p.caveat))); else if (p.cp_quarter && cpSig(p)) bits.push(`share of reports shifted ${esc(p.cp_direction)} in ${esc(String(p.cp_quarter).replace("Q", " Q"))}`); return bits.join(". ") || "No trend call"; };
 function forest(p, lo, hi, axis) {
   const W = 240, x = (v) => 8 + ((v - lo) / (hi - lo)) * (W - 16);
   if (axis) { let t = ""; for (let v = Math.ceil(lo); v <= hi; v += 2) t += `<text x="${x(v).toFixed(1)}" y="14" text-anchor="middle">${v}</text>`; return `<svg class="forest" viewBox="0 0 ${W} 22" aria-hidden="true">${t}</svg>`; }
@@ -414,6 +416,7 @@ function pageSignals() {
   const pairName = (k) => `${D.entityName[k.split("|")[0]] || k.split("|")[0]}, ${k.split("|")[1].toLowerCase()}`;
   const drugs = [...new Set(pairs.map((p) => p.drug_name))].sort();
   const f = { q: "", drug: "", sig: false, watch: false };
+  const hasCal = pairs.some((p) => isNum(p.ror_cal)), nc = meta.negative_controls || null, ncRows = nc && nc.per_drug ? Object.entries(nc.per_drug) : [];
   $("#app").innerHTML = `<header class="page-head"><h1>Safety signals</h1><p class="standfirst">A disproportionality screen of FAERS spontaneous reports: for each drug and reaction, how much more often the pair is reported than the rest of the database would predict.</p></header>
   <section class="band"><div class="row"><h2 class="label">Read this first</h2>
     <div class="callout"><h2>Reports are not risk</h2><ul>${(meta.caveats || []).map((c) => `<li>${emph(c)}</li>`).join("")}</ul></div>
@@ -425,27 +428,31 @@ function pageSignals() {
     <figure class="fig wide"><div class="filters"><label>Drug and reaction<select id="qsel">${qkeys.map((k) => `<option value="${esc(k)}">${esc(pairName(k))}</option>`).join("")}</select></label></div>
     <h3 id="qtitle" style="margin-top:.9rem"></h3><p class="cap">Cumulative Information Component with its 95% credibility interval. An interval that sits above 0 means the pair has been reported more often than expected up to that quarter.</p>
     <div class="plot" id="qchart"></div><div class="legend"><span><i class="line"></i>cumulative IC</span><span><i style="background:var(--band);width:1rem"></i>95% credibility interval</span><button class="btn link" type="button" id="qtoggle" aria-expanded="false">View as table</button></div><div id="qtable" hidden></div></figure></div></section>` : ""}
+  ${ncRows.length ? `<section class="band"><div class="row"><h2 class="label">Negative-control check<small>how much noise to expect</small></h2>
+    <figure class="fig"><h3>Reactions with no known link to these drugs do not sit at a ratio of 1</h3><p class="cap">For each drug, the reporting odds ratio was computed for ${(nc.reactions || []).length || "a set of"} reactions chosen as unrelated (colds, sprains, toothache and similar). Their spread is the noise floor: a ratio inside the null range cannot be told apart from an unrelated reaction.</p>
+    <div class="table-wrap" style="margin-top:.6rem"><table><thead><tr><th scope="col">Drug</th><th scope="col" class="num">Controls</th><th scope="col" class="num">Controls that meet the screening rule</th><th scope="col" class="num">Median ROR of controls</th><th scope="col" class="num">Null range, 95%</th></tr></thead><tbody>${ncRows.map(([d, v]) => `<tr><td class="name">${esc(D.entityName[d] || d)}</td><td class="num">${int(v.n_controls)}</td><td class="num">${int(v.n_screen_positive)}</td><td class="num">${fmt(v.median_ror)}</td><td class="num">${fmt(v.null_ror_lo)} to ${fmt(v.null_ror_hi)}</td></tr>`).join("")}</tbody></table></div></figure>
+    <aside class="note"><ul><li><strong>The calibrated ROR in the table divides out this bias and widens the interval.</strong> ${esc(cap(nc.method || ""))}.</li>${nc.selected_by ? `<li>Control reactions selected by: ${esc(nc.selected_by)}.</li>` : ""}</ul></aside></div></section>` : ""}
   <section class="band"><div class="row flat"><h2 class="label">Every pair<small>${int(pairs.length)} drug and reaction pairs</small></h2><div>
     <form class="filters" role="search" aria-label="Filter the signal table" onsubmit="return false"><label class="grow">Search<input type="search" id="s-q" placeholder="Drug or reaction" autocomplete="off"></label>
     <label>Drug<select id="s-drug"><option value="">All drugs</option>${drugs.map((d) => `<option>${esc(d)}</option>`).join("")}</select></label>
     <label class="check"><input type="checkbox" id="s-sig"> Meets the screening rule</label><label class="check"><input type="checkbox" id="s-watch"> On the watch-list</label></form>
-    ${meta.table_note ? `<p class="note" style="margin-top:.7rem"><strong>Before reading any row.</strong> ${esc(meta.table_note)}</p>` : ""}
+    ${meta.table_note ? `<div class="callout slim" style="margin-top:.8rem"><p><strong>Before reading any row.</strong> ${esc(meta.table_note)}</p></div>` : ""}
     <p class="count" id="s-count" aria-live="polite"></p><div id="s-table" style="margin-top:.6rem"></div>
     <p class="note" style="margin-top:.7rem">Flags out of 4: Evans (PRR at least 2, chi-square at least 4, at least 3 reports), lower bound of ROR above 1, lower bound of IC (IC025) above 0, lower bound of EBGM (EB05) at least 2. A filled mark is on the market watch-list. PRR, ROR, IC and EBGM are four views of the same reporting ratio, not four independent tests.</p></div></div></section>`;
   volcano($("#volcano"), pairs);
-  const tb = table($("#s-table"), { pageSize: 50, sort: 5, dir: -1, rows: pairs, empty: "No pair matches these filters.", cols: [
+  const tb = table($("#s-table"), { pageSize: 50, sort: hasCal ? 6 : 5, dir: -1, rows: pairs, empty: "No pair matches these filters.", cols: [
     { h: "Drug", w: "7.5rem", val: (p) => p.drug_name, cls: "name", cell: (p) => esc(p.drug_name) },
-    { h: "Reaction <small>MedDRA preferred term</small>", w: "13rem", val: (p) => p.reaction, cell: (p) => `${p.on_watchlist ? '<span class="lede-mark" title="On the watch-list"></span><span class="vh">Watch-list: </span> ' : ""}${esc(String(p.reaction).toLowerCase())}${p.caveat ? `<small>Caveat: ${esc(p.caveat)}.</small>` : ""}` },
+    { h: "Reaction <small>MedDRA preferred term</small>", w: "16rem", val: (p) => p.reaction, cell: (p) => `${p.on_watchlist ? '<span class="lede-mark" title="On the watch-list"></span><span class="vh">Watch-list: </span> ' : ""}${esc(String(p.reaction).toLowerCase())}${p.is_negative_control ? ' <span class="chip">negative control</span>' : ""}${p.caveat ? `<small>Caveat: ${esc(p.caveat)}.</small>` : ""}` },
     { h: "Reports <small>expected</small>", num: true, val: (p) => p.a, cell: (p) => `${int(p.a)}<small>${fmt(p.expected, 1)}</small>` },
     { h: "PRR <small>95% interval</small>", num: true, val: (p) => p.prr, cell: (p) => `${fmt(p.prr)}<small>${fmt(p.prr_lo)} to ${fmt(p.prr_hi)}</small>` },
-    { h: "ROR <small>95% interval</small>", num: true, val: (p) => p.ror, cell: (p) => `${fmt(p.ror)}<small>${fmt(p.ror_lo)} to ${fmt(p.ror_hi)}</small>` },
+    { h: "ROR <small>95% interval</small>", num: true, val: (p) => p.ror, cell: (p) => `${fmt(p.ror)}<small>${fmt(p.ror_lo)} to ${fmt(p.ror_hi)}</small>${isNum(p.ror_noclass) ? `<small>class excluded ${fmt(p.ror_noclass)}</small>` : ""}` },
+    ...(hasCal ? [{ h: "ROR, calibrated <small>95% interval</small>", num: true, val: (p) => p.ror_cal, cell: (p) => (isNum(p.ror_cal) ? `${fmt(p.ror_cal)}<small>${fmt(p.ror_cal_lo)} to ${fmt(p.ror_cal_hi)}</small>` : "–") }] : []),
     { h: "IC <small>lower bound</small>", num: true, val: (p) => p.ic025, cell: (p) => `${fmt(p.ic)}<small>${fmt(p.ic025)}</small>` },
     { h: "EBGM <small>lower bound</small>", num: true, val: (p) => p.eb05, cell: (p) => `${fmt(p.ebgm)}<small>${fmt(p.eb05)}</small>` },
-    { h: "q", num: true, val: (p) => p.q_value, cell: (p) => qfmt(p.q_value) },
-    { h: "Screen <small>flags of 4</small>", val: (p) => (p.signal ? 10 : 0) + p.n_flags, cls: "nowrap", cell: (p) => `${p.signal ? '<span class="flag">Meets rule</span>' : '<span class="muted">Below rule</span>'}<small>${p.n_flags} of 4</small>` },
-    { h: "Trend", w: "13rem", val: (p) => p.trend || "", cell: (p) => (p.trend || (p.cp_quarter && p.cp_p_value < 0.05) ? trendText(p) : '<span class="muted">Not tracked</span>') },
+    { h: "Screen <small>flags of 4, q</small>", val: (p) => (p.signal ? 10 : 0) + p.n_flags, cls: "nowrap", cell: (p) => `${p.signal ? '<span class="flag">Meets rule</span>' : '<span class="muted">Below rule</span>'}<small>${p.n_flags} of 4, q ${qfmt(p.q_value)}</small>` },
+    { h: "Trend", w: "11rem", val: (p) => p.trend || "", cell: (p) => (p.trend && p.trend !== "none" ? esc(cap(lab(p.trend))) : "") + (p.cp_quarter && cpSig(p) ? `<small>shift ${esc(p.cp_direction)} in ${esc(String(p.cp_quarter).replace("Q", " Q"))}</small>` : p.trend && p.trend !== "none" ? "" : '<span class="muted">Not tracked</span>') },
   ] });
-  const apply = () => { const q = f.q.trim().toLowerCase(); const rows = pairs.filter((p) => (!q || (p.drug_name + " " + p.reaction).toLowerCase().includes(q)) && (!f.drug || p.drug_name === f.drug) && (!f.sig || p.signal) && (!f.watch || p.on_watchlist)); tb.set(rows); $("#s-count").innerHTML = `<span><b>${int(rows.length)}</b> of ${int(pairs.length)} pairs. Sorted by the IC lower bound; select a column heading to re-sort.</span>`; };
+  const apply = () => { const q = f.q.trim().toLowerCase(); const rows = pairs.filter((p) => (!q || (p.drug_name + " " + p.reaction).toLowerCase().includes(q)) && (!f.drug || p.drug_name === f.drug) && (!f.sig || p.signal) && (!f.watch || p.on_watchlist)); tb.set(rows); $("#s-count").innerHTML = `<span><b>${int(rows.length)}</b> of ${int(pairs.length)} pairs. Sorted by the IC lower bound at first; select a column heading to re-sort.</span>`; };
   $("#s-q").addEventListener("input", (e) => { f.q = e.target.value; apply(); }); $("#s-drug").addEventListener("change", (e) => { f.drug = e.target.value; apply(); });
   $("#s-sig").addEventListener("change", (e) => { f.sig = e.target.checked; apply(); }); $("#s-watch").addEventListener("change", (e) => { f.watch = e.target.checked; apply(); });
   apply();
@@ -534,18 +541,20 @@ function pageQuality() {
   const q = D.quality, c = q.classifier, g = q.gold, d = q.dedup;
   const ev = [];
   if (g) {
-    const note = (g.notes || []).join(" ");
-    ev.push([fmt(g.accuracy, 2), `Accuracy of the event-type label on the ${g.n}-item gold set`, note]);
-    ev.push([fmt(g.kappa, 2), "Cohen's kappa between the pipeline and the gold labels", "Agreement between two automated labelers until a person relabels the gold set."]);
+    const notes = g.notes || [], pick = (re) => notes.filter((t) => re.test(t)).join(" ");
+    ev.push([fmt(g.accuracy, 2), `Accuracy of the event-type label on the ${g.n}-item gold set`, pick(/accuracy|interval/i) || notes[0] || "A development-set figure."]);
+    ev.push([fmt(g.kappa, 2), "Cohen's kappa between the pipeline and the gold labels", pick(/kappa as agreement/i) || "Agreement between two automated labelers until a person relabels the gold set."]);
     ev.push([fmt(g.macro_f1, 2), "Macro-F1 across event types on the gold set", "Classes with one or two examples swing this figure; see the per-item table below."]);
     if (g.polarity_agreement && g.polarity_agreement.n) ev.push([pct(g.polarity_agreement.accuracy, 0), `Subject-polarity agreement (${g.polarity_agreement.n} items)`, "Polarity is the weakest label. It is a prior reading, not a measure of surprise."]);
   }
   if (c && c.cv) ev.push([fmt(c.cv.macro_f1, 2), `Text model, cross-validated macro-F1 (${int(c.cv.n)} weakly labeled items)`, (c.cv.notes || []).join(". ") + "."]);
   if (d && d.gold_pairs) ev.push([fmt(d.gold_pairs.f1, 2), `Deduplication F1 on ${d.gold_pairs.n_pairs} labeled pairs (precision ${fmt(d.gold_pairs.precision, 2)}, recall ${fmt(d.gold_pairs.recall, 2)})`, cap(d.gold_pairs.note || "") + "."]);
   let h = `<header class="page-head"><h1>Quality</h1><p class="standfirst">What has been measured about the labels on this site, and how far each figure can be trusted.</p></header>
-  <section class="band"><div class="row"><h2 class="label">Read this first</h2><div class="callout"><h2>These are development-set numbers</h2><ul><li>The gold set was labeled by an AI model and was then used to revise the rules, so each figure is an upper bound on what a held-out, human-labeled test would show.</li>${g ? (g.notes || []).map((n) => `<li>${esc(n)}</li>`).join("") : ""}</ul></div>
+  <section class="band"><div class="row"><h2 class="label">Read this first</h2><div class="callout"><h2>These are development-set numbers</h2><ul>${g && (g.notes || []).some((t) => /development set|held-out/i.test(t)) ? "" : "<li>The gold set was labeled by an AI model and was then used to revise the rules, so each figure is an upper bound on what a held-out, human-labeled test would show.</li>"}${g ? (g.notes || []).map((n) => `<li>${esc(n)}</li>`).join("") : ""}</ul></div>
   <aside class="note"><ul><li>The first version of the code was written by an AI model in one day and has not been reviewed line by line by a person. The repository README lists what still needs a human check.</li></ul></aside></div></section>`;
   if (ev.length) h += `<section class="band"><div class="row"><h2 class="label">Evidence</h2><div class="wide"><table class="evidence"><thead><tr><th scope="col">Figure</th><th scope="col">What it counts</th><th scope="col">How to read it</th></tr></thead><tbody>${ev.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div></div></section>`;
+  const ho = q.heldout;
+  h += `<section class="band"><div class="row"><h2 class="label">Held-out test</h2>${ho ? `<div class="prose"><p>${esc(ho.summary || cap(ho.status || ""))}</p>${ho.overall ? `<dl class="facts" style="margin-top:.8rem"><div><dt>Items scored</dt><dd>${int(ho.overall.n)} of ${int(ho.n_sheet)} drawn</dd></div><div><dt>Accuracy</dt><dd>${fmt(ho.overall.accuracy)}${ho.overall.accuracy_ci95 ? `, 95% interval ${fmt(ho.overall.accuracy_ci95[0])} to ${fmt(ho.overall.accuracy_ci95[1])}` : ""}</dd></div><div><dt>Cohen's kappa</dt><dd>${fmt(ho.overall.kappa)}${ho.overall.kappa_ci95 ? `, 95% interval ${fmt(ho.overall.kappa_ci95[0])} to ${fmt(ho.overall.kappa_ci95[1])}` : ""}</dd></div><div><dt>Status</dt><dd>${esc(cap(ho.status || ""))}</dd></div>${ho.classifier_fingerprint && ho.classifier_fingerprint.unchanged === false ? "<div><dt>Protocol</dt><dd>The classifier changed after the sample was drawn; read these figures as a deviation from the protocol.</dd></div>" : ""}</dl>` : ""}</div>` : `<div class="empty"><h3>No held-out sample has been scored</h3><p>Until a frozen random sample is labeled by a person and scored, every figure on this page is a development-set figure.</p></div>`}</div></section>`;
   if (c) {
     const sorted = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]);
     h += `<section class="band"><div class="row"><h2 class="label">Labels in the stream<small>${int(c.n_events)} items</small></h2><div class="wide two-col">
