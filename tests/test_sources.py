@@ -315,10 +315,14 @@ def test_federal_register(ctx, nctx) -> None:
 # ----------------------------------------------------------------------------- prices
 
 
-def test_yahoo_chart_parser_on_real_payload(fixtures_dir) -> None:
-    df = parse_yahoo_chart(json.loads((fixtures_dir / "prices" / "yahoo_chart_lly.json").read_text()))
+def test_yahoo_chart_parser_on_real_shaped_payload(fixtures_dir) -> None:
+    # structure of a real response; the price values are SYNTHETIC (see the file's _fixture_note)
+    payload = json.loads((fixtures_dir / "prices" / "yahoo_chart_lly.json").read_text())
+    assert "SYNTHETIC" in payload["_fixture_note"]
+    df = parse_yahoo_chart(payload)
     assert len(df) == 21 and list(df.columns) == ["open", "high", "low", "close", "adj_close", "volume"]
-    assert df.index.is_monotonic_increasing and df["close"].between(1300, 1500).all()
+    assert df.index.is_monotonic_increasing and df["close"].between(1000, 2000).all()
+    assert (df["high"] >= df["low"]).all()
     assert str(df.index[-1].date()) == "2026-12-10" or df.index[-1].year == 2026
     with pytest.raises(ValueError):
         parse_yahoo_chart({"chart": {"error": {"code": "Not Found"}, "result": None}})

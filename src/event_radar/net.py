@@ -9,8 +9,13 @@
   ``Retry-After``,
 * conditional GET with an on-disk ETag / Last-Modified cache (a 304 is served from cache),
 * ``robots.txt`` is always honoured: a disallowed URL raises :class:`RobotsDisallowed`
-  and the source is reported as blocked. Handling follows RFC 9309 (a 4xx answer for
-  robots.txt means "no restrictions", a 5xx or network failure means "disallow all"),
+  and the source is reported as blocked. Parsing and matching are done by
+  :mod:`event_radar.robots` (RFC 9309), not by ``urllib.robotparser``, whose answer
+  differs between Python versions. A 4xx answer for robots.txt means "no
+  restrictions"; a 5xx, a 429, a network failure, or an HTML page served in place of
+  the file (an access check, not a policy) means "disallow all",
+* ``RADAR_NO_NETWORK=1`` turns every live request into an error (used by the
+  site-only workflow, which must rebuild from committed data without fetching),
 * hard timeouts,
 * never raises on HTTP error statuses by itself: callers inspect ``Response.status``.
 
@@ -25,7 +30,6 @@ import json
 import os
 import re
 import time
-import urllib.robotparser
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -36,6 +40,7 @@ from urllib.parse import urlsplit
 import requests
 import yaml
 
+from .robots import DISALLOW_ALL, RobotsRules
 from .schema import utcnow
 
 DEFAULT_UA = "event-radar/0.1 (public-data research pipeline; set RADAR_CONTACT)"
@@ -71,6 +76,10 @@ class FixtureMissing(HttpError):
 
 class FetchFailed(HttpError):
     """All retries exhausted without a usable response."""
+
+
+class NetworkDisabled(HttpError):
+    """``RADAR_NO_NETWORK`` is set: this process must not make live requests."""
 
 
 @dataclass
@@ -147,7 +156,7 @@ class PoliteClient:
         self._sleep = sleep
         self._clock = clock
         self._last_request: dict[str, float] = {}
-        self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._robots: dict[str, RobotsRules | None] = {}
         self.request_count = 0
 
     # ---------------------------------------------------------------- rate limiting
@@ -163,30 +172,41 @@ class PoliteClient:
     # ---------------------------------------------------------------- robots.txt
 
     def allowed_by_robots(self, url: str) -> bool:
-        """True if robots.txt allows the URL (or cannot be retrieved / parsed)."""
+        """True if the origin's robots.txt allows the URL for our user agent.
+
+        The answer never depends on the Python version (see :mod:`event_radar.robots`).
+        ``None`` in the cache means "no robots.txt exists" (4xx other than 429), the
+        only case in which everything is allowed.
+        """
         parts = urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
         if origin not in self._robots:
-            parser: urllib.robotparser.RobotFileParser | None = urllib.robotparser.RobotFileParser()
+            rules: RobotsRules | None
             try:
                 self._throttle(parts.netloc, self.default_interval)
                 r = self.session.get(f"{origin}/robots.txt", headers={"User-Agent": self.user_agent},
                                      timeout=self.timeout)
                 self.request_count += 1
-                assert parser is not None
-                if r.status_code == 200 and "<html" not in r.text[:500].lower():
-                    parser.parse(r.text.splitlines())
-                elif r.status_code >= 500:
-                    # RFC 9309 s2.3.1.4: robots.txt "unreachable" -> assume complete disallow
-                    parser.parse(["User-agent: *", "Disallow: /"])
+                if r.status_code == 200:
+                    if "<html" in r.text[:500].lower() or "<!doctype" in r.text[:500].lower():
+                        # A web page where the policy file should be (browser check, login
+                        # wall, soft 404): permission cannot be established -> do not fetch.
+                        rules = RobotsRules(DISALLOW_ALL)
+                    else:
+                        rules = RobotsRules(r.text)
+                elif r.status_code >= 500 or r.status_code == 429:
+                    # RFC 9309 s2.3.1.4: robots.txt "unreachable" -> assume complete disallow.
+                    # 429 is the server asking us to back off, so it is treated the same way.
+                    rules = RobotsRules(DISALLOW_ALL)
+                elif 400 <= r.status_code < 500:
+                    rules = None  # RFC 9309 s2.3.1.3: 4xx "unavailable" -> no restrictions
                 else:
-                    parser = None  # RFC 9309 s2.3.1.3: 4xx "unavailable" -> no restrictions
+                    rules = RobotsRules(DISALLOW_ALL)  # unexpected status (1xx/3xx not followed)
             except requests.RequestException:
-                assert parser is not None
-                parser.parse(["User-agent: *", "Disallow: /"])
-            self._robots[origin] = parser
+                rules = RobotsRules(DISALLOW_ALL)
+            self._robots[origin] = rules
         rp = self._robots[origin]
-        return True if rp is None else rp.can_fetch(self.user_agent, url)
+        return True if rp is None else rp.allowed(self.user_agent, url)
 
     # ---------------------------------------------------------------- cache
 
@@ -225,6 +245,8 @@ class PoliteClient:
         Returns the final :class:`Response` even for 4xx statuses. Raises
         :class:`RobotsDisallowed` or :class:`FetchFailed`.
         """
+        if os.environ.get("RADAR_NO_NETWORK", "").strip() not in ("", "0", "false", "False"):
+            raise NetworkDisabled(f"RADAR_NO_NETWORK is set; refusing to fetch {url}")
         if not self.allowed_by_robots(url):
             raise RobotsDisallowed(url)
         host = urlsplit(url).netloc

@@ -2,7 +2,7 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-05",
  "week_end": "2026-12-12",
- "generated_at": "2026-12-12T10:37:04.969790+00:00",
+ "generated_at": "2026-12-12T15:17:22.237399+00:00",
  "summary": "4 items in 3 stories entered the radar between 2026-12-05 and 2026-12-12. Most frequent types: other (2), regulatory approval (1).",
  "summary_source": "template",
  "items": [
@@ -36,7 +36,7 @@
    "importance": 45.34,
    "what_changed": "NIH will study Novo Nordisk's GLP-1 drug semaglutide as a therapy to target inflammation in long Covid.",
    "so_what": "Rule-based reading: neutral for semaglutide (type default for other); neutral for Novo Nordisk (type default for other (same sponsor as subject)).",
-   "confidence": "no rule or model was confident (confidence 0.66); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.76); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "STAT",
@@ -53,7 +53,7 @@
    "importance": 28.54,
    "what_changed": "The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
-   "confidence": "no rule or model was confident (confidence 0.66); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.71); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "BioPharma Dive",

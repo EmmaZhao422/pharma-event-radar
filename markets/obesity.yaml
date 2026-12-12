@@ -87,9 +87,12 @@ companies:
     ambiguous_aliases: ["Lilly"]
     country: US
     sec_cik: "0000059478"
-    # 403 "Access Denied" from the build sandbox on 2026-12-12; the research probe got
-    # 200 on a second attempt. Kept because it carries Lilly's most material news.
-    ir_feeds: ["https://investor.lilly.com/rss/news-releases.xml"]
+    # https://investor.lilly.com/rss/news-releases.xml answered 403 "Access Denied" to this
+    # client from the build sandbox and from GitHub Actions on 2026-12-12 (the same answer
+    # for /robots.txt). A host that refuses the client is left alone, so the feed is no
+    # longer requested (review round 1, finding M6). Re-add the URL here only if Lilly
+    # publishes a feed that admits automated readers.
+    ir_feeds: []
     role: incumbent
     listings:
       - {ticker: LLY, exchange: NYSE, symbol: LLY}

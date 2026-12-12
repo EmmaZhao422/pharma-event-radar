@@ -133,3 +133,37 @@ offline demo uses clearly labeled synthetic prices.
 5. Add a test in `tests/test_sources.py` that runs the adapter through `ReplayClient`.
 6. Document it in the table above. If you could not run it live, say so in
    `status_note` — the dashboard prints it.
+
+## Addendum 2026-12-12 (review round 1): robots.txt enforcement, corrected
+
+*Appended, not rewritten; the sections above describe the first build.*
+
+* **What went wrong.** The first scheduled-style run on GitHub Actions (Python 3.12,
+  2026-12-12T14:53Z) fetched `clinicaltrials.gov/api/v2/studies` (5 requests, 327
+  studies) although that host's robots.txt says `Disallow: /api/`. Cause:
+  `urllib.robotparser` in Python 3.11/3.12 drops a group when a blank line follows
+  `User-agent:`, which is how ClinicalTrials.gov writes its file; Python 3.13 (the
+  build sandbox) parses it correctly, so the adapter looked "blocked" there.
+* **What changed.** robots.txt is now parsed by `event_radar/robots.py` (RFC 9309:
+  groups, longest match, `*` and `$`), with the real ClinicalTrials.gov file as a
+  regression fixture; CI runs it on 3.11, 3.12 and 3.13. In addition a 429 for
+  robots.txt, and an HTML page served in its place, now mean "do not fetch".
+  There is still no bypass.
+* **Data.** The 327 raw records, the snapshot state and the 386 derived events were
+  removed from `main` (they remain in git history at commit `6b435bd`).
+  ClinicalTrials.gov data are public-domain; the issue was the access path, not the
+  content. Whether to exempt the documented API is still the owner's decision
+  (see "Sources blocked by robots.txt" above).
+* **Lilly IR feed.** `investor.lilly.com` answers 403 to this client for both
+  robots.txt and the feed; the URL was removed from `markets/obesity.yaml` so the
+  pipeline stops asking twice a day.
+* **SEC on GitHub Actions.** `data.sec.gov` and `efts.sec.gov` answered 403 to the
+  Actions runner (they answered 200 to the build sandbox). SEC asks for a User-Agent
+  with a contact address; the workflow sends the repository URL unless the repository
+  variable `RADAR_CONTACT` is set. Until the owner sets it, SEC filings are not
+  refreshed by the scheduled run (the Source health page shows the failure).
+* **Data minimisation.** `event_radar/privacy.py` drops personal fields (reviewer and
+  contact names, phone numbers, bylines) and e-mail addresses before a raw record is
+  stored, and removes e-mail addresses from event titles and summaries. A future
+  adapter for the openFDA Complete Response Letter archive inherits this.
+

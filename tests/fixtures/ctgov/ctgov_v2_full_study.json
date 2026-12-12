@@ -1,0 +1,332 @@
+{
+ "_fixture_note": "REPAIRED: the probe payload was cut at 30 kB mid-document; only the first complete study object is kept. REDACTED 2026-12-12 (review round 1): investigator/contact names, phone numbers and e-mail addresses were removed; every field the adapter reads is verbatim.",
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT07924618",
+     "orgStudyIdInfo": {
+      "id": "2025/2444"
+     },
+     "organization": {
+      "fullName": "Istanbul University",
+      "class": "OTHER"
+     },
+     "briefTitle": "Ocular Changes in Patients Using Tirzepatide or Semaglutide",
+     "officialTitle": "Evaluation of Optic Nerve Head, Retinal Changes, and Choroidal Blood Flow in Patients With Diabetes and Obesity Using Tirzepatide or Semaglutide"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2026-10",
+     "overallStatus": "RECRUITING",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "startDateStruct": {
+      "date": "2026-03-01",
+      "type": "ACTUAL"
+     },
+     "primaryCompletionDateStruct": {
+      "date": "2027-09-17",
+      "type": "ESTIMATED"
+     },
+     "completionDateStruct": {
+      "date": "2027-09-17",
+      "type": "ESTIMATED"
+     },
+     "studyFirstSubmitDate": "2026-10-28",
+     "studyFirstSubmitQcDate": "2026-11-03",
+     "studyFirstPostDateStruct": {
+      "date": "2026-11-09",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2026-11-03",
+     "lastUpdatePostDateStruct": {
+      "date": "2026-11-09",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "PRINCIPAL_INVESTIGATOR"
+     },
+     "leadSponsor": {
+      "name": "Istanbul University",
+      "class": "OTHER"
+     }
+    },
+    "oversightModule": {
+     "oversightHasDmc": false,
+     "isFdaRegulatedDrug": true,
+     "isFdaRegulatedDevice": false,
+     "isUsExport": false
+    },
+    "descriptionModule": {
+     "briefSummary": "This prospective observational study aims to evaluate ocular structural and microvascular changes in adults with obesity who are receiving semaglutide or tirzepatide as part of routine clinical care. Participants with and without type 2 diabetes mellitus will be included.\n\nParticipants will undergo ophthalmologic examinations at baseline and during follow-up. Changes in optic nerve head parameters, retinal thickness, retinal and choroidal microvascular parameters, and choroidal thickness will be assessed using optical coherence tomography (OCT), optical coherence tomography angiography (OCT-A), and other routine ophthalmologic examination methods.\n\nThe study will compare ocular measurements obtained at baseline and during follow-up to investigate changes associated with semaglutide or tirzepatide treatment over a period of up to 18 months.",
+     "detailedDescription": "This prospective observational cohort study will evaluate ocular structural and microvascular changes in adults with obesity receiving semaglutide or tirzepatide as part of routine clinical care. Participants will include individuals with and without type 2 diabetes mellitus.\n\nThe study population will be divided into four observational cohorts according to diabetes status and medication use:\n\n* Participants with obesity and type 2 diabetes receiving semaglutide.\n* Participants with obesity and type 2 diabetes receiving tirzepatide.\n* Participants with obesity without type 2 diabetes receiving semaglutide.\n* Participants with obesity without type 2 diabetes receiving tirzepatide.\n\nParticipants will undergo ophthalmologic examinations at baseline and during follow-up for up to 18 months. Assessments will include visual acuity, slit-lamp examination, intraocular pressure measurement, fundus examination, optical coherence tomography (OCT), optical coherence tomography angiography (OCT-A), and enhanced depth imaging optical coherence tomography (EDI-OCT).\n\nThe study will evaluate changes in retinal nerve fiber layer thickness, retinal thickness, superficial and deep retinal vessel density, foveal avascular zone area, choriocapillaris flow deficit percentage, and choroidal thickness. Changes in visual acuity and intraocular pressure will also be assessed.\n\nOcular measurements obtained at baseline and during follow-up will be compared to investigate structural and microvascular changes associated with semaglutide or tirzepatide treatment. Differences between the observational cohorts may also be evaluated.\n\nAll medications will be prescribed by the treating physicians as part of routine clinical care. Treatment selection will not be determined by the study protocol, and no experimental ophthalmologic intervention will be performed."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Type 2 Diabetes Mellitus",
+      "Obesity"
+     ]
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL",
+     "patientRegistry": false,
+     "designInfo": {
+      "observationalModel": "COHORT",
+      "timePerspective": "PROSPECTIVE"
+     },
+     "enrollmentInfo": {
+      "count": 40,
+      "type": "ESTIMATED"
+     }
+    },
+    "armsInterventionsModule": {
+     "armGroups": [
+      {
+       "label": "Obesity With Diabetes - Semaglutide",
+       "description": "Participants with obesity and diabetes receiving semaglutide as part of routine clinical care.",
+       "interventionNames": [
+        "Drug: Semaglutide"
+       ]
+      },
+      {
+       "label": "Obesity With Diabetes - Tirzepatide",
+       "description": "Participants with obesity and diabetes receiving tirzepatide as part of routine clinical care",
+       "interventionNames": [
+        "Drug: Tirzepatide"
+       ]
+      },
+      {
+       "label": "Obesity Without Diabetes - Semaglutide",
+       "description": "Participants with obesity without diabetes receiving semaglutide as part of routine clinical care",
+       "interventionNames": [
+        "Drug: Semaglutide"
+       ]
+      },
+      {
+       "label": "Obesity Without Diabetes - Tirzepatide",
+       "description": "Participants with obesity without diabetes receiving tirzepatide as part of routine clinical care",
+       "interventionNames": [
+        "Drug: Tirzepatide"
+       ]
+      }
+     ],
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "Semaglutide",
+       "description": "Semaglutide is prescribed as part of routine clinical care. Treatment is not assigned by the study protocol. Ocular structural and vascular parameters are evaluated before treatment and during follow-up.",
+       "armGroupLabels": [
+        "Obesity With Diabetes - Semaglutide",
+        "Obesity Without Diabetes - Semaglutide"
+       ]
+      },
+      {
+       "type": "DRUG",
+       "name": "Tirzepatide",
+       "description": "Tirzepatide is prescribed as part of routine clinical care. Treatment is not assigned by the study protocol. Ocular structural and vascular parameters are evaluated before treatment and during follow-up.",
+       "armGroupLabels": [
+        "Obesity With Diabetes - Tirzepatide",
+        "Obesity Without Diabetes - Tirzepatide"
+       ]
+      }
+     ]
+    },
+    "outcomesModule": {
+     "primaryOutcomes": [
+      {
+       "measure": "Change in Retinal Nerve Fiber Layer Thickness",
+       "description": "Change in retinal nerve fiber layer thickness from baseline during follow-up, assessed using optical coherence tomography (OCT).",
+       "timeFrame": "Baseline to up to 18 months"
+      },
+      {
+       "measure": "Change in Retinal Thickness",
+       "description": "Change in retinal thickness from baseline during follow-up, assessed using optical coherence tomography (OCT).",
+       "timeFrame": "Baseline to up to 18 months"
+      },
+      {
+       "measure": "Change in Superficial Retinal Vessel Density",
+       "description": "Change in superficial retinal capillary vessel density from baseline to follow-up, assessed using optical coherence tomography angiography (OCT-A) and expressed as a percentage (%).",
+       "timeFrame": "Baseline to 18 months"
+      },
+      {
+       "measure": "Change in Deep Retinal Vessel Density",
+       "description": "Change in deep retinal capillary vessel density from baseline to follow-up, assessed using optical coherence tomography angiography (OCT-A) and expressed as a percentage (%).",
+       "timeFrame": "Baseline to 18 months"
+      },
+      {
+       "measure": "Change in Foveal Avascular Zone Area",
+       "description": "Change in foveal avascular zone (FAZ) area from baseline to follow-up, measured using optical coherence tomography angiography (OCT-A) and expressed in square millimeters (mm²).",
+       "timeFrame": "Baseline to 18 months"
+      },
+      {
+       "measure": "Change in Choriocapillaris Flow Deficit Percentage",
+       "description": "Change in choriocapillaris flow deficit percentage from baseline to follow-up, assessed using optical coherence tomography angiography (OCT-A) and expressed as a percentage (%).",
+       "timeFrame": "Baseline to 18 months"
+      }
+     ],
+     "secondaryOutcomes": [
+      {
+       "measure": "Change in Visual Acuity",
+       "description": "Change in visual acuity from baseline during follow-up",
+       "timeFrame": "Baseline to up to 18 months"
+      },
+      {
+       "measure": "Change in Intraocular Pressure",
+       "description": "Change in intraocular pressure from baseline during follow-up, measured in mmHg during routine ophthalmologic examination.",
+       "timeFrame": "Baseline to up to 18 months"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Age 18 years or older\n* Diagnosis of obesity\n* Receiving semaglutide or tirzepatide as part of routine clinical care\n* Participants with or without type 2 diabetes mellitus\n* Availability for baseline and follow-up ophthalmologic examinations\n\nExclusion Criteria:\n\n* Age under 18 years\n* Not receiving semaglutide or tirzepatide\n* Inability to complete the required ophthalmologic examinations or imaging assessments",
+     "healthyVolunteers": false,
+     "sex": "ALL",
+     "minimumAge": "18 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ],
+     "studyPopulation": "Adults with obesity who are receiving semaglutide or tirzepatide as part of routine clinical care will be included. Participants will include individuals with and without type 2 diabetes mellitus. The study population will be evaluated in four observational cohorts according to diabetes status and medication: obesity with diabetes receiving semaglutide, obesity with diabetes receiving tirzepatide, obesity without diabetes receiving semaglutide, and obesity without diabetes receiving tirzepatide.",
+     "samplingMethod": "NON_PROBABILITY_SAMPLE"
+    },
+    "contactsLocationsModule": {
+     "locations": [
+      {
+       "facility": "Istanbul University, Istanbul Faculty of Medicine",
+       "status": "RECRUITING",
+       "city": "Istanbul",
+       "state": "Istanbul",
+       "zip": "34093",
+       "country": "Turkey (Türkiye)",
+       "contacts": [],
+       "geoPoint": {
+        "lat": 41.01384,
+        "lon": 28.94966
+       }
+      }
+     ]
+    },
+    "ipdSharingStatementModule": {
+     "ipdSharing": "NO"
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-12-11"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D003924",
+       "term": "Diabetes Mellitus, Type 2"
+      },
+      {
+       "id": "D009765",
+       "term": "Obesity"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D003920",
+       "term": "Diabetes Mellitus"
+      },
+      {
+       "id": "D044882",
+       "term": "Glucose Metabolism Disorders"
+      },
+      {
+       "id": "D008659",
+       "term": "Metabolic Diseases"
+      },
+      {
+       "id": "D009750",
+       "term": "Nutritional and Metabolic Diseases"
+      },
+      {
+       "id": "D004700",
+       "term": "Endocrine System Diseases"
+      },
+      {
+       "id": "D050177",
+       "term": "Overweight"
+      },
+      {
+       "id": "D044343",
+       "term": "Overnutrition"
+      },
+      {
+       "id": "D009748",
+       "term": "Nutrition Disorders"
+      },
+      {
+       "id": "D001835",
+       "term": "Body Weight"
+      },
+      {
+       "id": "D012816",
+       "term": "Signs and Symptoms"
+      },
+      {
+       "id": "D013568",
+       "term": "Pathological Conditions, Signs and Symptoms"
+      }
+     ]
+    },
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "id": "C000591245",
+       "term": "semaglutide"
+      },
+      {
+       "id": "D000098860",
+       "term": "Tirzepatide"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D000067757",
+       "term": "Glucagon-Like Peptide-1 Receptor"
+      },
+      {
+       "id": "D000067756",
+       "term": "Glucagon-Like Peptide Receptors"
+      },
+      {
+       "id": "D043562",
+       "term": "Receptors, G-Protein-Coupled"
+      },
+      {
+       "id": "D011956",
+       "term": "Receptors, Cell Surface"
+      },
+      {
+       "id": "D008565",
+       "term": "Membrane Proteins"
+      },
+      {
+       "id": "D011506",
+       "term": "Proteins"
+      },
+      {
+       "id": "D000602",
+       "term": "Amino Acids, Peptides, and Proteins"
+      },
+      {
+       "id": "D011964",
+       "term": "Receptors, Gastrointestinal Hormone"
+      },
+      {
+       "id": "D018000",
+       "term": "Receptors, Peptide"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  }
+ ]
+}

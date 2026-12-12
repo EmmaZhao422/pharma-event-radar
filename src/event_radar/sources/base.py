@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Literal
 from ..entities import EntityLinker
 from ..market import MarketConfig
 from ..net import Client, Response
+from ..privacy import scrub_text, strip_personal
 from ..schema import Event, Provenance, RawRecord, content_hash, stable_hash
 from ..storage import DataStore
 from ..taxonomy import EventType, SourceTier
@@ -88,6 +89,8 @@ class SourceAdapter(ABC):
 
     def record(self, ctx: FetchContext, resp: Response, record_id: str, kind: str,
                payload: dict[str, Any]) -> RawRecord:
+        # data minimisation: personal fields and e-mail addresses never reach data/raw
+        payload = strip_personal(payload)
         return RawRecord(
             source_id=self.id,
             record_id=record_id,
@@ -113,8 +116,8 @@ class SourceAdapter(ABC):
             market=rec.market,
             source_id=self.id,
             source_tier=tier if tier is not None else self.tier,
-            title=title,
-            summary=summary,
+            title=scrub_text(title),
+            summary=scrub_text(summary),
             url=url,
             publisher=publisher,
             published_at=published_at,
