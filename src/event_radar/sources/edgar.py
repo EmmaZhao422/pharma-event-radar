@@ -167,7 +167,9 @@ class SecSubmissions(SourceAdapter):
         labels, etype = item_types(p.get("items") or "")
         relevant = ctx.linker.is_relevant("", excerpt)
         pure = bool(company and company.pure_play)
-        if not (relevant or pure):
+        # earnings of the market's incumbents always matter (and are needed as confound flags)
+        core_earnings = bool(company and company.role == "incumbent" and etype == EventType.FINANCIAL_GUIDANCE)
+        if not (relevant or pure or core_earnings):
             return []  # diversified company, filing does not mention this market
         if not relevant and etype is None and not excerpt:
             return []

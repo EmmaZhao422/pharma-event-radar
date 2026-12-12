@@ -23,7 +23,7 @@ from .base import FetchContext, NormalizeContext, SourceAdapter, parse_yyyymmdd
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
-_MONTHS = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+_MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 
 
 def parse_pubdate(value: str) -> date | None:
@@ -65,6 +65,7 @@ class EuropePmc(SourceAdapter):
             return
         q = f"({base_q}) AND SRC:MED AND FIRST_PDATE:[{ctx.since.isoformat()} TO {ctx.now.date().isoformat()}]"
         cursor = "*"
+        seen: set[str] = set()
         for _ in range(self.MAX_PAGES):
             url = f"{EPMC}?query={quote(q)}&format=json&resultType=lite&pageSize={self.PAGE}&cursorMark={quote(cursor)}"
             resp = self.get(ctx, url)
@@ -74,8 +75,9 @@ class EuropePmc(SourceAdapter):
             results = (data.get("resultList") or {}).get("result") or []
             for doc in results:
                 pmid = doc.get("pmid") or doc.get("id")
-                if not pmid:
+                if not pmid or str(pmid) in seen:
                     continue
+                seen.add(str(pmid))
                 payload = {k: doc.get(k) for k in (
                     "id", "source", "pmid", "doi", "title", "authorString", "journalTitle", "pubYear", "pubType",
                     "isOpenAccess", "firstPublicationDate", "firstIndexDate")}

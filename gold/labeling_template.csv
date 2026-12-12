@@ -1,0 +1,2 @@
+id,date,title,summary,source_url,event_type,subject_entity,polarity,labeler,status,notes
+H001,YYYY-MM-DD,"Headline exactly as published","Optional one-sentence summary",https://example.org/source,regulatory_approval,eli_lilly,1,your-initials,human-labeled,"why you chose this label"

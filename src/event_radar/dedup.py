@@ -34,8 +34,7 @@ import numpy as np
 from .schema import Event
 
 _STOP = frozenset(
-    "a an the and or of to in on for with by at from as is are was were be been its it this that "
-    "says say said after over new amid into will has have had than but not about up out".split()
+    ["a", "an", "the", "and", "or", "of", "to", "in", "on", "for", "with", "by", "at", "from", "as", "is", "are", "was", "were", "be", "been", "its", "it", "this", "that", "says", "say", "said", "after", "over", "new", "amid", "into", "will", "has", "have", "had", "than", "but", "not", "about", "up", "out"]
 )
 _TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
 _PUBLISHER_SUFFIX = re.compile(r"\s+[-|–—]\s+[^-|–—]{2,40}$")

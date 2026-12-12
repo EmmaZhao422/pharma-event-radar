@@ -28,7 +28,7 @@ def majority_vote(L: np.ndarray, n_classes: int) -> np.ndarray:
     n = L.shape[0]
     probs = np.zeros((n, n_classes))
     for k in range(n_classes):
-        probs[:, k] = (k == L).sum(axis=1)
+        probs[:, k] = np.sum(k == L, axis=1)
     tot = probs.sum(axis=1, keepdims=True)
     return np.divide(probs, tot, out=np.zeros_like(probs), where=tot > 0)
 

@@ -119,7 +119,7 @@ def adjudicate_events(events: list[Event], market: MarketConfig, *, client: LlmC
             continue
         prompt = template.format(taxonomy="\n".join(f"- {t}" for t in EVENT_TYPES), market=market.name,
                                  title=ev.title, summary=ev.summary[:600],
-                                 candidates=json.dumps({**c.model_probs, **{v: "rule vote" for v in c.rule_votes.values()}}))
+                                 candidates=json.dumps({**c.model_probs, **dict.fromkeys(c.rule_votes.values(), "rule vote")}))
         try:
             answer = client.complete(prompt, max_tokens=20)
         except BudgetExceeded as exc:

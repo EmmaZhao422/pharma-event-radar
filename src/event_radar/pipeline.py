@@ -390,8 +390,11 @@ def _close_frame(df: pd.DataFrame) -> pd.DataFrame:
 
 def build_study_events(events: list[Event], market: MarketConfig) -> list[StudyEvent]:
     """One observation per (canonical event, listed company): subjects and rivals."""
-    listed = {c.id: c.event_study_listing.symbol for c in market.companies  # type: ignore[union-attr]
-              if c.event_study_listing and c.event_study_listing.symbol}
+    listed: dict[str, str] = {}
+    for c in market.companies:
+        lst = c.event_study_listing
+        if lst is not None and lst.symbol:
+            listed[c.id] = lst.symbol
     owner = {d.id: d.sponsor for d in market.drugs}
     out: list[StudyEvent] = []
     for ev in events:
@@ -400,15 +403,13 @@ def build_study_events(events: list[Event], market: MarketConfig) -> list[StudyE
         subj: dict[str, int] = {}
         for p in ev.polarity:
             cid = owner.get(p.entity_id, p.entity_id)
-            if cid not in listed:
-                continue
-            if p.role in ("subject", "comparator") or cid in subj:
-                # a company's own polarity: subject role wins, otherwise keep the first seen
-                if p.role == "subject" or cid not in subj:
-                    subj[cid] = int(p.polarity)
+            if cid not in listed or p.role == "mentioned":
+                continue  # merely mentioned companies enter as rivals, not as subjects
+            if p.role == "subject" or cid not in subj:  # the subject role wins over comparator
+                subj[cid] = int(p.polarity)
         if not subj:
             continue
-        common = {
+        common: dict[str, Any] = {
             "event_id": ev.event_id, "cluster_id": ev.cluster_id or ev.event_id, "event_date": ev.event_date,
             "event_type": ev.classification.event_type.value, "after_close": is_after_close(ev.published_at),
             "is_earnings": bool(ev.extra.get("is_earnings")),
@@ -456,7 +457,7 @@ def stage_eventstudy(s: Settings, cfg: EventStudyConfig | None = None) -> dict[s
     returns: dict[str, pd.DataFrame] = {}
     missing: set[str] = set()
     results: list[tuple[StudyEvent, EventResult]] = []
-    skipped = Counter()
+    skipped: Counter[str] = Counter()
     for e in study:
         if e.symbol not in returns and e.symbol not in missing:
             px = load_prices(store, e.symbol)

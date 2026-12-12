@@ -13,6 +13,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from itertools import pairwise
 from typing import Any
 
 import numpy as np
@@ -39,7 +40,7 @@ def reliability_table(confidence: np.ndarray, correct: np.ndarray, n_bins: int =
     """Equal-width reliability bins on top-label confidence."""
     edges = np.linspace(0.0, 1.0, n_bins + 1)
     rows: list[dict[str, float]] = []
-    for lo, hi in zip(edges[:-1], edges[1:], strict=True):
+    for lo, hi in pairwise(edges):
         mask = (confidence > lo) & (confidence <= hi) if lo > 0 else (confidence >= lo) & (confidence <= hi)
         if mask.any():
             rows.append({"bin_lo": float(lo), "bin_hi": float(hi), "n": int(mask.sum()),

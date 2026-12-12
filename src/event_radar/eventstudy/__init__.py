@@ -1,8 +1,8 @@
 """Event-study econometrics: market model, abnormal returns, and test statistics."""
 
 from .core import (
-    EventStudyConfig,
     EventResult,
+    EventStudyConfig,
     WindowResult,
     align_event_day,
     prepare_returns,

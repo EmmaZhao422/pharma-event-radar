@@ -21,8 +21,8 @@ from datetime import UTC, date, datetime
 from typing import Any, ClassVar, Literal
 
 from ..entities import EntityLinker
-from ..net import Client, Response
 from ..market import MarketConfig
+from ..net import Client, Response
 from ..schema import Event, Provenance, RawRecord, content_hash, stable_hash
 from ..storage import DataStore
 from ..taxonomy import EventType, SourceTier

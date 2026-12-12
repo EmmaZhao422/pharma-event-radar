@@ -6,6 +6,7 @@ The front-end only reads ``data/*.json``; restyling it never requires touching P
 
 from __future__ import annotations
 
+import contextlib
 import html
 import json
 import math
@@ -36,10 +37,8 @@ def clean(obj: Any) -> Any:
     if isinstance(obj, list | tuple):
         return [clean(v) for v in obj]
     if hasattr(obj, "item") and not isinstance(obj, str | bytes):
-        try:
+        with contextlib.suppress(AttributeError, ValueError):
             obj = obj.item()
-        except (AttributeError, ValueError):
-            pass
     if isinstance(obj, float):
         return obj if math.isfinite(obj) else None
     if isinstance(obj, datetime | pd.Timestamp):
@@ -152,7 +151,7 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
     # ---- events / clusters
     recs = [event_record(e) for e in events]
     es_rows = _records(store.derived_dir / "eventstudy_events.csv")
-    car = {}
+    car: dict[str, dict[str, dict[str, Any]]] = {}
     for r in es_rows:
         if r.get("role") == "subject":
             car.setdefault(r["event_id"], {}).setdefault(r["symbol"], {})[r["window"]] = r["car"]

@@ -218,17 +218,17 @@ class ClinicalTrials(SourceAdapter):
              f"Results posted on ClinicalTrials.gov for {sponsor} trial {name} ({nct})"),
         ]
         for key, raw_date, title in milestones:
-            when = parse_yyyymmdd(raw_date) if raw_date and len(str(raw_date)) >= 10 else None
-            if when is None:
+            day = parse_yyyymmdd(raw_date) if raw_date and len(str(raw_date)) >= 10 else None
+            if day is None:
                 continue  # month-precision dates are too coarse to be dated events
             out.append(self.event(rec, title=title, summary=f"Status {snap.get('overall_status')}. {base}",
-                                  event_date=when, sub_id=key,
+                                  event_date=day, sub_id=key,
                                   extra={"nct_id": nct, "kind": f"milestone_{key}"}, **common))
         if snap.get("overall_status") in _NEGATIVE_STATUS and snap.get("why_stopped"):
-            when = parse_yyyymmdd(snap.get("last_update_posted"))
-            if when:
+            stopped = parse_yyyymmdd(snap.get("last_update_posted"))
+            if stopped:
                 out.append(self.event(
                     rec, title=f"{sponsor} trial {name} ({nct}) {str(snap['overall_status']).lower()}",
-                    summary=f"Reason stopped: {snap['why_stopped']}. {base}", event_date=when, sub_id="stopped",
+                    summary=f"Reason stopped: {snap['why_stopped']}. {base}", event_date=stopped, sub_id="stopped",
                     extra={"nct_id": nct, "kind": "milestone_stopped"}, **common))
         return out

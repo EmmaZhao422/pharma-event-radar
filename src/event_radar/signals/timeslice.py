@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -18,6 +19,7 @@ def to_quarter(daily: Mapping[str, float] | Sequence[Mapping[str, object]]) -> p
     ``[{"time": "YYYYMMDD", "count": n}, ...]``. Returns a Series indexed by quarter
     label (``"2026Q3"``), sorted chronologically.
     """
+    items: list[tuple[str, Any]]
     if isinstance(daily, Mapping):
         items = list(daily.items())
     else:
@@ -25,7 +27,7 @@ def to_quarter(daily: Mapping[str, float] | Sequence[Mapping[str, object]]) -> p
     if not items:
         return pd.Series(dtype=float)
     idx = pd.to_datetime([k for k, _ in items], format="%Y%m%d")
-    s = pd.Series([float(v) for _, v in items], index=idx)  # type: ignore[arg-type]
+    s = pd.Series([float(v) for _, v in items], index=idx)
     q = s.groupby(idx.to_period("Q")).sum()
     q.index = [str(p) for p in q.index]
     return q.sort_index()

@@ -5,7 +5,13 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from event_radar.classify import LabelModel, TextClassifier, apply_lfs, classify_events, majority_vote
+from event_radar.classify import (
+    LabelModel,
+    TextClassifier,
+    apply_lfs,
+    classify_events,
+    majority_vote,
+)
 from event_radar.classify.evaluate import (
     brier_multiclass,
     cross_validate,

@@ -10,12 +10,11 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
-from datetime import date
 from typing import Any, ClassVar
 from urllib.parse import quote
 
-from ..net import Response
 from ..market import Drug, MarketConfig
+from ..net import Response
 from ..schema import Event, RawRecord
 from ..taxonomy import EventType, SourceTier
 from ..textutil import truncate

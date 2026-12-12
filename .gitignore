@@ -9,7 +9,9 @@ htmlcov/
 .venv/
 build/
 dist/
-site/dist/
 data/cache/
+# Raw vendor prices are not redistributed; the event-study outputs are derived data.
+data/prices/
+build/
 data/derived/radar.sqlite
 .env
