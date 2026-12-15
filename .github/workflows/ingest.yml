@@ -7,7 +7,7 @@ name: ingest
 #                              defaults to this repository's URL). Store it as a SECRET, not as a
 #                              variable: variables are printed in clear text in the run log.
 #   secret   OPENFDA_API_KEY   lifts openFDA's 1,000 requests/day-per-IP limit on shared runners
-#   secret   TIINGO_API_KEY    free end-of-day price API; without it the event study is skipped
+#   (TIINGO_API_KEY is used by the `eventstudy` workflow only, never here)
 on:
   schedule:
     - cron: "17 6 * * *"    # feeds only hold a day or two of items, so run twice a day
@@ -40,12 +40,6 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e .
-      - name: Restore cached prices (not committed, see DATA_LICENSE.md)
-        uses: actions/cache@v4
-        with:
-          path: data/prices
-          key: prices-${{ github.run_id }}
-          restore-keys: prices-
       - name: Run pipeline
         env:
           # Prefer the SECRET: GitHub prints a step's env block in the (public) run log and
@@ -53,7 +47,9 @@ jobs:
           # with every run (review round 2, H3). The variable is only a fallback.
           RADAR_CONTACT: ${{ secrets.RADAR_CONTACT || vars.RADAR_CONTACT }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
-          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          # No TIINGO_API_KEY here on purpose: prices are fetched and the event study is run
+          # only by the `eventstudy` workflow (pre-registered design). Without prices this
+          # run keeps the committed event-study results untouched.
           SINCE: ${{ github.event.inputs.since }}
         run: |
           # A failing source never fails the run: each source is isolated and its

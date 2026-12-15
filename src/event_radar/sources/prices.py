@@ -4,7 +4,8 @@ Providers (tried in the order given by ``RADAR_PRICE_PROVIDERS``, default
 ``tiingo,yahoo_chart,stooq``; the first that returns data for a symbol wins):
 
 ``tiingo``       Official REST API with a free key (``TIINGO_API_KEY``). Skipped when no
-                 key is set. Written from the API documentation; **untested live**.
+                 key is set. First run live on 2026-12-15 from GitHub Actions (the
+                 ``eventstudy`` workflow); see ``docs/sources.md``, "Prices".
 ``yahoo_chart``  Unofficial Yahoo Finance chart endpoint. Its host's robots.txt says
                  ``Disallow: /`` and the client honours robots.txt, so this provider
                  reports ``blocked`` at run time. The parser is tested against real
@@ -118,21 +119,55 @@ class YahooChart:
         return parse_yahoo_chart(resp.json()), url
 
 
+class SymbolNotFound(SourceSkipped):
+    """The provider is working but does not serve this symbol (the other symbols still do)."""
+
+
+def _scrub(text: str, secret: str) -> str:
+    """Make sure a credential can never reach a log line, an error or a stored record."""
+    return text.replace(secret, "***") if secret else text
+
+
 class Tiingo:
+    """Tiingo end-of-day API (https://www.tiingo.com/documentation/end-of-day).
+
+    ``GET /tiingo/daily/<ticker>/prices?startDate=&endDate=`` returns a JSON list of
+    daily bars with ``close`` and ``adjClose`` (adjusted for splits and dividends).
+    The token travels in the ``Authorization`` header, never in a URL, and is scrubbed
+    from every message this class raises. Statuses: 404 = unknown ticker (only that
+    symbol is skipped); 401/403 = token rejected; 429 = request allowance used up (the
+    client has already retried with backoff) -- both stop the provider for this run.
+    """
+
     id = "tiingo"
 
     def fetch(self, client: Client, symbol: str, start: date, end: date) -> tuple[pd.DataFrame, str]:
-        key = os.environ.get("TIINGO_API_KEY")
+        key = (os.environ.get("TIINGO_API_KEY") or "").strip()
         if not key:
             raise SourceSkipped("TIINGO_API_KEY not set")
         if "." in symbol:
-            raise SourceSkipped(f"tiingo has no non-US listing {symbol}")
+            raise SymbolNotFound(f"tiingo has no non-US listing {symbol}")
         url = (f"https://api.tiingo.com/tiingo/daily/{quote(symbol.lower())}/prices"
                f"?startDate={start.isoformat()}&endDate={end.isoformat()}&format=json&resampleFreq=daily")
-        resp = client.get(url, headers={"Authorization": f"Token {key}"}, min_interval=1.5)
-        if not resp.ok:
-            raise HttpError(f"tiingo: HTTP {resp.status} for {symbol}")
-        return parse_tiingo(resp.json()), url  # the key travels in a header, never in the stored URL
+        headers = {"Authorization": f"Token {key}", "Content-Type": "application/json"}
+        try:
+            resp = client.get(url, headers=headers, min_interval=1.5)
+        except HttpError as exc:
+            raise type(exc)(_scrub(str(exc), key)) from None
+        if resp.status == 404:
+            raise SymbolNotFound(f"tiingo: unknown ticker {symbol} (HTTP 404)")
+        try:
+            payload = resp.json()
+        except ValueError:
+            payload = None
+        if not resp.ok or not isinstance(payload, list):
+            detail = payload.get("detail") if isinstance(payload, dict) else None
+            note = f": {_scrub(str(detail), key)[:160]}" if detail else ""
+            raise HttpError(f"tiingo: HTTP {resp.status} for {symbol}{note}")
+        df = parse_tiingo(payload)
+        if df.empty:
+            raise SymbolNotFound(f"tiingo: no bars for {symbol} between {start} and {end}")
+        return df, url
 
 
 class Stooq:
@@ -168,6 +203,21 @@ class CsvDirectory:
 
 
 PROVIDERS: dict[str, type] = {"tiingo": Tiingo, "yahoo_chart": YahooChart, "stooq": Stooq}
+PRICE_STATUS_FILE = "prices_status.json"
+
+
+def price_start(ctx: FetchContext, end: date) -> date:
+    """First date to request.
+
+    ``RADAR_PRICE_START`` (YYYY-MM-DD) fixes it, so that a routine 30-day ingest asks
+    for the same history as the event-study workflow. Otherwise: 400 days before the
+    ingest look-back (room for the estimation window), at most ``LOOKBACK_DAYS`` back.
+    """
+    fixed = (os.environ.get("RADAR_PRICE_START") or "").strip()
+    if fixed:
+        return min(date.fromisoformat(fixed), end)
+    start = min(ctx.since, end) - timedelta(days=400)  # estimation window before the first event
+    return max(start, end - timedelta(days=Prices.LOOKBACK_DAYS + 400))
 
 
 def market_symbols(ctx: FetchContext) -> list[str]:
@@ -235,34 +285,45 @@ class Prices(SourceAdapter):
 
     def fetch(self, ctx: FetchContext) -> Iterator[RawRecord]:
         end = ctx.now.date()
-        start = min(ctx.since, end) - timedelta(days=400)  # estimation window before the first event
-        start = max(start, end - timedelta(days=self.LOOKBACK_DAYS + 400))
+        start = price_start(ctx, end)
         problems: dict[str, str] = {}
         got = 0
         blocked: set[str] = set()
+        coverage: dict[str, dict[str, Any]] = {}
         for symbol in market_symbols(ctx):
             cached = load_prices(ctx.store, symbol)
             frm = start
             if cached is not None and cached.index.min().date() <= start + timedelta(days=7):
                 frm = max(start, cached.index.max().date() - timedelta(days=7))  # incremental refresh
             done = False
+            why: list[str] = []
             for prov in self.providers(ctx):
                 if prov.id in blocked:
+                    why.append(f"{prov.id}: not asked again after an earlier refusal in this run")
                     continue
                 try:
                     df, url = prov.fetch(ctx.client, symbol, frm, end)
+                except SymbolNotFound as exc:
+                    why.append(str(exc)[:160])  # this symbol only; the provider stays in use
+                    continue
                 except SourceSkipped as exc:
                     problems.setdefault(prov.id, f"skipped: {exc}")
+                    why.append(f"{prov.id}: skipped ({str(exc)[:100]})")
                     continue
                 except HttpError as exc:
-                    problems[prov.id] = f"{type(exc).__name__}: {str(exc)[:120]}"
+                    problems[prov.id] = f"{type(exc).__name__}: {str(exc)[:160]}"
+                    why.append(problems[prov.id])
                     blocked.add(prov.id)  # do not hammer a provider that refuses us
                     continue
                 if df.empty:
+                    why.append(f"{prov.id}: no rows")
                     continue
                 merged = save_prices(ctx.store, symbol, df, prov.id)
                 got += 1
                 done = True
+                coverage[symbol] = {"resolved": True, "provider": prov.id, "rows": len(merged),
+                                    "first": f"{merged.index.min():%Y-%m-%d}",
+                                    "last": f"{merged.index.max():%Y-%m-%d}"}
                 fake = _Resp(url, ctx.now, synthetic=prov.id.startswith("synthetic"))
                 yield self.record(ctx, fake, f"{symbol}|{merged.index.max():%Y-%m-%d}", "price_refresh", {  # type: ignore[arg-type]
                     "symbol": symbol, "provider": prov.id, "rows_total": len(merged), "rows_fetched": len(df),
@@ -272,6 +333,10 @@ class Prices(SourceAdapter):
             if not done:
                 problems.setdefault("_symbols", "")
                 problems["_symbols"] += f"{symbol} "
+                coverage[symbol] = {"resolved": False, "reason": "; ".join(why)[:400] or "no provider configured"}
+        # Which symbols resolved, with whom and over which dates: metadata, no price.
+        ctx.store.save_state(PRICE_STATUS_FILE, {"checked_at": ctx.now.isoformat(), "requested_from": start.isoformat(),
+                                                 "requested_to": end.isoformat(), "symbols": coverage})
         if got == 0:
             detail = "; ".join(f"{k}: {v}" for k, v in problems.items() if k != "_symbols")
             raise SourceSkipped(f"no price provider available ({detail})")

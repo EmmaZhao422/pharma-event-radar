@@ -170,8 +170,15 @@ def run_event(
     *,
     after_close: bool = False,
     exclude_dates: set[date] | None = None,
+    market_adjusted: bool = False,
 ) -> EventResult | None:
     """Estimate the market model and abnormal returns for one event.
+
+    With ``market_adjusted=True`` nothing is estimated: the normal return is the first
+    factor's return (alpha = 0, beta = 1, other factors ignored), ``AR = R - R_m``, and
+    sigma is the standard deviation of ``AR`` in the estimation window (n - 1 degrees
+    of freedom), so ``Var(CAR) = L * sigma^2`` (Brown & Warner 1985, market-adjusted
+    returns).
 
     ``returns`` is the output of :func:`prepare_returns`. ``exclude_dates`` removes
     days (e.g. other known events of the same firm) from the estimation window.
@@ -216,11 +223,19 @@ def run_event(
     X = np.column_stack([span, est[factor_cols].to_numpy(dtype=float)])  # intercept scales with span
     y = est["r"].to_numpy(dtype=float)
     Xw, yw = X * w[:, None], y * w
-    xtx_inv = np.linalg.pinv(Xw.T @ Xw)
-    coef = xtx_inv @ Xw.T @ yw
-    resid_w = yw - Xw @ coef
-    dof = n - k
-    sigma2 = float(resid_w @ resid_w / dof)
+    if market_adjusted:
+        coef = np.zeros(k)
+        coef[1] = 1.0
+        xtx_inv = np.zeros((k, k))
+        resid_w = yw - Xw @ coef
+        dof = n - 1
+        sigma2 = float(np.var(resid_w, ddof=1))
+    else:
+        xtx_inv = np.linalg.pinv(Xw.T @ Xw)
+        coef = xtx_inv @ Xw.T @ yw
+        resid_w = yw - Xw @ coef
+        dof = n - k
+        sigma2 = float(resid_w @ resid_w / dof)
     sigma = math.sqrt(sigma2)
     tss = float(((yw - yw.mean()) ** 2).sum())
     r2 = 1 - float(resid_w @ resid_w) / tss if tss > 0 else float("nan")

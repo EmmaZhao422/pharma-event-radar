@@ -27,21 +27,15 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from . import study
 from .classify import EventClassifier
 from .classify.evaluate import score_predictions
 from .dedup import cluster_events, pairwise_scores
 from .entities import EntityLinker, merge_mentions
 from .eventstudy import (
-    EventResult,
     EventStudyConfig,
-    StudyEvent,
-    flag_overlaps_and_confounds,
-    prepare_returns,
-    run_event,
-    summarize,
 )
 from .eventstudy.core import window_key
-from .eventstudy.design import collapse_same_day
 from .importance import score_events
 from .market import MarketConfig, find_market
 from .net import Client, FixtureMissing, PoliteClient, ReplayClient, RobotsDisallowed
@@ -68,7 +62,6 @@ from .sources.openfda import FaersCounts, latest_faers
 from .sources.prices import CsvDirectory, load_prices
 from .storage import DataStore
 from .taxonomy import EVENT_TYPES, EventType
-from .textutil import is_after_close
 
 log = logging.getLogger("event_radar")
 
@@ -724,177 +717,70 @@ def _generated_caveats(meta: dict[str, Any], table: pd.DataFrame) -> list[str]:
 # =========================================================================== event study
 
 
-def _close_frame(df: pd.DataFrame) -> pd.DataFrame:
-    px = df["adj_close"].where(df["adj_close"].notna(), df["close"]) if "adj_close" in df else df["close"]
-    out = pd.DataFrame({"close": px.astype(float)})
-    if "volume" in df:
-        out["volume"] = pd.to_numeric(df["volume"], errors="coerce")
-    return out
-
-
-def build_study_events(events: list[Event], market: MarketConfig) -> list[StudyEvent]:
-    """One observation per (canonical event, listed company): subjects and rivals."""
-    listed: dict[str, str] = {}
-    for c in market.companies:
-        lst = c.event_study_listing
-        if lst is not None and lst.symbol:
-            listed[c.id] = lst.symbol
-    owner = {d.id: d.sponsor for d in market.drugs}
-    out: list[StudyEvent] = []
-    for ev in events:
-        if not ev.is_canonical or ev.classification.event_type in STUDY_EXCLUDED_TYPES or not ev.polarity:
-            continue
-        subj: dict[str, int] = {}
-        for p in ev.polarity:
-            cid = owner.get(p.entity_id, p.entity_id)
-            if cid not in listed or p.role == "mentioned":
-                continue  # merely mentioned companies enter as rivals, not as subjects
-            if p.role == "subject" or cid not in subj:  # the subject role wins over comparator
-                subj[cid] = int(p.polarity)
-        if not subj:
-            continue
-        common: dict[str, Any] = {
-            "event_id": ev.event_id, "cluster_id": ev.cluster_id or ev.event_id, "event_date": ev.event_date,
-            "event_type": ev.classification.event_type.value, "after_close": is_after_close(ev.published_at),
-            "is_earnings": bool(ev.extra.get("is_earnings")),
-            "importance": ev.importance.score if ev.importance else 0.0,
-        }
-        for cid, pol in subj.items():
-            out.append(StudyEvent(company_id=cid, symbol=listed[cid], role="subject", polarity=pol, **common))
-        for cid, sym in listed.items():
-            if cid not in subj:
-                out.append(StudyEvent(company_id=cid, symbol=sym, role="rival", polarity=0, **common))
-    return out
-
-
 def stage_eventstudy(s: Settings, cfg: EventStudyConfig | None = None) -> dict[str, Any]:
+    """Run the pre-registered event study (``event_radar.study``) on the cached prices.
+
+    Prices are never committed, so most runs (the site-only workflow, CI, a fresh
+    clone) have none. In that case the committed results of the last run that had real
+    prices are **kept as they are**: deleting them would take the Event study page off
+    the site at every code push. Only when no real result exists is the page marked
+    unavailable.
+    """
     market, store = s.market(), s.store()
     cfg = cfg or EventStudyConfig()
-    events = store.read_events()
+    outputs = ("eventstudy_events.csv", "eventstudy_summary.csv", "eventstudy_paths.json",
+               "eventstudy_results.json", "eventstudy_report.md")
     status: dict[str, Any] = {"available": False, "generated_at": s.now.isoformat(),
                               "config": {"estimation_window": [cfg.est_start, cfg.est_end],
                                          "windows": [list(w) for w in cfg.windows],
                                          "benchmark": market.benchmark_symbol, "sector": market.sector_symbol,
                                          "min_est_obs": cfg.min_est_obs}}
-    bench = load_prices(store, market.benchmark_symbol)
-    if bench is None:
-        status["reason"] = ("no price data: no price provider is available without configuration "
-                            "(see docs/sources.md, 'Prices')")
+    symbols = [market.benchmark_symbol, *([market.sector_symbol] if market.sector_symbol else []),
+               *study.listed_symbols(market).values()]
+    prices = {sym: px for sym in dict.fromkeys(symbols) if (px := load_prices(store, sym)) is not None}
+    if market.benchmark_symbol not in prices:
+        prev = store.read_json("eventstudy_status.json", None) or {}
+        registered = (prev.get("preregistration") or {}).get("commit") == study.PREREGISTRATION_COMMIT
+        if (prev.get("available") and registered and not prev.get("synthetic_prices")
+                and (store.derived_dir / outputs[0]).exists()):
+            log.info("eventstudy: no prices in this run; keeping the committed results of %s",
+                     prev.get("generated_at"))
+            return {**prev, "carried_over": True}
+        if prev.get("available") and not prev.get("synthetic_prices") and not registered:
+            # Results computed on real prices by code that predates the pre-registration
+            # (an ingest run did this once, on 2026-12-15) are withdrawn, not carried.
+            status["reason"] = "being recomputed under the pre-registered design"
+            status["note"] = study.WITHDRAWN_NOTE
+        elif prev.get("note") == study.WITHDRAWN_NOTE:
+            status["reason"], status["note"] = prev.get("reason", ""), study.WITHDRAWN_NOTE
+        else:
+            status["reason"] = ("no price data: no price provider is available without configuration "
+                                "(see docs/sources.md, 'Prices')")
         store.write_json("eventstudy_status.json", status)
-        for name in ("eventstudy_events.csv", "eventstudy_summary.csv", "eventstudy_paths.json"):
+        for name in outputs:
             (store.derived_dir / name).unlink(missing_ok=True)
         return status
-    factors = pd.DataFrame({"mkt": _close_frame(bench)["close"]})
-    sector = load_prices(store, market.sector_symbol) if market.sector_symbol else None
-    if sector is not None:
-        factors["sector"] = _close_frame(sector)["close"]
-        factors = factors.dropna()
+    bench = prices[market.benchmark_symbol]
     synthetic = "provider" in bench and bench["provider"].astype(str).str.startswith("synthetic").any()
-
-    study = collapse_same_day(build_study_events(events, market))
-    flag_overlaps_and_confounds([e for e in study if e.role == "subject"], pd.DatetimeIndex(factors.index),
-                                window=cfg.windows[0], confound_days=cfg.confound_days)
-    subject_days: dict[str, set[date]] = defaultdict(set)
-    for e in study:
-        if e.role == "subject":
-            subject_days[e.symbol].add(e.event_date)
-    returns: dict[str, pd.DataFrame] = {}
-    missing: set[str] = set()
-    results: list[tuple[StudyEvent, EventResult]] = []
-    skipped: Counter[str] = Counter()
-    for e in study:
-        if e.symbol not in returns and e.symbol not in missing:
-            px = load_prices(store, e.symbol)
-            if px is None:
-                missing.add(e.symbol)
-            else:
-                returns[e.symbol] = prepare_returns(_close_frame(px), factors, log_returns=cfg.log_returns)
-        if e.symbol in missing:
-            skipped["no_prices_for_symbol"] += 1
-            continue
-        res = run_event(e.event_id, e.symbol, returns[e.symbol], e.event_date, cfg, after_close=e.after_close,
-                        exclude_dates=subject_days[e.symbol] - {e.event_date})
-        if res is None:
-            skipped["insufficient_history_or_window_incomplete"] += 1
-            continue
-        res.flags = sorted(set(res.flags) | set(e.flags))
-        results.append((e, res))
-
-    rows: list[dict[str, Any]] = []
-    paths: dict[str, Any] = {}
-    for e, r in results:
-        for key, w in r.windows.items():
-            rows.append({
-                "event_id": e.event_id, "cluster_id": e.cluster_id, "company_id": e.company_id, "symbol": e.symbol,
-                "role": e.role, "event_type": e.event_type, "polarity": e.polarity, "event_date": e.event_date,
-                "day0": r.day0, "shifted": r.shifted, "window": key, "car": w.car, "se": w.se, "t_stat": w.t_stat,
-                "p_value": w.p_value, "placebo_p": w.placebo_p, "scar": w.scar, "alpha": r.alpha,
-                "beta_mkt": r.betas.get("mkt"), "beta_sector": r.betas.get("sector"), "sigma": r.sigma,
-                "r2": r.r2, "n_est": r.n_est, "thin_share": r.thin_share, "flags": "|".join(r.flags),
-                "n_co_events": len(e.co_events),
-            })
-        if e.role == "subject":
-            paths[f"{e.event_id}:{e.symbol}"] = {
-                "event_id": e.event_id, "symbol": e.symbol, "day0": r.day0.isoformat(),
-                "days": sorted(r.car_path), "car": [round(r.car_path[t], 6) for t in sorted(r.car_path)],
-                "ar": [round(r.ar_path[t], 6) for t in sorted(r.ar_path)], "sigma": r.sigma,
-            }
-    pd.DataFrame(rows).to_csv(store.derived("eventstudy_events.csv"), index=False)
-    store.write_json("eventstudy_paths.json", paths)
-
-    def summary(subset: list[tuple[StudyEvent, EventResult]], label: str, signed: bool = False) -> pd.DataFrame:
-        res_list, groups = [], []
-        for e, r in subset:
-            if signed:
-                if e.polarity == 0:
-                    continue
-                r = _signed(r, e.polarity)
-            res_list.append(r)
-            groups.append(e.event_type)
-        frames = []
-        if res_list:
-            frames.append(summarize(res_list, groups, list(cfg.windows), n_boot=1000))
-            frames.append(summarize(res_list, ["ALL"] * len(res_list), list(cfg.windows), n_boot=1000))
-        df = pd.concat(frames) if frames else pd.DataFrame()
-        if not df.empty:
-            df.insert(0, "sample", label)
-        return df
-
-    subj = [(e, r) for e, r in results if e.role == "subject"]
-    clean = [(e, r) for e, r in subj if "confounded" not in r.flags]
-    rival = [(e, r) for e, r in results if e.role == "rival"]
-    parts = [summary(subj, "subject_all"), summary(clean, "subject_unconfounded"),
-             summary(subj, "subject_signed_by_polarity", signed=True),
-             summary(clean, "subject_unconfounded_signed_by_polarity", signed=True),
-             summary(rival, "rival_spillover")]
-    parts = [p for p in parts if not p.empty]
-    if parts:
-        pd.concat(parts).to_csv(store.derived("eventstudy_summary.csv"), index=False)
-    status.update({
-        "available": bool(results), "n_observations": len(results), "n_subject": len(subj),
-        "n_subject_unconfounded": len(clean), "n_rival": len(rival), "skipped": dict(skipped),
-        "symbols_without_prices": sorted(missing), "synthetic_prices": bool(synthetic),
-        "factors": list(factors.columns),
-        "price_range": [f"{factors.index.min():%Y-%m-%d}", f"{factors.index.max():%Y-%m-%d}"],
-    })
-    if not results:
-        status["reason"] = "no event had enough price history around it"
+    out = study.run_study(store.read_events(), market, prices, cfg=cfg)
+    coverage = {sym: {"resolved": True, "rows": len(px), "first": f"{px.index.min():%Y-%m-%d}",
+                      "last": f"{px.index.max():%Y-%m-%d}"} for sym, px in prices.items()}
+    for sym in dict.fromkeys(symbols):
+        coverage.setdefault(sym, {"resolved": False})
+    providers = sorted({str(v) for px in prices.values() if "provider" in px for v in px["provider"].dropna().unique()})
+    status.update(out.status)
+    status.update({"synthetic_prices": bool(synthetic),
+                   "prices": {"providers": providers, "adjusted": True, "symbols": coverage,
+                              "note": "raw prices are not committed or published; only derived statistics are"}})
+    pd.DataFrame(out.event_rows).to_csv(store.derived("eventstudy_events.csv"), index=False)
+    out.summary.to_csv(store.derived("eventstudy_summary.csv"), index=False)
+    store.write_json("eventstudy_paths.json", out.paths)
+    store.write_json("eventstudy_results.json", out.results)
     store.write_json("eventstudy_status.json", status)
-    log.info("eventstudy: %d observations (%d subject, %d rival)", len(results), len(subj), len(rival))
+    store.derived("eventstudy_report.md").write_text(study.render_report(out.results, status), "utf-8")
+    log.info("eventstudy: %d subject observations (%d primary), %d rival", status["n_subject"],
+             status["n_subject_unconfounded"], status["n_rival"])
     return status
-
-
-def _signed(r: EventResult, sign: int) -> EventResult:
-    """Copy of an event result with all abnormal returns multiplied by the ex-ante polarity."""
-    import copy
-
-    out = copy.copy(r)
-    out.windows = {k: copy.copy(w) for k, w in r.windows.items()}
-    for w in out.windows.values():
-        w.car, w.scar, w.t_stat = w.car * sign, w.scar * sign, w.t_stat * sign
-    out.event_resid = {t: v * sign for t, v in r.event_resid.items()}
-    out.est_resid = np.asarray(r.est_resid) * sign
-    return out
 
 
 # =========================================================================== score

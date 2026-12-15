@@ -87,4 +87,4 @@ FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening
 
 ## Market reaction
 
-Event study covers 52 subject-company observations (29 unconfounded).
+Event study not available: being recomputed under the pre-registered design.
