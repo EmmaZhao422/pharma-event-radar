@@ -41,6 +41,20 @@
   "skipped_reason": null,
   "source_id": "ctgov"
  },
+ "ctis": {
+  "backoff_until": null,
+  "consecutive_failures": 0,
+  "contact_configured": false,
+  "error": null,
+  "last_success_at": "2026-12-15T03:22:48.568379Z",
+  "ok": true,
+  "records_new": 132,
+  "records_seen": 132,
+  "requests": 4,
+  "run_at": "2026-12-15T03:22:48.568379Z",
+  "skipped_reason": null,
+  "source_id": "ctis"
+ },
  "drugscom_approvals": {
   "backoff_until": null,
   "consecutive_failures": 0,
