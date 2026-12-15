@@ -11,7 +11,52 @@ Sheet `heldout-obesity-20261212`: 120 items (the frozen held-out draw of 2026-12
 - Classifier files unchanged since the draw: **yes**
 - Stored event types of the 120 items equal the sealed ones: **yes**
 
-No submission yet. Open the labeling page, label, export, and upload the file to `labeling/submissions/`.
+## Labeler `test-fake` (TEST FILE, not a human label, not counted)
+
+6 of 120 items labelled (interim: do not tune on these numbers); files: `TEST_FAKE_not_human_labels_event-radar_test-fake_2026-12-14.json`; last export 2026-12-15. Source unreachable on 1 items; pipeline label already seen on 0.
+
+Relevance filter: the labeler judged 2/6 sampled items to be about the market = 0.33 (Wilson 95% 0.10 to 0.70).
+
+### Event type
+
+- **Primary endpoint, `text` stratum** (type decided by rules, model or nothing): 0/5 agree = 0.00 (Wilson 95% 0.00 to 0.43); Cohen's kappa 0.00 (bootstrap 95% 0.00 to 0.00)
+- `structured` stratum (type follows from the source's structure; titles often state it): 0/1 agree = 0.00 (Wilson 95% 0.00 to 0.79); Cohen's kappa 0.00 (bootstrap 95% n/a)
+- Both strata side by side, not weighted to the frame: 0/6 agree = 0.00 (Wilson 95% 0.00 to 0.39); Cohen's kappa 0.00 (bootstrap 95% 0.00 to 0.00)
+
+| human \ pipeline | other | pricing_access_policy | scientific_publication | total |
+|---|---:|---:|---:|---:|
+| **financial_guidance** | 2 |  |  | 2 |
+| **label_change** | 1 |  |  | 1 |
+| **litigation** | 1 |  |  | 1 |
+| **regulatory_approval** |  |  | 1 | 1 |
+| **safety_communication** |  | 1 |  | 1 |
+
+| class | human | pipeline | both | precision of the pipeline | recall of the pipeline |
+|---|---:|---:|---:|---:|---:|
+| financial_guidance | 2 | 0 | 0 | n/a | 0.00 |
+| label_change | 1 | 0 | 0 | n/a | 0.00 |
+| litigation | 1 | 0 | 0 | n/a | 0.00 |
+| other | 0 | 4 | 0 | 0.00 | n/a |
+| pricing_access_policy | 0 | 1 | 0 | 0.00 | n/a |
+| regulatory_approval | 1 | 0 | 0 | n/a | 0.00 |
+| safety_communication | 1 | 0 | 0 | n/a | 0.00 |
+| scientific_publication | 0 | 1 | 0 | 0.00 | n/a |
+
+### Polarity per linked entity
+
+One comparison per (item, entity) where the labeler chose positive, neutral or negative: 1/2 agree = 0.50 (Wilson 95% 0.09 to 0.91); Cohen's kappa 0.00 (bootstrap 95% 0.00 to 0.00)
+
+Left out: human: can't tell: 2.
+
+| human \ pipeline | neutral | total |
+|---|---:|---:|
+| **neutral** | 1 | 1 |
+| **positive** | 1 | 1 |
+
+| class | human | pipeline | both | precision of the pipeline | recall of the pipeline |
+|---|---:|---:|---:|---:|---:|
+| neutral | 1 | 2 | 1 | 0.50 | 1.00 |
+| positive | 1 | 0 | 0 | n/a | 0.00 |
 
 ## Inter-annotator agreement
 
