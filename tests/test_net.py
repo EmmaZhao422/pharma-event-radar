@@ -144,3 +144,14 @@ def test_replay_client_matches_manifest_and_404s_otherwise(fixtures_dir) -> None
     miss = c.get("https://nowhere.test/none")
     assert miss.status == 404 and miss.from_fixture and c.misses == ["https://nowhere.test/none"]
     assert c.captured_at.startswith("2026-12-12")
+
+
+def test_replay_scopes_query_fixtures_to_their_market(fixtures_dir) -> None:
+    """A capture of one market's keyword search must not answer another market's search."""
+    url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=anything&format=json"
+    feed = "https://www.statnews.com/feed/"
+    assert ReplayClient(fixtures_dir).get(url).status == 200                      # no market given: legacy behaviour
+    assert ReplayClient(fixtures_dir, market="obesity").get(url).status == 200
+    other = ReplayClient(fixtures_dir, market="migraine")
+    assert other.get(url).status == 404 and other.misses == [url]
+    assert other.get(feed).status == 200                                          # general feeds serve every market

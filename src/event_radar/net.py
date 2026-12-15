@@ -329,19 +329,25 @@ class PoliteClient:
 class ReplayClient:
     """Serve fixture files for URLs matched by ``manifest.yaml`` (offline mode).
 
-    The manifest is a list of entries ``{pattern, file, status?, synthetic?}`` where
+    The manifest is a list of entries ``{pattern, file, status?, synthetic?, market?}`` where
     ``pattern`` is a regular expression searched in the URL. The first match wins.
     A URL without a fixture gets an HTTP 404 response flagged ``from_fixture`` (and is
     recorded in ``misses``).
     """
 
-    def __init__(self, fixtures_dir: str | Path, now: datetime | None = None) -> None:
+    def __init__(self, fixtures_dir: str | Path, now: datetime | None = None, market: str | None = None) -> None:
         self.dir = Path(fixtures_dir)
         with open(self.dir / "manifest.yaml", encoding="utf-8") as fh:
             manifest = yaml.safe_load(fh) or {}
         self.captured_at: str | None = manifest.get("captured_at")
         self.entries: list[dict[str, Any]] = manifest.get("fixtures", [])
-        self._compiled = [(re.compile(e["pattern"]), e) for e in self.entries]
+        # A fixture captured for one market's query ("market: obesity" in the manifest) is not
+        # an answer to another market's query. The saved file would be replayed whatever the
+        # query says, and a second market's demo would fill with the first market's papers and
+        # filings (review round 2, onboarding). Untagged fixtures (general feeds) serve everyone.
+        self.market = market
+        self._compiled = [(re.compile(e["pattern"]), e) for e in self.entries
+                          if market is None or e.get("market") in (None, market)]
         self.now = now
         self.request_count = 0
         self.user_agent = "replay"

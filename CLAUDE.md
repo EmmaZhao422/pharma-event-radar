@@ -89,9 +89,12 @@ fixtures or seeded synthetic generators (`tests/synth.py`, `tests/helpers.py`).
   headline to `tests/test_classify.py`, rerun the gold evaluation (`radar classify`)
   and look at `data/derived/gold_eval.json`.
 * **New source**: see "How to add a source" in `docs/sources.md`.
-* **New market**: copy `markets/alzheimers.yaml`, fill it in, run
-  `radar run-all --market <id> --data-dir data-<id> --site-out site/dist-<id>`.
-  Data of two markets must not share one `--data-dir`.
+* **New market**: copy `markets/migraine.yaml`, fill it in, dry-run it offline
+  (`radar run-all --market <id> --offline --data-dir build/data-<id> --site-out build/site-<id>`),
+  then `radar run-all --market <id> --data-dir data-<id> --site-out site/dist-<id>`.
+  Data of two markets must not share one `--data-dir`. README "How to add a market"
+  lists the three config mistakes that bite. Fixtures that answer one market's keyword
+  query carry `market: <id>` in `tests/fixtures/manifest.yaml`.
 * **Changing the taxonomy**: add members, never rename (stored data and the site use
   the string values).
 

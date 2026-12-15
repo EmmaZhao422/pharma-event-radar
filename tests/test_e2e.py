@@ -151,13 +151,21 @@ def test_rerun_is_idempotent(demo) -> None:
     assert main(["build-site", *args]) == 0  # single stage re-run
 
 
-def test_second_market_runs_without_code_changes(tmp_path, repo_root) -> None:
-    args = ["--offline", "--market", "alzheimers", "--data-dir", str(tmp_path / "data"),
+@pytest.mark.parametrize(("market", "a_drug"), [("alzheimers", "donanemab"), ("migraine", "erenumab")])
+def test_another_market_runs_without_code_changes(tmp_path, repo_root, market: str, a_drug: str) -> None:
+    """A market file is all it takes -- also when the saved captures hold nothing for it."""
+    args = ["--offline", "--market", market, "--data-dir", str(tmp_path / "data"),
             "--site-out", str(tmp_path / "site"), "--markets-dir", str(repo_root / "markets"),
             "--fixtures", str(repo_root / "tests" / "fixtures"), "--gold-dir", str(repo_root / "gold")]
-    assert main(["run-all", *args]) == 0
+    assert main(["run-all", *args]) == 0  # including build-site with zero events (it used to crash)
     meta = json.loads((tmp_path / "site" / "data" / "meta.json").read_text())
-    assert meta["market"]["id"] == "alzheimers" and "donanemab" in {e["id"] for e in meta["entities"]}
+    assert meta["market"]["id"] == market and a_drug in {e["id"] for e in meta["entities"]}
+    events = json.loads((tmp_path / "site" / "data" / "events.json").read_text())["events"]
+    # answers to the obesity market's keyword queries are not replayed into another market
+    assert not [e["title"] for e in events if e["source_id"] in ("europepmc", "pubmed", "sec_fts", "ctis", "ctgov")]
+    assert not [e["title"] for e in events if "semaglutide" in e["title"].lower() or "tirzepatide" in e["title"].lower()]
+    sig = json.loads((tmp_path / "site" / "data" / "signals.json").read_text())["meta"]
+    assert sig["available"] or "no usable count for this market" in sig["reason"]
 
 
 def test_events_query_command(demo, capsys) -> None:

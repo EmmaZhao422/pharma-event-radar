@@ -16,7 +16,7 @@
   "Negative-control check: for reactions with no known link to these drugs (colds, sprains, toothache...) the ROR is not 1, and 13 of 79 such drug-reaction pairs still meet this page's screening rule (a false-positive rate of 16% on reactions that should show nothing). Typical value per drug: semaglutide 1.02 (95% of the null between 0.62 and 1.68; 20 controls), tirzepatide 0.40 (95% of the null between 0.23 and 0.69; 20 controls), liraglutide 1.21 (95% of the null between 0.78 and 1.90; 19 controls), orforglipron 0.23 (95% of the null between 0.11 and 0.48; 20 controls). A ROR below 1 is therefore not reassurance and a ROR above 1 is not by itself a signal; the 'calibrated ROR' columns in signals.json rescale each pair by its drug's negative-control level. The control list was chosen by an AI reviewer and has not been checked by a clinician.",
   "Masking check: 315,323 reports name at least one of the watched drugs and 3,581 name two or more. The 'no-class' ROR compares each drug with reports that name none of them, because class members otherwise sit in each other's background and hide one another."
  ],
- "generated_at": "2026-12-15T03:41:10.611972+00:00",
+ "generated_at": "2026-12-15T03:45:03.313175+00:00",
  "window_start": "20180101",
  "n_total_reports": 12437931.0,
  "n_pairs": 418,

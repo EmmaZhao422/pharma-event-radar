@@ -1,0 +1,151 @@
+# Third market: CGRP-pathway medicines for migraine. Small on purpose; it exists to test
+# "how to add a market" end to end (review round 2, 2026-12-14).
+# Drafted by Claude (AI). Identifiers (CIKs, tickers, code names) are from memory and have
+# NOT been checked against the registries: verify before relying on this file.
+id: migraine
+name: "Migraine (CGRP antibodies and gepants)"
+description: CGRP-pathway antibodies and oral or nasal gepants for the prevention and acute treatment of migraine, and their sponsors.
+keywords:
+  - migraine
+  - CGRP
+  - calcitonin gene-related peptide
+  - gepant
+# Context terms must be specific to the disease: a company name plus ONE of these makes an
+# item relevant. "acute treatment" was tried here first and pulled in a schizophrenia
+# approval by one of the companies below.
+context_terms:
+  - headache
+  - migraine prevention
+  - episodic migraine
+  - chronic migraine
+exclusion_terms:
+  - Lilly Pulitzer
+  - Lilly Endowment
+news_queries:
+  - 'Aimovig OR Ajovy OR Emgality OR Vyepti OR Nurtec OR Ubrelvy OR Qulipta OR Zavzpret'
+pubmed_query: "(erenumab[tiab] OR fremanezumab[tiab] OR galcanezumab[tiab] OR eptinezumab[tiab] OR rimegepant[tiab] OR ubrogepant[tiab] OR atogepant[tiab]) AND Migraine Disorders[mh]"
+europepmc_query: '(TITLE_ABS:erenumab OR TITLE_ABS:fremanezumab OR TITLE_ABS:galcanezumab OR TITLE_ABS:eptinezumab OR TITLE_ABS:rimegepant OR TITLE_ABS:ubrogepant OR TITLE_ABS:atogepant) AND PUB_TYPE:"Randomized Controlled Trial"'
+ctgov_query:
+  query.cond: "Migraine"
+  query.intr: "erenumab OR fremanezumab OR galcanezumab OR eptinezumab OR rimegepant OR ubrogepant OR atogepant OR zavegepant"
+federal_register_terms:
+  - '"migraine"'
+benchmark_symbol: SPY
+sector_symbol: XBI
+companies:
+  - id: amgen
+    name: Amgen
+    aliases: ["Amgen Inc", "AMGN"]
+    country: US
+    sec_cik: "0000318154"
+    listings:
+      - {ticker: AMGN, exchange: NASDAQ, symbol: AMGN}
+  - id: teva
+    name: Teva
+    aliases: ["Teva Pharmaceutical", "Teva Pharmaceuticals", "TEVA"]
+    country: IL
+    sec_cik: "0000818686"
+    listings:
+      - {ticker: TEVA, exchange: NYSE, symbol: TEVA, kind: adr}
+  - id: eli_lilly
+    name: Eli Lilly
+    aliases: ["Eli Lilly and Company", "LLY"]
+    ambiguous_aliases: ["Lilly"]
+    country: US
+    sec_cik: "0000059478"
+    listings:
+      - {ticker: LLY, exchange: NYSE, symbol: LLY}
+  - id: lundbeck
+    name: Lundbeck
+    aliases: ["H. Lundbeck", "H. Lundbeck A/S"]
+    country: DK
+  - id: pfizer
+    name: Pfizer
+    aliases: ["Pfizer Inc", "PFE", "Biohaven"]
+    country: US
+    sec_cik: "0000078003"
+    listings:
+      - {ticker: PFE, exchange: NYSE, symbol: PFE}
+  - id: abbvie
+    name: AbbVie
+    aliases: ["AbbVie Inc", "ABBV", "Allergan"]
+    country: US
+    sec_cik: "0001551152"
+    listings:
+      - {ticker: ABBV, exchange: NYSE, symbol: ABBV}
+drugs:
+  - id: erenumab
+    inn: erenumab
+    brands: [Aimovig]
+    code_names: [AMG 334]
+    sponsor: amgen
+    mechanism: anti-CGRP-receptor antibody
+    route: subcutaneous monthly
+    stage: approved
+    in_faers: true
+    faers_names: [ERENUMAB-AOOE]
+  - id: fremanezumab
+    inn: fremanezumab
+    brands: [Ajovy]
+    code_names: [TEV-48125]
+    sponsor: teva
+    mechanism: anti-CGRP antibody
+    stage: approved
+    in_faers: true
+    faers_names: [FREMANEZUMAB-VFRM]
+  - id: galcanezumab
+    inn: galcanezumab
+    brands: [Emgality]
+    code_names: [LY2951742]
+    sponsor: eli_lilly
+    mechanism: anti-CGRP antibody
+    stage: approved
+    in_faers: true
+    faers_names: [GALCANEZUMAB-GNLM]
+  - id: eptinezumab
+    inn: eptinezumab
+    brands: [Vyepti]
+    sponsor: lundbeck
+    mechanism: anti-CGRP antibody (intravenous)
+    stage: approved
+    in_faers: true
+    faers_names: [EPTINEZUMAB-JJMR]
+  - id: rimegepant
+    inn: rimegepant
+    brands: [Nurtec ODT, Nurtec, Vydura]
+    code_names: [BHV-3000]
+    sponsor: pfizer
+    mechanism: oral CGRP receptor antagonist (gepant)
+    stage: approved
+    in_faers: true
+    faers_names: [RIMEGEPANT SULFATE]
+  - id: ubrogepant
+    inn: ubrogepant
+    brands: [Ubrelvy]
+    sponsor: abbvie
+    mechanism: oral CGRP receptor antagonist (gepant)
+    stage: approved
+    in_faers: true
+    faers_names: [UBROGEPANT]
+  - id: atogepant
+    inn: atogepant
+    brands: [Qulipta, Aquipta]
+    sponsor: abbvie
+    mechanism: oral CGRP receptor antagonist (gepant), preventive
+    stage: approved
+    in_faers: true
+    faers_names: [ATOGEPANT]
+  - id: zavegepant
+    inn: zavegepant
+    brands: [Zavzpret]
+    sponsor: pfizer
+    mechanism: intranasal CGRP receptor antagonist (gepant)
+    stage: approved
+safety:
+  top_n_reactions: 50
+  watchlist_reactions:
+    - CONSTIPATION
+    - HYPERTENSION
+    - RAYNAUD'S PHENOMENON
+    - ALOPECIA
+    - INJECTION SITE REACTION

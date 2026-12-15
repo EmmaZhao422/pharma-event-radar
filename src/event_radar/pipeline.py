@@ -99,7 +99,7 @@ class Settings:
 
 def make_client(s: Settings, store: DataStore) -> Client:
     if s.offline:
-        return ReplayClient(s.fixtures_dir, now=s.now)
+        return ReplayClient(s.fixtures_dir, now=s.now, market=s.market_id)
     return PoliteClient(cache_dir=store.cache_dir)
 
 
@@ -455,6 +455,9 @@ def stage_signals(s: Settings) -> dict[str, Any]:
                                    "n_total": n_total})
     prior_pairs = pd.DataFrame(prior_rows) if len(prior_rows) > len(rows) else None
     table = analyze_pairs(pd.DataFrame(rows), prior_pairs=prior_pairs) if rows else pd.DataFrame()
+    if table.empty:
+        meta["reason"] = ("the FAERS snapshot holds no usable count for this market's drugs (check `faers_names` "
+                          "and `in_faers` in the market file)")
     quarterly_rows: list[pd.DataFrame] = []
     trend: dict[tuple[str, str], dict[str, Any]] = {}
     q_total = to_quarter(all_dates)

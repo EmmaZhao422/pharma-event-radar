@@ -172,7 +172,8 @@ def build_sqlite(path: Path, events: list[Event], tables: dict[str, list[dict[st
         for name, recs in frames.items():
             if recs:
                 pd.DataFrame(clean(recs)).to_sql(name, con, index=False, if_exists="replace")
-        con.execute("CREATE INDEX IF NOT EXISTS ix_events_date ON events(date)")
+        if rows:  # a new market with no event yet has no events table to index
+            con.execute("CREATE INDEX IF NOT EXISTS ix_events_date ON events(date)")
         con.commit()
     finally:
         con.close()

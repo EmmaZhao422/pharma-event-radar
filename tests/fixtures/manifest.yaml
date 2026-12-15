@@ -1,6 +1,8 @@
 # Offline replay manifest for `radar run-all --offline` and the test-suite.
 # `pattern` is a regular expression searched in the request URL; first match wins.
 # Provenance of every file: tests/fixtures/README.md
+# `market: <id>` marks an answer to one market's own query (keyword searches); it is not
+# replayed for another market. Feeds and per-drug or per-company lookups need no tag.
 captured_at: "2026-12-12T09:30:00+00:00"
 fixtures:
   # ---- openFDA
@@ -32,8 +34,8 @@ fixtures:
   - {pattern: 'Archives/edgar/data/59478/000005947826000127/lly-20261207\.htm', file: sec/sec_lilly_8k_20261207.htm}
   - {pattern: 'Archives/edgar/data/59478/000005947826000104/lly-20261029\.htm', file: sec/sec_lilly_8k_20261029.htm}
   - {pattern: 'Archives/edgar/data/1607678/000119312526397219/vktx-20260922\.htm', file: sec/sec_viking_8k_20260922.htm}
-  - {pattern: 'Archives/edgar/data/1595097/000119312526422437/crbp-ex99_1\.htm', file: sec/sec_fts_exhibit_crbp.htm}
-  - {pattern: 'efts\.sec\.gov/LATEST/search-index', file: sec/sec_fts_search.json}
+  - {pattern: 'Archives/edgar/data/1595097/000119312526422437/crbp-ex99_1\.htm', file: sec/sec_fts_exhibit_crbp.htm, market: obesity}
+  - {pattern: 'efts\.sec\.gov/LATEST/search-index', file: sec/sec_fts_search.json, market: obesity}
   # ---- feeds
   - {pattern: 'fda\.gov/.*/rss-feeds/press-releases/rss\.xml', file: rss/fda_press.xml}
   - {pattern: 'fda\.gov/.*/rss-feeds/medwatch/rss\.xml', file: rss/fda_medwatch.xml}
@@ -43,17 +45,17 @@ fixtures:
   - {pattern: 'biopharmadive\.com/feeds/news', file: rss/biopharmadive.xml}
   - {pattern: 'drugs\.com/feeds/new_drug_approvals\.xml', file: rss/drugscom_approvals.xml}
   - {pattern: 'prnewswire\.com/rss/health-latest-news/pharmaceuticals-list\.rss', file: rss/prnewswire_pharma.xml}
-  - {pattern: 'news\.google\.com/rss/search', file: rss/google_news_search.xml}
+  - {pattern: 'news\.google\.com/rss/search', file: rss/google_news_search.xml, market: obesity}
   # ---- other APIs
   - {pattern: 'federalregister\.gov/api/v1/documents\.json\?conditions\[term\]=%22GLP-1%22', file: misc/federal_register_glp1.json}
   - {pattern: 'api\.news\.eu\.nasdaq\.com/news/query\.action\?.*company=Novo', file: misc/nasdaq_nordic_novo.json}
-  - {pattern: 'ebi\.ac\.uk/europepmc/webservices/rest/search', file: literature/europepmc_search.json}
-  - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esearch\.fcgi', file: literature/pubmed_esearch_glp1_obesity.json}
-  - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esummary\.fcgi', file: literature/pubmed_esummary_43158394.json}
+  - {pattern: 'ebi\.ac\.uk/europepmc/webservices/rest/search', file: literature/europepmc_search.json, market: obesity}
+  - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esearch\.fcgi', file: literature/pubmed_esearch_glp1_obesity.json, market: obesity}
+  - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esummary\.fcgi', file: literature/pubmed_esummary_43158394.json, market: obesity}
   # EU CTIS public search (POST; the pattern is searched in "<url> <json body>")
-  - {pattern: 'euclinicaltrials\.eu/ctis-public-api/search .*"page": 1\b', file: ctis/ctis_search_retatrutide_orforglipron.json}
-  - {pattern: 'clinicaltrials\.gov/api/v2/studies\?.*pageToken=', file: ctgov/ctgov_v2_full_study.json}
-  - {pattern: 'clinicaltrials\.gov/api/v2/studies\?', file: ctgov/ctgov_v2_obesity_page1.json}
+  - {pattern: 'euclinicaltrials\.eu/ctis-public-api/search .*"page": 1\b', file: ctis/ctis_search_retatrutide_orforglipron.json, market: obesity}
+  - {pattern: 'clinicaltrials\.gov/api/v2/studies\?.*pageToken=', file: ctgov/ctgov_v2_full_study.json, market: obesity}
+  - {pattern: 'clinicaltrials\.gov/api/v2/studies\?', file: ctgov/ctgov_v2_obesity_page1.json, market: obesity}
   # ---- prices (parser tests only; the offline demo uses prices_synthetic/)
   - {pattern: 'query1\.finance\.yahoo\.com/v8/finance/chart/LLY', file: prices/yahoo_chart_lly.json}
   - {pattern: 'query1\.finance\.yahoo\.com/v8/finance/chart/%5EGSPC', file: prices/yahoo_chart_gspc.json}

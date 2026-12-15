@@ -156,7 +156,7 @@ Optional environment variables (none is required):
 
 | Component | Where | Notes |
 |---|---|---|
-| Market config | `markets/obesity.yaml`, `markets/alzheimers.yaml` | drugs (INN, brands, code names, sponsor, stage), companies (aliases, listings, CIK), keywords, exclusions, safety watch-list |
+| Market config | `markets/obesity.yaml`, `markets/alzheimers.yaml`, `markets/migraine.yaml` | drugs (INN, brands, code names, sponsor, stage), companies (aliases, listings, CIK), keywords, exclusions, safety watch-list |
 | Entity linker | `src/event_radar/entities.py` | word boundaries, separator-tolerant code names, ambiguous aliases ("Lilly"), exclusion phrases, sponsor inference |
 | Source adapters | `src/event_radar/sources/` | 24 adapters behind one interface; status of each in [`docs/sources.md`](docs/sources.md) |
 | Event schema & taxonomy | `schema.py`, `taxonomy.py` | 17 event types; polarity per entity |
@@ -180,17 +180,37 @@ save a real response under `tests/fixtures/`, subclass `SourceAdapter` (or
 
 ## How to add a market
 
-1. Copy `markets/alzheimers.yaml` to `markets/<id>.yaml`.
+`markets/migraine.yaml` (CGRP medicines) was added this way in the second review, in one
+sitting and without touching Python; use it or `markets/alzheimers.yaml` as the template.
+
+1. Copy `markets/migraine.yaml` to `markets/<id>.yaml` and set `id`, `name`, `description`.
 2. Fill in companies (id, name, aliases, `ambiguous_aliases`, listings, `sec_cik`,
    `role`, `pure_play`) and drugs (`inn`, `brands`, `code_names`, `sponsor`, `stage`,
-   `in_faers`). Add `keywords`, `context_terms`, `exclusion_terms`, the query strings
-   and the FAERS `watchlist_reactions` (MedDRA preferred terms, upper case).
-3. `radar run-all --market <id> --data-dir data-<id> --site-out site/dist-<id>`.
-   One data directory per market.
-4. Add a few alias tests to `tests/test_entities.py` and start a gold file under
-   `gold/<id>/`.
+   `in_faers`, `faers_names`). Add `keywords`, `context_terms`, `exclusion_terms`, the query
+   strings and the FAERS `watchlist_reactions` (MedDRA preferred terms, upper case).
+   Three things that bite:
+   * **`context_terms` must be specific to the disease.** A company name plus one context
+     term makes an item relevant; "acute treatment" in the migraine file pulled in a
+     schizophrenia approval by one of its companies.
+   * **A short company name that is also a word or a surname belongs in
+     `ambiguous_aliases`** ("Lilly"), which only counts next to a context term.
+   * **`faers_names` is FDA's active-substance spelling**, suffix included for biologics
+     (`ERENUMAB-AOOE`). A wrong spelling gives an empty safety table, and the Safety
+     signals page says so.
+3. Dry run, offline, in seconds:
+   `radar run-all --market <id> --offline --data-dir build/data-<id> --site-out build/site-<id>`.
+   This replays the saved captures, which were taken for the obesity market, so expect
+   few events or none (general feeds only; another market's search results are not
+   replayed). It proves that the file loads, every stage runs and the site builds.
+4. Real run (fetches the sources; set `RADAR_CONTACT` first):
+   `radar run-all --market <id> --data-dir data-<id> --site-out site/dist-<id> --since 2024-12-01`.
+   One data directory per market. The GitHub workflows run the obesity market only.
+5. Add a few alias tests to `tests/test_entities.py`, add the market to the parametrised
+   test in `tests/test_e2e.py`, and start a gold file under `gold/<id>/`.
 
-No Python changes are needed; `tests/test_e2e.py` runs the second market to prove it.
+No Python changes are needed; `tests/test_e2e.py` runs two further markets to prove it.
+Identifiers in the two example files (CIKs, tickers, code names) were written from
+memory by an AI and are marked unverified in the files.
 
 ## Honest limitations
 
