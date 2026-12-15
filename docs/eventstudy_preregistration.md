@@ -192,3 +192,38 @@ and were not checked against a source in this session.
 ## Deviations
 
 None at the time of writing.
+
+### Log (appended after the registration; the text above is unchanged)
+
+**2026-12-15, before the first registered run.**
+
+1. *An unregistered run happened.* This file was committed at 03:17:44 UTC (commit
+   `3b0f4e2`). At 03:18 UTC an `ingest` workflow run, dispatched by another session for
+   an unrelated test, fetched Tiingo prices (the secret had just been added and the
+   ingest workflow still carried it) and at 03:20 UTC committed event-study output
+   computed by the **old** code: ±1-day confound flag, unclustered bootstrap, canonical
+   item dates, prices from October 2025 only. Those numbers were public for about ten
+   minutes. They were removed in commit `de60f09` and are not used. The session that
+   wrote this registration and the study code did not open them. Since then the ingest
+   workflow has no price key, and results are kept only if they cite this registration.
+2. *The sample grew.* A new source (EU CTIS trial records) was added by another session
+   between the registration and the first registered run: 282 subject observations
+   instead of 180, most of the difference `trial_status_change`. The rules did not
+   change; the registration says the sample is whatever is committed at run time.
+
+**2026-12-15, after the first registered run (03:32 UTC, workflow run 49455653756).**
+
+3. *The registered primary p-value is weaker than intended; it was not replaced.* The
+   Kolari–Pynnönen adjustment uses the mean pairwise correlation of estimation-window
+   residuals on common dates. Two events of the same firm share most of those
+   residuals, so that correlation came out between 0.2 and 0.99 and the adjusted
+   statistic shrank far more than cross-correlation between event days warrants (for
+   all 251 events pooled: BMP t = -4.61, adjusted t = -0.30). This was seen only after
+   the results. The registered statistic is still the one used for the q-values and for
+   the word "significant". The BMP statistic and the calendar-clustered interval, both
+   registered, are shown beside it, and the results say where they disagree. A corrected
+   definition (correlation between different firms only, or between events sharing a
+   date) would be a new registration, not a fix to this one.
+4. *Wording added to the generated summary* (no change to any number): counts of types
+   with BMP p < 0.05 and with a clustered interval excluding zero, the note in item 3
+   and the disclosure in item 1.

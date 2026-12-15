@@ -222,7 +222,10 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
     write_json(data / "eventstudy.json", {
         "schema_version": SCHEMA_VERSION, "status": es_status, "events": es_rows,
         "summary": _records(store.derived_dir / "eventstudy_summary.csv"),
-        "paths": store.read_json("eventstudy_paths.json", {}) or {}})
+        "paths": store.read_json("eventstudy_paths.json", {}) or {},
+        # the pre-registered analysis (event_radar.study): tables by event type, largest moves,
+        # rival spillovers, robustness, direction checks, generated plain-language statements
+        "results": store.read_json("eventstudy_results.json", None)})
 
     # ---- sources / health
     src = []

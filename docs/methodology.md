@@ -314,3 +314,34 @@ Wilson E.B. (1927) Probable inference, the law of succession, and statistical in
 Wisniewski A. et al. (2016) Good signal detection practices: evidence from IMI PROTECT. *Drug Saf* 39:469–490 (masking, subgrouping).
 
 These references, too, were written from memory by an AI and need checking before citation.
+
+
+## Addendum 2026-12-15: the event study as registered and first run on real prices
+
+*Sections 1–7 are unchanged. Code: `event_radar/study.py`, `eventstudy/core.py`;
+tests: `tests/test_study.py`. The design is fixed in
+`docs/eventstudy_preregistration.md`; this addendum only states the formulas it adds.*
+
+* **Event date** is the first public timestamp of the story cluster (earliest member),
+  not the canonical item's date. **Confounded** = another story of the same firm with
+  day 0 within ±2 trading days; confounded events are outside the primary sample.
+* **Market-adjusted returns (M3)** (Brown & Warner 1985): `AR_it = R_it − R_mt`, nothing
+  estimated, `σ̂_i` the standard deviation of `AR` in the estimation window (n − 1 df),
+  `Var(CAR_i) = L σ̂_i²`. **M2** is the market model with the benchmark only.
+* **Calendar-clustered bootstrap**: events are grouped by day 0; G days are drawn with
+  replacement from the G observed; the statistic is the mean over all events on the
+  drawn days (sum of CARs / number of events); the interval is the 2.5th–97.5th
+  percentile over 5,000 draws, seed fixed. With two days holding CARs {1, 1} and {10},
+  the possible means are 1, 4 and 10 with probabilities ¼, ½, ¼ (the test checks this).
+* **Multiple testing**: Benjamini–Hochberg over the Kolari–Pynnönen p-values of the
+  event types with at least 5 events, one family per table.
+* **A weakness found on real data.** `r̄` in the Kolari–Pynnönen adjustment is computed
+  from estimation-window residuals on common dates (section 7). For two events of the
+  same firm these are largely the same numbers, so `r̄` measures how often firms repeat,
+  not how correlated event-day returns are, and the adjusted statistic is far too
+  small when one firm supplies many events (see the deviations log of the
+  registration). Kolari & Pynnönen derive the adjustment for events that share an
+  event day across different firms; applying it across dates is this project's choice
+  and, on this evidence, a poor one.
+
+Brown S., Warner J. (1985) Using daily stock returns: the case of event studies. *J Financ Econ* 14:3–31. (Written from memory by an AI; check before citing.)

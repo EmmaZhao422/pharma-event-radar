@@ -62,6 +62,16 @@ WITHDRAWN_NOTE = ("An ingest run on 2026-12-15 (03:20 UTC) computed event-study 
                   "time. They are withdrawn and not used. The registered analysis "
                   f"({PREREGISTRATION_PATH}) replaces them when its workflow has run.")
 
+KP_NOTE = ("The registered Kolari–Pynnönen adjustment is very conservative in this sample: it measures "
+           "cross-correlation from estimation-window residuals on common dates, and two events of the same firm "
+           "share almost all of those residuals, so the correlation it finds (column mean_resid_corr of the summary file) "
+           "mostly reflects repeated firms, not events that share a day. It is reported as registered; read the BMP statistic and "
+           "the clustered bootstrap interval beside it.")
+UNREGISTERED_RUN_NOTE = ("Disclosure: about two minutes after the pre-registration was committed, a routine ingest "
+                         "run fetched real prices and published event-study numbers computed by the older, "
+                         "unregistered code. They were withdrawn; the session that wrote this analysis did not "
+                         "read them.")
+
 EXCLUDED_TYPES = frozenset({EventType.OTHER, EventType.SCIENTIFIC_PUBLICATION})
 
 DISCLAIMER = ("Event dates and event types are assigned automatically (rules and a text model written by an AI) "
@@ -654,17 +664,17 @@ def statements(res: dict[str, Any]) -> list[str]:
            f"from the primary sample ({flow['confounded']} confounded by another story of the same firm within "
            f"±{res['design']['confound_days']} trading days, {flow['date_ambiguous']} with an ambiguous date), "
            f"leaving {flow['primary']}."]
-    for fam, name in (("raw_primary", "mean CAR[-1,+1] by event type"),
-                      ("signed_primary", "polarity-signed CAR[-1,+1] by event type")):
+    for fam, name in (("raw_primary", "Mean CAR[-1,+1] by event type"),
+                      ("signed_primary", "Polarity-signed CAR[-1,+1] by event type")):
         rows = [r for r in res["by_type"][fam] if r["group"] != "ALL"]
         tested = [r for r in rows if r.get("inferential")]
         sig = [r for r in tested if verdict(r, q_level) == "significant"]
         nominal = [r for r in tested if verdict(r, q_level).startswith("nominal")]
         if not tested:
-            out.append(f"{name.capitalize()}: no event type has the {res['design']['min_group_n']} events needed "
+            out.append(f"{name}: no event type has the {res['design']['min_group_n']} events needed "
                        "for a test.")
             continue
-        text = f"{name.capitalize()}: {len(tested)} event types tested. "
+        text = f"{name}: {len(tested)} event types tested. "
         if sig:
             text += ("Significant after Benjamini–Hochberg correction: " + "; ".join(
                 f"{_label(r['group'])} (N={r['n']}, mean {_pct(r['mean_car'])}, q={_num(r['q_value'], 3)})"
@@ -675,7 +685,13 @@ def statements(res: dict[str, Any]) -> list[str]:
             text += ("Nominal only (p<0.05 before correction): " + "; ".join(
                 f"{_label(r['group'])} (N={r['n']}, mean {_pct(r['mean_car'])}, p={_num(r['kp_p'], 3)}, "
                 f"q={_num(r['q_value'], 3)})" for r in nominal) + ".")
+        bmp = [r for r in tested if r.get("bmp_p") is not None and r["bmp_p"] < 0.05]
+        ci = [r for r in tested if r.get("ci_lo") is not None and (r["ci_lo"] > 0 or r["ci_hi"] < 0)]
+        text += (f" Without the cross-correlation adjustment, {len(bmp)} of {len(tested)} reach p<0.05 on the BMP "
+                 f"test, and the clustered bootstrap interval excludes zero for {len(ci)} of {len(tested)} "
+                 "(both uncorrected for the number of types).")
         out.append(text.strip())
+    out.append(KP_NOTE)
     sp = res["spillovers"]["rows"]
     tested = [r for r in sp if r.get("inferential")]
     sig = [r for r in tested if verdict(r, q_level) == "significant"]
@@ -698,6 +714,7 @@ def statements(res: dict[str, Any]) -> list[str]:
     if agree:
         out.append(f"Direction check against public reporting: {sum(1 for c in agree if c['agrees'])} of "
                    f"{len(agree)} pre-named events have the reported sign.")
+    out.append(UNREGISTERED_RUN_NOTE)
     out.append(DISCLAIMER)
     return out
 

@@ -103,6 +103,12 @@ def test_event_study_runs_on_labeled_synthetic_prices(demo) -> None:
     assert {r["window"] for r in es["events"]} == {"[-1,+1]", "[+0,+5]"}
     assert {"subject_all", "rival_spillover"} <= {r["sample"] for r in es["summary"]}
     assert es["paths"]
+    # the pre-registered analysis travels with the page (additive key, docs/data_contract.md)
+    res = es["results"]
+    assert res["preregistration"]["commit"] == es["status"]["preregistration"]["commit"]
+    assert {"raw_primary", "signed_primary"} <= set(res["by_type"]) and res["statements"]
+    assert {"M1", "M2", "M3"} <= {r["model"] for r in es["summary"]}
+    assert all({"ci_lo", "q_value", "inferential"} <= set(r) for r in res["by_type"]["raw_primary"])
 
 
 def test_sources_health_and_quality(demo) -> None:

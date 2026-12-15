@@ -17,7 +17,7 @@ keeps the terms of its source. This file is a good-faith summary written on
 | STAT, BioPharma Dive, Drugs.com, PR Newswire feeds | headline, link, excerpt of at most 1,200 characters | © the publishers / issuers. Kept as short quotations with a link for research use; no article text is stored. Remove on request |
 | Google News RSS (one test fixture) | headline, publisher, link | The feed's copyright line limits it to personal feed readers; the adapter is disabled and the fixture exists only to test the parser |
 | Yahoo Finance chart (three small test fixtures) | 21 daily bars per symbol | Unofficial endpoint, no licence. Not fetched by the pipeline (robots.txt disallows); fixtures exist only to test the parser |
-| Daily prices in general | nothing in git: `data/prices/` is git-ignored | Most price vendors forbid redistribution. Only derived statistics (abnormal returns, CARs) are published |
+| Daily prices (Tiingo end-of-day API, from 2026-12-15) | nothing in git, in a cache or in an artifact: `data/prices/` is git-ignored and exists only on the workflow runner | Tiingo's individual plans are for internal use: no display or sharing of the data, redistribution by separate agreement (pricing page read 2026-12-15; the full terms page could not be read by an automated client). Only derived statistics are published: abnormal returns, CARs, test statistics, and which symbols resolved over which dates |
 | `tests/fixtures/prices_synthetic/` | generated random walks | Synthetic, not market data |
 
 Personal data: the pipeline stores no author e-mail addresses, no recall-firm street

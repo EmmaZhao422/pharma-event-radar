@@ -32,6 +32,7 @@ src/event_radar/
   signals/                          disproportionality.py timeslice.py calibration.py
   robots.py privacy.py              RFC 9309 robots rules; data minimisation at ingest
   eventstudy/                       core.py crosssection.py design.py
+  study.py                          the PRE-REGISTERED event study (sample, tests, spillovers, report)
   pipeline.py cli.py                stages and the `radar` CLI
   brief.py llm.py prompts/          weekly brief, optional LLM hook
   site/builder.py site/static/      JSON contract + front-end
@@ -68,6 +69,11 @@ markets/*.yaml   gold/   tests/ (fixtures are real captures)   docs/   data/ (gi
    protocol deviation that `radar classify` reports.
 10. **Only the `ingest` workflow fetches sources.** `site.yml` rebuilds from committed
     data with `RADAR_NO_NETWORK=1`; do not add a push trigger that fetches.
+11. **The event study is pre-registered** (`docs/eventstudy_preregistration.md`). Prices
+    are fetched and the study is run only by the `eventstudy` workflow (the only holder
+    of `TIINGO_API_KEY`); raw prices are never committed, cached or uploaded. Do not
+    change `StudyDesign` defaults, windows or tests without appending to the
+    registration's deviations log, and never give another workflow the price key.
 
 ## Style
 

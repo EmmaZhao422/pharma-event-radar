@@ -268,11 +268,11 @@ class Prices(SourceAdapter):
     docs_url = "https://www.tiingo.com/documentation/end-of-day"
     license_note = ("Vendor terms apply; raw prices are not redistributed (data/prices/ is git-ignored). "
                     "Only derived abnormal returns are published.")
-    status = "untested-live"
-    status_note = ("No keyless price source permits automated access: Yahoo's chart host disallows all robots "
-                   "(robots.txt) and Stooq serves a JavaScript browser check. The Tiingo provider needs a free "
-                   "API key and was written from documentation (no key was available to test). The Yahoo and "
-                   "Stooq parsers are tested against real payloads/pages captured on 2026-12-12.")
+    status = "live-tested"
+    status_note = ("Tiingo end-of-day API, run live from the eventstudy workflow since 2026-12-15 (eleven symbols, "
+                   "daily adjusted closes from 2023-12-01). Needs the TIINGO_API_KEY secret, which only that "
+                   "workflow holds. Yahoo's chart host disallows all robots and Stooq serves a browser check; "
+                   "neither is used. Raw prices are never committed, cached or published.")
     backfill_note = "Provider dependent (Tiingo: 30+ years of daily bars)."
     LOOKBACK_DAYS = 365 * 3 + 30
 

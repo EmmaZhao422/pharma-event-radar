@@ -66,21 +66,38 @@ members sorted by authority.
 
 ## `eventstudy.json`
 
-* `status`: `{available, reason?, config: {estimation_window, windows, benchmark,
-  sector, min_est_obs}, n_observations, n_subject, n_subject_unconfounded, n_rival,
-  skipped, symbols_without_prices, synthetic_prices, factors, price_range}`.
+* `status`: `{available, reason?, note?, config: {estimation_window, windows, benchmark,
+  sector, min_est_obs}, n_observations, n_subject, n_subject_unconfounded` (the primary
+  sample), `n_rival, skipped, symbols_without_prices, synthetic_prices, factors,
+  price_range, preregistration: {path, commit}, sample_sha256, prices: {providers,
+  adjusted, symbols: {<symbol>: {resolved, rows, first, last}}, note}}`. `note` is set
+  while withdrawn numbers are being recomputed.
 * `events[]` (one row per event × symbol × window): `event_id, title, cluster_id,
-  company_id, symbol, role` (`subject` \| `rival`), `event_type, polarity, event_date,
-  day0, shifted, window` (`"[-1,+1]"`, `"[+0,+5]"`), `car, se, t_stat, p_value,
-  placebo_p, scar, alpha, beta_mkt, beta_sector, sigma, r2, n_est, thin_share, flags`
-  (pipe-separated), `n_co_events`.
-* `summary[]`: `sample` (`subject_all`, `subject_unconfounded`,
+  company_id, symbol, role` (`subject` \| `rival`), `event_type, polarity, event_date`
+  (first public date of the story), `day0, shifted, window` (`"[-1,+1]"`, `"[+0,+5]"`),
+  `car, se, t_stat, p_value, placebo_p, scar, alpha, beta_mkt, beta_sector, sigma, r2,
+  n_est, thin_share, flags` (pipe-separated: `confounded`, `confounded_earnings`,
+  `date_ambiguous`, `rival_contaminated`, `short_estimation_window`, `thin_trading`,
+  `path_truncated`), `n_co_events, in_primary, car_m2, car_m3` (the CAR under the
+  one-factor and the market-adjusted model), `subjects` (rival rows: subject company ids).
+* `summary[]`: `sample` (`subject_unconfounded` = primary, `subject_all`,
   `subject_signed_by_polarity`, `subject_unconfounded_signed_by_polarity`,
-  `rival_spillover`), `group` (event type or `ALL`), `window, n, mean_car, median_car,
-  share_positive, patell_z, patell_p, bmp_t, bmp_p, kp_t, kp_p, mean_resid_corr,
-  sign_z, sign_p, rank_z, rank_p, boot_lo, boot_hi`.
-* `paths`: `{"<event_id>:<symbol>": {event_id, symbol, day0, days: int[], car:
-  number[], ar: number[], sigma}}` for subject observations (relative days −10…+10).
+  `rival_spillover`, `spillover_sets`, `placebo_minus30`, `placebo_minus60`), `model`
+  (`M1` \| `M2` \| `M3`), `group` (event type, spillover set or `ALL`), `window, n,
+  mean_car, median_car, share_positive, patell_z, patell_p, bmp_t, bmp_p, kp_t, kp_p,
+  mean_resid_corr, sign_z, sign_p, rank_z, rank_p, boot_lo, boot_hi` (bootstrap over
+  events), `ci_lo, ci_hi` (calendar-clustered bootstrap; the interval shown), `n_dates,
+  inferential` (false below 5 events: test fields empty), `q_value`
+  (Benjamini–Hochberg within `family`), `family`.
+* `paths`: `{"<event_id>:<symbol>": {event_id, symbol, day0, days, car, ar, sigma}}`.
+* `results` (null when the study did not run): the pre-registered analysis as
+  structured tables: `preregistration, design, sample_sha256, flow` (counts from
+  observations to the primary sample), `by_type: {raw_primary, signed_primary,
+  raw_secondary, signed_secondary}`, `top_events[]` (with `title`, `url`),
+  `spillovers: {sets, rows, rows_secondary, by_type}`, `robustness: {M2, M3, M2_signed,
+  M3_signed, including_confounded, including_confounded_signed, placebo}`,
+  `sanity_checks[]`, `statements[]` (generated sentences), `disclaimer`. Rows have the
+  fields of `summary[]`.
 
 ## `sources.json` → `{generated_at, sources: Source[]}`
 
@@ -114,7 +131,8 @@ events; `guid`/`id` is the event id, `category`/`tags` carry the event type.
 
 `events.jsonl.gz` (full `Event` objects), `signals.csv`, `signals_quarterly.csv`,
 `signals_meta.json`, `eventstudy_events.csv`, `eventstudy_summary.csv`,
-`eventstudy_paths.json`, `eventstudy_status.json`, `classifier_report.json`,
+`eventstudy_paths.json`, `eventstudy_status.json`, `eventstudy_results.json`,
+`eventstudy_report.md` (the tables of the latest run as Markdown), `classifier_report.json`,
 `gold_eval.json`, `clusters.json`, `brief.json`, `brief/*.md`. `radar.sqlite`
 (tables `events`, `event_entities`, `event_polarity`, `signals`, `eventstudy`) is
 rebuilt on every run and git-ignored.

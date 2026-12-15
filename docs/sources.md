@@ -28,7 +28,7 @@ outcome of the last ingest.
 | `statnews`, `biopharmadive`, `drugscom_approvals` | trade-press RSS | trade press | live-tested | feed depth (days) |
 | `google_news` | Google News RSS search | aggregator | **blocked** (robots.txt + feed licence), fixture-tested, disabled | — |
 | `gdelt` | GDELT DOC 2.0 API | aggregator | untested-live (HTTP 429), disabled | 3 days per call |
-| `prices` | daily prices, pluggable providers | dataset | untested-live (see below) | provider dependent |
+| `prices` | daily prices, pluggable providers | dataset | live-tested with Tiingo since 2026-12-15 (see below) | provider dependent |
 
 ## The polite client
 
@@ -75,16 +75,36 @@ both free and permitted:
 * **Yahoo Finance chart endpoint**: returns data to any client but is unofficial and
   its robots.txt disallows everything; the parser is tested on real payloads, the
   provider does not fetch.
-* **Tiingo** (`TIINGO_API_KEY`, free): official end-of-day API. The provider is written
-  from the documentation and **has not been run** (no key was available). Add the key
-  as a repository secret and the event study runs on the next ingest. Non-US listings
-  (`NOVO-B.CO`) are not on Tiingo; the config uses the NVO ADR.
+* **Tiingo** (`TIINGO_API_KEY`, free plan): official end-of-day API,
+  `api.tiingo.com/tiingo/daily/<ticker>/prices`, token in the `Authorization` header.
+  **Run live since 2026-12-15** from the `eventstudy` workflow: all eleven symbols
+  resolved (SPY, XBI, LLY, NVO, AMGN, PFE, RHHBY, AZN, VKTX, GPCR, HIMS), 761 daily bars
+  each from 2023-12-01, one request per symbol. Substitutions: Novo Nordisk is measured
+  on the NYSE ADR **NVO** (the Copenhagen B share `NOVO-B.CO` is not on Tiingo; the ADR
+  return includes the DKK/USD move), Roche on the OTC ADR **RHHBY**; AstraZeneca (AZN)
+  and Structure (GPCR) are ADRs/ADSs as well. Zealand Pharma (Copenhagen only) has no
+  symbol. Only resolution was checked, not that each ticker is the intended security:
+  a human should confirm that once.
+  *What was checked on 2026-12-15.* `api.tiingo.com/robots.txt` redirects to
+  `www.tiingo.com/robots.txt`, which disallows only `/admin`; the API paths are allowed.
+  Tiingo's pricing page describes the individual plans as "Internal Use Only" and
+  explains that as: the data are for your own use and may not be displayed to or shared
+  with another person or organization; redistribution needs a separate agreement. The
+  full terms-of-use page (`app.tiingo.com/terms`) answers automated clients with a
+  browser check and **was not read**. Consequences here: raw prices are never
+  committed, cached or uploaded as an artifact (they exist only on the runner during
+  the `eventstudy` job); the repository publishes derived statistics only. Note that
+  the per-event abnormal-return paths on the Event study page, together with the
+  published alpha and betas, would let a reader approximate 21 daily returns around
+  each event; whether that is acceptable under "internal use" is the owner's call
+  (see `docs/eventstudy_results.md`, "Decisions").
 * **CSV**: drop files into `data/prices/<SYMBOL>.csv`
   (`date,open,high,low,close,adj_close,volume`).
 
-`data/prices/` is git-ignored (redistribution), cached between workflow runs with
-`actions/cache`. Until a provider is configured the Event-study page says so; the
-offline demo uses clearly labeled synthetic prices.
+`data/prices/` is git-ignored and is not cached between runs. Only the `eventstudy`
+workflow holds the key (manual dispatch and a weekly run); `ingest` and `site` have no
+prices and keep the committed event-study results as they are. The offline demo uses
+clearly labeled synthetic prices.
 
 ## Notes per source
 
