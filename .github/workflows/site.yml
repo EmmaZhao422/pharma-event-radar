@@ -11,6 +11,8 @@ on:
       - "src/**"
       - "markets/**"
       - "gold/**"
+      - "labeling/app/**"
+      - "labeling/sheet.json"
       - "data/raw/**"
       - "data/state/**"
       - "pyproject.toml"

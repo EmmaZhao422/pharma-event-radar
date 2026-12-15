@@ -131,6 +131,31 @@ def build_sqlite(path: Path, events: list[Event], tables: dict[str, list[dict[st
         con.close()
 
 
+def publish_labeling(out: Path, root: Path) -> bool:
+    """Copy the blind labeling page to ``<out>/label/`` (docs/labeling.md).
+
+    Published: the page (``labeling/app/``), the served sheet (``labeling/sheet.json``:
+    item ids and display fields only) and the aggregate status
+    (``docs/human_eval/summary.json`` as ``label/human_eval.json``). Deliberately NOT
+    published under ``label/``: anything with the pipeline's label of a sheet item.
+    Returns False, and publishes nothing, when the repository has no ``labeling/`` folder.
+    """
+    src = root / "labeling"
+    if not (src / "app" / "index.html").exists() or not (src / "sheet.json").exists():
+        return False
+    dest = out / "label"
+    dest.mkdir(parents=True, exist_ok=True)
+    for f in sorted((src / "app").iterdir()):
+        if f.is_file():
+            shutil.copy(f, dest / f.name)
+    shutil.copy(src / "sheet.json", dest / "sheet.json")
+    summary = root / "docs" / "human_eval" / "summary.json"
+    (dest / "human_eval.json").write_text(
+        summary.read_text("utf-8") if summary.exists() else '{"status": "none", "display": "No human labels yet"}\n',
+        "utf-8")
+    return True
+
+
 def stage_build_site(s: Settings) -> dict[str, Any]:
     market, store = s.market(), s.store()
     out = s.site_out
@@ -147,6 +172,8 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
         if item.is_file():
             (out / item.name).write_bytes(item.read_bytes())
     (out / ".nojekyll").write_text("", "utf-8")
+    if not s.offline:  # the demo build has no held-out sheet of its own to label
+        publish_labeling(out, s.gold_dir.resolve().parent)
 
     # ---- events / clusters
     recs = [event_record(e) for e in events]

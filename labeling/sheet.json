@@ -1,0 +1,2036 @@
+{
+ "schema": "label-sheet/1",
+ "project": "pharma-event-radar",
+ "sheet_id": "heldout-obesity-20261212",
+ "items": [
+  {
+   "item_id": "3ef6e72d549ee36e",
+   "title": "Notice: National Cancer Institute; Notice of Meeting",
+   "publisher": "Federal Register (National Institutes of Health)",
+   "date": "2026-10-06",
+   "summary": "Matched text: “advance of the meeting. The meeting can be accessed by clicking on the links below. Name of Committee: President's Cancer Panel. Date: October 15, 2026. Time: 9:00 a.m. to 1:00 p.m. Agenda: Opportunities to Reduce Obesity-Related Cancer Risk: GLP-1 Medications. Address: National Institutes of…”",
+   "url": "https://www.federalregister.gov/documents/2026/10/06/2026-20424/national-cancer-institute-notice-of-meeting",
+   "entities": []
+  },
+  {
+   "item_id": "cdd41a4e71294f18",
+   "title": "Rule: Medicare and Medicaid Programs; Contract Year 2026 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, Medicare Cost Plan Program, and Programs of All-Inclusive Care for the Elderly",
+   "publisher": "Federal Register (Centers for Medicare & Medicaid Services)",
+   "date": "2025-04-15",
+   "summary": "This final rule revises the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D), Medicare cost plan, and Programs of All-Inclusive Care for the Elderly (PACE) regulations to implement changes related to prescription drug coverage, the Medicare Prescription Payment Plan, dual eligible special needs plans (D-SNPs), Part C and D Star Ratings, and other programmatic areas, including the Medicare Drug Price Negotiation Program. This final rule also codifies existing sub-regulatory guidance in the Part C and Part D programs. Matched text: “on equity and social determinants of health (SDOH). We also do not intend to finalize the following provisions from the proposed rule: Enhancing Health Equity Analyses: Annual Health Equity Analysis of Utilization Management Policies and Procedures, Part D Coverage of Anti-Obesity Medications…”",
+   "url": "https://www.federalregister.gov/documents/2025/04/15/2025-06008/medicare-and-medicaid-programs-contract-year-2026-policy-and-technical-changes-to-the-medicare",
+   "entities": []
+  },
+  {
+   "item_id": "e3c70c9e0bc64b7e",
+   "title": "RedHill Biopharma Ltd. (RDHL) 6-K: Report of Foreign Private Issuer",
+   "publisher": "RedHill Biopharma Ltd. (RDHL) (SEC filing)",
+   "date": "2026-01-05",
+   "summary": "zk2634180.htm UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 6-K Report of Foreign Private Issuer Pursuant to Rule 13a-16 or 15d-16 of the Securities Exchange Act of 1934 For the month of January 2026 Commission File No.:001-35773 REDHILL BIOPHARMA LTD. (Translation of registrant’s name into English) 21 Ha'arba'a Street, Tel Aviv, 6473921, Israel (Address of principal executive offices) Indicate by check mark whether the registrant files or will file annual reports under cover Form 20-F or Form 40-F. Form 20-F ☒ Form 40-F ☐ Attached hereto and incorporated by reference herein are the following: Attached hereto and incorporated by reference herein is a press…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1553846/000117891326000033/zk2634180.htm",
+   "entities": []
+  },
+  {
+   "item_id": "5947112cd15fcd28",
+   "title": "STAT+: NIH to study Ozempic as long Covid treatment",
+   "publisher": "STAT",
+   "date": "2026-12-11",
+   "summary": "NIH will study Novo Nordisk's GLP-1 drug semaglutide as a therapy to target inflammation in long Covid.",
+   "url": "https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "349086ffd17d88e5",
+   "title": "Efficacy and Safety of Chemically Synthesized Semaglutide Injection (HD1916) for the Treatment of Obesity: A Multicenter, Randomized, Phase III Trial",
+   "publisher": "Diabetes Obes Metab",
+   "date": "2026-10-07",
+   "summary": "Gao L et al. Diabetes Obes Metab. Publication type: clinical trial, phase iii; multicenter study; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42839752/",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "bb5412ff5f006ac1",
+   "title": "MetaVia Inc. (MTVA) 8-K: MetaVia to Present Phase 1 Clinical Trial Data for DA-1726 in Oral Presentation at the Precision Liver Symposium 2026",
+   "publisher": "MetaVia Inc. (MTVA) (SEC filing)",
+   "date": "2026-10-28",
+   "summary": "EX-99.1 mtva-ex99d1.htm EX-99.1 Exhibit 99.1 MetaVia to Present Phase 1 Clinical Trial Data for DA-1726 in Oral Presentation at the Precision Liver Symposium 2026 CAMBRIDGE, Mass., October 28, 2026 – MetaVia Inc. (Nasdaq: MTVA), a clinical-stage biotechnology company focused on transforming cardiometabolic diseases , today announced that an abstract highlighting data from the Phase 1 clinical trial of DA-1726, a novel dual oxyntomodulin (OXM) analog targeting both GLP-1 (GLP1R) and glucagon (GCGR) receptors, has been accepted for an oral presentation at the Precision Liver Symposium 2026, taking place November 4, 2026, in Denver, Colorado. Precision Liver Symposium Presentation Details ●…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926119401/mtva-ex99d1.htm",
+   "entities": []
+  },
+  {
+   "item_id": "b5ea79b86f734fa2",
+   "title": "VERU INC. (VERU) 8-K: Executive Director, Investor Relations and",
+   "publisher": "VERU INC. (VERU) (SEC filing)",
+   "date": "2025-12-17",
+   "summary": "EX-99.1 d55858dex991.htm EX-99.1 EX-99.1 Exhibit 99.1 Investor and Media Contact: Samuel Fisch Executive Director, Investor Relations and Corporate Communications Email: [e-mail removed] Veru Reports Fiscal Year 2025 Financial Results and Clinical Program Progress — Following positive efficacy and safety results from Phase 2b QUALITY study, company received FDA regulatory clarity for enobosarm in combination with GLP-1 RA — — Incremental weight loss is an acceptable approvable primary endpoint with key secondary endpoints on physical function and body composition improvements — Company plans to initiate Phase 2 PLATEAU clinical study in calendar Q1 2026 — — Post fiscal year end, company…",
+   "url": "https://www.sec.gov/Archives/edgar/data/863894/000119312525321663/d55858dex991.htm",
+   "entities": []
+  },
+  {
+   "item_id": "3c9d61f0d1d12ef5",
+   "title": "Novo Nordisk receives Complete Response Letter in the US for once-weekly basal insulin icodec",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-07-10",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b1ed2cad78572d401a3921c0d950e7a87&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "6fd2377698dfb388",
+   "title": "Zealand Pharma announces upsizing of previously announced equity offering from approximately USD 900 million / DKK 6.257 billion to USD 1 billion / DKK 7 billion",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-06-25",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=ba929c3956435ca96915c15f61f8ddffe&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "87d0918f5ad08876",
+   "title": "Effect of Semaglutide on Insulin Dose Reduction in Adults With Type 1 Diabetes and Obesity Using Automated Insulin Delivery Systems: ADJUST-T1D Post Hoc Analysis",
+   "publisher": "Diabetes Care",
+   "date": "2026-05-01",
+   "summary": "Karakus KE et al. Diabetes Care. Publication type: research-article; multicenter study; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41429002/",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "72d75c3a9857f147",
+   "title": "Novo Nordisk A/S: Once-weekly and once-monthly Mim8 demonstrate superior reduction of treated bleeding episodes compared to on-demand and prior prophylaxis treatment in people with haemophilia A in the Frontier 2 trial",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-05-13",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b9945df5432f6bd0b0de6f96a5e4634ed&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "24d49ec66dc33565",
+   "title": "Novo Nordisk A/S: CHMP recommends EU approval of Wegovy® 7.2 mg in a single-dose pen, providing up to 20.7% mean weight loss (1)",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-05-22",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b0e95b9c39249416cba1ed01a6ecfa0d5&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "e92134dc7481af48",
+   "title": "Tirzepatide Treatment and Associated Changes in β-Cell Function and Insulin Sensitivity in People With Obesity or Overweight With Prediabetes or Normoglycemia: A Post Hoc Analysis From the SURMOUNT-1 Trial",
+   "publisher": "Diabetes Care",
+   "date": "2025-09-01",
+   "summary": "Mari A et al. Diabetes Care. Publication type: clinical trial, phase iii; research-article; multicenter study; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40694530/",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "614e20d9ec287c81",
+   "title": "The European Commission approves the acquisition of Catalent by Novo Holdings and the related acquisition by Novo Nordisk of three manufacturing sites from Novo Holdings",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-12-06",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b8923782773497be4003fda074c75b7ca&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "bb7c878ba155440e",
+   "title": "TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA, TEVJF) 8-K: Teva Delivers Second Consecutive Year of Growth; Announces Strong Financial Results in Fourth Quarter and Full Year 2024, Led by Generics Performance and Innovative Portfolio…",
+   "publisher": "TEVA PHARMACEUTICAL INDUSTRIES LTD (TEVA, TEVJF) (SEC filing)",
+   "date": "2025-01-29",
+   "summary": "EX-99.1 exh_991.htm PRESS RELEASE EdgarFiling EXHIBIT 99.1 Teva Delivers Second Consecutive Year of Growth; Announces Strong Financial Results in Fourth Quarter and Full Year 2024, Led by Generics Performance and Innovative Portfolio Growth 2024 Revenues of $16.5 billion reflect an increase of 6%, in local currency terms, compared to 2023; AUSTEDO ® - exceeding $1.6 billion in revenues, surpassing 2024 outlook; AJOVY ® - global annual revenues of $507 million, an increase of 18% in local currency terms compared to 2023; UZEDY ® revenues of $117 million in 2024 surpassing $100M outlook; Generics business continues to grow across all segments, with increases of 15% in the U.S., 6% in Europe…",
+   "url": "https://www.sec.gov/Archives/edgar/data/818686/000117184325000493/exh_991.htm",
+   "entities": []
+  },
+  {
+   "item_id": "e32b6cfd402462a9",
+   "title": "Efficacy of liraglutide on metabolic and reproductive outcomes in women with polycystic ovary syndrome: A systematic review and meta-analysis",
+   "publisher": "Diabetes Obes Metab",
+   "date": "2026-01-09",
+   "summary": "Lu YT et al. Diabetes Obes Metab. Publication type: meta-analysis; systematic review; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41508932/",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "a18c2ee08b0d12fb",
+   "title": "Metabolic and Glycemic Effects of Orforglipron, a GLP-1 Receptor Agonist, in Adults With or Without Diabetes: A Network Meta-Analysis of Randomised Clinical Trials",
+   "publisher": "Endocrinol Diabetes Metab",
+   "date": "2026-07-01",
+   "summary": "Hageen AW et al. Endocrinol Diabetes Metab. Publication type: review-article; network meta-analysis; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42487237/",
+   "entities": [
+    {
+     "id": "orforglipron",
+     "name": "orforglipron",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "48858dc5d1b433ee",
+   "title": "Proposed Rule: Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure",
+   "publisher": "Federal Register (Employee Benefits Security Administration)",
+   "date": "2026-01-30",
+   "summary": "The Department is proposing a regulation that would require providers of pharmacy benefit management services and affiliated providers of brokerage and consulting services to disclose information about their compensation to fiduciaries of self-insured group health plans subject to the Employee Retirement Income Security Act (ERISA). These disclosures are needed so that fiduciaries can assess the reasonableness of the contracts or arrangements with these service providers, including the reasonableness of the service providers' compensation. These disclosure requirements would apply for… Matched text: “& Medicaid Services, National Health Expenditure Projections 2024-2033, https://www.cms.gov/files/document/nhe-projections-forecast-summary.pdf. “From 2025-27, average growth is projected to slow to 5.6 percent due to decreasing Marketplace enrollment and slower anti-obesity medication uptake. For…”",
+   "url": "https://www.federalregister.gov/documents/2026/01/30/2026-01907/improving-transparency-into-pharmacy-benefit-manager-fee-disclosure",
+   "entities": []
+  },
+  {
+   "item_id": "ce9e0c16171f61da",
+   "title": "Novo Nordisk A/S: Semaglutide 2.4 mg demonstrates superior improvement in both liver fibrosis and MASH resolution in the ESSENCE trial",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-11-01",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b3dfa47f84c8666a1b14492a240b9ff7a&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "342426392265a763",
+   "title": "Notice: Product-Specific Guidances; Draft and Revised Draft Guidances for Industry; Availability",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2025-11-21",
+   "summary": "The Food and Drug Administration (FDA, Agency, or we) is announcing the availability of additional draft and revised draft product-specific guidances. The draft guidances provide product- specific recommendations on, among other things, the design of bioequivalence (BE) studies to support abbreviated new drug applications (ANDAs). In the Federal Register of June 11, 2010, FDA announced the availability of a guidance for industry entitled \"Bioequivalence Recommendations for Specific Products\" that explained the process that would be used to make product-specific guidances available to the… Matched text: “Inavolisib. Lazertinib mesylate. Mavorixafor. Metronidazole. Minocycline hydrochloride. Nilotinib tartrate. Oxaprozin. Probenecid; Sulopenem etzadroxil. Resmetirom. Sacubitril; Valsartan. Seladelpar lysine. Tirzepatide . Tovorafenib (multiple reference listed drugs). Travoprost. Trospium chloride;…”",
+   "url": "https://www.federalregister.gov/documents/2025/11/21/2025-20548/product-specific-guidances-draft-and-revised-draft-guidances-for-industry-availability",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "cf756b8a9f9dff6a",
+   "title": "Novo Nordisk: Awiqli® (once-weekly basal insulin icodec) recommended for approval for the treatment of diabetes by the European regulatory authorities",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-03-21",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b4ce738e50189da3134852539f9f11002&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "b81f1afcb508137c",
+   "title": "Hims & Hers 8-K (Item 7.01,9.01): On March 9, 2026, Hims & Hers Health, Inc. (the \"Company\") issued a press release announcing a strategic shift for the U.S. weight loss business.",
+   "publisher": "Hims & Hers (SEC filing)",
+   "date": "2026-03-11",
+   "summary": "On March 9, 2026, Hims & Hers Health, Inc. (the \"Company\") issued a press release announcing a strategic shift for the U.S. weight loss business. A copy of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated by reference in this Item 7.01. The information in this Current Report on Form 8-K and Exhibit 99.1 is being furnished pursuant to Item 7.01 of Form 8-K and shall not be deemed to be “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or otherwise subject to the liabilities of that section, nor shall it be deemed incorporated by reference in any filing made by the Company under the…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000033/hims-20260309.htm",
+   "entities": [
+    {
+     "id": "hims_hers",
+     "name": "Hims & Hers",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "1efbd821d4e514d2",
+   "title": "Viking Therapeutics 8-K (Item 7.01,9.01): On August 19, 2025, Viking Therapeutics, Inc. issued a press release announcing top-line results from the Company’s Phase 2 clinical trial of the oral tablet…",
+   "publisher": "Viking Therapeutics (SEC filing)",
+   "date": "2025-08-19",
+   "summary": "On August 19, 2025, Viking Therapeutics, Inc. issued a press release announcing top-line results from the Company’s Phase 2 clinical trial of the oral tablet formulation of VK2735. A copy of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K and incorporated herein by reference. The information furnished under this Item 7.01 (Regulation FD Disclosure) of this Current Report on Form 8-K shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or incorporated by reference in any filing under the Securities Act of 1933, as amended, or the Exchange Act, except as shall be expressly set forth…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1607678/000160767825000003/vktx-20250819.htm",
+   "entities": [
+    {
+     "id": "viking",
+     "name": "Viking Therapeutics",
+     "type": "company"
+    },
+    {
+     "id": "vk2735",
+     "name": "vk2735",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "2d9e2f20acc9d58d",
+   "title": "Rule: Global Benchmark for Efficient Drug Pricing (GLOBE) Model",
+   "publisher": "Federal Register (Centers for Medicare & Medicaid Services)",
+   "date": "2026-10-02",
+   "summary": "This final rule implements the Global Benchmark for Efficient Drug Pricing Model (GLOBE Model), a new mandatory Medicare payment model under section 1115A of the Social Security Act. The GLOBE Model will test whether a payment model that uses an alternative method for calculating Medicare Part B drug inflation rebate amounts for certain separately payable Medicare Part B drugs and biological products reduces costs for Original Medicare (OM) beneficiaries and the Medicare program while preserving quality of care. The term OM has the same meaning as Medicare fee-for-service and the traditional… Matched text: “pricing and coverage terms with manufacturers of GLP-1 medications on behalf of state Medicaid agencies. 200 On April 21, 2026, CMS announced a delayed implementation of the Medicare Part D portion of the BALANCE Model, pending further evaluation and data collection. 201 As announced on July 1,…”",
+   "url": "https://www.federalregister.gov/documents/2026/10/02/2026-20281/global-benchmark-for-efficient-drug-pricing-globe-model",
+   "entities": []
+  },
+  {
+   "item_id": "fa8d6686b92aac05",
+   "title": "Meeting highlights from the Committee for Medicinal Products for Human Use (CHMP) 9-12 November 2026",
+   "publisher": "EMA",
+   "date": "2026-11-13",
+   "summary": "Seven new medicines recommended for approvalEMA’s human medicines committee (CHMP) recommended seven medicines for approval at its November 2026 meeting.The committee…, CHMP statistics Key figures from the November 2026 CHMP meeting are represented in the graphic below. © European Medicines Agency , CHMP statistics:…, Positive recommendations on new medicines, Aumseqa International non-proprietary name (INN) aumolertinib Marketing authorisation applicant SFL Pharmaceuticals Deutschland GmbH Therapeutic indication…, Baxfendy INN baxdrostat Marketing authorisation applicant AstraZeneca AB Therapeutic indication Treatment of hypertension in adults More information…, Zybrivo INN sintilimab Marketing authorisation applicant Fortvita Biologics (Ireland) Limited Therapeutic indication Treatment of non-squamous non…, Positive recommendations on new biosimilar medicines, Garzulys INN insulin aspart Marketing authorisation applicant Sciencepharma Sp. z o.o. Therapeutic indication Treatment of diabetes mellitus from 1 year of…, Donrafylix INN insulin aspart Marketing authorisation applicant Kuraci Therapeutic indication Treatment of diabetes mellitus from 1 year of age More…, Positive…",
+   "url": "https://www.ema.europa.eu/en/news/meeting-highlights-committee-medicinal-products-human-use-chmp-9-12-november-2026",
+   "entities": [
+    {
+     "id": "astrazeneca",
+     "name": "AstraZeneca",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "ec6680f7d0c04a6a",
+   "title": "Comparative efficacy and safety of antidiabetic drugs for obese patients with knee osteoarthritis: a network meta-analysis of randomized controlled trials",
+   "publisher": "Aging Clin Exp Res",
+   "date": "2025-05-05",
+   "summary": "Jiang G et al. Aging Clin Exp Res. Publication type: comparative study; research-article; systematic review; network meta-analysis; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40325308/",
+   "entities": []
+  },
+  {
+   "item_id": "ff8368b2c62af9c0",
+   "title": "Scholar Rock Holding Corp (SRRK) 8-K: © 2025 Scholar Rock, Inc. All rights reserved.",
+   "publisher": "Scholar Rock Holding Corp (SRRK) (SEC filing)",
+   "date": "2025-06-18",
+   "summary": "EX-99.2 srrk-20250618xex99d2.htm EX-99.2 Positive Ph2 EMBRAZE Trial © 2025 Scholar Rock, Inc. All rights reserved. June 18, 2025 Demonstrating Preservation of Lean Mass with Highly Selective Anti-Myostatin Inhibitor During Tirzepatide-Induced Weight Loss Exhibit 99.2 Today’s Speakers © 2025 Scholar Rock, Inc. All rights reserved. David L. Hallal Chief Executive Officer Akshay Vaishnaw, M.D., Ph.D. President, Research & Development Agenda © 2025 Scholar Rock, Inc. All rights reserved. TO P I C S P E A K E R Scholar Rock's Leading Anti-Myostatin Platform David L. Hallal Chief Executive Officer EMBRAZE Trial Results Akshay Vaishnaw, M.D., Ph.D. President of R&D Q&A Session Various statements…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1727196/000155837025008711/srrk-20250618xex99d2.htm",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "ea870119602eece4",
+   "title": "Structure Therapeutics 8-K (Item 7.01,8.01,9.01): On December 8, 2025, Structure Therapeutics Inc. (the Company) issued a press release announcing data from its ACCESS clinical program of aleniglipron, the company’s…",
+   "publisher": "Structure Therapeutics (SEC filing)",
+   "date": "2025-12-08",
+   "summary": "On December 8, 2025, Structure Therapeutics Inc. (the Company) issued a press release announcing data from its ACCESS clinical program of aleniglipron, the company’s once-daily oral small molecule glucagon-like-peptide-1 (GLP-1) receptor agonist (GLP1-RA) for the treatment of obesity. A copy of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K. On December 8, 2025, the Company made available on its website an investor presentation to be shared with investors and others from time to time. A copy of this presentation is being furnished as Exhibit 99.2 to this Current Report on Form 8-K. The information set forth in this Item 7.01 and in the press release and…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465925119095/tm2532078d2_8k.htm",
+   "entities": [
+    {
+     "id": "structure",
+     "name": "Structure Therapeutics",
+     "type": "company"
+    },
+    {
+     "id": "aleniglipron",
+     "name": "aleniglipron",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "2ec5f23bdc8381fc",
+   "title": "Novo Nordisk A/S: CagriSema demonstrated superior HbA1c reduction of 1.91%-points and weight loss of 14.2% in adults with type 2 diabetes in the REIMAGINE 2 trial",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-02-02",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b2baeeac99ed0cf448f8b11cbeb8951e5&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "cagrisema",
+     "name": "cagrisema",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "774a3ecf44841136",
+   "title": "Biophytis SA (BPTSY) 6-K: Approach to Obesity Treatment During Key ECO 2025 Presentation",
+   "publisher": "Biophytis SA (BPTSY) (SEC filing)",
+   "date": "2025-05-15",
+   "summary": "EX-99.1 tm2515239d1_ex99-1.htm EXHIBIT 99.1 Exhibit 99.1 Press release Biophytis Highlights Innovative Approach to Obesity Treatment During Key ECO 2025 Presentation Paris (France) and Cambridge (Massachusetts, USA), May 15, 2025 - 07:00 AM (CET) - Biophytis SA (Euronext Growth Paris: ALBPS), a clinical-stage biotechnology company specializing in developing treatments for age-related diseases, today announced its active participation at the 32nd European Congress on Obesity (ECO 2025), held from May 11 to 14 in Malaga, Spain. During this premier international event, which brings together leading experts, clinicians, researchers, and industry stakeholders to discuss the latest advances in…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1768946/000110465925049085/tm2515239d1_ex99-1.htm",
+   "entities": []
+  },
+  {
+   "item_id": "e307bfa6128bf169",
+   "title": "Structure Therapeutics 8-K (Item 5.02,7.01,9.01): Departure of Director or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers.",
+   "publisher": "Structure Therapeutics (SEC filing)",
+   "date": "2026-04-15",
+   "summary": "Departure of Director or Certain Officers; Election of Directors; Appointment of Certain Officers; Compensatory Arrangements of Certain Officers. Matthew Lang was appointed as Structure Therapeutics, Inc.’s (the “Company”) Chief Operating Officer and General Counsel, effective April 15, 2026. Mr. Lang previously served as the Chief Legal Officer and Corporate Secretary at Metsera, Inc. (“Metsera”), a biopharmaceutical company, from April 2025 until February 2026 and prior to Metsera Mr. Lang served as Chief Business Officer and Chief Legal Officer and Corporate Secretary of Lyell Immunopharma, Inc. (“Lyell”), a biotechnology company, from July 2023 to April 2025. Before joining Lyell, Mr.…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465926043425/tm2611763d1_8k.htm",
+   "entities": [
+    {
+     "id": "structure",
+     "name": "Structure Therapeutics",
+     "type": "company"
+    },
+    {
+     "id": "pfizer",
+     "name": "Pfizer",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "8595f22498c2761a",
+   "title": "FDA approves Foundayo (orforglipron calcium), original NDA NDA220934",
+   "publisher": "FDA (Drugs@FDA)",
+   "date": "2026-04-01",
+   "summary": "Submission class: Type 1 - New Molecular Entity. Review priority: STANDARD. Sponsor: ELI LILLY AND CO.",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s000ltr.pdf",
+   "entities": [
+    {
+     "id": "orforglipron",
+     "name": "orforglipron",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "b498ec71e9bf242d",
+   "title": "Structure Therapeutics 8-K (Item 7.01,9.01): On December 17, 2024, Structure Therapeutics Inc. (the “Company”) issued a press release announcing the selection of its lead oral small molecule amylin receptor…",
+   "publisher": "Structure Therapeutics (SEC filing)",
+   "date": "2024-12-17",
+   "summary": "On December 17, 2024, Structure Therapeutics Inc. (the “Company”) issued a press release announcing the selection of its lead oral small molecule amylin receptor agonist, ACCG-2671, for the treatment of obesity. The full text of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated herein by reference. The information in this Current Report on Form 8-K (including Exhibit 99.1) shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or otherwise subject to the liabilities of that Section, nor shall it be deemed to be incorporated by reference into any filing of the Company…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465924129378/tm2431274d1_8k.htm",
+   "entities": [
+    {
+     "id": "structure",
+     "name": "Structure Therapeutics",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "e68f645574065b99",
+   "title": "Novo Nordisk A/S: Oral semaglutide demonstrates a 14% reduction in risk of major adverse cardiovascular events in adults with type 2 diabetes in the SOUL trial",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-10-21",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b17c055485194faa5c0eaa8e271ec8b7a&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "318ce1547fa415ad",
+   "title": "Notice: Certain Products Containing Tirzepatide and Products Purporting To Contain Tirzepatide; Notice of Issuance of a General Exclusion Order, a Limited Exclusion Order, and Cease and Desist Orders; Termination of the Investigation",
+   "publisher": "Federal Register (International Trade Commission)",
+   "date": "2025-04-15",
+   "summary": "Notice is hereby given that the U.S. International Trade Commission (\"Commission\") has determined to issue a general exclusion order (\"GEO\") prohibiting the importation of products containing tirzepatide and products purporting to contain tirzepatide that infringe U.S. Trademark No. 6,809,369 or include a false designation of origin; a limited exclusion order (\"LEO\") prohibiting the entry of falsely advertised products containing tirzepatide and products purporting to contain tirzepatide that are imported by or on behalf of certain defaulting respondents; and cease and desist orders (\"CDOs\")… Matched text: “Commission (“Commission”) has determined to issue a general exclusion order (“GEO”) prohibiting the importation of products containing tirzepatide and products purporting to contain tirzepatide that infringe U.S. Trademark No. 6,809,369 or include a false designation of origin; a limited exclusion…”",
+   "url": "https://www.federalregister.gov/documents/2025/04/15/2025-06352/certain-products-containing-tirzepatide-and-products-purporting-to-contain-tirzepatide-notice-of",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "e946ad2999ca57ac",
+   "title": "Vivani Medical, Inc. (VANI) 8-K: Vivani Medical Announces Positive Preclinical Weight Loss Data for NPM -139 Semaglutide Implant, with Potential for Once-Yearly Dosing",
+   "publisher": "Vivani Medical, Inc. (VANI) (SEC filing)",
+   "date": "2025-03-26",
+   "summary": "EX-99.1 ex991_1.htm EXHIBIT 99.1 Exhibit 99.1 Vivani Medical Announces Positive Preclinical Weight Loss Data for NPM -139 Semaglutide Implant, with Potential for Once-Yearly Dosing NanoPortal TM technology successfully delivers semaglutide , the active ingredient in Ozempic ® / Wegovy ® , in a preclinical study with NPM -139 ( semaglutide implant) NPM -13 9 treatment resulted in nearly 20 % placebo-adjusted weight loss from a single administration with expected once or twice-yearly dosing NPM -139 is a miniature, subdermal implant in development for chronic weight management designed to guarantee medication adherence and potentially improve treatment tolerability by providing smooth and…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1266806/000175392625000488/ex991_1.htm",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "ba9a9f0be3b27dc9",
+   "title": "Zealand Pharma announces Boehringer Ingelheim's novel glucagon/GLP-1 dual agonist survodutide achieved significant weight loss of 16.6% delivering meaningful metabolic improvement in people with obesity or overweight in Phase 3 trial",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2026-04-28",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b2e90aab0eaaefee6d5fcbaa72e284c6f&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "boehringer",
+     "name": "Boehringer Ingelheim",
+     "type": "company"
+    },
+    {
+     "id": "survodutide",
+     "name": "survodutide",
+     "type": "drug"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "cbe7a61c20b816cf",
+   "title": "Novo Nordisk to acquire three fill-finish sites from Novo Holdings A/S in connection with the Catalent, Inc. transaction",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-02-05",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bf426f93531d74b3aeec53daaf0424203&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "ee77f8eacee907b1",
+   "title": "Novo Nordisk's sales increased by 12% in Danish kroner and by 15% at CER in the first nine months of 2025; R&D pipeline progress continues",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2025-11-05",
+   "summary": "Exchange disclosure category: Interim report (Q1 and Q3).",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b0d2dcb0a07117837716e34f1e20fd1f0&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "35011719f118322d",
+   "title": "Novo Nordisk provides update on the ZEUS phase 3 trial in people with ASCVD, CKD and inflammation",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-07-31",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b182b315195cdedb2e14be82ec9ac971a&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "b4234601c0ff17ac",
+   "title": "Zealand Pharma initiates USD 200 million / DKK 1.3 billion share buy-back program",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2026-05-07",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b9be97138975aa876315f4fd4cb03289e&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "08cb0024764d4bf0",
+   "title": "Novo Nordisk A/S: Wegovy® pill (oral semaglutide) recommended by CHMP for approval in the EU as the first oral GLP-1 representing the most efficacious oral obesity treatment in its class",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-05-22",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bcca15c4bba2d4094e87eddcefc51e36e&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "e0e12f0bdd7dbd11",
+   "title": "Zealand Pharma provides U.S. regulatory update on dasiglucagon in congenital hyperinsulinism",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-10-08",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b352b650807bdca888e0daa653e901e4b&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "4bb002b61b342298",
+   "title": "Zealand Pharma announces positive Phase 2 results for petrelintide, an amylin analog with potential to redefine the weight management experience for people living with overweight and obesity",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2026-03-05",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b41ab8a453b3e94eaf86857ca6ac1d9d8&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "petrelintide",
+     "name": "petrelintide",
+     "type": "drug"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "7f12a9bac25964c5",
+   "title": "AstraZeneca 6-K: AstraZeneca plans to invest $50bn in the US 22 July 2025 AstraZeneca plans to invest $50 billion in America for medicines manufacturing and R&D Investment will support…",
+   "publisher": "AstraZeneca (SEC filing)",
+   "date": "2025-07-22",
+   "summary": "AstraZeneca plans to invest $50bn in the US 22 July 2025 AstraZeneca plans to invest $50 billion in America for medicines manufacturing and R&D Investment will support AstraZeneca's ambition to reach $80 billion revenue by 2030, with 50% generated in the US Cornerstone of investment is a proposed new multi-billion dollar drug substance manufacturing centre focused on chronic diseases in the Commonwealth of Virginia, the Company's largest single investment in a facility to date AstraZeneca today announces $50 billion of investment in the United States by 2030, building on America's global leadership in medicines manufacturing and R&D. This investment is expected to create tens of thousands…",
+   "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495425008260/a9509r.htm",
+   "entities": [
+    {
+     "id": "astrazeneca",
+     "name": "AstraZeneca",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "1689b5bc72db824d",
+   "title": "FDA approves generic liraglutide (ANDA218115, EMERGE BIOSCIENCE)",
+   "publisher": "FDA (Drugs@FDA)",
+   "date": "2025-04-02",
+   "summary": "Submission class: n/a. Review priority: STANDARD. Sponsor: EMERGE BIOSCIENCE.",
+   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=218115",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "4b79789eea718f45",
+   "title": "Short- and long-term effects of semaglutide 2.4 mg on energy intake, appetite, and food reward: a 60-week, double-blind randomized controlled trial",
+   "publisher": "Am J Clin Nutr",
+   "date": "2026-06-20",
+   "summary": "Tronieri JS et al. Am J Clin Nutr. Publication type: research-article; randomized controlled trial; journal article; clinical trial, phase iv.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42323166/",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "26b4e91736bea759",
+   "title": "Notice: Jeremy Spencer Brown: Final Debarment Order",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2026-02-12",
+   "summary": "The Food and Drug Administration (FDA or the Agency) is issuing an order under the Federal Food, Drug, and Cosmetic Act (FD&C Act) debarring Jeremy Spencer Brown for a period of 5 years from importing or offering for import any drug into the United States. FDA bases this order on a finding that Mr. Brown was convicted of one felony count under Federal law for introduction of unapproved drugs into interstate commerce with intent to defraud or mislead. The factual basis supporting Mr. Brown's conviction, as described below, is conduct relating to the importation into the United States of a… Matched text: “also offered for sale through his company's websites Viagra-Max Sildenafil and Cialis-Max Tadalafil, which were unapproved versions of the prescription drugs Viagra and Cialis. In addition, Mr. Brown also offered for sale an unapproved version of drug products containing semaglutide , the active…”",
+   "url": "https://www.federalregister.gov/documents/2026/02/12/2026-02786/jeremy-spencer-brown-final-debarment-order",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "4e73bfdcd4990a8c",
+   "title": "Body composition changes during weight reduction with tirzepatide in the SURMOUNT-1 study of adults with obesity or overweight",
+   "publisher": "Diabetes Obes Metab",
+   "date": "2025-02-25",
+   "summary": "Look M et al. Diabetes Obes Metab. Publication type: clinical trial, phase iii; research-article; multicenter study; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39996356/",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "25a9b9cf1243b0b3",
+   "title": "Novo: CHMP recommends EU approval of FREHEMGO® (denecimig), the first factor VIIIa mimetic offering monthly, once every two weeks and weekly dosing in a pre-filled pen, for the treatment of haemophilia A",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-09-17",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bb290f3320a1ae3543060c8d1e12c1875&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "65c0769f96fae094",
+   "title": "Use of GLP-1 medicines shifts towards obesity treatment in Europe, new study shows",
+   "publisher": "EMA",
+   "date": "2026-11-27",
+   "summary": "A large European real-world evidence study has shown that the use of GLP-1 medicines has changed substantially over the past decade. Originally authorised for type 2 diabetes,…",
+   "url": "https://www.ema.europa.eu/en/news/use-glp-1-medicines-shifts-towards-obesity-treatment-europe-new-study-shows",
+   "entities": []
+  },
+  {
+   "item_id": "5f40479216d5edd5",
+   "title": "Notice: List of Bulk Drug Substances for Which There Is a Clinical Need Under Section 503B of the Federal Food, Drug, and Cosmetic Act; Extension of Comment Period",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2026-06-26",
+   "summary": "The Food and Drug Administration (FDA or the Agency) is extending the comment period for the notice entitled \"List of Bulk Drug Substances for Which There Is a Clinical Need Under Section 503B of the Federal Food, Drug, and Cosmetic Act\" that appeared in the Federal Register of May 1, 2026. In the Federal Register notice, FDA requested comments on FDA's proposal not to include semaglutide, tirzepatide, or liraglutide on a list of bulk drug substances (active pharmaceutical ingredients) for which there is a clinical need for outsourcing facilities to use in compounding (the 503B Bulks List).… Matched text: “Bulk Drug Substances for Which There Is a Clinical Need Under Section 503B of the Federal Food, Drug, and Cosmetic Act” that appeared in the Federal Register of May 1, 2026. In the Federal Register notice, FDA requested comments on FDA's proposal not to include semaglutide , tirzepatide, or…”",
+   "url": "https://www.federalregister.gov/documents/2026/06/26/2026-12937/list-of-bulk-drug-substances-for-which-there-is-a-clinical-need-under-section-503b-of-the-federal",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "8ace71599ded3dde",
+   "title": "Rule: Medicare Program; Contract Year 2027 and Certain Contract Year 2026 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, and Medicare Cost Plan Program",
+   "publisher": "Federal Register (Centers for Medicare & Medicaid Services)",
+   "date": "2026-04-06",
+   "summary": "This final rule revises the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D), and Medicare cost plan regulations to implement changes related to Star Ratings, marketing and communications, drug coverage, enrollment processes, special needs plans, and other programmatic areas. Matched text: “these estimates, both the Part B and Part D programs have had large increases in drug expenditures. Part D trends have accelerated dramatically, with the per capita gross drug cost increasing more than 18 percent in 2025 over 2024, driven by higher glucagon-like peptide-1 ( GLP-1 ) and specialty…”",
+   "url": "https://www.federalregister.gov/documents/2026/04/06/2026-06600/medicare-program-contract-year-2027-and-certain-contract-year-2026-policy-and-technical-changes-to",
+   "entities": []
+  },
+  {
+   "item_id": "eff8e400db244f08",
+   "title": "Zealand Pharma: U.S. Food and Drug Administration issues Complete Response Letter for dasiglucagon in congenital hyperinsulinism for up to three weeks of dosing due to inspection findings at third-party manufacturing facility",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2023-12-23",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=be9862b91fb49c952a565ea8e80715316&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "5d6be3d6f23ea453",
+   "title": "Novo Nordisk A/S: European regulatory authority adopts positive opinion for an update of the Ozempic® label to reflect risk reduction of kidney disease-related events",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-12-12",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bb42a31103a4cc060c6480105686d339d&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "be601e063317b509",
+   "title": "MANGOCEUTICALS, INC. (MGRX) 8-K: Provides Clarification on Launch of Branded GLP-1 Weight-Management Programs",
+   "publisher": "MANGOCEUTICALS, INC. (MGRX) (SEC filing)",
+   "date": "2025-11-14",
+   "summary": "EX-99.1 ex99-1.htm EX-99.1 Exhibit 99.1 Mangoceuticals Provides Clarification on Launch of Branded GLP-1 Weight-Management Programs Dallas, Texas – November 13, 2025 – Mangoceuticals, Inc. (NASDAQ: MGRX) (“Mangoceuticals” or the “Company”) is issuing the following clarification regarding its press release issued earlier this morning titled “Mangoceuticals Partners with Eli Lilly and Novo Nordisk…”. newly launched Mangoceuticals weight-management programs MangoRx Direct and PeachesRx Direct are licensed and approved to issue, through a third-party provider, valid prescriptions for FDA-approved branded GLP-1 medications, including, when medically appropriate, Zepbound ® from Eli Lilly and…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1938046/000149315225022505/ex99-1.htm",
+   "entities": [
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "367eac6ef231bc1f",
+   "title": "Semaglutide promotes bone marrow-derived progenitor cell flux towards an anti-inflammatory and pro-regenerative profile in high-risk patients: the SEMA-VR CardioLink-15 trial",
+   "publisher": "Eur Heart J",
+   "date": "2026-03-01",
+   "summary": "Park B et al. Eur Heart J. Publication type: research-article; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40886061/",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "1dbd91769229ba08",
+   "title": "Zealand Pharma announces positive topline results from the Phase 1b 16-week multiple ascending dose clinical trial with long-acting amylin analog petrelintide",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-06-20",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b02060079e1d6b43b4b2e9b63ad53f123&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "petrelintide",
+     "name": "petrelintide",
+     "type": "drug"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "1213d50da722e05f",
+   "title": "Rule: Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure",
+   "publisher": "Federal Register (Employee Benefits Security Administration)",
+   "date": "2026-11-02",
+   "summary": "The Department is issuing a final regulation that will require providers of pharmacy benefit management services and affiliated providers of brokerage and consulting services to disclose information about their compensation to fiduciaries of large, self-insured group health plans subject to the Employee Retirement Income Security Act (ERISA). Pharmacy spending is a major driver of overall healthcare costs for employers and is growing faster than medical and surgical spending. These disclosure requirements apply for purposes of ERISA's statutory prohibited transaction exemption for service… Matched text: “Services, National Health Expenditure Projections 2025-2034 , available at https://www.cms.gov/files/document/nhe-projections-forecast-summary.pdf (“From 2025-27, average growth is projected to slow to 5.6 percent due to decreasing Marketplace enrollment and slower anti-obesity medication uptake.…”",
+   "url": "https://www.federalregister.gov/documents/2026/11/02/2026-22306/improving-transparency-into-pharmacy-benefit-manager-fee-disclosure",
+   "entities": []
+  },
+  {
+   "item_id": "2758c677d046212c",
+   "title": "Rule: Patient Protection and Affordable Care Act; HHS Notice of Benefit and Payment Parameters for 2026; and Basic Health Program",
+   "publisher": "Federal Register (Office of the Secretary)",
+   "date": "2025-01-15",
+   "summary": "This final rule includes payment parameters and provisions related to the HHS-operated risk adjustment and risk adjustment data validation (HHS-RADV) programs, as well as 2026 benefit year user fee rates for issuers that participate in the HHS-operated risk adjustment program and the 2026 benefit year user fee rates for issuers offering qualified health plans (QHPs) through Federally-facilitated Exchanges (FFEs) and State-based Exchanges on the Federal platform (SBE-FPs). This final rule also includes requirements related to modifications to the calculation of the Basic Health Program (BHP)… Matched text: “available enrollee-level EDGE data. As explained in the 2025 Payment Notice (89 FR 26249), we also recently examined the treatment of GLP-1 drugs in the HHS risk adjustment models using the 2022 benefit year enrollee-level EDGE data and found that, at this time, a change was not warranted to the…”",
+   "url": "https://www.federalregister.gov/documents/2025/01/15/2025-00640/patient-protection-and-affordable-care-act-hhs-notice-of-benefit-and-payment-parameters-for-2026-and",
+   "entities": []
+  },
+  {
+   "item_id": "7c98c6a23c00955a",
+   "title": "Eli Lilly 8-K (Item 2.02,9.01): The information in this Item 2.02, including Exhibit 99.1 attached hereto, is being furnished and shall not be deemed “filed” for the purposes of Section 18 of the…",
+   "publisher": "Eli Lilly (SEC filing)",
+   "date": "2026-08-05",
+   "summary": "The information in this Item 2.02, including Exhibit 99.1 attached hereto, is being furnished and shall not be deemed “filed” for the purposes of Section 18 of the Securities Exchange Act of 1934 (the “Exchange Act”), or otherwise subject to the liabilities of that Section and shall not be incorporated by reference into any registration statement or other document filed pursuant to the Securities Act of 1933 or the Exchange Act, except as otherwise expressly stated in such filing. Attached hereto as Exhibit 99.1 and incorporated by reference into this Item 2.02 is a copy of the press release, dated August 5, 2026, announcing the financial results of Eli Lilly and Company for the quarter…",
+   "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000077/lly-20260805.htm",
+   "entities": [
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "a5435eb02644c17e",
+   "title": "Zealand Pharma announces topline results from the mechanistic investigator-led DREAM trial with low doses of GLP-1/GLP-2 receptor dual agonist dapiglutide",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-05-23",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bcdd2afe0f1bcb95a2ea35d501756e9ce&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "0e4dd2dc518ed639",
+   "title": "AstraZeneca 6-K: AstraZeneca agrees obesity and T2D deal with CSPC 30 January 2026 AstraZeneca enhances its weight management portfolio through collaboration agreement with CSPC…",
+   "publisher": "AstraZeneca (SEC filing)",
+   "date": "2026-01-30",
+   "summary": "AstraZeneca agrees obesity and T2D deal with CSPC 30 January 2026 AstraZeneca enhances its weight management portfolio through collaboration agreement with CSPC Pharmaceuticals Agreement includes eight programmes, including a clinical-ready asset, plus access to advanced AI-driven peptide drug discovery platform and innovative monthly dosing technology AstraZeneca strengthens its weight management portfolio through a new strategic collaboration agreement with CSPC Pharmaceuticals to advance the development of multiple next-generation therapies for obesity and type 2 diabetes across eight programmes. Under this agreement, the companies will initially progress four programmes, which utilise…",
+   "url": "https://www.sec.gov/Archives/edgar/data/901832/000165495426000730/a0031r.htm",
+   "entities": [
+    {
+     "id": "astrazeneca",
+     "name": "AstraZeneca",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "b9e43ba369c9f874",
+   "title": "MetaVia Inc. (MTVA) 8-K: Completion of Dose Titration in Phase 1 Part 3 Study of DA-1726 for the Treatment of Obesity",
+   "publisher": "MetaVia Inc. (MTVA) (SEC filing)",
+   "date": "2026-07-09",
+   "summary": "EX-99.1 tm2620006d1_ex99-1.htm EXHIBIT 99.1 Exhibit 99.1 MetaVia Announces Completion of Dose Titration in Phase 1 Part 3 Study of DA-1726 for the Treatment of Obesity All Active Patients in Both Cohorts Have Successfully Reached Highest Target Doses of 48 mg and 64 mg Topline Data Remains on Track for Fourth Quarter 2026 CAMBRIDGE, Mass., July 9, 2026 – MetaVia Inc. (Nasdaq: MTVA), a clinical-stage biotechnology company focused on transforming cardiometabolic diseases, today announced that all enrolled active patients in Part 3 of its Phase 1 clinical trial evaluating DA-1726 for the treatment of obesity have successfully completed dose titration and are now receiving their highest target…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926082116/tm2620006d1_ex99-1.htm",
+   "entities": []
+  },
+  {
+   "item_id": "402fee5b3e96c765",
+   "title": "Vivani Medical, Inc. (VANI) 8-K: Vivani Medical Publishes FAQ on Positive SLIM-1 Results for Its Investigational Semaglutide Implant",
+   "publisher": "Vivani Medical, Inc. (VANI) (SEC filing)",
+   "date": "2026-11-23",
+   "summary": "EX-99.1 ex991_1.htm EXHIBIT 99.1 Exhibit 99.1 Source: Vivani Medical, Inc. November 23, 2026 8:30 ET Vivani Medical Publishes FAQ on Positive SLIM-1 Results for Its Investigational Semaglutide Implant Chairman Gregg Williams and CEO Adam Mendelsohn discuss the first human findings for NPM-139 and what they mean for the planned SLIM-2 weight-maintenance trial ALAMEDA, Calif., Nov. 23, 2026 (GLOBE NEWSWIRE) -- Vivani Medical, Inc. (Nasdaq: VANI), a clinical-stage biopharmaceutical company developing miniature, ultra-long-acting drug implants, today published a frequently asked questions document on the positive top-line results from SLIM-1™, the first human study of NPM-139, its…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1266806/000175392626002226/ex991_1.htm",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "c3ee402976ea99bd",
+   "title": "Rule: Medicaid Program; Prohibition on Federal Medicaid and Children's Health Insurance Program Funding for Sex-Rejecting Procedures Furnished to Children",
+   "publisher": "Federal Register (Centers for Medicare & Medicaid Services)",
+   "date": "2026-08-13",
+   "summary": "This final rule requires that a State Medicaid plan must provide that the Medicaid agency will not make payment under the plan for sex-rejecting procedures for children under 18, and prohibits the use of Federal Medicaid dollars to fund sex-rejecting procedures for individuals under the age of 18. In addition, this final rule requires that a separate State Children's Health Insurance Program (CHIP) plan must provide that the CHIP agency will not make payment under the plan for sex-rejecting procedures for children under 19, and prohibits the use of Federal CHIP dollars to fund sex-rejecting… Matched text: “example, States are permitted to exclude from coverage drugs when prescribed for weight loss under section 1927(d)(2)(A) of the Act. As noted above, however, although GLP-1 agonists are often prescribed for weight loss, they are also prescribed for other purposes, such as hemoglobin A1C control…”",
+   "url": "https://www.federalregister.gov/documents/2026/08/13/2026-16508/medicaid-program-prohibition-on-federal-medicaid-and-childrens-health-insurance-program-funding-for",
+   "entities": []
+  },
+  {
+   "item_id": "a5dfd62606c45ae5",
+   "title": "Novo’s Awiqli Receives FDA Approval as the First and Only Once-Weekly Insulin for Children 10 Years of Age and Older with Type 2 Diabetes",
+   "publisher": "Drugs.com",
+   "date": "2026-10-23",
+   "summary": "PLAINSBORO, N.J., Oct. 23, 2026 /PRNewswire/ -- Novo Nordisk today announced that the US Food and Drug Administration (FDA) has approved Awiqli (insulin icodec-abae) injection 700 units/mL, the first once-weekly, long-acting basal insulin, as an...",
+   "url": "https://www.drugs.com/newdrugs/novo-s-awiqli-receives-fda-approval-first-only-once-weekly-insulin-children-10-years-age-older-type-6924.html",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "9a6c016478c374ce",
+   "title": "Zealand Pharma: U.S. Food and Drug Administration issues Complete Response Letter for the glepaglutide New Drug Application for the treatment of short bowel syndrome",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-12-19",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bf2779d38338776559b51a008d92a10e8&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "d539411222332d74",
+   "title": "Obesity medications in patients with recurrent weight gain or suboptimal clinical response following bariatric surgery: a meta-analysis",
+   "publisher": "Int J Obes (Lond)",
+   "date": "2025-05-17",
+   "summary": "Golzarand M et al. Int J Obes (Lond). Publication type: meta-analysis; systematic review; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40382437/",
+   "entities": []
+  },
+  {
+   "item_id": "3797996aea10dce6",
+   "title": "Notice: Certain Products Containing Tirzepatide and Products Purporting To Contain Tirzepatide; Notice of Request for Submissions on the Public Interest",
+   "publisher": "Federal Register (International Trade Commission)",
+   "date": "2024-12-13",
+   "summary": "Notice is hereby given that on December 6, 2024, the presiding administrative law judge (\"ALJ\") issued an Initial Determination Granting-in-Part Summary Determination on Violation of Section 337. The ALJ also issued a Preliminary Recommended Determination on Remedy and Bond should a violation be found in the above-captioned investigation. The Commission is soliciting submissions on public interest issues raised by the recommended relief should the Commission find a violation. This notice is soliciting comments from the public and interested government agencies only. Matched text: “U.S.C. 1337(f)(1)). The Commission is soliciting submissions on public interest issues raised by the recommended relief should the Commission find a violation, specifically: (1) a general exclusion order directed to certain products containing tirzepatide and products purporting to contain…”",
+   "url": "https://www.federalregister.gov/documents/2024/12/13/2024-29345/certain-products-containing-tirzepatide-and-products-purporting-to-contain-tirzepatide-notice-of",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "af9b07fc0d62746d",
+   "title": "Notice: Product-Specific Guidances; Draft and Revised Draft Guidances for Industry; Availability",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2025-12-05",
+   "summary": "The Food and Drug Administration (FDA, Agency, or we) is announcing the availability of additional draft and revised draft product-specific guidances. The draft guidances provide product- specific recommendations on, among other things, the design of bioequivalence (BE) studies to support abbreviated new drug applications (ANDAs). In the Federal Register of June 11, 2010, FDA announced the availability of a guidance for industry entitled \"Bioequivalence Recommendations for Specific Products\" that explained the process that would be used to make product-specific guidances available to the… Matched text: “Hydrochlorothiazide; Metoprolol tartrate Ixazomib Liraglutide (multiple reference listed drugs) Mesalamine Omeprazole; Sodium bicarbonate Pegcetacoplan (multiple reference listed drugs) Poscaconazole Pyridostigmine bromide Semaglutide Sunitinib malate Tapinarof Teriparatide Tirzepatide…”",
+   "url": "https://www.federalregister.gov/documents/2025/12/05/2025-22131/product-specific-guidances-draft-and-revised-draft-guidances-for-industry-availability",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "44ca5361b7bd13d3",
+   "title": "Notice: Certain Products Containing Tirzepatide and Products Purporting To Contain Tirzepatide; Notice of a Commission Determination Not To Review an Initial Determination Finding Respondents in Violation of Section 337; Request for Written Submissions on Remedy, the Public Interest, and Bonding",
+   "publisher": "Federal Register (International Trade Commission)",
+   "date": "2025-01-28",
+   "summary": "Notice is hereby given that the U.S. International Trade Commission (\"Commission\") has determined not to review an initial determination (\"ID\") (Order No. 26) of the presiding administrative law judge (\"ALJ\"), partially granting a motion for summary determination on violation of section 337. The Commission requests written submissions from the parties, interested government agencies, and other interested persons on the issues of remedy, the public interest, and bonding, under the schedule set forth below. Matched text: “82914-15 (Nov. 27, 2023). The complaint, as supplemented, alleges violations of section 337 based upon the importation into the United States, the sale for importation, and the sale within the United States after importation of certain products containing tirzepatide or purporting to contain…”",
+   "url": "https://www.federalregister.gov/documents/2025/01/28/2025-01785/certain-products-containing-tirzepatide-and-products-purporting-to-contain-tirzepatide-notice-of-a",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "81ef91b5e52899cd",
+   "title": "MetaVia Inc. (MTVA) 8-K: MetaVia to Present Obesity Data at the American Diabetes Association's (ADA) 2026 Scientific Sessions",
+   "publisher": "MetaVia Inc. (MTVA) (SEC filing)",
+   "date": "2026-05-18",
+   "summary": "EX-99.1 mtva-20260518xex99d1.htm EX-99.1 Exhibit 99.1 MetaVia to Present Obesity Data at the American Diabetes Association's (ADA) 2026 Scientific Sessions Three Late-Breaking Posters Highlight DA-1726, a GLP-1/Glucagon Dual Agonist, and Vanoglipel, a GPR119 Agonist CAMBRIDGE, Mass., May 18, 2026 – MetaVia Inc. (Nasdaq: MTVA), a clinical-stage biotechnology company focused on transforming cardiometabolic diseases , today announced that three late-breaking abstracts highlighting its cardiometabolic assets, DA-1726, a novel dual oxyntomodulin (OXM) analog targeting both GLP-1 (GLP1R) and glucagon (GCGR) receptors for the treatment of obesity, and vanoglipel (DA-1241), a novel…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1638287/000110465926063059/mtva-20260518xex99d1.htm",
+   "entities": []
+  },
+  {
+   "item_id": "8fcffc58562cc549",
+   "title": "Novo Nordisk A/S: Awiqli® approved in the US, the first and only once-weekly basal insulin treatment for adults with type 2 diabetes",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-03-26",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=be682f06ee9510f5300c684c310fb4399&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "99ff2b75bb7580c1",
+   "title": "Zealand Pharma announces closing of collaboration and license agreement with Roche",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2025-05-09",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b51fd26f5742544e3020284948eae69a7&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "roche",
+     "name": "Roche",
+     "type": "company"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "394c1d2cb0bdd5d4",
+   "title": "Pfizer 8-K (Item 8.01): Results of  On November 13, 2025, Pfizer Inc. (“Pfizer” or the “Company”) completed the previously announced acquisition of Metsera, Inc., a Delaware corporation…",
+   "publisher": "Pfizer (SEC filing)",
+   "date": "2025-11-13",
+   "summary": "Results of  On November 13, 2025, Pfizer Inc. (“Pfizer” or the “Company”) completed the previously announced acquisition of Metsera, Inc., a Delaware corporation (“Metsera”), pursuant to the Agreement and Plan of Merger, dated as of September 21, 2025, as amended by Amendment No. 1 to the Agreement and Plan of Merger, dated as of November 7, 2025, by and among the Company, Metsera and Mayfair Merger Sub, Inc., a Delaware corporation and wholly owned subsidiary of the Company (as amended, the “Merger Agreement”). Pursuant to the Merger Agreement, each issued and outstanding share of Metsera common stock (other than certain shares set forth in the Merger Agreement) was converted into the…",
+   "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800325000159/pfe-20251113.htm",
+   "entities": [
+    {
+     "id": "pfizer",
+     "name": "Pfizer",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "cd8de8c9c4979529",
+   "title": "Novo Nordisk raises adjusted sales and adjusted operating profit outlook for 2026",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-08-04",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bd0be0220956faf06be410925e29300f6&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "c692b4e7b178f93e",
+   "title": "OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO",
+   "publisher": "BioPharma Dive",
+   "date": "2026-12-11",
+   "summary": "The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.",
+   "url": "https://www.biopharmadive.com/news/orbimed-backed-pinnacle-reverse-merges-novo-foundation-taps-new-ceo/877071/",
+   "entities": []
+  },
+  {
+   "item_id": "dcdddacaa6f8be98",
+   "title": "Novo Nordisk: European regulatory authority adopts a positive opinion for an update of the Wegovy® label to reflect risk reduction of major adverse cardiovascular events",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-07-25",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b745ab8917bbbba86fa25a7e4d8ee2144&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "093786748012c683",
+   "title": "Structure Therapeutics 8-K (Item 2.02,9.01): On November 9, 2026, Structure Therapeutics Inc. (the “Company”) issued a press release providing a corporate update and announcing its financial results for the third…",
+   "publisher": "Structure Therapeutics (SEC filing)",
+   "date": "2026-11-09",
+   "summary": "On November 9, 2026, Structure Therapeutics Inc. (the “Company”) issued a press release providing a corporate update and announcing its financial results for the third quarter ended September 30, 2026. The full text of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated herein by reference. The information in this Current Report on Form 8-K (including Exhibit 99.1) shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or otherwise subject to the liabilities of that Section, nor shall it be deemed to be incorporated by reference into any filing of the Company under the…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465926124494/tm2629207d1_8k.htm",
+   "entities": [
+    {
+     "id": "structure",
+     "name": "Structure Therapeutics",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "5e620d4956ece280",
+   "title": "Weight regain following discontinuation of glucagon-like peptide-1 receptor agonists in adults who are overweight or obese: a systematic review and meta-analysis",
+   "publisher": "PeerJ",
+   "date": "2026-09-08",
+   "summary": "Qi H et al. PeerJ. Publication type: meta-analysis; research-article; systematic review; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42729958/",
+   "entities": []
+  },
+  {
+   "item_id": "c286f4604d798e9e",
+   "title": "Novo Nordisk: Wegovy® approved in the US for cardiovascular risk reduction in people with overweight or obesity and established cardiovascular disease",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-03-08",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b30a3dc3a2ab31d6d06699e0f80d96d8a&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "85373d2a3516b6fa",
+   "title": "The different colorectal tumor risk related to GLP-1 receptor agonists and SGLT2 inhibitors use: a network meta-analysis of 68 randomized controlled trials",
+   "publisher": "Int J Surg",
+   "date": "2025-09-11",
+   "summary": "Hung CM et al. Int J Surg. Publication type: research-article; network meta-analysis; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40990658/",
+   "entities": []
+  },
+  {
+   "item_id": "51fd2c0b05f9fd60",
+   "title": "Survodutide for treatment of obesity: Baseline characteristics of participants in a randomized, double-blind, placebo-controlled, phase 3 trial (SYNCHRONIZE™-1)",
+   "publisher": "Diabetes Obes Metab",
+   "date": "2025-11-04",
+   "summary": "le Roux CW et al. Diabetes Obes Metab. Publication type: clinical trial, phase iii; research-article; multicenter study; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41187967/",
+   "entities": [
+    {
+     "id": "survodutide",
+     "name": "survodutide",
+     "type": "drug"
+    },
+    {
+     "id": "boehringer",
+     "name": "Boehringer Ingelheim",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "23ae4d31b6fd4005",
+   "title": "Vivani Medical, Inc. (VANI) 8-K: Vivani Medical Provides Update on Clinical Development Plans for NPM-139 Semaglutide Implant for Chronic Weight M anagement",
+   "publisher": "Vivani Medical, Inc. (VANI) (SEC filing)",
+   "date": "2025-09-04",
+   "summary": "EX-99.1 ex991_1.htm EXHIBIT 99.1 Exhibit 99.1 Vivani Medical Provides Update on Clinical Development Plans for NPM-139 Semaglutide Implant for Chronic Weight M anagement NPM-139 has potential to provide Wegovy®-level efficacy with once or twice-yearly administration First - in- h uman Phase 1 study is expected to initiate in the first half of 2026 , pending regulatory clearance Preparations for d ose-ranging Phase 2 study of NPM-139 to occur in parallel with Phase 1 study ALAMEDA, Calif., Sept. 4 , 2025 -- ( GLOBE NEWSWIRE ) -- Vivani Medical, Inc. (Nasdaq: VANI) (“Vivani” or the “Company”), a clinical-stage biopharmaceutical company developing novel, ultra long- acting drug implants,…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1266806/000175392625001431/ex991_1.htm",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "5ac1415aaeade607",
+   "title": "Proposed Rule: Medicare and Medicaid Programs; Contract Year 2026 Policy and Technical Changes to the Medicare Advantage Program, Medicare Prescription Drug Benefit Program, Medicare Cost Plan Program, and Programs of All-Inclusive Care for the Elderly",
+   "publisher": "Federal Register (Centers for Medicare & Medicaid Services)",
+   "date": "2024-12-10",
+   "summary": "This proposed rule would revise the Medicare Advantage (Part C), Medicare Prescription Drug Benefit (Part D), Medicaid, Medicare cost plan, and Programs of All-Inclusive Care for the Elderly (PACE) regulations to implement changes related to Star Ratings, marketing and communications, agent/broker compensation, health equity, drug coverage, dual eligible special needs plans (D-SNPs), utilization management, network adequacy, and other programmatic areas, including the Medicare Drug Price Negotiation Program. This proposed rule also includes proposals to codify existing subregulatory guidance… Matched text: “and have included discussion on specific classes of AOMs, this proposal is not limited to particular drugs or drug classes. Older AOMs are significantly less costly than newer AOMs in the glucagon-like peptide-1 ( GLP-1 ) and glucose-dependent insulinotropic polypeptide (GIP)/ GLP-1 receptor…”",
+   "url": "https://www.federalregister.gov/documents/2024/12/10/2024-27939/medicare-and-medicaid-programs-contract-year-2026-policy-and-technical-changes-to-the-medicare",
+   "entities": []
+  },
+  {
+   "item_id": "ca63d1372cba1c19",
+   "title": "Structure Therapeutics 8-K (Item 2.02,9.01): On May 8, 2025, Structure Therapeutics Inc. (the “Company”) issued a press release providing a corporate update and announcing its financial results for the first…",
+   "publisher": "Structure Therapeutics (SEC filing)",
+   "date": "2025-05-08",
+   "summary": "On May 8, 2025, Structure Therapeutics Inc. (the “Company”) issued a press release providing a corporate update and announcing its financial results for the first quarter ended March 31, 2025. The full text of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K and is incorporated herein by reference. The information in this Current Report on Form 8-K (including Exhibit 99.1) shall not be deemed “filed” for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), or otherwise subject to the liabilities of that Section, nor shall it be deemed to be incorporated by reference into any filing of the Company under the…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465925046149/tm2514150d1_8k.htm",
+   "entities": [
+    {
+     "id": "structure",
+     "name": "Structure Therapeutics",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "758c5264f794ffb4",
+   "title": "FRACTYL HEALTH, INC. (GUTS) 8-K: A clinician’s perspective: what REMAIN-1 means for patients and practice Adrian Dan, MD, FACS, FASMBS, DABS-MBS, DABOMMedical Director, Bariatric Surgery Texas Health in Flower…",
+   "publisher": "FRACTYL HEALTH, INC. (GUTS) (SEC filing)",
+   "date": "2026-10-16",
+   "summary": "EX-99.2 guts-ex99_2.htm EX-99.2 October 2026 REMAIN-1 Pivotal StudyPositive Topline 6 Month Results for Revita in Post-GLP-1 Weight Maintenance Revita is for investigational use only in the United States. Revita has a CE mark in the EU/UK. REMAIN-1 is an ongoing study; final data rely on database lock at 12 months. ©2026 Fractyl Health, Inc. All Rights Reserved. Exhibit 99.2 Legal disclaimer . ©2026 Fractyl Health, Inc. All Rights Reserved. Market Data, Estimates and Industry Information The market size, addressable market, industry, business and related figures presented herein are estimates and projections provided for illustrative purposes only. This information is based in part on the…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1572616/000119312526423377/guts-ex99_2.htm",
+   "entities": []
+  },
+  {
+   "item_id": "40b57d7644a51396",
+   "title": "Glucagon-like peptide-1 receptor agonists for weight management in mental illness: a network meta-analysis",
+   "publisher": "Transl Psychiatry",
+   "date": "2026-07-08",
+   "summary": "Kishi T et al. Transl Psychiatry. Publication type: comparative study; systematic review; review-article; network meta-analysis; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42420255/",
+   "entities": []
+  },
+  {
+   "item_id": "4d1277aa890401a0",
+   "title": "Novo Nordisk phase 2 trial with amycretin reports significant weight loss and HbA1c reduction in type 2 diabetes",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2025-11-25",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bb2f90d4a3eb73e8377e29e4b37842e3a&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "amycretin",
+     "name": "amycretin",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "45bd562edbb0fdcc",
+   "title": "Zealand Pharma announces Boehringer Ingelheim's survodutide is the first glucagon/GLP-1 dual agonist to demonstrate a favorable cardiovascular safety profile in global Phase 3 SYNCHRONIZE-CVOT trial with significant cardiometabolic benefits",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2026-11-09",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b76b9e83efe1b4ccd6196d715564c6b4f&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "boehringer",
+     "name": "Boehringer Ingelheim",
+     "type": "company"
+    },
+    {
+     "id": "survodutide",
+     "name": "survodutide",
+     "type": "drug"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "d20c87300b7ebf21",
+   "title": "MANGOCEUTICALS, INC. (MGRX) 8-K: Partners with Eli Lilly and Novo Nordisk to Deliver Affordable Access to Zepbound and Wegovy for Obesity Management",
+   "publisher": "MANGOCEUTICALS, INC. (MGRX) (SEC filing)",
+   "date": "2025-11-13",
+   "summary": "EX-99.1 ex99-1.htm EX-99.1 Exhibit 99.1 Mangoceuticals Partners with Eli Lilly and Novo Nordisk to Deliver Affordable Access to Zepbound and Wegovy for Obesity Management Dallas, Texas – November 13, 2025 – Mangoceuticals, Inc. (NASDAQ: MGRX) (“Mangoceuticals” or the “Company”), a company focused on developing, marketing, and selling a variety of health and wellness products via a secure telemedicine platform under the brands MangoRx and PeachesRx, and a pioneer in innovative wellness solutions, is excited to announce that it has launched MangoRx Direct and PeachesRx Direct, two integrated programs that provide direct access to authentic Zepbound® (tirzepatide) from Eli Lilly and Wegovy®…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1938046/000149315225022103/ex99-1.htm",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "e67859ee4c79f6df",
+   "title": "Rule: Medicare Drug Price Negotiation Program and Medicare Prescription Drug Benefit Program",
+   "publisher": "Federal Register (Centers for Medicare & Medicaid Services)",
+   "date": "2026-11-09",
+   "summary": "This rule finalizes and codifies the Medicare Drug Price Negotiation Program (\"Negotiation Program\") and establishes certain new policies for the Negotiation Program and the Medicare Prescription Drug Benefit Program (\"Part D Program\") as required by the Inflation Reduction Act of 2022. This final rule also finalizes a proposed policy for specific fixed combination drugs that are new formulations. Matched text: “these estimates, both the Part B and Part D programs have had large increases in drug expenditures. Part D trends have accelerated dramatically, with the per capita gross drug cost increasing more than 18 percent in 2025 over 2024, driven by higher glucagon-like peptide-1 ( GLP-1 ) and specialty…”",
+   "url": "https://www.federalregister.gov/documents/2026/11/09/2026-22792/medicare-drug-price-negotiation-program-and-medicare-prescription-drug-benefit-program",
+   "entities": []
+  },
+  {
+   "item_id": "ede0bf30a290c239",
+   "title": "Notice: Product-Specific Guidances; Draft and Revised Draft Guidances for Industry; Availability",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2025-10-02",
+   "summary": "The Food and Drug Administration (FDA, Agency, or we) is announcing the availability of additional draft and revised draft product-specific guidances. The draft guidances provide product- specific recommendations on, among other things, the design of bioequivalence (BE) studies to support abbreviated new drug applications (ANDAs). In the Federal Register of June 11, 2010, FDA announced the availability of a guidance for industry entitled \"Bioequivalence Recommendations for Specific Products\" that explained the process that would be used to make product-specific guidances available to the… Matched text: “(multiple reference listed drugs). Paliperidone palmitate. Penicillin G benzathine. Phentermine hydrochloride; Topiramate. Ponatinib hydrochloride. Posaconazole. Progesterone. Ranitidine hydrochloride. Risperidone. Semaglutide . Topiramate (multiple reference listed drugs). Torsemide. Trazodone…”",
+   "url": "https://www.federalregister.gov/documents/2025/10/02/2025-19345/product-specific-guidances-draft-and-revised-draft-guidances-for-industry-availability",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "37bb724d10a80e22",
+   "title": "Notice: Hazardous Drugs: NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 and Final Reevaluation Determinations for Liraglutide and Pertuzumab",
+   "publisher": "Federal Register (Centers for Disease Control and Prevention)",
+   "date": "2024-12-20",
+   "summary": "The National Institute for Occupational Safety and Health (NIOSH) of the Centers for Disease Control and Prevention (CDC), in the Department of Health and Human Services (HHS), announces the publication of the NIOSH List of Hazardous Drugs in Healthcare Settings, 2024, as well as final reevaluation determinations removing the drugs liraglutide and pertuzumab from the NIOSH List of Hazardous Drugs in Healthcare Settings. Matched text: “mechanisms of action. These uncertainties would make the resulting evaluation less useful for the purpose of NIOSH's hazard identification for placement on the List. Therefore, NIOSH would not use insulin as a surrogate for evaluation of the hazard of liraglutide or other GLP-1 agonist drugs since…”",
+   "url": "https://www.federalregister.gov/documents/2024/12/20/2024-30456/hazardous-drugs-niosh-list-of-hazardous-drugs-in-healthcare-settings-2024-and-final-reevaluation",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "d5284676f16013ee",
+   "title": "MBX Biosciences, Inc. (MBX) 8-K: Pioneering Precision Peptides for Endocrine and Metabolic Diseases Obesity Day May 11, 2026 EXHIBIT 99.2",
+   "publisher": "MBX Biosciences, Inc. (MBX) (SEC filing)",
+   "date": "2026-05-11",
+   "summary": "EX-99.2 mbx-ex99_2.htm EX-99.2 Pioneering Precision Peptides for Endocrine and Metabolic Diseases Obesity Day May 11, 2026 EXHIBIT 99.2 Introduction Kent Hawryluk President & CEO MBX Obesity Day 2026 Agenda Welcome/Introductions Kent Hawryluk, MBX President & CEO 1 Market Landscape & Opportunity Katherine H. Saunders, M.D., Co-Founder, FlyteHealth; Faculty, Weill Cornell Medicine 2 MBX PEP™ Platform Overview Richard DiMarchi, Ph.D., Distinguished Professor of Chemistry at Indiana University, MBX Co-founder 3 MBX 4291 Initial Phase 1 Data Sam Azoulay, M.D., MBX Chief Medical Officer 4 Amycretin Candidate Nomination Richard DiMarchi 5 Imapextide Phase 2a Results Kent Hawryluk 6…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1776111/000119312526215676/mbx-ex99_2.htm",
+   "entities": [
+    {
+     "id": "amycretin",
+     "name": "amycretin",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "acd292dbfe10e4c8",
+   "title": "Notice: List of Bulk Drug Substances for Which There Is a Clinical Need Under Section 503B of the Federal Food, Drug, and Cosmetic Act",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2026-05-01",
+   "summary": "The Food and Drug Administration (FDA, the Agency, or we) is evaluating substances that have been nominated for inclusion on a list of bulk drug substances (active pharmaceutical ingredients) for which there is a clinical need for outsourcing facilities to use in compounding (the 503B Bulks List). This notice identifies three bulk drug substances that FDA has considered and proposes not to include on the 503B Bulks List: semaglutide, tirzepatide, and liraglutide. Additional bulk drug substances nominated for inclusion on this list are under consideration and may be the subject of future… Matched text: “peptide 1 ( GLP-1 ), and their agonists, and theorizes the production of mucoadhesive unidirectional release buccal tablets or films.” The paper identifies potential “challenges” that could emerge with the development of new formulations of peptide drugs that could be administered via…”",
+   "url": "https://www.federalregister.gov/documents/2026/05/01/2026-08552/list-of-bulk-drug-substances-for-which-there-is-a-clinical-need-under-section-503b-of-the-federal",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "b02cce278d77b712",
+   "title": "Novo Nordisk's sales increased by 23% in Danish kroner and by 24% at constant exchange rates to DKK 204.7 billion in the first nine months of 2024",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-11-06",
+   "summary": "Exchange disclosure category: Interim report (Q1 and Q3).",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b4e70fba6644b5433c3fd01f6a0a4a140&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "5010e350f8d8a8a0",
+   "title": "Novo Nordisk A/S: Semaglutide 1.0 mg demonstrates 24% reduction in the risk of kidney disease-related events in people with type 2 diabetes and chronic kidney disease in the FLOW trial",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-03-05",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b93c89942e8c8b6c410583c50d42a0b1c&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "d7d77aa3d14b2c0e",
+   "title": "Zealand Pharma announces Boehringer Ingelheim's survodutide Phase III trial in people living with obesity showed targeted 34% visceral and 63% liver fat reduction, while minimizing lean mass loss in pre-specified analysis",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2026-06-07",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bd55998e451e5a2b2daddc7fe670b30db&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "boehringer",
+     "name": "Boehringer Ingelheim",
+     "type": "company"
+    },
+    {
+     "id": "survodutide",
+     "name": "survodutide",
+     "type": "drug"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "c452da23cf3a26fa",
+   "title": "Victoza prescribing information updated (SPL version 31, Novo Nordisk)",
+   "publisher": "FDA (SPL label)",
+   "date": "2025-10-14",
+   "summary": "Recent major changes: Indications and Usage ( 1 )…………………………………………05/2025 Warnings and Precautions Severe Gastrointestinal Adverse Reactions ( 5.6 ) 10/2025 Pulmonary Aspiration During General Anesthesia or Deep Sedation ( 5.9 )…………………………...……………11/2024",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "4e0ff6d086743aa8",
+   "title": "Structure Therapeutics 8-K (Item 7.01,8.01,9.01): On March 16, 2026, Structure Therapeutics Inc. (the Company) issued a press release announcing Structure Therapeutics Reports Positive Topline Data from Phase 2 ACCESS…",
+   "publisher": "Structure Therapeutics (SEC filing)",
+   "date": "2026-03-16",
+   "summary": "On March 16, 2026, Structure Therapeutics Inc. (the Company) issued a press release announcing Structure Therapeutics Reports Positive Topline Data from Phase 2 ACCESS II Trial with Once-Daily Oral Small Molecule GLP-1 Receptor Agonist, Aleniglipron. A copy of the press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K. On March 16, 2026, the Company made available on its website an investor presentation to be shared with investors and others from time to time. A copy of this presentation is being furnished as Exhibit 99.2 to this Current Report on Form 8-K. The information set forth in this Item 7.01 and in the press release and investor presentation attached hereto…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888886/000110465926028023/tm268880d1_8k.htm",
+   "entities": [
+    {
+     "id": "structure",
+     "name": "Structure Therapeutics",
+     "type": "company"
+    },
+    {
+     "id": "aleniglipron",
+     "name": "aleniglipron",
+     "type": "drug"
+    }
+   ]
+  },
+  {
+   "item_id": "4796f6e76b01b2fb",
+   "title": "Novo Nordisk A/S: CagriSema demonstrates superior weight loss in adults with obesity or overweight and type 2 diabetes in the REDEFINE 2 trial",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2025-03-10",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bc5db2115165a1c537054fb2c9cdc3292&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "cagrisema",
+     "name": "cagrisema",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "224186f7e9b31ea9",
+   "title": "Novo provides update on the denecimig Biologics License Application (BLA) in the US",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2026-10-02",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bcbdf17682ff5a2e8fb3969f5b0e3ad6c&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "90c3edc77a27cc31",
+   "title": "Gastrointestinal tolerability and weight reduction associated with tirzepatide in adults with obesity or overweight with and without type 2 diabetes in the SURMOUNT-1 to -4 trials",
+   "publisher": "Diabetes Obes Metab",
+   "date": "2025-01-09",
+   "summary": "Rubino DM et al. Diabetes Obes Metab. Publication type: clinical trial, phase iii; research-article; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39789843/",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "923ec3c549378f68",
+   "title": "Aardvark Therapeutics, Inc. (AARD) 8-K: Regulation FD Disclosure, Other Events, Financial Statements and Exhibits",
+   "publisher": "Aardvark Therapeutics, Inc. (AARD) (SEC filing)",
+   "date": "2025-11-04",
+   "summary": "EX-99.1 ck0001774857-ex99_1.htm EX-99.1 TAS2R Agonist ARD-101 Attenuates Weight Gain in Mice and Reduces Hunger in Adults with Obesity Zhenhuan Zheng1, Jeremy H. Pettus2, Alexa Warner1, Bryan Jones1, Megan Pugsley1, Justin Stege1, Brad Hirakawa1, Manasi Jaiman1, Tien Lee1, Timothy J. Kieffer1,3 1Aardvark Therapeutics, San Diego, CA, US. 2Altman Clinical and Translational Research Institute, University of California, San Diego, CA, US, 3University of British Columbia, Vancouver BC, Canada Introduction GLP-1 based drugs are effective therapies for obesity but >50% of patients stop taking them within 3 months. Moreover, discontinuation can result in rapid weight regain and loss of metabolic…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1774857/000119312525264748/ck0001774857-ex99_1.htm",
+   "entities": []
+  },
+  {
+   "item_id": "5ec98a4541949772",
+   "title": "Survodutide in adults with obesity and metabolic dysfunction-associated steatotic liver disease: SYNCHRONIZE-MASLD, a randomized, double-blind, placebo-controlled phase 3 trial",
+   "publisher": "Nat Med",
+   "date": "2026-06-07",
+   "summary": "Kaplan LM et al. Nat Med. Publication type: clinical trial, phase iii; research-article; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42252333/",
+   "entities": [
+    {
+     "id": "survodutide",
+     "name": "survodutide",
+     "type": "drug"
+    },
+    {
+     "id": "boehringer",
+     "name": "Boehringer Ingelheim",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "8d7bc0021d912757",
+   "title": "The acquisition of Catalent by Novo Holdings, and the related acquisition by Novo Nordisk of three manufacturing sites from Novo Holdings, is completed",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-12-18",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b7f757e6ba59d86fab4fe9c4fa69c6d63&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "bf6163d1c57266ba",
+   "title": "Zealand Pharma announces positive topline results from 13-week Phase 1b multiple ascending dose clinical trial with GLP-1/GLP-2 receptor dual agonist dapiglutide",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-09-09",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b813710152e6b99b1eda33ee9ed8ba7f0&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "b7a96c7e592891bf",
+   "title": "Zealand Pharma announces that Boehringer receives U.S. FDA Breakthrough Therapy designation and initiates two Phase III trials in MASH for survodutide",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2024-10-08",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b575baa21ce2a567895aec2e454b6efab&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "boehringer",
+     "name": "Boehringer Ingelheim",
+     "type": "company"
+    },
+    {
+     "id": "survodutide",
+     "name": "survodutide",
+     "type": "drug"
+    },
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "53f0bcc325b6f888",
+   "title": "Tirzepatide therapy reduces subclinical leaflet thrombosis and paravalvular leak after transcatheter aortic valve replacement in obese patients: The TAVR-MET trial",
+   "publisher": "Cardiovasc Revasc Med",
+   "date": "2026-03-23",
+   "summary": "Thirugnanam AM et al. Cardiovasc Revasc Med. Publication type: multicenter study; review; randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42000295/",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "1fe3e3ddab834075",
+   "title": "Predicting 10-year risk of type 2 diabetes in Chinese people with overweight or obesity treated with Tirzepatide: Post hoc analysis of SURMOUNT-CN trial",
+   "publisher": "Diabetes Obes Metab",
+   "date": "2025-05-06",
+   "summary": "Zhao L et al. Diabetes Obes Metab. Publication type: randomized controlled trial; journal article.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40329666/",
+   "entities": [
+    {
+     "id": "tirzepatide",
+     "name": "tirzepatide",
+     "type": "drug"
+    },
+    {
+     "id": "eli_lilly",
+     "name": "Eli Lilly",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "82cda61a167509a2",
+   "title": "Zealand Pharma Announces Financial Results for the First Three Months of 2025",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2025-05-08",
+   "summary": "Exchange disclosure category: Interim report (Q1 and Q3).",
+   "url": "https://view.news.eu.nasdaq.com/view?id=bf8f530501f0c4507aab414751a264591&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "5070ba53dea212da",
+   "title": "Zealand Pharma enters into a USD 100 million royalty purchase and sale agreement with Royalty Pharma for the economics related to rusfertide",
+   "publisher": "Zealand Pharma (company announcement)",
+   "date": "2026-08-12",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b270098e2821bac150a6a1814f995626a&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "zealand",
+     "name": "Zealand Pharma",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "1518d4d1231cc94a",
+   "title": "Novo Nordisk A/S: The acquisition of Catalent by Novo Holdings, and the related acquisition by Novo Nordisk of three manufacturing sites from Novo Holdings, is cleared to close",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-12-14",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b5fef761a94688686c322b3bf04d405d8&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "f2aa66752e0b4f23",
+   "title": "Galmed Pharmaceuticals Ltd. (GLMD) 6-K: Signed Term Sheet for the Development of Novel Semaglutide Sublingual Formulation",
+   "publisher": "Galmed Pharmaceuticals Ltd. (GLMD) (SEC filing)",
+   "date": "2025-04-28",
+   "summary": "EX-99.1 ex99-1.htm EX-99.1 Exhibit 99.1 Galmed Signed Term Sheet for the Development of Novel Semaglutide Sublingual Formulation The proprietary Self-Emulsifying Drug Delivery System (SEDDS) formulation in form of orally dispersible films allows absorption of sublingually administrated peptides such as GLP-1 (Semaglutide, Liraglutide etc.). The new formulation is expected to offer alternatives to both approved injectable semaglutide (Ozempic© and Wegovy©) and oral form (Rybelsus©), providing a non-invasive route that allows the medication to enter the bloodstream through the oral mucous membranes. AVIV, Israel, April 28, 2025 /PRNewswire/ — Galmed Pharmaceuticals Ltd. (Nasdaq: GLMD)…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1595353/000164117225006351/ex99-1.htm",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "d45b6ad4ff8ad999",
+   "title": "Notice: Product-Specific Guidances; Revised Draft Guidances for Industry; Availability",
+   "publisher": "Federal Register (Food and Drug Administration)",
+   "date": "2026-07-29",
+   "summary": "The Food and Drug Administration (FDA or Agency) is announcing the availability of additional revised draft product-specific guidances. The draft guidances provide product-specific recommendations on, among other things, the design of bioequivalence (BE) studies to support abbreviated new drug applications (ANDAs). In the Federal Register of June 11, 2010, FDA announced the availability of a guidance for industry entitled \"Bioequivalence Recommendations for Specific Products\" that explained the process that would be used to make product-specific guidances available to the public on FDA's… Matched text: “ingredient(s) Calcitonin salmon (multiple reference listed drugs). Dasiglucagon hydrochloride. Glucagon (multiple reference listed drugs). Liraglutide (multiple reference listed drugs). Pegcetacoplan (multiple reference listed drugs). Semaglutide (multiple reference listed drugs). Teriparatide…”",
+   "url": "https://www.federalregister.gov/documents/2026/07/29/2026-15285/product-specific-guidances-revised-draft-guidances-for-industry-availability",
+   "entities": [
+    {
+     "id": "liraglutide",
+     "name": "liraglutide",
+     "type": "drug"
+    },
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "69e29f9711f60078",
+   "title": "Viking Therapeutics 8-K (Item 4.01,8.01,9.01): Changes in Registrant’s Certifying Accountant.",
+   "publisher": "Viking Therapeutics (SEC filing)",
+   "date": "2025-04-23",
+   "summary": "Changes in Registrant’s Certifying Accountant. (a) Resignation of Independent Registered Public Accounting Firm On November 1, 2024, CBIZ CPAs P.C. (“CBIZ”) acquired the attest business of Marcum LLP (“Marcum”), and substantially all of the partners and staff that provided attestation services with Marcum joined CBIZ in connection with the acquisition. Accordingly, on April 18, 2025, as a result of the acquisition, Marcum resigned as the independent registered public accounting firm of Viking Therapeutics, Inc. (the “Company”) and, on April 22, 2025, the Audit Committee of the Company’s Board of Directors (the “Audit Committee”) approved the appointment of CBIZ as the Company’s independent…",
+   "url": "https://www.sec.gov/Archives/edgar/data/1607678/000095017025057323/vktx-20250418.htm",
+   "entities": [
+    {
+     "id": "viking",
+     "name": "Viking Therapeutics",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "c03f10cd1f09f08c",
+   "title": "Novo Nordisk: COMBINE 3 phase 3a trial successfully completed with once-weekly IcoSema demonstrating non-inferior reduction in HbA1c versus daily basal-bolus treatment (insulin glargine U100 and insulin aspart) in people with type 2 diabetes",
+   "publisher": "Novo Nordisk (company announcement)",
+   "date": "2024-01-08",
+   "summary": "Exchange disclosure category: Inside information.",
+   "url": "https://view.news.eu.nasdaq.com/view?id=b6d20a645ccb2ddff6e96b4ea8b992c5d&lang=en&src=listed",
+   "entities": [
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  },
+  {
+   "item_id": "4c8eeda4d4b82173",
+   "title": "Class II recall by Cardinal Health Inc.: Wegovy (semaglutide) injection, 2.4 mg/0.75 mL, 4 Single-Dose Prefilled Pens per Carton, For Subcutaneous…",
+   "publisher": "FDA (enforcement report)",
+   "date": "2025-04-09",
+   "summary": "Reason: Temperature abuse: Wegovy product was potentially exposed to temperatures outside of the products labeled storage conditions due to a shipping error involving a Cardinal Health distribution center. More specifically, product was removed from refrigerated storage for an extended period of time and inappropriately released. Status: Ongoing. Quantity: 48 Cartons. Distribution: NC, SC, VA",
+   "url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm?Event=96637",
+   "entities": [
+    {
+     "id": "semaglutide",
+     "name": "semaglutide",
+     "type": "drug"
+    },
+    {
+     "id": "novo_nordisk",
+     "name": "Novo Nordisk",
+     "type": "company"
+    }
+   ]
+  }
+ ]
+}
