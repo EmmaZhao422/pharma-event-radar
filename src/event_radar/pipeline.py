@@ -262,6 +262,20 @@ def stage_classify(s: Settings) -> dict[str, Any]:
     store.write_events(events)
     out = report.to_dict()
     store.write_json("classifier_report.json", out)
+    # Diagnostics of the rule layer (classify/diagnostics.py): agreement, overlap, conflict,
+    # and accuracy against the types that source structure fixes. Read-only: nothing here
+    # feeds back into a label.
+    from .classify import diagnostics, heldout
+
+    diag = diagnostics.diagnose(events, clf.label_model,
+                                fingerprint=heldout.classifier_fingerprint(Path(__file__).parent))
+    text_conflicts = [e for e in events if e.classification.method != "structured"
+                      and len(set(e.classification.rule_votes.values())) > 1]
+    diag["text_events_decided_between_conflicting_rules"] = {
+        "n": len(text_conflicts), "n_text_events": sum(1 for e in events if e.classification.method != "structured"),
+        "examples": [{"id": e.event_id, "title": e.title[:140], "votes": e.classification.rule_votes,
+                      "decided": e.classification.event_type.value} for e in text_conflicts[:8]]}
+    store.write_json("label_diagnostics.json", diag)
 
     gold = load_gold(s.gold_dir, market.id)
     if gold:

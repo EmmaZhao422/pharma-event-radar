@@ -193,6 +193,14 @@ rebuilt on every run and git-ignored.
   watchlist_pairs, watchlist_above_null, watchlist_above_null_robust,
   all_pairs_above_null, all_pairs_above_null_robust}`. `caveat` may now end with a
   sentence saying that the calibrated verdict depends on the choice of controls.
+* `quality.json` gains `diagnostics` (null when the classify stage has not run):
+  `{n_events, n_rules, coverage_any, coverage_two_or_more, conflict_among_multi_vote,
+  n_multi_vote, n_conflicted, rules: [{name, n_fired, coverage, overlap, conflict,
+  votes_for, estimated_accuracy, reference: {n, correct, accuracy, ci95}}], pairs: [{a,
+  b, n_both, agreement, lift, same_type}], rules_vs_structure: {n_structured,
+  n_with_votes, accuracy, ci95, kappa, confusions[]}, label_model_vs_majority,
+  overestimated_rules[], redundant_pairs[], text_events_decided_between_conflicting_rules,
+  classifier_fingerprint, notes[]}`. Also committed as `data/derived/label_diagnostics.json`.
 * `sources.json` → `health` gains `backoff_until`, `contact_configured` (a boolean; the
   contact itself is never stored). A source that is backing off has `ok: false`, its
   last `error`, and a `skipped_reason` that starts with "backing off until".

@@ -1,0 +1,666 @@
+{
+ "n_events": 976,
+ "n_rules": 30,
+ "coverage_any": 0.5348360655737705,
+ "coverage_two_or_more": 0.09733606557377049,
+ "conflict_among_multi_vote": 0.43157894736842106,
+ "n_multi_vote": 95,
+ "n_conflicted": 41,
+ "rules": [
+  {
+   "name": "approval_verb",
+   "n_fired": 73,
+   "coverage": 0.07479508196721311,
+   "overlap": 1.0,
+   "conflict": 0.5068493150684932,
+   "votes_for": "regulatory_approval",
+   "estimated_accuracy": 0.9687922341257278,
+   "reference": {
+    "n": 69,
+    "correct": 27,
+    "accuracy": 0.391304347826087,
+    "ci95": [
+     0.28481323467230135,
+     0.5092600824966433
+    ]
+   }
+  },
+  {
+   "name": "approval_noun",
+   "n_fired": 2,
+   "coverage": 0.0020491803278688526,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "regulatory_approval",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "approval_in_region",
+   "n_fired": 10,
+   "coverage": 0.010245901639344262,
+   "overlap": 0.4,
+   "conflict": 0.0,
+   "votes_for": "regulatory_approval",
+   "estimated_accuracy": 0.8213048167169852,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "approval_fda_approves",
+   "n_fired": 72,
+   "coverage": 0.07377049180327869,
+   "overlap": 1.0,
+   "conflict": 0.5,
+   "votes_for": "regulatory_approval",
+   "estimated_accuracy": 0.9694438916348013,
+   "reference": {
+    "n": 68,
+    "correct": 27,
+    "accuracy": 0.39705882352941174,
+    "ci95": [
+     0.2892870010372709,
+     0.5158394507635998
+    ]
+   }
+  },
+  {
+   "name": "crl",
+   "n_fired": 3,
+   "coverage": 0.0030737704918032786,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "regulatory_rejection_crl",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "rejects",
+   "n_fired": 0,
+   "coverage": 0.0,
+   "overlap": null,
+   "conflict": null,
+   "votes_for": null,
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "label_change",
+   "n_fired": 45,
+   "coverage": 0.04610655737704918,
+   "overlap": 0.8,
+   "conflict": 0.8,
+   "votes_for": "label_change",
+   "estimated_accuracy": 0.16305315284373442,
+   "reference": {
+    "n": 43,
+    "correct": 43,
+    "accuracy": 1.0,
+    "ci95": [
+     0.9179901955865446,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "safety_comm",
+   "n_fired": 0,
+   "coverage": 0.0,
+   "overlap": null,
+   "conflict": null,
+   "votes_for": null,
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "safety_warns",
+   "n_fired": 0,
+   "coverage": 0.0,
+   "overlap": null,
+   "conflict": null,
+   "votes_for": null,
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "safety_risk_terms",
+   "n_fired": 0,
+   "coverage": 0.0,
+   "overlap": null,
+   "conflict": null,
+   "votes_for": null,
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "recall",
+   "n_fired": 77,
+   "coverage": 0.07889344262295082,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "recall",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 77,
+    "correct": 77,
+    "accuracy": 1.0,
+    "ci95": [
+     0.952481574003549,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "shortage",
+   "n_fired": 6,
+   "coverage": 0.006147540983606557,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "shortage_supply",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 6,
+    "correct": 6,
+    "accuracy": 1.0,
+    "ci95": [
+     0.6096657083436265,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "shortage_compounding",
+   "n_fired": 2,
+   "coverage": 0.0020491803278688526,
+   "overlap": 1.0,
+   "conflict": 1.0,
+   "votes_for": "shortage_supply",
+   "estimated_accuracy": 0.6940634119969551,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "readout_positive",
+   "n_fired": 19,
+   "coverage": 0.0194672131147541,
+   "overlap": 0.6842105263157895,
+   "conflict": 0.0,
+   "votes_for": "trial_readout_positive",
+   "estimated_accuracy": 0.8907736988979649,
+   "reference": {
+    "n": 1,
+    "correct": 0,
+    "accuracy": 0.0,
+    "ci95": [
+     0.0,
+     0.7934506882081973
+    ]
+   }
+  },
+  {
+   "name": "readout_positive_verbs",
+   "n_fired": 22,
+   "coverage": 0.022540983606557378,
+   "overlap": 0.5909090909090909,
+   "conflict": 0.0,
+   "votes_for": "trial_readout_positive",
+   "estimated_accuracy": 0.8907736988979645,
+   "reference": {
+    "n": 2,
+    "correct": 0,
+    "accuracy": 0.0,
+    "ci95": [
+     0.0,
+     0.6576197760453506
+    ]
+   }
+  },
+  {
+   "name": "readout_negative_endpoint",
+   "n_fired": 3,
+   "coverage": 0.0030737704918032786,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "trial_readout_negative",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "readout_negative",
+   "n_fired": 3,
+   "coverage": 0.0030737704918032786,
+   "overlap": 0.3333333333333333,
+   "conflict": 0.3333333333333333,
+   "votes_for": "trial_readout_negative",
+   "estimated_accuracy": 0.7253891584352739,
+   "reference": {
+    "n": 3,
+    "correct": 0,
+    "accuracy": 0.0,
+    "ci95": [
+     0.0,
+     0.5614970356393196
+    ]
+   }
+  },
+  {
+   "name": "readout_mixed",
+   "n_fired": 0,
+   "coverage": 0.0,
+   "overlap": null,
+   "conflict": null,
+   "votes_for": null,
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "trial_status",
+   "n_fired": 58,
+   "coverage": 0.05942622950819672,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "trial_status_change",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 53,
+    "correct": 53,
+    "accuracy": 1.0,
+    "ci95": [
+     0.9324180104293549,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "deal",
+   "n_fired": 13,
+   "coverage": 0.01331967213114754,
+   "overlap": 0.07692307692307693,
+   "conflict": 0.07692307692307693,
+   "votes_for": "deal_licensing_mna",
+   "estimated_accuracy": 0.7178586453187393,
+   "reference": {
+    "n": 1,
+    "correct": 0,
+    "accuracy": 0.0,
+    "ci95": [
+     0.0,
+     0.7934506882081973
+    ]
+   }
+  },
+  {
+   "name": "pricing",
+   "n_fired": 3,
+   "coverage": 0.0030737704918032786,
+   "overlap": 0.6666666666666666,
+   "conflict": 0.0,
+   "votes_for": "pricing_access_policy",
+   "estimated_accuracy": 0.7909420965976556,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "compounding_policy",
+   "n_fired": 2,
+   "coverage": 0.0020491803278688526,
+   "overlap": 1.0,
+   "conflict": 1.0,
+   "votes_for": "pricing_access_policy",
+   "estimated_accuracy": 0.6940634119969551,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "access_policy",
+   "n_fired": 7,
+   "coverage": 0.007172131147540984,
+   "overlap": 0.2857142857142857,
+   "conflict": 0.0,
+   "votes_for": "pricing_access_policy",
+   "estimated_accuracy": 0.7909420965976556,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "litigation",
+   "n_fired": 0,
+   "coverage": 0.0,
+   "overlap": null,
+   "conflict": null,
+   "votes_for": null,
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "manufacturing",
+   "n_fired": 1,
+   "coverage": 0.0010245901639344263,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "manufacturing_capacity",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "financial",
+   "n_fired": 33,
+   "coverage": 0.03381147540983607,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "financial_guidance",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 30,
+    "correct": 30,
+    "accuracy": 1.0,
+    "ci95": [
+     0.886486605238548,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "publication",
+   "n_fired": 188,
+   "coverage": 0.19262295081967212,
+   "overlap": 0.010638297872340425,
+   "conflict": 0.010638297872340425,
+   "votes_for": "scientific_publication",
+   "estimated_accuracy": 0.658981318384446,
+   "reference": {
+    "n": 187,
+    "correct": 187,
+    "accuracy": 1.0,
+    "ci95": [
+     0.9798709415458547,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "other_financing",
+   "n_fired": 5,
+   "coverage": 0.005122950819672131,
+   "overlap": 0.0,
+   "conflict": 0.0,
+   "votes_for": "other",
+   "estimated_accuracy": 0.75,
+   "reference": {
+    "n": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "ci95": [
+     0.3423802239546494,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "other_people",
+   "n_fired": 5,
+   "coverage": 0.005122950819672131,
+   "overlap": 0.4,
+   "conflict": 0.2,
+   "votes_for": "other",
+   "estimated_accuracy": 0.7459363156914622,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  },
+  {
+   "name": "other_commentary",
+   "n_fired": 1,
+   "coverage": 0.0010245901639344263,
+   "overlap": 1.0,
+   "conflict": 0.0,
+   "votes_for": "other",
+   "estimated_accuracy": 0.7721598170719838,
+   "reference": {
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "ci95": null
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "a": "approval_verb",
+   "b": "approval_fda_approves",
+   "n_both": 70,
+   "agreement": 1.0,
+   "lift": 12.99847792998478,
+   "same_type": true
+  },
+  {
+   "a": "approval_fda_approves",
+   "b": "label_change",
+   "n_both": 36,
+   "agreement": 0.0,
+   "lift": 10.844444444444445,
+   "same_type": false
+  },
+  {
+   "a": "approval_verb",
+   "b": "label_change",
+   "n_both": 36,
+   "agreement": 0.0,
+   "lift": 10.695890410958905,
+   "same_type": false
+  },
+  {
+   "a": "readout_positive",
+   "b": "readout_positive_verbs",
+   "n_both": 13,
+   "agreement": 1.0,
+   "lift": 30.354066985645932,
+   "same_type": true
+  }
+ ],
+ "classifier_fingerprint": "907dd41e394ba28120f8a72e1641e080c24cc6bd999e272867d6cd817b8015e4",
+ "rules_vs_structure": {
+  "n_structured": 828,
+  "n_with_votes": 435,
+  "accuracy": 0.8896551724137931,
+  "ci95": [
+   0.856732093631769,
+   0.915756451238595
+  ],
+  "kappa": 0.8529660300828122,
+  "confusions": [
+   {
+    "structure": "label_change",
+    "rules": "regulatory_approval",
+    "n": 36
+   },
+   {
+    "structure": "other",
+    "rules": "regulatory_approval",
+    "n": 5
+   },
+   {
+    "structure": "scientific_publication",
+    "rules": "trial_readout_negative",
+    "n": 3
+   },
+   {
+    "structure": "scientific_publication",
+    "rules": "deal_licensing_mna",
+    "n": 1
+   },
+   {
+    "structure": "scientific_publication",
+    "rules": "regulatory_approval",
+    "n": 1
+   },
+   {
+    "structure": "scientific_publication",
+    "rules": "trial_readout_positive",
+    "n": 1
+   },
+   {
+    "structure": "financial_guidance",
+    "rules": "trial_readout_positive",
+    "n": 1
+   }
+  ]
+ },
+ "label_model_vs_majority": {
+  "n_multi_vote": 95,
+  "n_tied_votes": 5,
+  "n_compared": 90,
+  "disagreement": 0.0
+ },
+ "overestimated_rules": [
+  {
+   "name": "approval_verb",
+   "estimated": 0.9687922341257278,
+   "reference": 0.391304347826087,
+   "ci95": [
+    0.28481323467230135,
+    0.5092600824966433
+   ],
+   "n": 69
+  },
+  {
+   "name": "approval_fda_approves",
+   "estimated": 0.9694438916348013,
+   "reference": 0.39705882352941174,
+   "ci95": [
+    0.2892870010372709,
+    0.5158394507635998
+   ],
+   "n": 68
+  }
+ ],
+ "redundant_pairs": [
+  {
+   "a": "approval_verb",
+   "b": "approval_fda_approves",
+   "n_both": 70,
+   "agreement": 1.0,
+   "lift": 12.99847792998478,
+   "same_type": true
+  },
+  {
+   "a": "readout_positive",
+   "b": "readout_positive_verbs",
+   "n_both": 13,
+   "agreement": 1.0,
+   "lift": 30.354066985645932,
+   "same_type": true
+  }
+ ],
+ "notes": [
+  "Reference = the type fixed by the structure of the source (registry rows). Their titles are templates written by this pipeline's adapters, so a rule's reference accuracy describes template wording, not headlines: it can fault a rule, it cannot vouch for one.",
+  "The label model estimates rule accuracy from agreement between rules only; a rule that rarely overlaps with another keeps its prior of 0.75 whatever it does.",
+  "Diagnostics only: no rule was changed on the basis of these numbers. The rule set is frozen until the held-out sheet is scored."
+ ],
+ "text_events_decided_between_conflicting_rules": {
+  "n": 3,
+  "n_text_events": 148,
+  "examples": [
+   {
+    "id": "acd292dbfe10e4c8",
+    "title": "Notice: List of Bulk Drug Substances for Which There Is a Clinical Need Under Section 503B of the Federal Food, Drug, and Cosmetic Act",
+    "votes": {
+     "shortage_compounding": "shortage_supply",
+     "compounding_policy": "pricing_access_policy"
+    },
+    "decided": "other"
+   },
+   {
+    "id": "5f40479216d5edd5",
+    "title": "Notice: List of Bulk Drug Substances for Which There Is a Clinical Need Under Section 503B of the Federal Food, Drug, and Cosmetic Act; Exte",
+    "votes": {
+     "shortage_compounding": "shortage_supply",
+     "compounding_policy": "pricing_access_policy"
+    },
+    "decided": "other"
+   },
+   {
+    "id": "c692b4e7b178f93e",
+    "title": "OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO",
+    "votes": {
+     "deal": "deal_licensing_mna",
+     "other_people": "other"
+    },
+    "decided": "other"
+   }
+  ]
+ }
+}

@@ -411,3 +411,49 @@ the calibration itself: Schuemie et al. 2014, cited in addendum B.
 * Event study: per-event paths, model parameters and day-0 abnormal returns are withheld
   from committed and published outputs on real prices pending a licence check of the
   price provider's terms (2026-12-14; `eventstudy/publish.py`). No analysis change.
+
+### H. Diagnostics of the weak-label layer (section 2)
+
+`classify/diagnostics.py`, run by `radar classify`, written to
+`data/derived/label_diagnostics.json` and shown on the Quality page. Definitions
+(Ratner et al. 2017 for the first three): for rule *j*, **coverage** = share of items it
+fires on; **overlap** = share of its firings where another rule fires too; **conflict** =
+share of its firings where another rule votes for a different type. For two rules,
+**agreement** on the items where both fire and **lift** = `n_ab · n / (n_a · n_b)`,
+co-firing relative to independent firing. **Reference accuracy** of a rule = share of
+its firings on *structured* items (type fixed by the source) where its vote equals that
+type, with a Wilson interval. The **rule layer against structure** scores the
+label-model decision from the votes alone on those items. Hand-computed examples:
+`tests/test_label_diagnostics.py`.
+
+Findings on the build of 2026-12-15 (976 items, rule set `907dd41e394b`, unchanged
+since the held-out sheet was frozen):
+
+* 53% of items get a rule vote, 10% get two or more (95 items), and 43% of those have
+  rules voting for different types. The label model can learn a rule's accuracy only
+  from those 95 items.
+* On the 90 multi-vote items without a tie, the label model and a plain majority vote
+  never disagree. In this corpus the model adds nothing over counting votes.
+* **The conditional-independence assumption fails where it matters.** `approval_verb`
+  and `approval_fda_approves` fire together 13 times as often as independent rules
+  would (70 items, always in agreement): they are one rule written twice. The label
+  model reads their agreement as two witnesses and estimates both at 0.97 accuracy,
+  and the rule they outvote, `label_change`, at 0.16. Against source structure it is the
+  other way round: the two approval rules are right on 39% and 40% of the structured
+  items they fire on (the template title "FDA approves labeling supplement …" is a
+  label change), `label_change` on 43 of 43.
+* Where the source fixes the type and a rule also fires (435 of 828 items) the rules
+  alone would agree with the source on 89% (95% interval 86–92%, κ = 0.85); 36 of the
+  48 disagreements are that one confusion. Shown labels are not affected on these
+  items, because structure is consulted before rules; a *news* headline about a label
+  supplement that says "FDA approves" would be labelled an approval.
+* Only 3 of the 148 items whose type is not fixed by structure were decided between
+  conflicting rules.
+
+No rule was changed: the rule set is frozen until the held-out sheet is scored
+(`docs/evaluation_protocol.md`), and these numbers come from the full corpus, not from
+a held-out sample. After scoring, the indicated repairs are to merge the two approval
+rules, to let `label_change` veto them, and to replace the agreement-only accuracy
+estimate by one anchored on the structured items. Reference: Ratner A. et al. (2017)
+Snorkel: rapid training data creation with weak supervision. *Proc VLDB* 11:269–282
+(written from memory; verify).

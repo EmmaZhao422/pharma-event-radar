@@ -324,6 +324,7 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
         "classifier": store.read_json("classifier_report.json", None),
         "gold": store.read_json("gold_eval.json", None),
         "heldout": store.read_json("heldout_eval.json", None),
+        "diagnostics": store.read_json("label_diagnostics.json", None),
         "dedup": (store.read_json("clusters.json", {}) or {}).get("summary")})
     brief = store.read_json("brief.json", None)
     write_json(data / "brief.json", brief or {"items": [], "summary": "No brief generated yet."})
