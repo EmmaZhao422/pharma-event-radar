@@ -88,7 +88,11 @@ members sorted by authority.
   mean_resid_corr, sign_z, sign_p, rank_z, rank_p, boot_lo, boot_hi` (bootstrap over
   events), `ci_lo, ci_hi` (calendar-clustered bootstrap; the interval shown), `n_dates,
   inferential` (false below 5 events: test fields empty), `q_value`
-  (Benjamini–Hochberg within `family`), `family`.
+  (Benjamini–Hochberg within `family`), `family`, `withheld` (null, or the string
+  `"withheld (n<3)"` on a row of `M2` or `M3` with fewer than three events in builds on
+  real prices: such a row keeps `sample, model, group, window, n, n_dates, inferential,
+  family` and every statistic is null; added 2026-12-14, see `status.withheld.small_cells:
+  {models, min_n, shown_as}`).
 * `paths`: `{"<event_id>:<symbol>": {event_id, symbol, day0, days, car, ar, sigma}}`.
   **Empty (`{}`) in every build on real prices since 2026-12-14**: per-event paths
   withheld pending a licence check of the price provider's terms. For the same reason
@@ -105,7 +109,7 @@ members sorted by authority.
   `spillovers: {sets, rows, rows_secondary, by_type}`, `robustness: {M2, M3, M2_signed,
   M3_signed, including_confounded, including_confounded_signed, placebo}`,
   `sanity_checks[]`, `statements[]` (generated sentences), `disclaimer`. Rows have the
-  fields of `summary[]`.
+  fields of `summary[]` (the `robustness` tables follow the same `withheld` rule).
 
 ## `sources.json` → `{generated_at, sources: Source[]}`
 

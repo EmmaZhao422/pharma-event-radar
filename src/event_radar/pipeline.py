@@ -361,6 +361,10 @@ def _heldout_status(s: Settings, events: list[Event]) -> dict[str, Any] | None:
     res["classifier_fingerprint"] = {"at_draw": frozen_fp, "now": now_fp,
                                      "unchanged": frozen_fp == now_fp if frozen_fp else None}
     res["manifest"] = {k: manifest.get(k) for k in ("created_at", "seed", "frame", "sample", "code_commit_at_draw")}
+    # the hash the same commit had before the history rewrite of 2026-12-14/15, where the manifest records one
+    if manifest.get("code_commit_at_draw_before_history_rewrite"):
+        res["manifest"]["code_commit_at_draw_before_history_rewrite"] = manifest[
+            "code_commit_at_draw_before_history_rewrite"]
     if res["n_labeled"] == 0:
         res["summary"] = (f"Held-out set: {res['n_sheet']} items were drawn at random and frozen on "
                           f"{str(manifest.get('created_at', ''))[:10]}; none has been labelled by a person yet, so "
@@ -845,7 +849,10 @@ def stage_eventstudy(s: Settings, cfg: EventStudyConfig | None = None) -> dict[s
         event_rows, paths, results = publish.withhold_rows(event_rows), {}, publish.withhold_results(results)
         status["withheld"] = publish.status_note()
     pd.DataFrame(event_rows).to_csv(store.derived("eventstudy_events.csv"), index=False)
-    out.summary.to_csv(store.derived("eventstudy_summary.csv"), index=False)
+    summary_csv = out.summary.to_csv(index=False, lineterminator="\n")
+    # ... and a robustness-model "mean" of one or two events is not an aggregate
+    store.derived("eventstudy_summary.csv").write_text(
+        summary_csv if synthetic else publish.withhold_summary_csv(summary_csv), "utf-8", newline="")
     if paths:
         store.write_json("eventstudy_paths.json", paths)
     else:

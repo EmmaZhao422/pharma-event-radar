@@ -147,11 +147,13 @@ are largely missing from the sources, so S1 and S2 cannot be compared.
 
 | Event | Publicly reported direction | CAR[−1,+1] | Day-0 abnormal return | Agrees |
 |---|---|---|---|---|
-| Novo Nordisk, CagriSema REDEFINE 1 (2024-12-20, NVO) | down | −19.3% | −20.8% | yes |
-| Novo Nordisk lowers its 2025 outlook (2025-07-29, NVO) | down | −35.1% | −24.1% | yes |
-| Viking, oral VK2735 phase 2 (2025-08-19, VKTX) | down | −41.3% | −51.9% | yes |
+| Novo Nordisk, CagriSema REDEFINE 1 (2024-12-20, NVO) | down | −19.3% | same direction (value withheld) | yes |
+| Novo Nordisk lowers its 2025 outlook (2025-07-29, NVO) | down | −35.1% | same direction (value withheld) | yes |
+| Viking, oral VK2735 phase 2 (2025-08-19, VKTX) | down | −41.3% | same direction (value withheld) | yes |
 
-Three of three have the expected sign, on the expected day. That supports the plumbing
+Three of three have the expected sign, on the expected day (direction only: the three
+day-0 abnormal returns that this table printed until 2026-12-14 are withheld like every
+other single-day value, pending the licence check; deviations log, item 7). That supports the plumbing
 (the right ticker, the right date alignment, adjusted prices, sign conventions). The
 directions were the AI author's recollection of public reporting, written into the
 registration before the run; the magnitudes are this study's log-return estimates and
@@ -209,7 +211,11 @@ ingest workflow no longer has the price key.
    (also each event's alpha, betas, residual volatility, day-0 abnormal return and
    robustness-model CARs; presentation only, no number in this report changed; see the
    deviations log, item 5). Their earlier versions were removed from git history on
-   2026-12-14/15 (deviations log, item 6). Read the full terms page in a browser (it refused the automated
+   2026-12-14/15 (deviations log, item 6). Two leftovers were closed after that
+   (item 7): the day-0 values in this file's direction-check table, and robustness-model
+   summary cells with fewer than three events, which now read "withheld (n<3)". Those
+   values are still in git history between the restore commit `e9f02f3` and the commit
+   that made this change. Read the full terms page in a browser (it refused the automated
    client) and decide whether they can come back, whether per-event CARs may stay, and
    whether the history needs purging.
 2. **A second registration.** The Kolari–Pynnönen definition and the confounding rule

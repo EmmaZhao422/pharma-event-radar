@@ -38,7 +38,7 @@
  ],
  "preregistration": {
   "path": "docs/eventstudy_preregistration.md",
-  "commit": "3b0f4e2"
+  "commit": "6e625b0"
  },
  "sample_sha256": "7bbb837e5e3895d170a5aa2959de5d97d7ea229dc3d54270258c230f3e2679e7",
  "synthetic_prices": false,
@@ -133,6 +133,14 @@
    "sigma"
   ],
   "paths": true,
-  "note": "Per-event paths withheld pending a licence check of the price provider's terms; 2026-12-14. Also withheld: each event's market-model alpha, betas and residual volatility, its day-0 abnormal return and its robustness-model CARs. The analysis is unchanged; aggregates and each event's registered CAR with its test statistics are shown."
+  "note": "Per-event paths withheld pending a licence check of the price provider's terms; 2026-12-14. Also withheld: each event's market-model alpha, betas and residual volatility, its day-0 abnormal return and its robustness-model CARs. The analysis is unchanged; aggregates and each event's registered CAR with its test statistics are shown.",
+  "small_cells": {
+   "models": [
+    "M2",
+    "M3"
+   ],
+   "min_n": 3,
+   "shown_as": "withheld (n<3)"
+  }
  }
 }

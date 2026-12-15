@@ -78,7 +78,9 @@ markets/*.yaml   gold/   tests/ (fixtures are real captures)   docs/   data/ (gi
 12. **Nothing that approximates a daily return of a real price series is committed or
     published** (`eventstudy/publish.py`, since 2026-12-14, pending a licence check):
     no per-event paths, alpha/betas, sigma, day-0 abnormal return or robustness-model
-    CARs. `tests/test_eventstudy_publish.py` enforces it. Do not relax it without the
+    CARs, and no robustness-model (M2/M3) summary cell of fewer than three events (shown
+    as N and "withheld (n<3)"). Hand-written docs follow the same rule.
+    `tests/test_eventstudy_publish.py` enforces it. Do not relax it without the
     owner's word.
 13. **Secrets and contacts never reach a committed file or a log.** URLs are stored
     through `privacy.redact_url`; `RADAR_CONTACT` belongs in a repository *secret* (a

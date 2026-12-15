@@ -22,7 +22,8 @@
    "text": 90,
    "structured": 30
   },
-  "code_commit_at_draw": "76995369f9ecc92b3ccccc4489cb011df974f194"
+  "code_commit_at_draw": "d41780745663b7dd7e53a0940e585f5194969b36",
+  "code_commit_at_draw_before_history_rewrite": "76995369f9ecc92b3ccccc4489cb011df974f194"
  },
  "summary": "Held-out set: 120 items were drawn at random and frozen on 2026-12-12; none has been labelled by a person yet, so there is no held-out result."
 }

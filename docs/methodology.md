@@ -411,6 +411,9 @@ the calibration itself: Schuemie et al. 2014, cited in addendum B.
 * Event study: per-event paths, model parameters and day-0 abnormal returns are withheld
   from committed and published outputs on real prices pending a licence check of the
   price provider's terms (2026-12-14; `eventstudy/publish.py`). No analysis change.
+  For the same reason a summary cell of a robustness model (M2, M3) with fewer than
+  three events shows N and "withheld (n<3)": the mean of one event is that event's
+  robustness-model CAR.
 
 ### H. Diagnostics of the weak-label layer (section 2)
 

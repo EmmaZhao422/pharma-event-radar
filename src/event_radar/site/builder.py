@@ -291,13 +291,17 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
         es_rows = publish.withhold_rows(es_rows)
         es_paths = {}
         es_results = publish.withhold_results(es_results) if es_results else es_results
-        es_status = {**es_status, "withheld": es_status.get("withheld") or publish.status_note()}
+        es_status = {**es_status, "withheld": {**publish.status_note(), **(es_status.get("withheld") or {})}}
+    es_summary = _records(store.derived_dir / "eventstudy_summary.csv")
+    if es_status.get("available") and not es_status.get("synthetic_prices"):
+        # ... and no "mean" of one or two events under a robustness model (withheld (n<3))
+        es_summary = publish.withhold_summary(es_summary, mark_all=True)
     titles = {e.event_id: e.title for e in events}
     for r in es_rows:
         r["title"] = titles.get(r["event_id"], "")
     write_json(data / "eventstudy.json", {
         "schema_version": SCHEMA_VERSION, "status": es_status, "events": es_rows,
-        "summary": _records(store.derived_dir / "eventstudy_summary.csv"),
+        "summary": es_summary,
         "paths": es_paths,
         # the pre-registered analysis (event_radar.study): tables by event type, largest moves,
         # rival spillovers, robustness, direction checks, generated plain-language statements

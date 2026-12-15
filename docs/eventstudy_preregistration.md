@@ -273,3 +273,29 @@ None at the time of writing.
    personal data before review round 1 redacted them. The full table of old and new hashes
    is in `docs/reviews/2026-12-14-round2.md`. Done by Claude (AI) at the owner's request;
    not reviewed by a human.
+
+**2026-12-14 (US Eastern), after the history rewrite: presentation only.**
+
+7. *Three leftovers of item 5 closed. No analysis, no registered number and no aggregate
+   of three or more events changed.* (a) `docs/eventstudy_results.md` still printed the
+   day-0 abnormal returns of the three direction checks; the table now gives the
+   direction only (3 of 3 agree) and the window CAR, as the generated report already
+   did. (b) A summary cell of a robustness model (M2, M3) with fewer than three events
+   is no aggregate: with N = 1 its "mean" is that event's robustness-model CAR, which
+   item 5 withholds. Such cells now show N and "withheld (n<3)" and no statistic. This
+   concerned 16 rows of `eventstudy_summary.csv` and of the site's `summary` block (two
+   event types with one event each, two models, two windows, raw and signed) and the
+   same cells in the robustness tables of the results file and the generated report. The
+   rule is `withhold_summary` in `event_radar/eventstudy/publish.py`, applied where the
+   stage writes and where the site is built; the committed files were rewritten through
+   it, without prices and without recomputing anything: every other cell is the
+   character string it was, and the summary file gained one column, `withheld`. Cells of
+   the registered model (M1) are unchanged, also at N = 1, because each event's
+   registered CAR is published anyway. (c) Pointers to the registration commit outside
+   `docs/` (`PREREGISTRATION_COMMIT` in `study.py` and the generated files that repeat
+   it) now give the hash after the rewrite, `6e625b0`, instead of `3b0f4e2`: the same
+   commit, with the same content and author date. The values named in (a) and (b) were
+   put back unchanged by the restore commit of the rewrite (`e9f02f3`) and so **remain in
+   git history between that commit and the commit that made this change**; removing them
+   would need a further rewrite of the last commits, which is the owner's decision and
+   was not done. Done by Claude (AI) at the lead's request; not reviewed by a human.

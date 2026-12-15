@@ -25,7 +25,8 @@
    "text": 90,
    "structured": 30
   },
-  "code_commit_at_draw": "76995369f9ecc92b3ccccc4489cb011df974f194",
+  "code_commit_at_draw": "d41780745663b7dd7e53a0940e585f5194969b36",
+  "code_commit_at_draw_before_history_rewrite": "76995369f9ecc92b3ccccc4489cb011df974f194",
   "classifier_fingerprint": "907dd41e394ba28120f8a72e1641e080c24cc6bd999e272867d6cd817b8015e4",
   "sealed_predictions_sha256": "c4eb8f4a8258d8c1b30da6698eef4329338f1ee434926eb61f289e7596cd68cb"
  },

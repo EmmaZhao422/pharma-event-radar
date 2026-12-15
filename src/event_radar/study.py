@@ -54,7 +54,10 @@ from .taxonomy import EventType
 from .textutil import is_after_close
 
 PREREGISTRATION_PATH = "docs/eventstudy_preregistration.md"
-PREREGISTRATION_COMMIT = "3b0f4e2"  # the commit that added the file, before any real price was fetched
+# The commit that added the file, before any real price was fetched. It was `3b0f4e2` until
+# the history rewrite of 2026-12-14/15 (docs/reviews/2026-12-14-round2.md has the table of old
+# and new hashes); same commit, same content, same author date (2026-12-15T03:17:44Z).
+PREREGISTRATION_COMMIT = "6e625b0"
 
 WITHDRAWN_NOTE = ("An ingest run on 2026-12-15 (03:20 UTC) computed event-study numbers on real prices with the "
                   "code that predates the pre-registration (events flagged within one day instead of two, "
@@ -724,6 +727,12 @@ def _table(rows: Sequence[dict[str, Any]], q_level: float, with_q: bool = True) 
             "KP p", "Sign p", "Rank p"] + (["BH q", "Reading"] if with_q else [])
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
+        if r.get("withheld"):
+            # a robustness-model cell of one or two events (eventstudy/publish.py): N and the note, no statistic
+            cells = [_label(str(r["group"])), str(r["n"]), str(r.get("n_dates", "")), str(r["withheld"])]
+            cells += ["–"] * (len(head) - len(cells))
+            out.append("| " + " | ".join(cells) + " |")
+            continue
         ci = "–" if r.get("ci_lo") is None else f"{_pct(r['ci_lo'])} to {_pct(r['ci_hi'])}"
         cells = [_label(str(r["group"])), str(r["n"]), str(r.get("n_dates", "")), _pct(r["mean_car"]), ci,
                  _pct(r["median_car"]), _num(r.get("bmp_t")), _num(r.get("kp_t")), _num(r.get("kp_p"), 3),
