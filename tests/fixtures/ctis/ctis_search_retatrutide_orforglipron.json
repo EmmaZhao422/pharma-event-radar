@@ -1,0 +1,776 @@
+{
+ "showWarning": false,
+ "pagination": {
+  "totalRecords": 23,
+  "currentPage": 1,
+  "totalPages": 1,
+  "nextPage": false,
+  "prevPage": false
+ },
+ "data": [
+  {
+   "ctNumber": "2026-526175-35-00",
+   "ctStatus": 4,
+   "ctTitle": "J2A-MC-GZVA:A Phase 3, Randomized, Double-blind, Placebo-controlled Study to Investigate the Efficacy and Safety of Once-Daily Oral Orforglipron Compared with Placebo in Individuals with Overweight at Risk of Development of Obesity-Related Complications or Progression to Class 1 Obesity",
+   "shortTitle": "J2A-MC-GZVA",
+   "startDateEU": "06/11/2026",
+   "conditions": "Prehypertension, Prediabetic State, Overweight, Obesity, Abdominal",
+   "trialCountries": [
+    "Czechia:4",
+    "Germany:4",
+    "Spain:4"
+   ],
+   "decisionDateOverall": "19/10/2026",
+   "decisionDate": "DE: 19/10/2026, CZ: 20/10/2026, ES: 10/11/2026",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, Orforglipron, Placebo to match LY, Orforglipron, Orforglipron, Orforglipron, Orforglipron",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "354",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "10/11/2026",
+   "lastPublicationUpdate": "21/11/2026"
+  },
+  {
+   "ctNumber": "2025-524811-35-00",
+   "ctStatus": 3,
+   "ctTitle": "J2A-MC-GZGY: A Phase 3, Randomized, Open-Label Study to Investigate the Efficacy, Safety, and Pharmacokinetics of Once-Daily Oral Orforglipron Compared With Once-Weekly Dulaglutide in Pediatric Participants 10 to Less Than 18 Years of Age With Type 2 Diabetes",
+   "shortTitle": "J2A-MC-GZGY",
+   "startDateEU": "08/10/2026",
+   "conditions": "Diabetes Mellitus, Type 2",
+   "trialCountries": [
+    "Italy:4",
+    "Spain:4",
+    "Belgium:3"
+   ],
+   "decisionDateOverall": "22/09/2026",
+   "decisionDate": "BE: 23/09/2026, IT: 22/09/2026, ES: 24/09/2026",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, Orforglipron, DULAGLUTIDE\r, ORFORGLIPRON",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "0-17 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "22",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "24/09/2026",
+   "lastPublicationUpdate": "27/11/2026"
+  },
+  {
+   "ctNumber": "2025-523283-21-00",
+   "ctStatus": 4,
+   "ctTitle": "J2A-MC-GZPR: A Study to Investigate the Efficacy and Safety of Orforglipron Once Daily in Participants with Peripheral Artery Disease: A Randomized, Double-Blind, Placebo Controlled Trial",
+   "shortTitle": "J2A-MC-GZPR",
+   "startDateEU": "17/02/2026",
+   "conditions": "Peripheral Arterial Disease",
+   "trialCountries": [
+    "Slovakia:4",
+    "Poland:4",
+    "France:4",
+    "Netherlands:4"
+   ],
+   "decisionDateOverall": "17/02/2026",
+   "decisionDate": "SK: 17/02/2026, NL: 23/02/2026, FR: 17/02/2026, PL: 22/02/2026",
+   "therapeuticAreas": [
+    "Diseases [C] - Cardiovascular Diseases [C14]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, Orforglipron, Orforglipron, Orforglipron, Orforglipron, Placebo to match ly, Orforglipron",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "185",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "28/07/2026",
+   "lastPublicationUpdate": "15/12/2026"
+  },
+  {
+   "ctNumber": "2025-522674-36-00",
+   "ctStatus": 4,
+   "ctTitle": "N1T-MC-MALO:  A Master Protocol for a Randomized, Controlled, Clinical Trial of Multiple Pharmacologic Agents in Adult Participants With Metabolic Dysfunction-Associated Steatotic Liver Disease Who Are at Increased Risk of Developing Major Adverse Liver Outcomes (SYNERGY-Outcomes); N1T-MC-TZ01 Tirzepatide in participants with high-risk MASLD; N1T-MC-RT01 Retatrutide in participants with high-risk MASLD",
+   "shortTitle": "N1T-MC-MALO",
+   "startDateEU": "24/03/2026",
+   "conditions": "Metabolic Dysfunction-Associated Steatotic Liver Disease",
+   "trialCountries": [
+    "Czechia:4",
+    "France:4",
+    "Netherlands:3",
+    "Bulgaria:2",
+    "Norway:2",
+    "Austria:4",
+    "Poland:4",
+    "Spain:4",
+    "Italy:4",
+    "Hungary:4",
+    "Germany:4",
+    "Romania:4",
+    "Sweden:2",
+    "Portugal:4",
+    "Belgium:4"
+   ],
+   "decisionDateOverall": "27/01/2026",
+   "decisionDate": "HU: 03/02/2026, AT: 07/02/2026, SE: 27/01/2026, NO: 05/02/2026, RO: 09/02/2026, PT: 29/01/2026, BG: 04/02/2026, BE: 29/01/2026, CZ: 27/01/2026, ES: 29/01/2026, NL: 04/02/2026, DE: 04/02/2026, PL: 08/02/2026, FR: 29/01/2026, IT: 04/02/2026",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "TIRZEPATIDE, TIRZEPATIDE, Placebo to match LY, TIRZEPATIDE, TIRZEPATIDE, Retatrutide, Retatrutide, Retatrutide, Placebo to match LY, TIRZEPATIDE, Retatrutide, Retatrutide, TIRZEPATIDE",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "505",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "21/09/2026",
+   "lastPublicationUpdate": "07/10/2026"
+  },
+  {
+   "ctNumber": "2025-522514-23-00",
+   "ctStatus": 5,
+   "ctTitle": "J2A-MC-GZPS: A Master Protocol to Investigate the Efficacy and Safety of Orforglipron Tablet Once Daily Compared with Placebo in Female Participants with Stress Urinary Incontinence Who Have Obesity or Overweight (RESTRAIN-SUI) ;\nJ2A-MC-GZS1: A Study to Investigate Efficacy and Safety of Orforglipron Once Daily in Participants with Stress Urinary Incontinence Who Have Obesity or Overweight ;\nJ2A-MC-GZS2: A Study to Investigate Efficacy and Safety of Orforglipron Once Daily in Participants with Stress Urinary Incontinence Who Have Obesity or Overweight",
+   "shortTitle": "J2A-MC-GZPS",
+   "startDateEU": "12/02/2026",
+   "conditions": "Urinary Incontinence, Stress",
+   "trialCountries": [
+    "Romania:5",
+    "Czechia:5",
+    "Poland:4"
+   ],
+   "decisionDateOverall": "26/01/2026",
+   "decisionDate": "RO: 28/01/2026, CZ: 26/01/2026, PL: 09/02/2026",
+   "therapeuticAreas": [
+    "Diseases [C] - Female Urogenital Diseases and Pregnancy Complications [C13]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, Placebo to match ly, Orforglipron, Orforglipron, Orforglipron, Orforglipron, Orforglipron",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years",
+   "gender": "Female",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "295",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "07/12/2026",
+   "lastPublicationUpdate": "09/12/2026"
+  },
+  {
+   "ctNumber": "2025-522631-34-00",
+   "ctStatus": 5,
+   "ctTitle": "J2A-MC-GZPT A Phase 3 Study to Investigate the Efficacy and Safety of Orfor-glipron Once Daily in Participants Who Have Obesity or Overweight and Osteoar-thritis of the Knee: A Multicenter, Randomized, Double-Blind, Parallel-Arm, Pla-cebo-Controlled Trial\nList of Intervention-Specific Appendices (ISAs):\nISA1 (GZT1): A Study to Investigate Efficacy and Safety of Orforglipron Once Daily in Participants Who Have Obesity or Overweight and Osteoarthritis of the Knee\nISA2 (GZT2): A Study to Investigate Efficacy and Safety of Orforglipron Once Daily in Participants Who Have Obesity or Overweight and Osteoarthritis of the Knee",
+   "shortTitle": "J2A-MC-GZPT",
+   "startDateEU": "14/01/2026",
+   "conditions": "Osteoarthritis",
+   "trialCountries": [
+    "Germany:5",
+    "Spain:5"
+   ],
+   "decisionDateOverall": "29/12/2025",
+   "decisionDate": "ES: 11/01/2026, DE: 29/12/2025",
+   "therapeuticAreas": [
+    "Diseases [C] - Musculoskeletal Diseases [C05]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, Orforglipron, Orforglipron, Placebo to match LY, Orforglipron, Orforglipron, Orforglipron",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "180",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "10/12/2026",
+   "lastPublicationUpdate": "11/12/2026"
+  },
+  {
+   "ctNumber": "2025-521098-14-00",
+   "ctStatus": 5,
+   "ctTitle": "J2A-MC-GZPO: A Master Protocol to Investigate the Efficacy and Safety of Orforglipron Tablet Once Daily Compared with Placebo in Participants with Obesity or Overweight with and without Type 2 Diabetes. J2A-MC-GZP1: Participants with obesity or overweight with at least 1 weight-related comorbidity, without type 2 diabetes.\nJ2A-MC-GZP2: Participants with obesity or overweight with type 2 diabetes",
+   "shortTitle": "J2A-MC-GZPO",
+   "startDateEU": "15/08/2025",
+   "conditions": "GZP1, GZP2: Obesity, Overweight \n\nGZP2: Type 2 Diabetes",
+   "trialCountries": [
+    "Czechia:5",
+    "Germany:5"
+   ],
+   "decisionDateOverall": "23/07/2025",
+   "decisionDate": "CZ: 28/07/2025, DE: 24/07/2025",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, Orforglipron, Orforglipron, Orforglipron, Orforglipron, Placebo to match LY, Orforglipron",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "237",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "19/11/2026",
+   "lastPublicationUpdate": "20/11/2026"
+  },
+  {
+   "ctNumber": "2024-519000-27-00",
+   "ctStatus": 5,
+   "ctTitle": "J2A-MC-GZPL: A Master Protocol to Investigate the Efficacy and Safety of Orforglipron Once Daily in Participants With Hypertension and Obesity or Overweight: Randomized, Double-Blind, Placebo-Controlled Trials (ATTAIN-HYPERTENSION);  \n\nJ2A-MC-GZL1: Participants with Hypertension and Obesity or Overweight;  \n\nJ2A-MC-GZL2: Participants with Hypertension and Obesity or Overweight",
+   "shortTitle": "J2A-MC-GZPL",
+   "startDateEU": "17/07/2025",
+   "conditions": "Hypertension",
+   "trialCountries": [
+    "Germany:5",
+    "Poland:5",
+    "Greece:5",
+    "Czechia:5",
+    "Spain:5"
+   ],
+   "decisionDateOverall": "02/07/2025",
+   "decisionDate": "ES: 02/07/2025, CZ: 07/07/2025, DE: 15/07/2025, PL: 18/07/2025, GR: 04/07/2025",
+   "therapeuticAreas": [
+    "Diseases [C] - Respiratory Tract Diseases [C08]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, ORFORGLIPRON, Placebo to match LY, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "422",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "25/11/2026",
+   "lastPublicationUpdate": "26/11/2026"
+  },
+  {
+   "ctNumber": "2024-518471-63-00",
+   "ctStatus": 8,
+   "ctTitle": "A Study to Investigate the Response of Participants With Type 2 Diabetes Mellitus on Once-Weekly Retatrutide to Hypoglycemia",
+   "shortTitle": "J1I-MC-GZQF",
+   "startDateEU": "03/06/2025",
+   "endDateEU": "04/05/2026",
+   "conditions": "Type 2 Diabetes Mellitus",
+   "trialCountries": [
+    "Austria:8"
+   ],
+   "decisionDateOverall": "13/05/2025",
+   "decisionDate": "AT: 13/05/2025",
+   "therapeuticAreas": [
+    "Phenomena and Processes [G] - Metabolism [G03]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Human Pharmacology (Phase I)-  Other",
+   "product": "",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 1,
+   "totalNumberEnrolled": "78",
+   "endDate": "05/05/2026",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "17/11/2025",
+   "lastPublicationUpdate": "21/05/2026"
+  },
+  {
+   "ctNumber": "2024-518470-13-00",
+   "ctStatus": 5,
+   "ctTitle": "A Study to Evaluate the Effect of Retatrutide on Insulin Secretion and Insulin Sensitivity in Adult Participants With Type 2 Diabetes Mellitus",
+   "shortTitle": "J1I-MC-GZQG",
+   "startDateEU": "30/05/2025",
+   "conditions": "Diabetes Mellitus",
+   "trialCountries": [
+    "Germany:5"
+   ],
+   "decisionDateOverall": "11/04/2025",
+   "decisionDate": "DE: 11/04/2025",
+   "therapeuticAreas": [
+    "Phenomena and Processes [G] - Metabolism [G03]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Human Pharmacology (Phase I)-  Other",
+   "product": "",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 1,
+   "totalNumberEnrolled": "95",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "08/10/2026",
+   "lastPublicationUpdate": "09/10/2026"
+  },
+  {
+   "ctNumber": "2024-517431-43-00",
+   "ctStatus": 8,
+   "ctTitle": "J1I-MC-GZQD: A Phase 3 Randomized, Double-Blind, Placebo-Controlled Study to Investigate the Efficacy and Safety of Retatrutide Once Weekly in Participants Who Have Obesity or Overweight and Chronic Low Back Pain (TRIUMPH-7)",
+   "shortTitle": "J1I-MC-GZQD",
+   "endDateEU": "06/10/2025",
+   "conditions": "Overweight, Chronic Low Back Pain (CLBP), Obesity",
+   "trialCountries": [
+    "Poland:8"
+   ],
+   "decisionDateOverall": "06/04/2025",
+   "decisionDate": "PL: 06/04/2025",
+   "therapeuticAreas": [
+    "Diseases [C] - Musculoskeletal Diseases [C05]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Placebo to match LY, Retatrutide, Retatrutide, Retatrutide, Retatrutide, Retatrutide",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "85",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "12/09/2025",
+   "lastPublicationUpdate": "16/10/2025"
+  },
+  {
+   "ctNumber": "2024-514081-40-00",
+   "ctStatus": 5,
+   "ctTitle": "J4M-MC-PWMP: A Master Protocol for a Randomized, Controlled, Clinical Platform Trial to Investigate the Efficacy and Safety of Interventions for Chronic Weight Management in Pediatric Participants with Obesity or Overweight (ADVANCE)\n\nJ4M-MC-PW01: Efficacy, Safety, and Pharmacokinetics of Orforglipron Once Daily Oral versus Placebo in Adolescent Participants Who Have Obesity, or Overweight with Weight-Related Comorbidities: A Randomized, Double-Blind Trial (ADVANCE-ATTAIN-ADOLESCENTS)",
+   "shortTitle": "JAM-MC-PWMP, -PW01",
+   "startDateEU": "06/06/2025",
+   "conditions": "Obesity, Overweight",
+   "trialCountries": [
+    "Poland:5",
+    "Italy:5"
+   ],
+   "decisionDateOverall": "12/03/2025",
+   "decisionDate": "IT: 12/03/2025, PL: 16/03/2025",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Orforglipron, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, Placebo to match LY3502970, ORFORGLIPRON, ORFORGLIPRON",
+   "ageRangeSecondary": [
+    "6"
+   ],
+   "ageGroup": "0-17 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "11",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "11/12/2026",
+   "lastPublicationUpdate": "12/12/2026"
+  },
+  {
+   "ctNumber": "2024-515905-25-00",
+   "ctStatus": 8,
+   "ctTitle": "J5P-MC-GZRA: A Master Protocol to Investigate the Efficacy and Safety of Orforglipron Once Daily in Participants Who Have Obstructive Sleep Apnea and Obesity or Overweight: A Randomized, Double-Blind, Placebo-Controlled Trial (ATTAIN-OSA); J5P-MC-GZ01: Participants with OSA unable or unwilling to use PAP therapy; J5P-MC-GZ02: Participants with OSA on PAP therapy",
+   "shortTitle": "J5P-MC-GZRA",
+   "startDateEU": "29/01/2025",
+   "endDateEU": "28/07/2026",
+   "conditions": "Overweight or Obesity, OSA (Obstructive Sleep Apnea)",
+   "trialCountries": [
+    "Czechia:8",
+    "Germany:8"
+   ],
+   "decisionDateOverall": "14/01/2025",
+   "decisionDate": "DE: 14/01/2025, CZ: 24/01/2025",
+   "therapeuticAreas": [
+    "Diseases [C] - Respiratory Tract Diseases [C08]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Placebo to match LY",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "118",
+   "endDate": "30/07/2026",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "19/10/2026",
+   "lastPublicationUpdate": "20/10/2026"
+  },
+  {
+   "ctNumber": "2024-511450-49-00",
+   "ctStatus": 5,
+   "ctTitle": "J1I-MC-GZBP: A Phase 3, Randomized, Double-Blind Study to Evaluate the Efficacy and Safety of Retatrutide Compared to Tirzepatide in Adults Who Have Obesity",
+   "shortTitle": "J1I-MC-GZBP",
+   "startDateEU": "22/10/2024",
+   "conditions": "Obesity",
+   "trialCountries": [
+    "Poland:8",
+    "Germany:5"
+   ],
+   "decisionDateOverall": "20/09/2024",
+   "decisionDate": "PL: 24/09/2024, DE: 20/09/2024",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Retatrutide, Tirzepatide, Tirzepatide, Tirzepatide, Retatrutide, Retatrutide, Tirzepatide, Retatrutide, Tirzepatide, Tirzepatide, Retatrutide",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "225",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "19/10/2026",
+   "lastPublicationUpdate": "24/11/2026"
+  },
+  {
+   "ctNumber": "2023-507280-18-00",
+   "ctStatus": 8,
+   "ctTitle": "J2A-MC-GZGW: A Phase 3, Randomized, Double-Blind Study to Investigate the Efficacy and Safety of Once Daily Oral Orforglipron Compared with Placebo in Adult Participants with Type 2 Diabetes and Inadequate Glycemic Control with Insulin Glargine, with or without Metformin and/or SGLT-2 Inhibitor (ACHIEVE-5)",
+   "shortTitle": "J2A-MC-GZGW",
+   "startDateEU": "23/02/2024",
+   "endDateEU": "09/09/2025",
+   "conditions": "Type 2 Diabetes",
+   "trialCountries": [
+    "Romania:8"
+   ],
+   "decisionDateOverall": "19/02/2024",
+   "decisionDate": "RO: 08/05/2024",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "EMPAGLIFLOZIN\r, DAPAGLIFLOZIN\r, INSULIN GLARGINE\r, Placebo to match LY3502970, METFORMIN\r",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "156",
+   "endDate": "15/09/2025",
+   "resultsFirstReceived": "Yes",
+   "lastUpdated": "18/06/2025",
+   "lastPublicationUpdate": "06/11/2026"
+  },
+  {
+   "ctNumber": "2023-507206-13-00",
+   "ctStatus": 8,
+   "ctTitle": "J2A-MC-GZGV: A Phase 3, Randomized, Open-Label Study to Investigate the Efficacy and Safety of Once Daily Oral Orforglipron Compared with Dapagliflozin in Adult Participants with Type 2 Diabetes and Inadequate Glycemic Control with Metformin (ACHIEVE-2)",
+   "shortTitle": "J2A-MC-GZGV",
+   "startDateEU": "14/03/2024",
+   "endDateEU": "26/09/2025",
+   "conditions": "Type 2 Diabetes",
+   "trialCountries": [
+    "Poland:8",
+    "Germany:8"
+   ],
+   "decisionDateOverall": "14/02/2024",
+   "decisionDate": "PL: 29/04/2024, DE: 29/04/2024",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "DAPAGLIFLOZIN\r, ORFORGLIPRON, Orforglipron, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, METFORMIN\r",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "266",
+   "endDate": "27/09/2025",
+   "resultsFirstReceived": "Yes",
+   "lastUpdated": "15/06/2026",
+   "lastPublicationUpdate": "06/11/2026"
+  },
+  {
+   "ctNumber": "2023-504583-42-00",
+   "ctStatus": 8,
+   "ctTitle": "J1I-MC-GZBU​ - A Phase 2b, Double-Blind Study to Investigate the Effect of LY3437943 on Renal Function in Participants With Overweight or Obesity and Chronic Kidney Disease With or Without Type 2 Diabetes",
+   "shortTitle": "J1I-MC-GZBU",
+   "startDateEU": "07/05/2024",
+   "endDateEU": "17/09/2025",
+   "conditions": "Overweight or Obesity and Chronic Kidney Disease With or Without Type 2 Diabetes",
+   "trialCountries": [
+    "Spain:8",
+    "Italy:8"
+   ],
+   "decisionDateOverall": "14/11/2023",
+   "decisionDate": "IT: 14/11/2023, ES: 14/11/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic exploratory (Phase II)",
+   "product": "IOHEXOL\r, Retatrutide, Placebo to match LY3437943",
+   "ageRangeSecondary": [
+    "7",
+    "8"
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "18",
+   "endDate": "22/10/2025",
+   "resultsFirstReceived": "Yes",
+   "lastUpdated": "22/10/2026",
+   "lastPublicationUpdate": "03/11/2026"
+  },
+  {
+   "ctNumber": "2023-503657-35-00",
+   "ctStatus": 8,
+   "ctTitle": "J1I-MC-GZBJ: A Master Protocol to Investigate the Efficacy and Safety of LY3437943 Once Weekly in Participants Without Type 2 Diabetes Who Have Obesity or Overweight: A Randomized, Double-Blind, Placebo-Controlled Trial (TRIUMPH-1); J1I-MC-GOA1: Indication-Specific Appendix (ISA2) for participants with knee osteoarthritis (OA)",
+   "shortTitle": "J1I-MC-GZBJ, -GOA1",
+   "startDateEU": "10/10/2023",
+   "endDateEU": "23/09/2025",
+   "conditions": "Overweight, Osteoarthritis, Knee, Obesity",
+   "trialCountries": [
+    "Romania:8",
+    "Poland:8",
+    "Hungary:8",
+    "Spain:8"
+   ],
+   "decisionDateOverall": "28/09/2023",
+   "decisionDate": "RO: 02/10/2023, PL: 02/10/2023, ES: 02/10/2023, HU: 28/09/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Retatrutide, Placebo injection, Retatrutide, Retatrutide, Retatrutide, Retatrutide",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "440",
+   "endDate": "30/04/2026",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "20/11/2026",
+   "lastPublicationUpdate": "21/11/2026"
+  },
+  {
+   "ctNumber": "2022-502837-24-00",
+   "ctStatus": 8,
+   "ctTitle": "J2A-MC-GZGQ: A Phase 3, Randomized, Double-Blind Study to Investigate the Efficacy and Safety of Once-Daily Oral LY3502970 Compared With Placebo in Adult Participants With Obesity or Overweight and Type 2 Diabetes (ATTAIN-2)",
+   "shortTitle": "J2A-MC-GZGQ",
+   "startDateEU": "25/09/2023",
+   "endDateEU": "07/08/2025",
+   "conditions": "Overweight, Obesity, Type 2 Diabetes",
+   "trialCountries": [
+    "Czechia:8",
+    "Germany:8",
+    "Greece:8"
+   ],
+   "decisionDateOverall": "19/09/2023",
+   "decisionDate": "DE: 19/09/2023, CZ: 25/09/2023, GR: 22/09/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "ORFORGLIPRON, Orforglipron, ORFORGLIPRON, Sodium bicarbonate - Placebo to match ly3502970, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON",
+   "ageRangeSecondary": [
+    ""
+   ],
+   "ageGroup": "18-64 years, 65+ years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "390",
+   "endDate": "08/08/2025",
+   "resultsFirstReceived": "Yes",
+   "lastUpdated": "12/08/2025",
+   "lastPublicationUpdate": "05/09/2026"
+  },
+  {
+   "ctNumber": "2022-502839-19-00",
+   "ctStatus": 5,
+   "ctTitle": "J2A-MC-GZGP A Phase 3, Randomized, Double-Blind Study to Investigate the Efficacy and Safety of Once-Daily Oral Orforglipron Compared With Placebo in Adult Participants With Obesity or Overweight With Weight-Related Comorbidities (ATTAIN-1)",
+   "shortTitle": "J2A-MC-GZGP",
+   "startDateEU": "14/09/2023",
+   "conditions": "Obesity, Overweight or Obesity, Overweight",
+   "trialCountries": [
+    "Slovakia:5",
+    "Spain:5"
+   ],
+   "decisionDateOverall": "04/09/2023",
+   "decisionDate": "ES: 06/09/2023, SK: 04/09/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "ORFORGLIPRON, Sodium Bicarbonate - Placebo to match LY3502970, ORFORGLIPRON, ORFORGLIPRON, ORFORGLIPRON, Orforglipron, ORFORGLIPRON",
+   "ageRangeSecondary": [
+    "9"
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "516",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "14/12/2026",
+   "lastPublicationUpdate": "15/12/2026"
+  },
+  {
+   "ctNumber": "2023-503659-88-00",
+   "ctStatus": 8,
+   "ctTitle": "J1I-MC-GZBM: A Randomized, Double-Blind, Phase 3 Study to Investigate the Efficacy and Safety of LY3437943 Once Weekly Compared to Placebo in Participants with Severe Obesity and Established Cardiovascular Disease (TRIUMPH-3)",
+   "shortTitle": "J1I-MC-GZBM",
+   "startDateEU": "05/09/2023",
+   "endDateEU": "21/04/2026",
+   "conditions": "Cardiovascular Disease, Obesity",
+   "trialCountries": [
+    "Slovakia:8",
+    "Hungary:8",
+    "Spain:8",
+    "Poland:8"
+   ],
+   "decisionDateOverall": "22/08/2023",
+   "decisionDate": "HU: 25/08/2023, PL: 28/08/2023, SK: 22/08/2023, ES: 24/08/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Retatrutide, Retatrutide, Retatrutide, Placebo Injection, Retatrutide, Retatrutide",
+   "ageRangeSecondary": [
+    "9"
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "389",
+   "endDate": "14/05/2026",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "25/06/2026",
+   "lastPublicationUpdate": "11/12/2026"
+  },
+  {
+   "ctNumber": "2023-503658-11-00",
+   "ctStatus": 8,
+   "ctTitle": "J1I-MC-GZBK: A Master Protocol to Investigate the Efficacy and Safety of LY3437943 Once Weekly in Participants with Type 2 Diabetes Mellitus Who Have Obesity or Overweight: A Randomized Double-Blind, Placebo-Controlled Trial (TRIUMPH-2)",
+   "shortTitle": "J1I-MC-GZBK",
+   "startDateEU": "31/08/2023",
+   "endDateEU": "11/02/2026",
+   "conditions": "Obesity, Type 2 Diabetes, Overweight",
+   "trialCountries": [
+    "Spain:8",
+    "Romania:8"
+   ],
+   "decisionDateOverall": "21/08/2023",
+   "decisionDate": "RO: 24/08/2023, ES: 21/08/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "Retatrutide, Retatrutide, Placebo injection, Retatrutide, Retatrutide, Retatrutide",
+   "ageRangeSecondary": [
+    "9"
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "235",
+   "endDate": "16/06/2026",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "29/09/2026",
+   "lastPublicationUpdate": "30/09/2026"
+  },
+  {
+   "ctNumber": "2022-502833-25-00",
+   "ctStatus": 8,
+   "ctTitle": "J2A-MC-GZGS: A Phase 3, Open-Label Study of Once Daily Orforglipron Compared with Insulin Glargine in Adult Participants with Type 2 Diabetes and Obesity or Overweight at Increased Cardiovascular Risk (ACHIEVE-4)",
+   "shortTitle": "J2A-MC-GZGS",
+   "startDateEU": "02/08/2023",
+   "endDateEU": "16/03/2026",
+   "conditions": "Type 2 Diabetes, Overweight or Obesity, Overweight, Cardiovascular Diseases, Obesity, Chronic Kidney disease",
+   "trialCountries": [
+    "Greece:8",
+    "Germany:8",
+    "Austria:8",
+    "Romania:8",
+    "Slovakia:8",
+    "Czechia:8",
+    "Spain:8",
+    "Italy:8"
+   ],
+   "decisionDateOverall": "01/08/2023",
+   "decisionDate": "ES: 03/08/2023, DE: 02/08/2023, RO: 07/08/2023, SK: 02/08/2023, AT: 04/08/2023, CZ: 03/08/2023, GR: 01/08/2023, IT: 04/08/2023",
+   "therapeuticAreas": [
+    "Diseases [C] - Nutritional and Metabolic Diseases [C18]"
+   ],
+   "sponsor": "Eli Lilly & Co.",
+   "sponsorType": "Pharmaceutical company",
+   "trialPhase": "Therapeutic confirmatory  (Phase III)",
+   "product": "ABASAGLAR 100 units/mL KwikPen solution for injection in a pre-filled pen, ORFORGLIPRON, DAPAGLIFLOZIN, ORFORGLIPRON, -, EMPAGLIFLOZIN, ORFORGLIPRON, -, ORFORGLIPRON, CANAGLIFLOZIN, ORFORGLIPRON, EMPAGLIFLOZIN, CANAGLIFLOZIN, DAPAGLIFLOZIN, Orforglipron, ERTUGLIFLOZIN, ERTUGLIFLOZIN",
+   "ageRangeSecondary": [
+    "9",
+    "7",
+    "8"
+   ],
+   "ageGroup": "65+ years, 18-64 years",
+   "gender": "Female, Male",
+   "trialRegion": 3,
+   "totalNumberEnrolled": "1040",
+   "endDate": "17/03/2026",
+   "resultsFirstReceived": "No",
+   "lastUpdated": "10/07/2026",
+   "lastPublicationUpdate": "14/07/2026"
+  }
+ ]
+}

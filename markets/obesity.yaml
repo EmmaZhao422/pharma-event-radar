@@ -59,6 +59,13 @@ europepmc_query: >-
 ctgov_query:
   query.cond: "Obesity OR Overweight"
   query.intr: "semaglutide OR tirzepatide OR orforglipron OR retatrutide OR cagrilintide OR survodutide OR maridebart"
+# EU CTIS public search (the trial source since 2026-12-14; docs/trial_sources.md).
+# `terms` are sent as one "contains any of" query. `conditions` is left empty on purpose:
+# the adapter already keeps only trials of a market company or a commercial sponsor's trial
+# of a market drug, and trials of these drugs in type 2 diabetes or MASH move the same market.
+ctis_query:
+  terms: [semaglutide, tirzepatide, liraglutide, orforglipron, retatrutide, cagrilintide, CagriSema,
+          amycretin, maridebart, survodutide, petrelintide, VK2735, aleniglipron, danuglipron, CT-388]
 federal_register_terms:
   - '"GLP-1"'
   - '"anti-obesity"'

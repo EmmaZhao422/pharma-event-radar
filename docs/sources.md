@@ -16,7 +16,8 @@ outcome of the last ingest.
 | `fda_press`, `fda_medwatch`, `fda_recalls` | FDA RSS feeds | regulator | live-tested | ~20 items each, no history |
 | `ema_news` | EMA news RSS | regulator | live-tested | ~11 items |
 | `federal_register` | Federal Register API | regulator | live-tested | full text since 1994 |
-| `ctgov` | ClinicalTrials.gov API v2, snapshot diffs | regulator | **blocked** (robots.txt), fixture-tested | — |
+| `ctis` | EU CTIS public trial search, snapshot diffs (trial source since 2026-12-14; EU/EEA trials only) | regulator | live-tested (undocumented endpoint) | baseline of current records; milestone dates from 2024 |
+| `ctgov` | ClinicalTrials.gov API v2, snapshot diffs | regulator | **blocked** (robots.txt), fixture-tested, **switched off** 2026-12-14 | — |
 | `sec_edgar` | 8-K / 6-K of market companies + filing text | company filing | live-tested | ~1,000 most recent filings per company |
 | `sec_fts` | EDGAR full-text search for market drugs, any registrant | company filing | live-tested (undocumented endpoint) | since 2001 |
 | `nasdaq_nordic` | Nasdaq Nordic issuer announcements (Novo Nordisk, Zealand) | company PR | live-tested (undocumented endpoint) | date-range queries |
@@ -176,3 +177,25 @@ offline demo uses clearly labeled synthetic prices.
   stored, and removes e-mail addresses from event titles and summaries. A future
   adapter for the openFDA Complete Response Letter archive inherits this.
 
+## Addendum 2026-12-14: trial source changed to EU CTIS
+
+*Appended, not rewritten. Written by Claude (AI) at the owner's direction.*
+
+* **Decision.** On 2026-12-14 the owner decided not to exempt the ClinicalTrials.gov API
+  from its robots.txt and to use permitted alternatives. This settles "Sources blocked by
+  robots.txt" above for that host: option (2). `ctgov` is switched off
+  (`enabled_by_default = False`); its host is no longer asked for robots.txt twice a day.
+* **What replaced it.** `ctis` reads the public search of the EU Clinical Trials
+  Information System: no robots.txt on the host (HTTP 404), no account, 4 requests per
+  run. First run 2026-12-15T03:22Z: 132 trials, 258 dated events. Evidence for this and
+  for the eight other candidates (AACT now needs an account; WHO ICTRP's portal disallows
+  robots; ChiCTR, China's CDE registry and Lilly's pipeline page refuse automated clients)
+  is in [`trial_sources.md`](trial_sources.md).
+* **Limits a reader must know.** EU/EEA trials only, so United States-only and China-only
+  trials are missing; no primary completion date; no reason-stopped field; the endpoint is
+  undocumented. The first run is a baseline, so every trial event so far is a registry
+  date (registered, started, ended), not an observed change.
+* **Client.** `PoliteClient.post_json` (the search accepts only POST) enforces robots.txt
+  exactly as `get` does. A robots.txt that starts with a byte-order mark and is served
+  without a charset used to be read as "no rules"; fixed in `robots.py` after it let a
+  probe fetch two pages of `trialsearch.who.int` (`Disallow: /`). No data was kept.

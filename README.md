@@ -191,9 +191,12 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
   automated clients and Yahoo's chart host disallows all robots; the client honours
   robots.txt and has no bypass. A Tiingo provider exists but is untested (no key).
   All event-study numbers so far come from synthetic series.
-* **ClinicalTrials.gov is not ingested.** Its robots.txt disallows `/api/`. The
-  snapshot-diff adapter is tested on real API responses but fetches nothing live. So
-  trial milestones only appear when a company announces them.
+* **Trial registry coverage is EU/EEA only.** ClinicalTrials.gov's robots.txt disallows
+  `/api/`; since 2026-12-14 (owner's decision) trial events come from the EU CTIS public
+  search instead (`ctis`). Trials with no EU/EEA site (much US phase 1 work, all
+  China-only trials) are missing, CTIS has no primary completion date, and so far every
+  trial event is a registry date from the first baseline, not an observed change. See
+  [`docs/trial_sources.md`](docs/trial_sources.md).
 * **Thin news.** Only free sources that permit automated access: FDA/EMA feeds, two
   trade-press feeds, PR Newswire's pharma feed, Drugs.com. Google News is disabled
   (robots.txt and feed licence), GDELT rate-limits shared IPs, most company newsrooms

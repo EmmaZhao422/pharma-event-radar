@@ -50,6 +50,8 @@ fixtures:
   - {pattern: 'ebi\.ac\.uk/europepmc/webservices/rest/search', file: literature/europepmc_search.json}
   - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esearch\.fcgi', file: literature/pubmed_esearch_glp1_obesity.json}
   - {pattern: 'eutils\.ncbi\.nlm\.nih\.gov/entrez/eutils/esummary\.fcgi', file: literature/pubmed_esummary_43158394.json}
+  # EU CTIS public search (POST; the pattern is searched in "<url> <json body>")
+  - {pattern: 'euclinicaltrials\.eu/ctis-public-api/search .*"page": 1\b', file: ctis/ctis_search_retatrutide_orforglipron.json}
   - {pattern: 'clinicaltrials\.gov/api/v2/studies\?.*pageToken=', file: ctgov/ctgov_v2_full_study.json}
   - {pattern: 'clinicaltrials\.gov/api/v2/studies\?', file: ctgov/ctgov_v2_obesity_page1.json}
   # ---- prices (parser tests only; the offline demo uses prices_synthetic/)

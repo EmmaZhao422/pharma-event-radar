@@ -121,6 +121,9 @@ class Client(Protocol):
     def get(self, url: str, *, headers: Mapping[str, str] | None = None,
             min_interval: float | None = None) -> Response: ...
 
+    def post_json(self, url: str, body: Mapping[str, Any], *, headers: Mapping[str, str] | None = None,
+                  min_interval: float | None = None) -> Response: ...
+
 
 def _lower(headers: Mapping[str, str]) -> dict[str, str]:
     return {k.lower(): v for k, v in headers.items()}
@@ -284,6 +287,44 @@ class PoliteClient:
                 self._sleep(min(self.backoff ** (attempt + 1), self.max_backoff))
         raise FetchFailed(f"{url}: {last_error} after {self.max_retries + 1} attempts")
 
+    def post_json(self, url: str, body: Mapping[str, Any], *, headers: Mapping[str, str] | None = None,
+                  min_interval: float | None = None) -> Response:
+        """POST a JSON body to a *read-only query* endpoint (a search that only accepts POST).
+
+        Same rules as :meth:`get`: ``RADAR_NO_NETWORK`` refuses, robots.txt is enforced
+        for the URL's path with no switch to skip it, the per-host interval and the
+        retry policy apply. Nothing is cached (there is no validator for a POST).
+        """
+        if os.environ.get("RADAR_NO_NETWORK", "").strip() not in ("", "0", "false", "False"):
+            raise NetworkDisabled(f"RADAR_NO_NETWORK is set; refusing to fetch {url}")
+        if not self.allowed_by_robots(url):
+            raise RobotsDisallowed(url)
+        host = urlsplit(url).netloc
+        interval = self.default_interval if min_interval is None else min_interval
+        hdrs = {"User-Agent": self.user_agent, "Accept-Encoding": "gzip, deflate", "Accept": "application/json",
+                "Content-Type": "application/json", **(headers or {})}
+        payload = json.dumps(body, sort_keys=True).encode("utf-8")
+        last_error = ""
+        for attempt in range(self.max_retries + 1):
+            self._throttle(host, interval)
+            try:
+                r = self.session.post(url, data=payload, headers=hdrs, timeout=self.timeout)
+                self.request_count += 1
+            except requests.RequestException as exc:
+                last_error = f"{type(exc).__name__}: {exc}"
+            else:
+                rh = _lower(r.headers)
+                if r.status_code not in self.RETRY_STATUSES:
+                    return Response(url, r.status_code, r.content, rh)
+                last_error = f"HTTP {r.status_code}"
+                retry_after = rh.get("retry-after", "")
+                if retry_after.isdigit() and attempt < self.max_retries:
+                    self._sleep(min(float(retry_after), self.max_backoff))
+                    continue
+            if attempt < self.max_retries:
+                self._sleep(min(self.backoff ** (attempt + 1), self.max_backoff))
+        raise FetchFailed(f"{url}: {last_error} after {self.max_retries + 1} attempts")
+
 
 class ReplayClient:
     """Serve fixture files for URLs matched by ``manifest.yaml`` (offline mode).
@@ -306,17 +347,25 @@ class ReplayClient:
         self.user_agent = "replay"
         self.misses: list[str] = []
 
+    def post_json(self, url: str, body: Mapping[str, Any], *, headers: Mapping[str, str] | None = None,
+                  min_interval: float | None = None) -> Response:
+        """Replay a POST: patterns are searched in ``"<url> <json body, keys sorted>"``."""
+        return self._serve(url, f"{url} {json.dumps(body, sort_keys=True)}")
+
     def get(self, url: str, *, headers: Mapping[str, str] | None = None,
             min_interval: float | None = None) -> Response:
+        return self._serve(url, url)
+
+    def _serve(self, url: str, key: str) -> Response:
         self.request_count += 1
         for rx, entry in self._compiled:
-            if rx.search(url):
+            if rx.search(key):
                 body = (self.dir / entry["file"]).read_bytes()
                 return Response(url, int(entry.get("status", 200)), body, {},
                                 fetched_at=self.now or utcnow(), from_fixture=True,
                                 synthetic=bool(entry.get("synthetic", False)))
         # No fixture: answer like a server that has nothing for this query, so adapters
         # that loop over several drugs/companies simply get an empty result for the rest.
-        self.misses.append(url)
+        self.misses.append(key)
         return Response(url, 404, b'{"error":{"code":"NOT_FOUND","message":"no offline fixture"}}', {},
                         fetched_at=self.now or utcnow(), from_fixture=True)

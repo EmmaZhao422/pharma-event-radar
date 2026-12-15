@@ -117,9 +117,12 @@ class ClinicalTrials(SourceAdapter):
     docs_url = "https://clinicaltrials.gov/data-api/api"
     license_note = "Public registry data from the U.S. National Library of Medicine; attribution requested."
     status = "blocked"
-    status_note = ("robots.txt on clinicaltrials.gov disallows /api/, and the client always honours robots.txt, "
-                   "so no live fetch happens. Parser and differ are tested against real API v2 responses "
-                   "captured by a GitHub Actions probe on 2026-12-12 (fixture-tested).")
+    status_note = ("Not used. robots.txt on clinicaltrials.gov disallows /api/ and the client always honours "
+                   "robots.txt. On 2026-12-14 the owner decided to use permitted alternatives instead: trial "
+                   "events now come from the EU CTIS adapter (`ctis`), and this adapter is switched off so the "
+                   "host is no longer contacted. Parser and differ remain tested on real API v2 responses "
+                   "captured on 2026-12-12 (fixture-tested).")
+    enabled_by_default = False
     min_interval = 1.0
     backfill_note = ("First run stores a baseline of all matching studies; registry dates in that baseline give "
                      "milestone events for past years. True change history starts with the first run.")

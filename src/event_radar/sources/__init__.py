@@ -5,6 +5,7 @@ from __future__ import annotations
 from ..market import MarketConfig
 from .base import FetchContext, NormalizeContext, SourceAdapter, SourceSkipped
 from .ctgov import ClinicalTrials
+from .ctis import Ctis
 from .edgar import SecFullTextSearch, SecSubmissions
 from .federal_register import FederalRegister
 from .literature import EuropePmc, PubMed
@@ -26,7 +27,7 @@ from .rss import (
 
 ALL_SOURCES: list[type[SourceAdapter]] = [
     DrugsFda, DrugLabel, Enforcement, Shortages, FaersCounts,
-    FdaPress, FdaMedWatch, FdaRecalls, EmaNews, FederalRegister, ClinicalTrials,
+    FdaPress, FdaMedWatch, FdaRecalls, EmaNews, FederalRegister, Ctis, ClinicalTrials,
     SecSubmissions, SecFullTextSearch, NasdaqNordic, CompanyIrFeeds, PrNewswirePharma,
     EuropePmc, PubMed, StatNews, BioPharmaDive, DrugsComApprovals, GoogleNews, Gdelt, Prices,
 ]

@@ -44,7 +44,7 @@ _MERSENNE = (1 << 61) - 1
 
 REGISTRY_SOURCES: frozenset[str] = frozenset({
     "openfda_enforcement", "openfda_shortages", "openfda_drugsfda", "openfda_label",
-    "ctgov", "sec_edgar", "sec_fts", "pubmed", "federal_register",
+    "ctgov", "ctis", "sec_edgar", "sec_fts", "pubmed", "federal_register",
 })
 
 

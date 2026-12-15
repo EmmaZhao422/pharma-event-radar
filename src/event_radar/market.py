@@ -114,6 +114,11 @@ class MarketConfig(BaseModel):
     pubmed_query: str | None = None
     europepmc_query: str | None = None
     ctgov_query: dict[str, str] = Field(default_factory=dict)
+    ctis_query: dict[str, list[str]] = Field(
+        default_factory=dict,
+        description="EU CTIS search: 'terms' (any of these words; drug names) and optional 'conditions' "
+                    "(keep a trial only if its condition or title contains one of these substrings)",
+    )
     federal_register_terms: list[str] = Field(default_factory=list)
     benchmark_symbol: str = "SPY"
     sector_symbol: str | None = None

@@ -69,7 +69,15 @@ class RobotsRules:
     def _parse(self, text: str) -> None:
         current: _Group | None = None
         last_was_agent = False
-        for raw in text.lstrip("﻿").splitlines():
+        # A UTF-8 byte-order mark must not hide the first ``User-agent`` line. It arrives
+        # either decoded (U+FEFF) or, when the file is served as text/plain without a
+        # charset and the HTTP library falls back to ISO-8859-1, as the three characters
+        # "\u00ef\u00bb\u00bf". trialsearch.who.int serves exactly that in front of
+        # ``Disallow: /`` (found 2026-12-14; regression fixture in tests/fixtures/misc).
+        text = text.lstrip("\ufeff")
+        if text.startswith("\u00ef\u00bb\u00bf"):
+            text = text[3:]
+        for raw in text.splitlines():
             line = raw.split("#", 1)[0].strip()
             if not line or ":" not in line:
                 continue  # blank lines and junk never terminate a group
