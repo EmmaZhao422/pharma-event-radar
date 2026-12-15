@@ -1,0 +1,73 @@
+{
+ "schema": "human-labels/1",
+ "project": "pharma-event-radar",
+ "sheet_id": "heldout-obesity-20261212",
+ "labeler": "test-fake",
+ "exported_at": "2026-12-15T03:41:16.250Z",
+ "n_items_in_sheet": 120,
+ "n_labeled": 6,
+ "labels": [
+  {
+   "item_id": "3ef6e72d549ee36e",
+   "labeled_at": "2026-12-15T03:41:14.600Z",
+   "note": "",
+   "source_unreachable": false,
+   "seen_machine_label": false,
+   "relevant": "y",
+   "event_type": "label_change"
+  },
+  {
+   "item_id": "cdd41a4e71294f18",
+   "labeled_at": "2026-12-15T03:41:14.849Z",
+   "note": "test note",
+   "source_unreachable": true,
+   "seen_machine_label": false,
+   "relevant": "n",
+   "event_type": "safety_communication"
+  },
+  {
+   "item_id": "e3c70c9e0bc64b7e",
+   "labeled_at": "2026-12-15T03:41:14.974Z",
+   "note": "",
+   "source_unreachable": false,
+   "seen_machine_label": false,
+   "relevant": "n",
+   "event_type": "financial_guidance"
+  },
+  {
+   "item_id": "5947112cd15fcd28",
+   "labeled_at": "2026-12-15T03:41:15.206Z",
+   "note": "",
+   "source_unreachable": false,
+   "seen_machine_label": false,
+   "relevant": "n",
+   "event_type": "litigation",
+   "polarity": {
+    "semaglutide": "neutral",
+    "novo_nordisk": "positive"
+   }
+  },
+  {
+   "item_id": "349086ffd17d88e5",
+   "labeled_at": "2026-12-15T03:41:15.361Z",
+   "note": "",
+   "source_unreachable": false,
+   "seen_machine_label": false,
+   "relevant": "n",
+   "event_type": "regulatory_approval",
+   "polarity": {
+    "semaglutide": "cant_tell",
+    "novo_nordisk": "cant_tell"
+   }
+  },
+  {
+   "item_id": "bb5412ff5f006ac1",
+   "labeled_at": "2026-12-15T03:41:15.472Z",
+   "note": "",
+   "source_unreachable": false,
+   "seen_machine_label": false,
+   "relevant": "y",
+   "event_type": "financial_guidance"
+  }
+ ]
+}
