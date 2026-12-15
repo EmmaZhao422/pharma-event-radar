@@ -44,7 +44,7 @@
     paint();
   })();
 
-  var sheet = null, items = [], S = null, pos = 0, draft = null, active = 0, sitting = 0, toastTimer = null;
+  var sheet = null, items = [], S = null, pos = 0, draft = null, active = 0, sitting = 0, toastTimer = null, toTop = false;
   var storageKey = function () { return "label:" + CFG.project + ":" + sheet.sheet_id; };
 
   function blankState() { return { v: 1, sheet_id: sheet.sheet_id, labeler: "", pos: 0, answers: {} }; }
@@ -93,6 +93,7 @@
     var it = items[pos], prev = S.answers[it.item_id];
     draft = prev ? JSON.parse(JSON.stringify(prev)) : { values: {}, flags: {}, note: "" };
     render();
+    if (toTop) { toTop = false; var w = $("#work"); if (w.getBoundingClientRect().top < 0) w.scrollIntoView({ block: "start" }); }
   }
 
   function choose(fi, opt) {
@@ -123,11 +124,11 @@
     if (isNew) sitting++;
     var nxt = firstOpen(pos + 1);
     if (nxt < 0) { pos = items.length; save(); render(); return; }
-    pos = nxt; save();
+    pos = nxt; save(); toTop = true;
     if (isNew && sitting > 0 && sitting % 30 === 0) toast(sitting + " labelled in this sitting. A good moment to export and take a break (已完成 " + sitting + " 条，可以先导出再休息).");
     open(pos);
   }
-  function skip() { var nxt = firstOpen(pos + 1); if (nxt >= 0 && nxt !== pos) { save(); open(nxt); } else toast("No other open item."); }
+  function skip() { var nxt = firstOpen(pos + 1); if (nxt >= 0 && nxt !== pos) { save(); toTop = true; open(nxt); } else toast("No other open item."); }
   function back() {
     var i = Math.min(pos, items.length) - 1;
     if (i < 0) { toast("This is the first item."); return; }
@@ -238,9 +239,14 @@
     box.appendChild(extra);
     paintSubmit();
   }
+  function showActive() {  /* keep the question being answered on screen */
+    var act = document.querySelector("#fields .field.active");
+    if (act && act.scrollIntoView && active > 0) act.scrollIntoView({ block: "nearest" });
+  }
   function paintActive() {
     var secs = document.querySelectorAll("#fields .field:not(.extras)");
     for (var i = 0; i < secs.length; i++) secs[i].classList.toggle("active", i === active);
+    showActive();
   }
   function paintSubmit() {
     var miss = missing(fieldsFor(items[pos]));
@@ -261,8 +267,7 @@
     $("#work").hidden = finished; $("#finished").hidden = !finished;
     if (finished) { $("#finished-n").textContent = String(nDone()); return; }
     renderItem(items[pos]); renderFields(items[pos]);
-    var act = document.querySelector("#fields .field.active");
-    if (act && act.scrollIntoView && window.matchMedia("(max-width: 59.99rem)").matches && active > 0) act.scrollIntoView({ block: "nearest" });
+    showActive();
   }
 
   /* ---- keyboard ---- */
