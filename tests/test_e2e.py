@@ -33,7 +33,8 @@ def test_site_files_exist(demo) -> None:
     root, _ = demo
     for f in ("index.html", "app.js", "style.css", "feed.xml", "feed.json", "brief/latest.md", "brief/latest.html",
               "data/meta.json", "data/events.json", "data/clusters.json", "data/signals.json",
-              "data/eventstudy.json", "data/sources.json", "data/quality.json", "data/brief.json", ".nojekyll"):
+              "data/eventstudy.json", "data/sources.json", "data/quality.json", "data/brief.json", "data/rules.json",
+              ".nojekyll"):
         assert (root / "site" / f).exists(), f
 
 
@@ -193,3 +194,40 @@ def test_skip_keeps_the_committed_event_study_when_prices_are_absent(demo, tmp_p
     # without --skip the stage runs, finds no prices and withdraws its outputs (the old site.yml behaviour)
     assert main(args) == 0
     assert not (data / "derived" / "eventstudy_events.csv").exists()
+
+
+def test_round2_contract_additions(demo, repo_root) -> None:
+    """Deep links, entity pages, "how was this classified" and "check it yourself" need these fields."""
+    import re
+
+    root, _ = demo
+    meta, events = load(root, "meta.json"), load(root, "events.json")["events"]
+    assert meta["repository"].startswith("https://github.com/")
+    assert all(e["raw_uid"] and e["fetched_at"] for e in events)
+    drugs = {e["id"]: e for e in meta["entities"] if e["type"] == "drug"}
+    assert "Wegovy" in drugs["semaglutide"]["aliases"] and "in_faers" in drugs["semaglutide"]
+    assert all("aliases" in e for e in meta["entities"])
+    rules = load(root, "rules.json")
+    assert [s["method"] for s in rules["decision_order"]] == ["structured", "rules", "model", "none"]
+    assert rules["thresholds"] == {"rules": 0.6, "model": 0.8, "structured": 0.97}
+    from event_radar.classify.lfs import LABELING_FUNCTIONS
+
+    assert [r["name"] for r in rules["rules"]] == [lf.name for lf in LABELING_FUNCTIONS]
+    for r in rules["rules"]:  # every rule's pattern was read from the rule object and is a valid expression
+        assert r["votes_for"] and r["pattern"] and r["looks_at"] in ("title", "title and summary")
+        re.compile(r["pattern"])
+    # every rule name stored on an event is explained by the catalog
+    assert {k for e in events for k in e["rule_votes"]} <= {r["name"] for r in rules["rules"]}
+    rep = load(root, "signals.json")["meta"]["reproduce"]
+    assert rep["endpoint"].endswith("/drug/event.json") and rep["window"].startswith("receivedate:[")
+    assert "SEMAGLUTIDE" in rep["drug_clause"]["semaglutide"] and "api_key" not in json.dumps(rep)
+    page = (root / "site" / "brief" / "latest.html").read_text("utf-8")
+    assert 'href="../style.css"' in page and "../#event/" in page and "SYNTHETIC" in page
+    # the front-end routes that these fields feed exist (a cheap guard against a half-reverted app.js)
+    app = (root / "site" / "app.js").read_text("utf-8")
+    for name in ("function pageEvent", "function pageEntity", "function pageSignal", "function downloadCsv",
+                 "function explainHtml", "function syncUrl"):
+        assert name in app, name
+    html = (root / "site" / "index.html").read_text("utf-8")
+    assert 'id="quick-q"' in html and 'href="#entity"' in html
+    assert not re.search(r"""(?:src|href)=["']https?://(?!github\.com|emmazhao422\.github\.io)""", html)  # no CDN

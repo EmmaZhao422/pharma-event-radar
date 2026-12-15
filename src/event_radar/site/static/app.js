@@ -35,7 +35,15 @@ async function load() {
   const names = ["meta", "events", "clusters", "signals", "eventstudy", "sources", "quality", "brief"];
   const res = await Promise.all(names.map((n) => fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(`data/${n}.json returned ${r.status}`); return r.json(); })));
   names.forEach((n, i) => (D[n] = res[i]));
+  /* optional file (added in review round 2): the rule catalog behind "how was this classified" */
+  D.rules = await fetch("data/rules.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  D.ruleByName = Object.fromEntries(((D.rules || {}).rules || []).map((r) => [r.name, r]));
   D.entityName = Object.fromEntries(D.meta.entities.map((e) => [e.id, e.name]));
+  D.entity = Object.fromEntries(D.meta.entities.map((e) => [e.id, e]));
+  /* search text of an event: its own words plus the canonical name of each linked entity (an
+     item that says "Lilly" is found by "Eli Lilly"). Brand names are NOT expanded: "Wegovy"
+     must not return Ozempic items. The count line offers the entity's page for that instead. */
+  D.events.events.forEach((e) => { e._hay = [e.title, e.summary, e.publisher, lab(e.type), (e.entities || []).map((x) => x.name).join(" ")].join(" ").toLowerCase(); });
   D.byId = Object.fromEntries(D.events.events.map((e) => [e.id, e]));
   D.cluster = Object.fromEntries(D.clusters.clusters.map((c) => [c.cluster_id, c]));
   $("#market-name").textContent = D.meta.market.name;
@@ -48,22 +56,52 @@ async function load() {
   window.addEventListener("hashchange", () => route(true));
   route(false);
 }
-const PAGES = { briefing: pageBriefing, stream: pageBriefing, events: pageBriefing, stories: pageStories, signals: pageSignals, eventstudy: pageEventStudy, brief: pageBrief, sources: pageSources, quality: pageQuality };
-const TITLES = { briefing: "Briefing", stream: "Stream", stories: "Stories", signals: "Safety signals", eventstudy: "Event study", brief: "Weekly brief", sources: "Sources", quality: "Quality" };
+const PAGES = { briefing: pageBriefing, stream: pageBriefing, events: pageBriefing, stories: pageStories, signals: pageSignals, eventstudy: pageEventStudy, brief: pageBrief, sources: pageSources, quality: pageQuality, event: pageEvent, entity: pageEntity, signal: pageSignal };
+const TITLES = { briefing: "Briefing", stream: "Stream", stories: "Stories", signals: "Safety signals", eventstudy: "Event study", brief: "Weekly brief", sources: "Sources", quality: "Quality", event: "Event", entity: "Drugs and companies", signal: "Safety signal" };
+const TAB = { event: "stream", signal: "signals" };
+/* The address is the state: "#page/arg/arg?query". Filters of the stream live in the query
+   (#stream?entity=orforglipron&from=2026-06-14), so a filtered view can be bookmarked and sent. */
+function parseHash() {
+  const raw = (location.hash || "#briefing").slice(1), i = raw.indexOf("?");
+  const parts = (i < 0 ? raw : raw.slice(0, i)).split("/").map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+  return { page: parts[0], args: parts.slice(1), query: new URLSearchParams(i < 0 ? "" : raw.slice(i + 1)) };
+}
+const FKEYS = { q: "q", type: "type", entity: "entity", polarity: "pol", from: "from", to: "to" };
+function readState(query) {
+  Object.entries(FKEYS).forEach(([k, u]) => { state[k] = query.get(u) || ""; });
+  if (state.from && !ymd(state.from)) state.from = ""; if (state.to && !ymd(state.to)) state.to = "";
+  state.sort = query.get("sort") === "importance" ? "importance" : "date"; state.canonical = query.get("all") !== "1"; state.limit = 60;
+}
+function stateQuery() {
+  const q = new URLSearchParams();
+  Object.entries(FKEYS).forEach(([k, u]) => { if (String(state[k]).trim()) q.set(u, String(state[k]).trim()); });
+  if (state.sort === "importance") q.set("sort", "importance"); if (!state.canonical) q.set("all", "1");
+  return q.toString();
+}
+/* keep the address in step with the filters without adding a history entry per keystroke */
+function syncUrl() { const qs = stateQuery(), { page, query } = parseHash(); if (qs || query.toString() || page === "stream") history.replaceState(null, "", "#stream" + (qs ? "?" + qs : "")); }
 function route(fromNav) {
-  let page = (location.hash || "#briefing").slice(1).split("/")[0];
+  let { page, args, query } = parseHash();
   if (page === "events") page = "stream";
   if (!PAGES[page]) page = "briefing";
-  $$("#tabs a").forEach((a) => { if (a.getAttribute("href") === "#" + page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  const tab = TAB[page] || page;
+  $$("#tabs a").forEach((a) => { if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.title = `${TITLES[page]} · ${D.meta.market.name} · Pharma Event Radar`;
   $("#tip").hidden = true;
   const fn = PAGES[page];
-  if (!(fn === pageBriefing && current === "briefing")) { fn(); current = fn === pageBriefing ? "briefing" : page; }
+  if (page === "stream") readState(query);
+  if (fn !== pageBriefing) { fn(...args); current = page; }
+  else if (current !== "briefing") { fn(); current = "briefing"; }
+  else if (page === "stream") { fillFilters(); drawStream(false); drawStrip(); }
   fitTables();
   if (page === "stream") { const s = $("#stream"); if (s) s.scrollIntoView(); }
   else if (fromNav) window.scrollTo(0, 0);
   if (fromNav) $("#app").focus({ preventScroll: true });
 }
+(function quickSearch() {
+  const f = $("#quick"); if (!f) return;
+  f.addEventListener("submit", (ev) => { ev.preventDefault(); const q = $("#quick-q").value.trim(); if (!q) return; const hit = entityMatches(q)[0]; location.hash = hit && hit.exact ? "#entity/" + encodeURIComponent(hit.e.id) : "#stream?q=" + encodeURIComponent(q); $("#quick-q").value = ""; });
+})();
 (function theme() {
   const root = document.documentElement, btn = $("#theme-toggle"), mq = window.matchMedia("(prefers-color-scheme: dark)");
   const dark = () => (root.dataset.theme ? root.dataset.theme === "dark" : mq.matches);
@@ -80,10 +118,13 @@ let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTime
 const PM = { "1": '<svg class="pm p1" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8 9.7 9.2H.3z"/></svg>', "-1": '<svg class="pm p-1" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 9.2.3.8h9.4z"/></svg>', "0": '<svg class="pm p0" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6"/></svg>' };
 function polHtml(e, max = 6) {
   const ps = e.polarity || [];
-  const out = ps.slice(0, max).map((p) => `<span class="pol" title="${esc(`${POL[p.polarity]} for ${D.entityName[p.entity_id] || p.entity_id} (${p.role}): ${p.basis}`)}">${PM[String(p.polarity)] || PM["0"]}<span class="vh">${POL[p.polarity]} for </span>${esc(D.entityName[p.entity_id] || p.entity_id)}</span>`);
+  const out = ps.slice(0, max).map((p) => `<a class="pol" href="${entHref(p.entity_id)}" title="${esc(`${POL[p.polarity]} for ${D.entityName[p.entity_id] || p.entity_id} (${p.role}): ${p.basis}`)}">${PM[String(p.polarity)] || PM["0"]}<span class="vh">${POL[p.polarity]} for </span>${esc(D.entityName[p.entity_id] || p.entity_id)}</a>`);
   if (ps.length > max) out.push(`<span class="pol muted">and ${ps.length - max} more</span>`);
   return out.join("");
 }
+const entHref = (id) => "#entity/" + encodeURIComponent(id);
+const evHref = (id) => "#event/" + encodeURIComponent(id);
+const sigHref = (p) => "#signal/" + encodeURIComponent(p.drug) + "/" + encodeURIComponent(p.reaction);
 const typeChip = (t) => `<span class="chip type">${esc(lab(t))}</span>`;
 const chips = (e) => `<div class="chips">${typeChip(e.type)}${e.synthetic ? '<span class="chip syn">SYNTHETIC</span>' : ""}${polHtml(e)}</div>`;
 const imp = (v) => (isNum(v) ? `<span class="imp" title="Importance ${fmt(v, 0)} of 100"><span class="vh">Importance </span>${fmt(v, 0)}<i style="--v:${Math.max(0, Math.min(100, v)).toFixed(0)}%"></i></span>` : "");
@@ -163,7 +204,7 @@ function pageBriefing() {
     const e = ev(lead);
     h += `<article class="lead-story"><h2><a href="${safeUrl(e.url)}" rel="noopener" target="_blank">${headline(e.title)}</a></h2>${chips(e)}
     ${lead.it.what_changed && lead.it.what_changed !== e.title ? `<p class="summary">${esc(lead.it.what_changed)}</p>` : ""}
-    <p class="byline"><span><b>${esc(e.publisher || e.source_id || "")}</b>${e.tier_label ? ", " + esc(tier(e.tier_label)) : ""}</span><time datetime="${esc(e.date)}">${fdate(e.date)}</time>${imp(e.importance)}${e.cluster_size > 1 ? `<span>${e.cluster_size} sources</span>` : ""}<a href="#brief">What changed, so what, confidence</a></p></article>`;
+    <p class="byline"><span><b>${esc(e.publisher || e.source_id || "")}</b>${e.tier_label ? ", " + esc(tier(e.tier_label)) : ""}</span><time datetime="${esc(e.date)}">${fdate(e.date)}</time>${imp(e.importance)}${e.cluster_size > 1 ? `<span>${e.cluster_size} sources</span>` : ""}${e.id ? `<a href="${evHref(e.id)}">Record, classification and score</a>` : ""}<a href="#brief">What changed, so what, confidence</a></p></article>`;
   } else h += `<div class="empty lead-story"><h3>No events yet</h3><p>The stream is empty in this build. Check the <a href="#sources">source health</a> page.</p></div>`;
   h += `<aside class="note" aria-label="How to read this page"><ul>
     <li><strong>${esc(D.meta.disclaimer.split(". ")[0])}.</strong> ${esc(D.meta.disclaimer.split(". ").slice(1).join(". "))}</li>
@@ -173,7 +214,7 @@ function pageBriefing() {
 
   if (rest.length) {
     h += `<section class="band" aria-labelledby="h-week"><div class="row"><h2 class="label" id="h-week">${fallback ? "Recent top stories" : "Also this week"}<small>ranked by importance</small></h2>
-    <ol class="ranked" start="2">${rest.map((x, i) => { const e = ev(x); return `<li><span class="rank" aria-hidden="true">${i + 2}</span><h3><a href="${safeUrl(e.url)}" rel="noopener" target="_blank">${headline(e.title)}</a></h3>${chips(e)}<div class="side">${imp(e.importance)}<span>${esc(e.publisher || e.source_id || "")}, <time datetime="${esc(e.date)}">${fdate(e.date).slice(0, -5)}</time></span></div></li>`; }).join("")}</ol>
+    <ol class="ranked" start="2">${rest.map((x, i) => { const e = ev(x); return `<li><span class="rank" aria-hidden="true">${i + 2}</span><h3><a href="${safeUrl(e.url)}" rel="noopener" target="_blank">${headline(e.title)}</a></h3>${chips(e)}<div class="side">${imp(e.importance)}<span>${esc(e.publisher || e.source_id || "")}, <time datetime="${esc(e.date)}">${fdate(e.date).slice(0, -5)}</time></span>${e.id ? `<a href="${evHref(e.id)}">Record</a>` : ""}</div></li>`; }).join("")}</ol>
     <aside class="note"><ul><li><strong>Importance runs from 0 to 100.</strong> It is a weighted sum${weights.length ? " of " + esc(weights.join(", ")) : ""}. The weights are judgments recorded in the methodology, not estimates. Open any item in the stream to see its components.</li><li>The <a href="#brief">weekly brief</a> gives each story's rule-based reading, its confidence and every source link.</li></ul></aside></div></section>`;
   }
 
@@ -190,7 +231,7 @@ function pageBriefing() {
   const types = D.meta.taxonomy.event_types, ents = D.meta.entities.slice().sort((a, b) => a.name.localeCompare(b.name));
   h += `<section class="band" id="stream" aria-labelledby="h-stream"><div class="row"><h2 class="label" id="h-stream">Full stream<small>${int(D.meta.counts.events)} items in ${int(D.meta.counts.stories)} stories</small></h2>
   <div class="wide"><form class="filters" id="filters" role="search" aria-label="Filter the stream" onsubmit="return false">
-   <label class="grow">Search<input type="search" id="f-q" placeholder="Title or summary" autocomplete="off"></label>
+   <label class="grow">Search<input type="search" id="f-q" placeholder="Words, a brand or code name, a company; &quot;exact phrase&quot;" autocomplete="off"></label>
    <label>Type<select id="f-type"><option value="">All types</option>${types.map((t) => `<option value="${esc(t)}">${esc(cap(lab(t)))}</option>`).join("")}</select></label>
    <label>Company or drug<select id="f-entity"><option value="">All</option>${ents.map((x) => `<option value="${esc(x.id)}">${esc(x.name)} (${esc(x.type)})</option>`).join("")}</select></label>
    <label>Polarity<select id="f-pol"><option value="">Any</option><option value="1">Positive</option><option value="-1">Negative</option><option value="0">Neutral</option></select></label>
@@ -200,30 +241,60 @@ function pageBriefing() {
   </form><p class="count" id="count" aria-live="polite"></p><div class="stream" id="list"></div><div class="more" id="more"></div></div></div></section>`;
   $("#app").innerHTML = h;
 
-  const bind = (id, key, evn = "change") => { const el = $(id); el.value = state[key]; el.addEventListener(evn, () => { state[key] = el.value; state.limit = 60; drawStream(); }); };
+  const bind = (id, key, evn = "change") => { const el = $(id); el.addEventListener(evn, () => { state[key] = el.value; state.limit = 60; drawStream(); if (key === "from" || key === "to") drawStrip(); }); };
   bind("#f-type", "type"); bind("#f-entity", "entity"); bind("#f-pol", "polarity"); bind("#f-from", "from"); bind("#f-to", "to"); bind("#f-q", "q", "input"); bind("#f-sort", "sort");
-  $("#f-all").checked = !state.canonical; $("#f-all").addEventListener("change", (e) => { state.canonical = !e.target.checked; drawStream(); });
+  fillFilters(); $("#f-all").addEventListener("change", (e) => { state.canonical = !e.target.checked; drawStream(); });
   $("#list").addEventListener("toggle", (ev) => { const d = ev.target; if (d.tagName === "DETAILS" && d.open && !d.dataset.done) { d.dataset.done = "1"; $(".detail", d).innerHTML = detailHtml(D.byId[d.dataset.id]); } }, true);
-  $("#more").addEventListener("click", (ev) => { if (ev.target.closest("button")) { state.limit += 60; drawStream(); } });
-  $("#count").addEventListener("click", (ev) => { if (ev.target.closest("button")) { Object.assign(state, { type: "", polarity: "", entity: "", from: "", to: "", q: "", canonical: true, limit: 60 }); ["#f-type", "#f-entity", "#f-pol", "#f-from", "#f-to", "#f-q"].forEach((id) => ($(id).value = "")); $("#f-all").checked = false; drawStream(); drawStrip(); } });
+  $("#more").addEventListener("click", (ev) => { if (ev.target.closest("button")) { state.limit += 60; drawStream(false); } });
+  $("#count").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.act === "csv") { downloadCsv(sortedStream(), "stream" + (stateQuery() ? "-filtered" : "")); return; }
+    if (b.dataset.act === "link") { copyText(location.href, b); return; }
+    Object.assign(state, { type: "", polarity: "", entity: "", from: "", to: "", q: "", canonical: true, sort: "date", limit: 60 }); fillFilters(); drawStream(); drawStrip(); });
   $("#strip-toggle").addEventListener("click", (ev) => { const t = $("#strip-table"); t.hidden = !t.hidden; ev.target.setAttribute("aria-expanded", String(!t.hidden)); ev.target.textContent = t.hidden ? "View as table" : "Hide table"; fitTables(); });
   $("#strip-table").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-from]"); if (b) pickWeek(b.dataset.from, b.dataset.to); });
   drawStrip(); drawStream();
 }
-function filtered() {
-  const q = state.q.trim().toLowerCase();
-  return D.events.events.filter((e) =>
-    (!state.canonical || e.is_canonical) && (!state.type || e.type === state.type) &&
-    (!state.entity || (e.entities || []).some((x) => x.id === state.entity)) &&
-    (!state.polarity || (e.polarity || []).some((p) => String(p.polarity) === state.polarity && (!state.entity || p.entity_id === state.entity))) &&
-    (!state.from || e.date >= state.from) && (!state.to || e.date <= state.to) &&
-    (!q || (e.title + " " + (e.summary || "")).toLowerCase().includes(q)));
+function fillFilters() {
+  const set = (id, v) => { const el = $(id); if (el) el.value = v; };
+  set("#f-type", state.type); set("#f-entity", state.entity); set("#f-pol", state.polarity); set("#f-from", state.from); set("#f-to", state.to); set("#f-q", state.q); set("#f-sort", state.sort);
+  if ($("#f-all")) $("#f-all").checked = !state.canonical;
 }
-function drawStream() {
+/* search: every word (or "quoted phrase") must occur somewhere in the event's search text */
+const searchTerms = (q) => (String(q).toLowerCase().match(/"[^"]+"|\S+/g) || []).map((t) => t.replace(/^"|"$/g, "")).filter(Boolean);
+function entityMatches(q) {
+  const n = String(q).trim().toLowerCase(); if (n.length < 3) return [];
+  return D.meta.entities.map((e) => { const names = [e.id, e.name, ...(e.aliases || []), ...(e.brands || [])].map((x) => String(x).toLowerCase()); return { e, exact: names.includes(n), part: names.some((x) => x.includes(n)) }; }).filter((x) => x.part).sort((a, b) => b.exact - a.exact);
+}
+function filtered(st = state) {
+  const terms = searchTerms(st.q);
+  return D.events.events.filter((e) =>
+    (!st.canonical || e.is_canonical) && (!st.type || e.type === st.type) &&
+    (!st.entity || (e.entities || []).some((x) => x.id === st.entity)) &&
+    (!st.polarity || (e.polarity || []).some((p) => String(p.polarity) === st.polarity && (!st.entity || p.entity_id === st.entity))) &&
+    (!st.from || e.date >= st.from) && (!st.to || e.date <= st.to) &&
+    terms.every((t) => e._hay.includes(t)));
+}
+function sortedStream() {
   const rows = filtered(), byImp = state.sort === "importance";
-  rows.sort((a, b) => (byImp ? (b.importance || 0) - (a.importance || 0) || b.date.localeCompare(a.date) : b.date.localeCompare(a.date) || (b.importance || 0) - (a.importance || 0)));
+  return rows.sort((a, b) => (byImp ? (b.importance || 0) - (a.importance || 0) || b.date.localeCompare(a.date) : b.date.localeCompare(a.date) || (b.importance || 0) - (a.importance || 0)));
+}
+/* CSV of exactly the rows on screen (all of them, not only the first 60). Cells that a
+   spreadsheet would run as a formula are prefixed with an apostrophe. */
+const CSV_COLS = [["date", (e) => e.date], ["type", (e) => e.type], ["importance", (e) => (isNum(e.importance) ? Math.round(e.importance) : "")], ["title", (e) => e.title], ["publisher", (e) => e.publisher || e.source_id], ["source_tier", (e) => e.tier_label], ["sources_in_story", (e) => e.cluster_size],
+  ["entities", (e) => (e.entities || []).map((x) => x.name).join("; ")], ["polarity", (e) => (e.polarity || []).map((p) => `${D.entityName[p.entity_id] || p.entity_id}: ${POL[p.polarity]}`).join("; ")], ["type_decided_by", (e) => e.type_method], ["type_confidence", (e) => e.type_confidence], ["url", (e) => e.url], ["event_id", (e) => e.id], ["record_on_site", (e) => location.href.split("#")[0] + evHref(e.id)]];
+const csvCell = (v) => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+function downloadCsv(rows, name) {
+  const body = [CSV_COLS.map((c) => c[0]).join(","), ...rows.map((e) => CSV_COLS.map((c) => csvCell(c[1](e))).join(","))].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + body], { type: "text/csv;charset=utf-8" }));
+  a.download = `pharma-event-radar-${D.meta.market.id}-${name}-${String(D.meta.generated_at).slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function copyText(text, btn) { const done = () => { const old = btn.textContent; btn.textContent = "Copied"; setTimeout(() => (btn.textContent = old), 1500); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => window.prompt("Copy this link", text)); else window.prompt("Copy this link", text); }
+function drawStream(sync = true) {
+  const rows = sortedStream();
+  if (sync) syncUrl();
   const active = state.type || state.entity || state.polarity || state.from || state.to || state.q.trim() || !state.canonical;
-  $("#count").innerHTML = `<span><b>${int(rows.length)}</b> ${state.canonical ? "stories" : "items"} match${rows.length === 1 && state.canonical ? "es" : ""}${state.from || state.to ? `, ${state.from ? "from " + fdate(state.from) : ""}${state.to ? " to " + fdate(state.to) : ""}` : ""}.</span>${active ? '<button class="btn" type="button">Clear filters</button>' : ""}`;
+  const pages = state.q.trim() ? entityMatches(state.q.trim()).slice(0, 4) : state.entity && D.entity[state.entity] ? [{ e: D.entity[state.entity] }] : [];
+  $("#count").innerHTML = `<span><b>${int(rows.length)}</b> ${state.canonical ? "stories" : "items"} match${rows.length === 1 && state.canonical ? "es" : ""}${state.from || state.to ? `, ${state.from ? "from " + fdate(state.from) : ""}${state.to ? " to " + fdate(state.to) : ""}` : ""}.</span>${active ? '<button class="btn" type="button">Clear filters</button><button class="btn" type="button" data-act="link">Copy link to this view</button>' : ""}${rows.length ? `<button class="btn" type="button" data-act="csv">Download CSV (${int(rows.length)} rows)</button>` : ""}${pages.length ? `<span class="pages">${state.q.trim() ? "The search matches the words as written. Everything under any of its names: " : "Page: "}${pages.map((x) => `<a href="${entHref(x.e.id)}">${esc(x.e.name)} (${esc(x.e.type)})</a>`).join(", ")}</span>` : ""}`;
   $("#list").innerHTML = rows.length ? rows.slice(0, state.limit).map(evRow).join("") : `<div class="empty" style="margin-top:1rem"><h3>Nothing matches these filters</h3><p>Widen the dates or clear the search. The stream only holds what the sources on the <a href="#sources">source health</a> page delivered.</p></div>`;
   $("#more").innerHTML = rows.length > state.limit ? `<button class="btn solid" type="button">Show 60 more</button><span>Showing ${int(Math.min(state.limit, rows.length))} of ${int(rows.length)}</span>` : rows.length ? `<span>End of list: ${int(rows.length)} shown.</span>` : "";
 }
@@ -231,7 +302,7 @@ function evRow(e) {
   return `<article class="ev"><div class="when"><time datetime="${esc(e.date)}">${fdate(e.date)}</time>${imp(e.importance)}</div>
   <h3><a href="${safeUrl(e.url)}" rel="noopener" target="_blank">${headline(e.title)}</a></h3>${chips(e)}
   ${e.summary && e.summary !== e.title ? `<p class="summary">${esc(e.summary)}</p>` : ""}
-  <p class="src">${srcLine(e)}</p>
+  <p class="src">${srcLine(e)} <a class="perma" href="${evHref(e.id)}">Permalink</a></p>
   <details data-id="${esc(e.id)}"><summary>Sources, classification and score</summary><div class="detail"></div></details></article>`;
 }
 function detailHtml(e) {
@@ -243,6 +314,8 @@ function detailHtml(e) {
   const car = e.car ? Object.entries(e.car).map(([sym, w]) => `${esc(sym)}: ` + Object.entries(w).map(([k, v]) => `CAR ${esc(k)} ${pct(v)}`).join(", ")).join("; ") : "";
   return `<p><b>Sources.</b> ${members.map((m) => `<a href="${safeUrl(m.url)}" rel="noopener" target="_blank">${esc(m.publisher)}</a> <span class="muted">(${esc(tier(m.tier_label))})</span>`).join(", ")}</p>
   <p><b>Type.</b> ${esc(cap(lab(e.type)))}, decided by ${esc(e.type_method)} with confidence ${fmt(e.type_confidence)}. Rule votes: ${votes}. Text model: ${probs}.</p>
+  <details class="why"><summary>How was this classified?</summary>${explainHtml(e)}</details>
+  <p><a href="${evHref(e.id)}">Open this event's own page</a> <span class="muted">(a link you can send; related events; the raw record)</span></p>
   <p><b>Polarity.</b> ${(e.polarity || []).map((p) => `${esc(D.entityName[p.entity_id] || p.entity_id)}: ${POL[p.polarity]} (${esc(p.role)}; ${esc(p.basis)})`).join("; ") || "No market company or drug is linked to this item."}</p>
   ${car ? `<p><b>Market reaction.</b> ${car}</p>` : ""}
   <table class="mini"><thead><tr><th scope="col">Importance component</th><th scope="col" class="num">Value</th><th scope="col" class="num">Weight</th><th scope="col" aria-hidden="true"></th></tr></thead><tbody>${comps}</tbody></table>`;
@@ -264,6 +337,7 @@ function drawStrip() {
   const ws = weeks(), W = Math.max(280, host.clientWidth), H = 104, m = { t: 26, b: 22 }, slot = W / ws.length, bw = Math.max(3, Math.min(22, slot - 2));
   const max = Math.max(1, ...ws.map((w) => w.n)), y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
   const peak = ws.reduce((a, w, i) => (w.n > ws[a].n ? i : a), 0), last = ws.length - 1;
+  if (stripFocus < 0 || stripFocus > last) stripFocus = last;
   $("#strip-sub").textContent = `stories per week, last ${ws.length} weeks`;
   let g = `<line class="base" x1="0" x2="${W}" y1="${H - m.b + 0.5}" y2="${H - m.b + 0.5}"/>`;
   let prevMonth = -1, lastLabelX = -99;
@@ -271,26 +345,41 @@ function drawStrip() {
     const x = i * slot + (slot - bw) / 2, top = y(w.n), hh = H - m.b - top, sel = state.from === w.from && state.to === w.to;
     const d = ymd(w.from);
     if (d[1] !== prevMonth) { prevMonth = d[1]; const lx = i * slot; if (lx - lastLabelX > 44 && lx < W - 30) { g += `<text x="${lx.toFixed(1)}" y="${H - 5}">${MONTHS[d[1] - 1].slice(0, 3)}${d[1] === 1 || lastLabelX < 0 ? " " + d[0] : ""}</text>`; lastLabelX = lx; } }
-    g += `<rect class="hit" data-i="${i}" x="${(i * slot).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H - m.b}"/>`;
+    g += `<rect class="hit" data-i="${i}" role="button" tabindex="${i === stripFocus ? 0 : -1}" aria-pressed="${sel}" aria-label="${esc(`Week of ${span(w.from, w.to)}: ${w.n} ${w.n === 1 ? "story" : "stories"}${w.top ? ". Top: " + w.top.title.slice(0, 90) : ""}`)}" x="${(i * slot).toFixed(1)}" y="0" width="${slot.toFixed(1)}" height="${H - m.b}"/>`;
     if (w.n) g += `<path class="col${i === last ? " now" : ""}${sel ? " sel" : ""}" d="M${x.toFixed(1)},${H - m.b}v${(-Math.max(1, hh - 2)).toFixed(1)}q0,-2 2,-2h${(bw - 4).toFixed(1)}q2,0 2,2v${Math.max(1, hh - 2).toFixed(1)}z" pointer-events="none"/>`;
     const blip = w.top && (w.top.importance || 0) >= 75;
     if (blip) g += `<circle class="blip" cx="${(x + bw / 2).toFixed(1)}" cy="${(top - 8).toFixed(1)}" r="4" pointer-events="none"/>`;
     if (i === peak || i === last) g += `<text class="val" x="${Math.max(8, Math.min(W - 8, x + bw / 2)).toFixed(1)}" y="${(top - (blip ? 17 : 5)).toFixed(1)}" text-anchor="middle">${w.n}</text>`;
   });
-  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stories per week for the last ${ws.length} weeks; the table view lists every week">${g}</svg>`;
-  $$(".hit", host).forEach((r) => {
-    const w = ws[+r.dataset.i];
-    tipOn(r, () => `<strong>Week of ${esc(span(w.from, w.to))}</strong>${w.n} ${w.n === 1 ? "story" : "stories"}${w.top ? `<br><span class="k">Top:</span> ${esc(w.top.title.slice(0, 120))} (${fmt(w.top.importance, 0)})` : ""}`);
-    r.addEventListener("click", () => pickWeek(w.from, w.to));
+  /* a group of week buttons: Tab reaches the strip once, the arrow keys move between weeks,
+     Enter or Space filters the stream to the focused week (same as a click) */
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Stories per week for the last ${ws.length} weeks. Arrow keys move between weeks; Enter filters the stream to a week.">${g}</svg>`;
+  const hits = $$(".hit", host);
+  hits.forEach((r) => {
+    const i = +r.dataset.i, w = ws[i];
+    const tipHtml = () => `<strong>Week of ${esc(span(w.from, w.to))}</strong>${w.n} ${w.n === 1 ? "story" : "stories"}${w.top ? `<br><span class="k">Top:</span> ${esc(w.top.title.slice(0, 120))} (${fmt(w.top.importance, 0)})` : ""}`;
+    tipOn(r, tipHtml);
+    r.addEventListener("click", () => { stripFocus = i; pickWeek(w.from, w.to); });
+    r.addEventListener("focus", () => { stripFocus = i; hits.forEach((x) => x.setAttribute("tabindex", x === r ? "0" : "-1")); const b = r.getBoundingClientRect(); tipShow(tipHtml(), b.left + b.width / 2, b.top + 8); });
+    r.addEventListener("blur", tipHide);
+    r.addEventListener("keydown", (ev) => {
+      const go = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: last }[ev.key];
+      if (go !== undefined) { ev.preventDefault(); const t = hits[Math.max(0, Math.min(last, go))]; if (t) t.focus(); }
+      else if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); stripFocus = i; pickWeek(w.from, w.to, true); }
+    });
   });
   $("#strip-table").innerHTML = `<div class="table-wrap" style="margin-top:.6rem"><table class="stack"><thead><tr><th scope="col">Week</th><th scope="col" class="num">Stories</th><th scope="col">Highest-scored story</th><th scope="col" class="num">Score</th></tr></thead><tbody>${ws.slice().reverse().map((w) => `<tr><td data-l="Week"><button class="btn link" type="button" data-from="${w.from}" data-to="${w.to}">${esc(span(w.from, w.to))}</button></td><td class="num" data-l="Stories">${w.n}</td><td data-l="Top story">${w.top ? esc(w.top.title) : ""}</td><td class="num" data-l="Score">${w.top ? fmt(w.top.importance, 0) : ""}</td></tr>`).join("")}</tbody></table></div>`;
 }
-function pickWeek(from, to) {
+let stripFocus = -1;
+function pickWeek(from, to, byKey = false) {
   const same = state.from === from && state.to === to;
   state.from = same ? "" : from; state.to = same ? "" : to; state.limit = 60;
   $("#f-from").value = state.from; $("#f-to").value = state.to;
   drawStream(); drawStrip();
-  if (!same) $("#stream").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  /* keyboard users stay on the strip (the redraw would otherwise drop the focus); the count
+     line is a live region, so the result is announced without moving them */
+  if (byKey) { const r = $(`#strip .hit[data-i="${stripFocus}"]`); if (r) r.focus(); }
+  else if (!same) $("#stream").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 /* safety signals to watch: newest and rising first, each with its IC interval on one shared scale */
@@ -314,7 +403,7 @@ function watchHtml() {
   const ps = watchList().slice(0, 6);
   if (!ps.length) return `<div class="empty"><h3>No watch-list pair meets the screening rule</h3><p>${int(meta.n_pairs)} pairs were screened. <a href="#signals">See the full table</a>.</p></div>`;
   const lo = Math.min(-0.5, ...ps.map((p) => p.ic025)), hi = Math.max(2, Math.ceil(Math.max(...ps.map((p) => p.ic975)) + 0.3));
-  return `<div><div class="watch"><div class="watch-head"><span>Drug and reaction (MedDRA term)</span><span>IC with 95% interval${forest(null, lo, hi, true)}</span><span>Reports</span><span>Trend</span></div><ul>${ps.map((p) => `<li><span class="pair">${esc(p.drug_name)} <span>and ${esc(String(p.reaction).toLowerCase())}</span></span>${forest(p, lo, hi)}<span class="counts"><b>${int(p.a)}</b> observed, ${fmt(p.expected, 1)} expected</span><span class="trend">${trendText(p)}</span></li>`).join("")}</ul></div>
+  return `<div><div class="watch"><div class="watch-head"><span>Drug and reaction (MedDRA term)</span><span>IC with 95% interval${forest(null, lo, hi, true)}</span><span>Reports</span><span>Trend</span></div><ul>${ps.map((p) => `<li><a class="pair" href="${sigHref(p)}">${esc(p.drug_name)} <span>and ${esc(String(p.reaction).toLowerCase())}</span></a>${forest(p, lo, hi)}<span class="counts"><b>${int(p.a)}</b> observed, ${fmt(p.expected, 1)} expected</span><span class="trend">${trendText(p)}</span></li>`).join("")}</ul></div>
   <p class="more"><a href="#signals">All ${int(meta.n_pairs)} pairs, quarterly trends and methods</a></p></div>`;
 }
 function srcState(s) { const h = s.health; if (!s.enabled) return "off"; if (!h) return "never"; if (h.ok) return "ok"; if (h.skipped_reason) return "skipped"; return "failed"; }
@@ -438,11 +527,11 @@ function pageSignals() {
     <label class="check"><input type="checkbox" id="s-sig"> Meets the screening rule</label><label class="check"><input type="checkbox" id="s-watch"> On the watch-list</label></form>
     ${meta.table_note ? `<div class="callout slim" style="margin-top:.8rem"><p><strong>Before reading any row.</strong> ${esc(meta.table_note)}</p></div>` : ""}
     <p class="count" id="s-count" aria-live="polite"></p><div id="s-table" style="margin-top:.6rem"></div>
-    <p class="note" style="margin-top:.7rem">Flags out of 4: Evans (PRR at least 2, chi-square at least 4, at least 3 reports), lower bound of ROR above 1, lower bound of IC (IC025) above 0, lower bound of EBGM (EB05) at least 2. A filled mark is on the market watch-list. PRR, ROR, IC and EBGM are four views of the same reporting ratio, not four independent tests.</p></div></div></section>`;
+    <p class="note" style="margin-top:.7rem">Flags out of 4: Evans (PRR at least 2, chi-square at least 4, at least 3 reports), lower bound of ROR above 1, lower bound of IC (IC025) above 0, lower bound of EBGM (EB05) at least 2. A filled mark is on the market watch-list. PRR, ROR, IC and EBGM are four views of the same reporting ratio, not four independent tests. Select a reaction to see the four counts behind its row, the arithmetic, and the openFDA queries that return those counts.</p></div></div></section>`;
   volcano($("#volcano"), pairs);
   const tb = table($("#s-table"), { pageSize: 50, sort: hasCal ? 6 : 5, dir: -1, rows: pairs, empty: "No pair matches these filters.", cols: [
     { h: "Drug", w: "7.5rem", val: (p) => p.drug_name, cls: "name", cell: (p) => esc(p.drug_name) },
-    { h: "Reaction <small>MedDRA preferred term</small>", w: "16rem", val: (p) => p.reaction, cell: (p) => `${p.on_watchlist ? '<span class="lede-mark" title="On the watch-list"></span><span class="vh">Watch-list: </span> ' : ""}${esc(String(p.reaction).toLowerCase())}${p.is_negative_control ? ' <span class="chip">negative control</span>' : ""}${p.caveat ? `<small>Caveat: ${esc(p.caveat)}.</small>` : ""}` },
+    { h: "Reaction <small>MedDRA preferred term</small>", w: "16rem", val: (p) => p.reaction, cell: (p) => `${p.on_watchlist ? '<span class="lede-mark" title="On the watch-list"></span><span class="vh">Watch-list: </span> ' : ""}<a href="${sigHref(p)}" title="The four counts behind this row and how to check them">${esc(String(p.reaction).toLowerCase())}</a>${p.is_negative_control ? ' <span class="chip">negative control</span>' : ""}${p.caveat ? `<small>Caveat: ${esc(p.caveat)}.</small>` : ""}` },
     { h: "Reports <small>expected</small>", num: true, val: (p) => p.a, cell: (p) => `${int(p.a)}<small>${fmt(p.expected, 1)}</small>` },
     { h: "PRR <small>95% interval</small>", num: true, val: (p) => p.prr, cell: (p) => `${fmt(p.prr)}<small>${fmt(p.prr_lo)} to ${fmt(p.prr_hi)}</small>` },
     { h: "ROR <small>95% interval</small>", num: true, val: (p) => p.ror, cell: (p) => `${fmt(p.ror)}<small>${fmt(p.ror_lo)} to ${fmt(p.ror_hi)}</small>${isNum(p.ror_noclass) ? `<small>class excluded ${fmt(p.ror_noclass)}</small>` : ""}` },
@@ -544,11 +633,11 @@ function pageBrief() {
   const b = D.brief || {}, items = b.items || [];
   $("#app").innerHTML = `<header class="page-head"><p class="dateline">${esc(b.market || D.meta.market.name)}${b.week_end ? `, week of ${esc(span(b.week_start, b.week_end))}` : ""}</p><h1>Weekly brief</h1><p class="standfirst">${esc(b.summary || "")}</p>${b.summary_source === "llm" ? '<p class="dateline" style="margin-top:.5rem">The summary paragraph was drafted by a language model from the items below.</p>' : ""}</header>
   <section class="band"><div class="row"><h2 class="label">Top stories<small>ranked by importance</small></h2>
-  <div style="border-top:2px solid var(--ink)">${items.map((it, i) => { const e = D.byId[it.event_id]; return `<article class="brief-item"><span class="rank" aria-hidden="true">${i + 1}</span><h3>${esc(it.title)}</h3>
+  <div style="border-top:2px solid var(--ink)">${items.map((it, i) => { const e = D.byId[it.event_id]; return `<article class="brief-item"><span class="rank" aria-hidden="true">${i + 1}</span><h3>${e ? `<a href="${evHref(e.id)}">${esc(it.title)}</a>` : esc(it.title)}</h3>
    <p class="byline"><time datetime="${esc(it.date)}">${fdate(it.date)}</time>${typeChip(it.type)}${imp(it.importance)}</p>${e && (e.polarity || []).length ? `<div class="chips" style="margin-top:.4rem">${polHtml(e)}</div>` : ""}
    <dl><div><dt>What changed</dt><dd>${esc(it.what_changed)}</dd></div><div><dt>So what</dt><dd>${esc(it.so_what)}</dd></div><div><dt>Confidence</dt><dd>${esc(cap(it.confidence))}</dd></div>
    <div><dt>Sources</dt><dd class="sans" style="font-family:var(--sans);font-stretch:90%;font-size:.95rem">${(it.sources || []).map((s) => `<a href="${safeUrl(s.url)}" rel="noopener" target="_blank">${esc(s.publisher)}</a>`).join(", ")}</dd></div></dl></article>`; }).join("") || `<div class="empty" style="margin-top:1rem"><h3>No stories this week</h3><p>No in-market event was recorded between the two dates above.</p></div>`}</div>
-  <aside class="note"><ul><li><strong>${esc((b.disclaimer || D.meta.disclaimer).split(". ")[0])}.</strong> ${esc((b.disclaimer || D.meta.disclaimer).split(". ").slice(1).join(". "))}</li><li>"So what" is a rule-generated reading of who an event helps or hurts. It is not analysis and not advice.</li><li>Also available as <a href="brief/latest.md">Markdown</a> and <a href="brief/latest.html">plain HTML</a>.</li></ul></aside></div></section>
+  <aside class="note"><ul><li><strong>${esc((b.disclaimer || D.meta.disclaimer).split(". ")[0])}.</strong> ${esc((b.disclaimer || D.meta.disclaimer).split(". ").slice(1).join(". "))}</li><li>"So what" is a rule-generated reading of who an event helps or hurts. It is not analysis and not advice.</li><li>Also available as <a href="brief/latest.html">a printable page</a> and as <a href="brief/latest.md">Markdown</a> to paste into an e-mail. Each headline links to the story's record on this site.</li></ul></aside></div></section>
   <section class="band"><div class="row"><h2 class="label">Safety signals</h2><div class="prose"><p>${esc(b.signals_note || "")}</p><p class="byline"><a href="#signals">Open the signal table</a></p></div></div></section>
   <section class="band"><div class="row"><h2 class="label">Market reaction</h2><div class="prose"><p>${esc(b.eventstudy_note || "")}</p><p class="byline"><a href="#eventstudy">Open the event study</a></p></div></div></section>`;
 }
@@ -568,7 +657,7 @@ function pageSources() {
     { h: "New", num: true, cell: (s) => (isNum((s.health || {}).records_new) ? int(s.health.records_new) : "–") },
     { h: "Events", num: true, cell: (s) => int(s.n_events) },
     { h: "Adapter", cls: "nowrap", cell: (s) => `<span class="${s.status === "blocked" ? "miss" : ""}">${esc(cap(lab(s.status.replace(/-/g, " "))))}</span>` },
-    { h: "Detail", cls: "any", cell: (s) => { const h = s.health || {}; const why = h.error || h.skipped_reason || s.status_note || ""; return `${why ? esc(why) : ""}<small>${emph(s.license_note || "")}</small>${s.backfill_note ? `<small>Backfill: ${emph(s.backfill_note)}</small>` : ""}`; } }] });
+    { h: "Detail", cls: "any", cell: (s) => { const h = s.health || {}; const why = [h.skipped_reason, h.error].filter(Boolean).join(". Last answer: ") || s.status_note || ""; return `${why ? esc(why) : ""}<small>${emph(s.license_note || "")}</small>${s.backfill_note ? `<small>Backfill: ${emph(s.backfill_note)}</small>` : ""}`; } }] });
 }
 function pageQuality() {
   const q = D.quality, c = q.classifier, g = q.gold, d = q.dedup;
@@ -608,5 +697,170 @@ function pageQuality() {
       { h: "Predicted", val: (r) => r.predicted, cell: (r) => (r.gold === r.predicted ? esc(lab(r.predicted)) : `<span class="miss">✕ ${esc(lab(r.predicted))}</span>`) }, { h: "Decided by", val: (r) => r.method, cell: (r) => esc(r.method) }] });
     $("#g-miss").addEventListener("change", (e) => tb.set((g.rows || []).filter((r) => !e.target.checked || r.gold !== r.predicted)));
   }
+}
+/* ------------------------------------------------------------------ how was this classified */
+const METHOD_WORD = { structured: "the source's own structure", rules: "labeling rules", model: "the text model", llm: "the optional language-model check", none: "nothing confident, so the fallback type" };
+function explainHtml(e) {
+  const R = D.rules, votes = Object.entries(e.rule_votes || {}), probs = Object.entries(e.model_probs || {});
+  const clip = (t, n = 260) => (String(t).length > n ? String(t).slice(0, n) + " …" : String(t));
+  const kinds = [...new Set(votes.map(([, v]) => v))];
+  const steps = R ? `<ol class="ladder">${R.decision_order.map((s) => `<li class="${s.method === e.type_method ? "on" : ""}"><b>${esc(cap(s.method))}.</b> ${esc(s.text)}${s.method === e.type_method ? " <strong>This step decided this item.</strong>" : ""}</li>`).join("")}${e.type_method === "llm" ? '<li class="on"><b>Language model.</b> The optional check was switched on for this build and changed a low-confidence label. <strong>This step decided this item.</strong></li>' : ""}</ol>` : "";
+  const ruleRows = votes.map(([name, v]) => { const r = D.ruleByName[name]; return `<tr><td class="name">${esc(name)}</td><td>${esc(lab(v))}</td><td class="any">${r ? `${esc(r.looks_at)} matches <code>${esc(clip(r.pattern))}</code>${r.also_requires ? `<small>and also <code>${esc(clip(r.also_requires, 140))}</code></small>` : ""}${r.unless ? `<small>unless <code>${esc(clip(r.unless, 140))}</code></small>` : ""}` : '<span class="muted">pattern not in this build</span>'}</td></tr>`; }).join("");
+  return `<div class="explain">
+  <p><b>${esc(cap(lab(e.type)))}</b> was decided by ${esc(METHOD_WORD[e.type_method] || e.type_method)}, with confidence ${fmt(e.type_confidence)}. The pipeline tries four steps in this order and stops at the first that applies:</p>${steps}
+  <p><b>Rules that fired on this item: ${votes.length}.</b> ${votes.length ? (kinds.length > 1 ? `They disagree (${kinds.map(lab).map(esc).join(" against ")}); the label model weighs them by estimated accuracy.` : "They agree.") : e.type_method === "structured" ? "None was needed." : "No rule matched the wording."}</p>
+  ${votes.length ? `<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Rule</th><th scope="col">Votes for</th><th scope="col">Because</th></tr></thead><tbody>${ruleRows}</tbody></table></div>` : ""}
+  <p><b>Text model</b> (a bag-of-words model trained on the rules' own labels): ${probs.length ? probs.map(([k, v]) => `${esc(lab(k))} ${fmt(v)}`).join(", ") : "not available for this item"}. It decides only when no rule does and it is at least ${R ? fmt(R.thresholds.model, 1) : "0.8"} sure.</p>
+  <p class="muted">${R ? esc(R.label_model) + " " : ""}Confidence is the method's own probability, not a measured error rate: the labels have not yet been checked against a person's on a held-out sample (<a href="#quality">Quality</a>). Patterns are regular expressions, shown as they are in the code${R && R.classifier_fingerprint ? `; rule set ${esc(R.classifier_fingerprint.slice(0, 12))}` : ""}.</p></div>`;
+}
+
+/* ------------------------------------------------------------------ one event (deep link) */
+function related(e, days = 30, max = 8) {
+  const ids = new Set((e.entities || []).filter((x) => x.type === "drug").map((x) => x.id));
+  const pool = ids.size ? ids : new Set((e.entities || []).map((x) => x.id));
+  if (!pool.size) return [];
+  const t = utc(e.date).getTime(), win = days * 864e5;
+  return D.events.events.filter((o) => o.is_canonical && o.cluster_id !== e.cluster_id && Math.abs(utc(o.date).getTime() - t) <= win && (o.entities || []).some((x) => pool.has(x.id)))
+    .sort((a, b) => Math.abs(utc(a.date).getTime() - t) - Math.abs(utc(b.date).getTime() - t) || (b.importance || 0) - (a.importance || 0)).slice(0, max);
+}
+function pageEvent(id) {
+  const e = D.byId[id];
+  if (!e) { $("#app").innerHTML = `<header class="page-head"><h1>Event not found</h1><p class="standfirst">No event with the id <code>${esc(id || "")}</code> is in this build. Ids are stable, but an item leaves the stream when its source record is withdrawn or falls outside the three-year window.</p><p class="byline" style="margin-top:.8rem"><a href="#stream">Open the stream</a></p></header>`; return; }
+  document.title = `${e.title.slice(0, 70)} · Pharma Event Radar`;
+  const c = e.cluster_size > 1 ? D.cluster[e.cluster_id] : null, canon = c && !e.is_canonical ? D.byId[c.canonical_id] : null;
+  const members = c ? c.members : [{ id: e.id, url: e.url, publisher: e.publisher || e.source_id, tier_label: e.tier_label, title: e.title, date: e.date, is_canonical: true }];
+  const comps = Object.entries(e.importance_components || {}).map(([k, v]) => `<tr><td>${esc(cap(lab(k)))}</td><td class="num">${fmt(v)}</td><td class="num">${fmt((e.importance_weights || {})[k])}</td><td class="num">${fmt(100 * v * ((e.importance_weights || {})[k] || 0), 1)}</td><td class="bar-cell" style="width:8rem"><i style="width:${Math.round(100 * Math.max(0, Math.min(1, v)))}%"></i></td></tr>`).join("");
+  const rel = related(e), repo = D.meta.repository || "";
+  const car = e.car ? Object.entries(e.car).map(([sym, w]) => `${esc(sym)}: ` + Object.entries(w).map(([k, v]) => `CAR ${esc(k)} ${pct(v)}`).join(", ")).join("; ") : "";
+  $("#app").innerHTML = `<header class="page-head"><p class="dateline"><a href="#stream">Stream</a> / event</p>
+    <h1 class="ev-title">${headline(e.title)}</h1><div class="chips" style="margin-top:.9rem">${typeChip(e.type)}${e.synthetic ? '<span class="chip syn">SYNTHETIC</span>' : ""}${polHtml(e, 12)}</div>
+    ${e.summary && e.summary !== e.title ? `<p class="standfirst">${esc(e.summary)}</p>` : ""}
+    <p class="byline" style="margin-top:.8rem"><span><b>${esc(e.publisher || e.source_id)}</b>, ${esc(tier(e.tier_label))}</span><time datetime="${esc(e.date)}">${fdate(e.date, true)}</time>${imp(e.importance)}<a href="${safeUrl(e.url)}" rel="noopener" target="_blank">Read the source</a><button class="btn" type="button" id="ev-copy">Copy link to this page</button></p>
+    ${canon ? `<p class="callout slim" style="margin-top:.9rem">This item is one of ${c.size} reports of the same story. The story is represented in the stream by <a href="${evHref(canon.id)}">${esc(canon.title)}</a>.</p>` : ""}</header>
+  <section class="band"><div class="row"><h2 class="label">Sources<small>${members.length === 1 ? "one report" : members.length + " reports of this story"}</small></h2>
+    <div class="table-wrap"><table class="stack"><thead><tr><th scope="col" style="width:7.5rem">Date</th><th scope="col" style="width:16rem">Source</th><th scope="col">Item</th></tr></thead><tbody>${members.map((m) => `<tr><td class="nowrap" data-l="Date">${fdate(m.date)}</td><td data-l="Source">${m.is_canonical && members.length > 1 ? '<span class="lede-mark" title="Canonical item"></span><span class="vh">Canonical item: </span> ' : ""}${esc(m.publisher)}<small>${esc(tier(m.tier_label))}</small></td><td data-l="Item"><a href="${safeUrl(m.url)}" rel="noopener" target="_blank">${esc(m.title)}</a>${m.id && m.id !== e.id ? ` <a class="perma" href="${evHref(m.id)}">record</a>` : ""}</td></tr>`).join("")}</tbody></table></div>
+    <aside class="note"><ul><li><strong>Follow the links.</strong> Titles and summaries are the sources' own words, shortened; type, polarity and score were added by this pipeline.</li></ul></aside></div></section>
+  <section class="band"><div class="row"><h2 class="label">How this was classified</h2><div class="detail-page">${explainHtml(e)}</div></div></section>
+  <section class="band"><div class="row"><h2 class="label">Polarity<small>the rule's prior reading</small></h2><div>${(e.polarity || []).length ? `<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Company or drug</th><th scope="col">Reading</th><th scope="col">Role in the item</th><th scope="col">Rule that gave it</th></tr></thead><tbody>${e.polarity.map((p) => `<tr><td class="name" data-l="Entity"><a href="${entHref(p.entity_id)}">${esc(D.entityName[p.entity_id] || p.entity_id)}</a></td><td data-l="Reading"><span class="pol">${PM[String(p.polarity)] || PM["0"]}${POL[p.polarity]}</span></td><td data-l="Role">${esc(p.role)}</td><td data-l="Rule">${esc(p.basis)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">No market company or drug is linked to this item, so no reading is offered.</p>'}</div>
+    <aside class="note"><ul><li><strong>A prior, not a measure of surprise.</strong> A readout that meets its endpoint is read as positive even when the market expected more. Not investment advice.</li></ul></aside></div></section>
+  <section class="band"><div class="row"><h2 class="label">Importance<small>${fmt(e.importance, 0)} of 100</small></h2><div><table class="mini"><thead><tr><th scope="col">Component</th><th scope="col" class="num">Value</th><th scope="col" class="num">Weight</th><th scope="col" class="num">Points</th><th scope="col" aria-hidden="true"></th></tr></thead><tbody>${comps}</tbody></table>${car ? `<p style="margin-top:.6rem"><b>Market reaction.</b> ${car}</p>` : ""}</div>
+    <aside class="note"><ul><li>Points are value × weight × 100 and add up to the score. The weights are judgments recorded in the methodology.</li></ul></aside></div></section>
+  <section class="band"><div class="row"><h2 class="label">Around this event<small>same ${(e.entities || []).some((x) => x.type === "drug") ? "drug" : "company"}, 30 days either side</small></h2><div class="wide">${rel.length ? `<div class="stream">${rel.map(evRow).join("")}</div>` : '<p class="muted">No other story about the same drug or company within 30 days.</p>'}
+    <p class="more">${(e.entities || []).map((x) => `<a href="${entHref(x.id)}">Everything about ${esc(x.name)}</a>`).join("")}</p></div></div></section>
+  <section class="band"><div class="row"><h2 class="label">Record<small>for checking</small></h2><dl class="facts">
+    <div><dt>Event id</dt><dd><code>${esc(e.id)}</code>, in <a href="data/events.json">data/events.json</a> (field <code>id</code>)</dd></div>
+    <div><dt>Story</dt><dd><code>${esc(e.cluster_id || "")}</code>, ${e.cluster_size} ${e.cluster_size === 1 ? "item" : "items"}${e.is_canonical ? "" : "; this is not the canonical one"}</dd></div>
+    <div><dt>Source adapter</dt><dd><a href="#sources">${esc(e.source_id)}</a>${e.fetched_at ? `, fetched ${fstamp(e.fetched_at)}` : ""}</dd></div>
+    ${e.raw_uid ? `<div><dt>Raw record</dt><dd><code>${esc(e.raw_uid)}</code>${repo && !D.meta.demo ? ` in <a href="${safeUrl(repo + "/tree/main/data/raw/" + e.source_id)}" rel="noopener" target="_blank">data/raw/${esc(e.source_id)}/</a> (one gzip JSON-lines file per fetch day; each record carries the request URL, time and content hash)` : ""}</dd></div>` : ""}
+    <div><dt>From a terminal</dt><dd><code>radar events --grep "${esc(e.title.slice(0, 40).replace(/"/g, ""))}" --format json</code></dd></div></dl></div></section>`;
+  $("#ev-copy").addEventListener("click", (ev) => copyText(location.href, ev.target));
+  $$(".stream", $("#app")).forEach((list) => list.addEventListener("toggle", (ev) => { const d = ev.target; if (d.tagName === "DETAILS" && d.dataset.id && d.open && !d.dataset.done) { d.dataset.done = "1"; $(".detail", d).innerHTML = detailHtml(D.byId[d.dataset.id]); } }, true));
+}
+
+/* ------------------------------------------------------------------ drugs and companies */
+const STAGE = { approved: "approved", filed: "filed", phase3: "phase 3", phase2: "phase 2", phase1: "phase 1", discontinued: "discontinued" };
+const lastDate = () => (D.meta.date_range || [])[1] || iso(new Date());
+const monthsBack = (n) => { const d = utc(lastDate()); d.setUTCMonth(d.getUTCMonth() - n); return iso(d); };
+function entityIndex() {
+  const from = monthsBack(6), count = {}, recent = {};
+  D.events.events.forEach((e) => { if (!e.is_canonical) return; (e.entities || []).forEach((x) => { count[x.id] = (count[x.id] || 0) + 1; if (e.date >= from) recent[x.id] = (recent[x.id] || 0) + 1; }); });
+  const rows = D.meta.entities.map((x) => ({ ...x, n: count[x.id] || 0, n6: recent[x.id] || 0 }));
+  const tbl = (kind) => ({ pageSize: 0, sort: 2, dir: -1, cls: "stack", rows: rows.filter((r) => r.type === kind), cols: kind === "drug" ? [
+    { h: "Drug", val: (r) => r.name.toLowerCase(), cls: "name", cell: (r) => `<a href="${entHref(r.id)}">${esc(r.name)}</a>${(r.brands || []).length ? `<small>${esc(r.brands.join(", "))}</small>` : ""}` },
+    { h: "Sponsor", val: (r) => D.entityName[r.sponsor] || "", cell: (r) => (r.sponsor ? `<a href="${entHref(r.sponsor)}">${esc(D.entityName[r.sponsor] || r.sponsor)}</a>` : "") },
+    { h: "Stories, last 6 months", num: true, val: (r) => r.n6, cell: (r) => int(r.n6) }, { h: "Stories, all", num: true, val: (r) => r.n, cell: (r) => int(r.n) },
+    { h: "Stage", val: (r) => r.stage || "", cell: (r) => esc(STAGE[r.stage] || r.stage || "") }, { h: "Mechanism", cell: (r) => esc(r.mechanism || "") }] : [
+    { h: "Company", val: (r) => r.name.toLowerCase(), cls: "name", cell: (r) => `<a href="${entHref(r.id)}">${esc(r.name)}</a>${r.ticker ? `<small>${esc(r.ticker)}</small>` : ""}` },
+    { h: "Role", val: (r) => r.role || "", cell: (r) => esc(lab(r.role || "")) },
+    { h: "Stories, last 6 months", num: true, val: (r) => r.n6, cell: (r) => int(r.n6) }, { h: "Stories, all", num: true, val: (r) => r.n, cell: (r) => int(r.n) },
+    { h: "Drugs in this market", cell: (r) => D.meta.entities.filter((d) => d.type === "drug" && d.sponsor === r.id).map((d) => `<a href="${entHref(d.id)}">${esc(d.name)}</a>`).join(", ") }] });
+  $("#app").innerHTML = `<header class="page-head"><h1>Drugs and companies</h1><p class="standfirst">One page per drug and per company in the market file: what the sources recorded about it, newest first, with an export.</p></header>
+  <section class="band"><div class="row flat"><h2 class="label">Drugs<small>${rows.filter((r) => r.type === "drug").length} in the market file</small></h2><div id="ent-drugs"></div></div></section>
+  <section class="band"><div class="row flat"><h2 class="label">Companies<small>${rows.filter((r) => r.type === "company").length} in the market file</small></h2><div><div id="ent-cos"></div>
+  <p class="note" style="margin-top:.7rem"><strong>A low count is not a quiet company.</strong> Counts follow what the sources expose (see <a href="#sources">source health</a>): a company whose newsroom blocks automated readers appears only through regulators, filings and the trade press. Stages and code names come from the market file, which an AI wrote and a person has not yet checked.</p></div></div></section>`;
+  table($("#ent-drugs"), tbl("drug")); table($("#ent-cos"), tbl("company"));
+}
+function pageEntity(id) {
+  if (!id) { entityIndex(); return; }
+  const x = D.entity[id];
+  if (!x) { $("#app").innerHTML = `<header class="page-head"><h1>Not in the market file</h1><p class="standfirst">No drug or company with the id <code>${esc(id)}</code>. <a href="#entity">See all drugs and companies</a>.</p></header>`; return; }
+  document.title = `${x.name} · ${D.meta.market.name} · Pharma Event Radar`;
+  const q = parseHash().query, win = ["6", "12", "all"].includes(q.get("window")) ? q.get("window") : "6", type = q.get("type") || "";
+  const from = win === "all" ? "" : monthsBack(+win), to = lastDate();
+  const all = D.events.events.filter((e) => e.is_canonical && (e.entities || []).some((y) => y.id === id));
+  const inWin = all.filter((e) => !from || e.date >= from), rows = inWin.filter((e) => !type || e.type === type).sort((a, b) => b.date.localeCompare(a.date) || (b.importance || 0) - (a.importance || 0));
+  const byType = {}; inWin.forEach((e) => (byType[e.type] = (byType[e.type] || 0) + 1));
+  const types = Object.entries(byType).sort((a, b) => b[1] - a[1]);
+  const drugs = x.type === "company" ? D.meta.entities.filter((d) => d.type === "drug" && d.sponsor === id) : [];
+  const sigs = x.type === "drug" ? (D.signals.pairs || []).filter((p) => p.drug === id) : [];
+  const watch = sigs.filter((p) => p.on_watchlist).sort((a, b) => (b.ic025 || -9) - (a.ic025 || -9));
+  const facts = x.type === "drug" ? [["Brands", (x.brands || []).join(", ")], ["Also written as", (x.aliases || []).filter((a) => !(x.brands || []).includes(a) && a.toLowerCase() !== x.name.toLowerCase()).join(", ")], ["Sponsor", x.sponsor ? `<a href="${entHref(x.sponsor)}">${esc(D.entityName[x.sponsor] || x.sponsor)}</a>` : "", true], ["Stage", STAGE[x.stage] || x.stage], ["Mechanism", x.mechanism], ["Route", x.route]]
+    : [["Role in this market", lab(x.role || "")], ["Listing used", x.ticker], ["Country", x.country], ["Also written as", (x.aliases || []).join(", ")], ["Drugs in this market", drugs.map((d) => `<a href="${entHref(d.id)}">${esc(d.name)}</a>`).join(", "), true]];
+  const months = []; rows.slice(0, 200).forEach((e) => { const k = e.date.slice(0, 7); if (!months.length || months[months.length - 1].k !== k) months.push({ k, rows: [] }); months[months.length - 1].rows.push(e); });
+  const link = (w, t) => `${entHref(id)}?window=${w}${t ? "&type=" + encodeURIComponent(t) : ""}`;
+  const streamQ = new URLSearchParams({ entity: id, ...(from ? { from } : {}), ...(type ? { type } : {}) }).toString();
+  $("#app").innerHTML = `<header class="page-head"><p class="dateline"><a href="#entity">Drugs and companies</a> / ${esc(x.type)}</p><h1>${esc(x.name)}</h1>
+    <p class="standfirst">${int(inWin.length)} ${inWin.length === 1 ? "story" : "stories"} ${win === "all" ? "in the whole record" : `in the ${win} months to ${fdate(to)}`}${win === "all" ? "" : `, ${int(all.length)} in the whole record`}${all.length ? `, the earliest dated ${fdate(all.reduce((m, e) => (e.date < m ? e.date : m), all[0].date))}` : ""}.</p></header>
+  <section class="band"><div class="row"><h2 class="label">In the market file</h2><dl class="facts">${facts.filter((f) => f[1]).map((f) => `<div><dt>${esc(f[0])}</dt><dd>${f[2] ? f[1] : esc(f[1])}</dd></div>`).join("")}</dl>
+    <aside class="note"><ul><li><strong>These facts are configuration, not findings.</strong> Names, stage and mechanism were written into the market file by an AI and await the owner's check.</li></ul></aside></div></section>
+  <section class="band"><div class="row"><h2 class="label">What happened<small>${win === "all" ? "whole record" : "last " + win + " months"}${type ? ", " + esc(lab(type)) : ""}</small></h2>
+    <div class="wide"><div class="seg" role="group" aria-label="Period">${[["6", "6 months"], ["12", "12 months"], ["all", "Everything"]].map(([w, l]) => `<a class="btn${w === win ? " solid" : ""}" href="${link(w, type)}"${w === win ? ' aria-current="true"' : ""}>${l}</a>`).join("")}
+      <button class="btn" type="button" id="ent-csv"${rows.length ? "" : " disabled"}>Download CSV (${int(rows.length)} rows)</button><a class="btn link" href="#stream?${esc(streamQ)}">Open in the stream to filter further</a></div>
+    ${types.length ? `<p class="typebar">${type ? `<a class="chip" href="${link(win, "")}">All types (${int(inWin.length)})</a>` : ""}${types.map(([t, n]) => `<a class="chip${t === type ? " on" : ""}" href="${link(win, t === type ? "" : t)}">${esc(lab(t))} ${n}</a>`).join("")}</p>` : ""}
+    ${rows.length ? months.map((m) => `<h3 class="month">${MONTHS[+m.k.slice(5, 7) - 1]} ${m.k.slice(0, 4)}<small>${m.rows.length}</small></h3><div class="stream">${m.rows.map(evRow).join("")}</div>`).join("") + (rows.length > 200 ? `<p class="more"><span>Showing the newest 200 of ${int(rows.length)}. The CSV has all of them.</span></p>` : "")
+      : `<div class="empty" style="margin-top:1rem"><h3>Nothing recorded in this period</h3><p>${all.length ? `There are ${int(all.length)} older stories: <a href="${link("all", "")}">show everything</a>. ` : ""}An empty list means the sources this build can read published nothing that names ${esc(x.name)}; it does not mean nothing happened. See <a href="#sources">source health</a> for what is missing.</p></div>`}</div></div></section>
+  ${x.type === "drug" ? `<section class="band"><div class="row"><h2 class="label">Safety reporting<small>FAERS screen</small></h2>${sigs.length ? `<div><p class="dateline" style="margin-bottom:.6rem"><strong>${int(sigs.filter((p) => p.signal).length)} of ${int(sigs.length)} screened reactions meet the screening rule.</strong> Watch-list reactions:</p>
+      <div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Reaction</th><th scope="col" class="num">Reports</th><th scope="col" class="num">ROR</th><th scope="col" class="num">ROR, calibrated</th><th scope="col" class="num">IC lower bound</th><th scope="col">Screen</th></tr></thead><tbody>${watch.map((p) => `<tr><td class="name" data-l="Reaction"><a href="${sigHref(p)}">${esc(String(p.reaction).toLowerCase())}</a>${p.caveat ? `<small>Caveat: ${esc(p.caveat)}.</small>` : ""}</td><td class="num" data-l="Reports">${int(p.a)}</td><td class="num" data-l="ROR">${fmt(p.ror)}</td><td class="num" data-l="Calibrated">${isNum(p.ror_cal) ? `${fmt(p.ror_cal)} <small>${fmt(p.ror_cal_lo)} to ${fmt(p.ror_cal_hi)}</small>` : "–"}</td><td class="num" data-l="IC025">${fmt(p.ic025)}</td><td data-l="Screen">${p.signal ? '<span class="flag">Meets rule</span>' : '<span class="muted">Below rule</span>'}</td></tr>`).join("") || '<tr><td colspan="6" class="muted">No watch-list reaction has a count for this drug.</td></tr>'}</tbody></table></div><p class="more"><a href="#signals">All pairs, caveats and methods</a></p></div>` : `<p class="muted">${x.in_faers ? "No FAERS counts for this drug in this build." : "Not screened: the drug is not marketed, or not long enough to have spontaneous reports."}</p>`}
+    <aside class="note"><ul><li><strong>Reports are not risk.</strong> ${esc((D.signals.meta || {}).table_note || "Counts of reports, not of patients. Not medical advice.")}</li></ul></aside></div></section>` : ""}`;
+  const csv = $("#ent-csv"); if (csv) csv.addEventListener("click", () => downloadCsv(rows, `${id}-${win === "all" ? "all" : win + "m"}${type ? "-" + type : ""}`));
+  $$(".stream", $("#app")).forEach((list) => list.addEventListener("toggle", (ev) => { const d = ev.target; if (d.tagName === "DETAILS" && d.dataset.id && d.open && !d.dataset.done) { d.dataset.done = "1"; $(".detail", d).innerHTML = detailHtml(D.byId[d.dataset.id]); } }, true));
+}
+
+/* ------------------------------------------------------------------ one drug-reaction pair, end to end */
+function pageSignal(drug, reaction) {
+  const meta = D.signals.meta || {}, p = (D.signals.pairs || []).find((r) => r.drug === drug && r.reaction === reaction);
+  if (!p) { $("#app").innerHTML = `<header class="page-head"><h1>Pair not in the table</h1><p class="standfirst">No row for <code>${esc(drug || "")}</code> and <code>${esc(reaction || "")}</code> in this build. <a href="#signals">Open the signal table</a>.</p></header>`; return; }
+  const name = `${p.drug_name} and ${String(p.reaction).toLowerCase()}`; document.title = `${name} · Safety signal · Pharma Event Radar`;
+  const a = p.a, b = p.b, c = p.c, d = p.d, N = p.n_total, E = (p.n_drug * p.n_reaction) / N;
+  const prr = (a / (a + b)) / (c / (c + d)), ror = (a * d) / (b * c), ic = Math.log2((a + 0.5) / (E + 0.5));
+  const z = 1.959964, se = Math.sqrt(1 / a + 1 / b + 1 / c + 1 / d), lo = Math.exp(Math.log(ror) - z * se), hi = Math.exp(Math.log(ror) + z * se);
+  const R = meta.reproduce, rq = R ? `${R.reaction_field}:%22${encodeURIComponent(p.reaction).replace(/%20/g, "+")}%22` : "", dq = R ? (R.drug_clause || {})[p.drug] : "";
+  const url = (parts) => `${R.endpoint}?search=${parts.join("+AND+")}&limit=1`;
+  const checks = R && dq ? [["Reports naming the drug and the reaction (a)", a, url([dq, rq, R.window])], ["Reports naming the drug (a + b)", p.n_drug, url([dq, R.window])], ["Reports naming the reaction (a + c)", p.n_reaction, url([rq, R.window])], ["All reports in the window (N)", N, url([R.window])]] : [];
+  const qrows = (D.signals.quarterly || {})[`${p.drug}|${p.reaction}`] || [];
+  const same = (x, y) => (isNum(x) && isNum(y) && Math.abs(x - y) <= 1e-4 * Math.max(1, Math.abs(y)) ? '<span class="muted">matches the table</span>' : `<span class="miss">table has ${fmt(y, 4)}</span>`);
+  const repo = D.meta.repository || "";
+  $("#app").innerHTML = `<header class="page-head"><p class="dateline"><a href="#signals">Safety signals</a> / one pair</p><h1 class="ev-title">${esc(cap(name))}</h1>
+    <p class="standfirst">${int(a)} reports name both, where ${fmt(E, 1)} would be expected if the drug and the reaction were reported independently of each other. ${p.signal ? "The pair meets the screening rule." : "The pair does not meet the screening rule."}</p>
+    <div class="callout slim" style="margin-top:1rem"><p><strong>Before reading the numbers.</strong> ${esc(meta.table_note || "Counts of reports, not of patients. Not medical advice.")}${p.caveat ? ` <strong>For this pair:</strong> ${esc(p.caveat)}.` : ""}</p></div></header>
+  <section class="band"><div class="row"><h2 class="label">The four counts<small>FAERS ${esc(meta.faers_version || "")}</small></h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col"></th><th scope="col" class="num">Reaction reported</th><th scope="col" class="num">Reaction not reported</th><th scope="col" class="num">Total</th></tr></thead><tbody>
+      <tr><td class="name">Reports naming ${esc(p.drug_name)}</td><td class="num">a = ${int(a)}</td><td class="num">b = ${int(b)}</td><td class="num">${int(p.n_drug)}</td></tr>
+      <tr><td class="name">All other reports</td><td class="num">c = ${int(c)}</td><td class="num">d = ${int(d)}</td><td class="num">${int(N - p.n_drug)}</td></tr>
+      <tr><td class="name">Total</td><td class="num">${int(p.n_reaction)}</td><td class="num">${int(N - p.n_reaction)}</td><td class="num">N = ${int(N)}</td></tr></tbody></table></div>
+    <aside class="note"><ul><li><strong>Reports, not patients, and not pairs.</strong> openFDA counts documents. A report that names the drug in any role (suspect or concomitant) counts for the drug. ${esc(meta.background ? "Background: " + meta.background + "." : "")}</li></ul></aside></div></section>
+  <section class="band"><div class="row"><h2 class="label">The arithmetic<small>recomputed in your browser</small></h2>
+    <div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Measure</th><th scope="col">Formula with these counts</th><th scope="col" class="num">Result</th><th scope="col">Check</th></tr></thead><tbody>
+      <tr><td class="name" data-l="Measure">Expected reports</td><td data-l="Formula">${int(p.n_drug)} × ${int(p.n_reaction)} ÷ ${int(N)}</td><td class="num" data-l="Result">${fmt(E, 2)}</td><td data-l="Check">${same(E, p.expected)}</td></tr>
+      <tr><td class="name" data-l="Measure">PRR</td><td data-l="Formula">(${int(a)} ÷ ${int(a + b)}) ÷ (${int(c)} ÷ ${int(c + d)})</td><td class="num" data-l="Result">${fmt(prr, 2)}</td><td data-l="Check">${same(prr, p.prr)}</td></tr>
+      <tr><td class="name" data-l="Measure">ROR</td><td data-l="Formula">(${int(a)} × ${int(d)}) ÷ (${int(b)} × ${int(c)})</td><td class="num" data-l="Result">${fmt(ror, 2)}</td><td data-l="Check">${same(ror, p.ror)}</td></tr>
+      <tr><td class="name" data-l="Measure">ROR, 95% interval</td><td data-l="Formula">exp(ln ROR ± 1.96 × √(1/a + 1/b + 1/c + 1/d))</td><td class="num" data-l="Result">${fmt(lo, 2)} to ${fmt(hi, 2)}</td><td data-l="Check">${same(lo, p.ror_lo)}</td></tr>
+      <tr><td class="name" data-l="Measure">IC</td><td data-l="Formula">log2((${int(a)} + ½) ÷ (${fmt(E, 2)} + ½))</td><td class="num" data-l="Result">${fmt(ic, 2)}</td><td data-l="Check">${same(ic, p.ic)}</td></tr>
+      <tr><td class="name" data-l="Measure">IC025 (lower bound)</td><td data-l="Formula">2.5% point of Gamma(a + ½, rate E + ½), as log2</td><td class="num" data-l="Result">${fmt(p.ic025, 2)}</td><td data-l="Check"><span class="muted">from the table; needs a gamma quantile</span></td></tr>
+      <tr><td class="name" data-l="Measure">EBGM, EB05</td><td data-l="Formula">posterior Gamma(α + a, β + E)${meta.prior ? `, α = ${fmt(meta.prior.alpha, 3)}, β = ${fmt(meta.prior.beta, 3)}` : ""}</td><td class="num" data-l="Result">${fmt(p.ebgm, 2)}, ${fmt(p.eb05, 2)}</td><td data-l="Check"><span class="muted">from the table</span></td></tr>
+      ${isNum(p.ror_cal) ? `<tr><td class="name" data-l="Measure">ROR, calibrated</td><td data-l="Formula">ROR ÷ the drug's negative-control level, interval widened by the controls' spread</td><td class="num" data-l="Result">${fmt(p.ror_cal, 2)} <small>${fmt(p.ror_cal_lo, 2)} to ${fmt(p.ror_cal_hi, 2)}</small></td><td data-l="Check"><span class="muted">from the table</span></td></tr>` : ""}
+      ${isNum(p.ror_noclass) ? `<tr><td class="name" data-l="Measure">ROR, class excluded</td><td data-l="Formula">same, against reports that name none of the watched drugs</td><td class="num" data-l="Result">${fmt(p.ror_noclass, 2)} <small>${fmt(p.ror_noclass_lo, 2)} to ${fmt(p.ror_noclass_hi, 2)}</small></td><td data-l="Check"><span class="muted">from the table</span></td></tr>` : ""}
+      <tr><td class="name" data-l="Measure">Screening rule</td><td data-l="Formula">${esc(meta.signal_rule || "")}</td><td class="num" data-l="Result">${p.signal ? "met" : "not met"}</td><td data-l="Check">a = ${int(a)}, IC025 = ${fmt(p.ic025)}, q ${qfmt(p.q_value)}</td></tr></tbody></table></div>
+    <aside class="note"><ul><li>PRR, ROR, IC and EBGM are four views of one reporting ratio, not four tests. With ${int(N)} reports, p- and q-values measure sample size.</li>${isNum(p.cp_q_value) && p.cp_quarter ? `<li>Change-point scan: largest shift ${esc(p.cp_direction || "")} at ${esc(String(p.cp_quarter).replace("Q", " Q"))}, share of the drug's reports ${pct(p.cp_share_before, 2)} before and ${pct(p.cp_share_after, 2)} after; p ${qfmt(p.cp_p_value)}, FDR-adjusted q ${qfmt(p.cp_q_value)} across all scanned pairs${cpSig(p) ? "" : " (not significant after adjustment)"}.</li>` : ""}</ul></aside></div></section>
+  ${qrows.length ? `<section class="band"><div class="row"><h2 class="label">By quarter</h2><figure class="fig wide"><h3>Cumulative Information Component</h3><p class="cap">With its 95% credibility interval. A sudden step often follows publicity or litigation rather than a change in the drug.</p><div class="plot" id="sq"></div><div class="legend"><span><i class="line"></i>cumulative IC</span><span><i style="background:var(--band);width:1rem"></i>95% credibility interval</span></div>
+    <div class="table-wrap" style="margin-top:.6rem"><table><thead><tr><th scope="col">Quarter</th><th scope="col" class="num">Reports of the pair</th><th scope="col" class="num">Reports of the drug</th><th scope="col" class="num">Share</th><th scope="col" class="num">Cumulative IC</th><th scope="col" class="num">95% interval</th></tr></thead><tbody>${qrows.map((r) => `<tr><td>${esc(String(r.quarter).replace("Q", " Q"))}</td><td class="num">${int(r.a)}</td><td class="num">${int(r.n_drug)}</td><td class="num">${r.n_drug ? pct(r.a / r.n_drug, 2) : "–"}</td><td class="num">${fmt(r.cum_ic)}</td><td class="num">${fmt(r.cum_ic025)} to ${fmt(r.cum_ic975)}</td></tr>`).join("")}</tbody></table></div></figure></div></section>` : ""}
+  <section class="band"><div class="row"><h2 class="label">Check it yourself<small>site → data file → source</small></h2><div>
+    ${checks.length ? `<div class="table-wrap"><table class="stack"><thead><tr><th scope="col">Count</th><th scope="col" class="num">In this table</th><th scope="col">The same count from openFDA, now</th></tr></thead><tbody>${checks.map(([l, v, u]) => `<tr><td class="name" data-l="Count">${esc(l)}</td><td class="num" data-l="Here">${int(v)}</td><td class="any" data-l="Query"><a href="${safeUrl(u)}" rel="noopener" target="_blank">Run the query</a> <small>read <code>meta.results.total</code> in the answer</small></td></tr>`).join("")}</tbody></table></div>
+    <p class="note" style="margin-top:.7rem">The queries need no key. openFDA updates FAERS quarterly: if its data version (<code>meta.last_updated</code>) is newer than ${esc(meta.faers_version || "the one above")}, the live counts will be somewhat higher than the ones stored here.</p>` : '<p class="muted">This build carries no query templates (demo data).</p>'}
+    <dl class="facts" style="margin-top:.9rem"><div><dt>On this site</dt><dd><a href="data/signals.json">data/signals.json</a>, the object in <code>pairs</code> with <code>drug</code> "${esc(p.drug)}" and <code>reaction</code> "${esc(p.reaction)}"</dd></div>
+    ${repo && !D.meta.demo ? `<div><dt>In the repository</dt><dd><a href="${safeUrl(repo + "/blob/main/data/derived/signals.csv")}" rel="noopener" target="_blank">data/derived/signals.csv</a> (the same row), built from the count records in <a href="${safeUrl(repo + "/tree/main/data/raw/faers")}" rel="noopener" target="_blank">data/raw/faers/</a>, each stored with its request URL, fetch time and content hash</dd></div>
+    <div><dt>Formulas and references</dt><dd><a href="${safeUrl(repo + "/blob/main/docs/methodology.md")}" rel="noopener" target="_blank">docs/methodology.md</a>, section 6 and the addenda; code in <a href="${safeUrl(repo + "/blob/main/src/event_radar/signals/disproportionality.py")}" rel="noopener" target="_blank">signals/disproportionality.py</a></dd></div>` : ""}</dl></div></div></section>
+  <section class="band"><div class="row"><h2 class="label">The drug</h2><p class="byline"><a href="${entHref(p.drug)}">Everything about ${esc(p.drug_name)}</a><a href="#signals">Back to the full table</a></p></div></section>`;
+  if (qrows.length) lineChart($("#sq"), "sq", qrows.map((r) => String(r.quarter).replace("Q", " Q")), [{ name: "cumulative IC", values: qrows.map((r) => r.cum_ic), fmt: (v) => fmt(v) }], { name: "95% interval", lo: qrows.map((r) => r.cum_ic025), hi: qrows.map((r) => r.cum_ic975) }, "Cumulative IC");
 }
 load().catch((e) => { $("#app").innerHTML = `<div class="empty" style="margin-block:2rem"><h3>Could not load the data files</h3><p>${esc(e.message)}. Serve this folder over HTTP, for example <code>python -m http.server -d site/dist</code>.</p></div>`; });

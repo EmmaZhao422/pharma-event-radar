@@ -26,6 +26,7 @@ from ..sources import ALL_SOURCES
 from ..taxonomy import EVENT_TYPES, TIER_LABELS, SourceTier
 
 SCHEMA_VERSION = "1.0"
+REPOSITORY_URL = "https://github.com/EmmaZhao422/pharma-event-radar"
 DISCLAIMER = ("Research prototype built from public data. Not medical advice, not investment advice. "
               "Automated labels can be wrong; always follow the source links.")
 
@@ -72,6 +73,52 @@ def event_record(ev: Event) -> dict[str, Any]:
         "importance_components": ev.importance.components if ev.importance else {},
         "importance_weights": ev.importance.weights if ev.importance else {},
         "synthetic": ev.synthetic,
+        # provenance for "check one number end to end": the raw record this event was built from
+        "raw_uid": ev.raw_uid, "fetched_at": ev.fetched_at.isoformat(),
+    }
+
+
+def rules_catalog() -> dict[str, Any]:
+    """What the "how was this classified" panel needs: the decision order, the thresholds
+    and, for every labeling rule, the type it votes for and its patterns.
+
+    The patterns are read from the rule objects themselves (the closures built by
+    ``classify.lfs._kw``), so this catalog cannot drift from the code that classifies.
+    """
+    import re as _re
+
+    from ..classify import EventClassifier
+    from ..classify.heldout import classifier_fingerprint
+    from ..classify.lfs import LABELING_FUNCTIONS
+    from ..classify.pipeline import STRUCTURED_CONFIDENCE
+    from ..taxonomy import EventType as _EventType
+
+    rules = []
+    for lf in LABELING_FUNCTIONS:
+        cells = {name: cell.cell_contents for name, cell in
+                 zip(lf.fn.__code__.co_freevars, lf.fn.__closure__ or (), strict=False)}
+        label = cells.get("label")
+        pat = {k: (v.pattern if isinstance(v, _re.Pattern) else None) for k, v in cells.items()}
+        rules.append({"name": lf.name, "votes_for": label.value if isinstance(label, _EventType) else None,
+                      "looks_at": "title" if cells.get("field", "t") == "t" else "title and summary",
+                      "pattern": pat.get("rx"), "also_requires": pat.get("rx_also"), "unless": pat.get("rx_unless")})
+    clf = EventClassifier()
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "decision_order": [
+            {"method": "structured", "text": "The source's own structure fixes the type (a recall record is a recall). "
+                                             f"Confidence is set to {STRUCTURED_CONFIDENCE}."},
+            {"method": "rules", "text": "At least one labeling rule fired and the label model's probability for the "
+                                        f"leading type is at least {clf.rule_threshold}. Confidence is that probability."},
+            {"method": "model", "text": "No rule decided, and the text model's leading probability is at least "
+                                        f"{clf.model_threshold}. Confidence is that probability."},
+            {"method": "none", "text": "Neither rules nor the text model were confident: the item is filed under 'other'."},
+        ],
+        "thresholds": {"rules": clf.rule_threshold, "model": clf.model_threshold, "structured": STRUCTURED_CONFIDENCE},
+        "label_model": ("Rule votes are combined by a label model that weights each rule by an accuracy estimated "
+                        "from how often rules agree with each other (no human labels are involved)."),
+        "classifier_fingerprint": classifier_fingerprint(Path(__file__).resolve().parents[1]),
+        "rules": rules,
     }
 
 
@@ -211,8 +258,26 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
     for r in _records(store.derived_dir / "signals_quarterly.csv"):
         quarterly.setdefault(f"{r['drug']}|{r['reaction']}", []).append(
             {k: r[k] for k in ("quarter", "a", "n_drug", "ic", "ic025", "ic975", "cum_ic", "cum_ic025", "cum_ic975")})
+    if sig_meta.get("available"):
+        from ..sources.openfda import BASE as OPENFDA_BASE
+        from ..sources.openfda import FaersCounts
+
+        # Everything needed to repeat a count against openFDA by hand (no key required).
+        start = str(sig_meta.get("window_start") or "")
+        sig_meta["reproduce"] = {
+            "endpoint": f"{OPENFDA_BASE}/event.json",
+            "window": f"receivedate:[{start}+TO+20991231]",
+            "drug_clause": {d.id: FaersCounts.drug_clause((d.faers_names or [d.inn or d.id])[0])
+                            for d in market.drugs if d.id in {str(p["drug"]) for p in pairs}},
+            "reaction_field": "patient.reaction.reactionmeddrapt.exact",
+            "how": "append &limit=1 and read meta.results.total; the four counts of a row are the pair, the drug, "
+                   "the reaction and the window alone",
+            "raw_records": f"{REPOSITORY_URL}/tree/main/data/raw/faers",
+            "table_csv": f"{REPOSITORY_URL}/blob/main/data/derived/signals.csv",
+        }
     write_json(data / "signals.json", {"schema_version": SCHEMA_VERSION, "meta": sig_meta, "pairs": pairs,
                                        "quarterly": quarterly})
+    write_json(data / "rules.json", rules_catalog())
 
     # ---- event study
     es_status = store.read_json("eventstudy_status.json", {"available": False, "reason": "event-study stage not run"})
@@ -263,6 +328,7 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
     dates = [e.event_date for e in events]
     write_json(data / "meta.json", {
         "schema_version": SCHEMA_VERSION, "generated_at": s.now, "demo": s.offline,
+        "repository": REPOSITORY_URL,
         "synthetic_components": synthetic_parts, "disclaimer": DISCLAIMER,
         "market": {"id": market.id, "name": market.name, "description": market.description},
         "counts": {"events": len(events), "stories": len({e.cluster_id or e.event_id for e in events}),
@@ -270,11 +336,17 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
         "date_range": [min(dates), max(dates)] if dates else None,
         "taxonomy": {"event_types": EVENT_TYPES, "polarity": {"-1": "negative", "0": "neutral", "1": "positive"},
                      "tiers": {str(int(t)): lab for t, lab in TIER_LABELS.items()}},
+        # ``aliases``: every name the linker accepts for the entity (search uses them)
         "entities": ([{"id": c.id, "type": "company", "name": c.name, "role": c.role,
-                       "ticker": c.event_study_listing.ticker if c.event_study_listing else None}
+                       "ticker": c.event_study_listing.ticker if c.event_study_listing else None,
+                       "aliases": sorted({*c.aliases, *c.ambiguous_aliases}), "pure_play": c.pure_play,
+                       "country": c.country}
                       for c in market.companies]
                      + [{"id": d.id, "type": "drug", "name": d.display_name, "brands": d.brands, "sponsor": d.sponsor,
-                         "stage": d.stage, "mechanism": d.mechanism} for d in market.drugs])})
+                         "stage": d.stage, "mechanism": d.mechanism, "route": d.route, "in_faers": d.in_faers,
+                         "aliases": sorted({*d.brands, *d.code_names, *d.aliases, *d.ambiguous_aliases,
+                                            *([d.inn] if d.inn else [])})}
+                        for d in market.drugs])})
 
     base_url = "https://emmazhao422.github.io/pharma-event-radar/"
     build_feeds(out, events, market.name, base_url, s.now)

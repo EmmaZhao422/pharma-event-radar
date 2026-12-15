@@ -8,7 +8,7 @@ import math
 import pytest
 
 from event_radar import llm
-from event_radar.brief import markdown_to_html, render_markdown
+from event_radar.brief import markdown_to_html, render_html, render_markdown
 from event_radar.classify import classify_events
 from event_radar.site.builder import clean, event_record
 
@@ -51,6 +51,29 @@ def test_brief_markdown_has_the_four_sections_and_html_is_escaped() -> None:
     html = markdown_to_html(md)
     assert "<h1>" in html and '<a href="https://www.fda.gov/x"' in html
     assert "<b>Foundayo</b>" not in html and "&lt;b&gt;Foundayo&lt;/b&gt;" in html
+
+
+def test_brief_page_uses_the_site_design_system_and_keeps_every_caveat() -> None:
+    page = render_html(BRIEF)
+    # the dashboard's stylesheet and shell, no inline body styling, no external host
+    assert '<link rel="stylesheet" href="../style.css">' in page and 'class="site-header"' in page
+    assert "font:16px" not in page and "system-ui" not in page
+    assert "http" not in page.replace("https://www.fda.gov/x", "").replace("http://www.w3.org/2000/svg", "")
+    # content, escaped; a deep link to the event's record on the dashboard
+    assert "&lt;b&gt;Foundayo&lt;/b&gt;" in page and "<b>Foundayo</b>" not in page
+    assert '<a href="https://www.fda.gov/x" rel="noopener">FDA</a>' in page
+    assert 'href="../#event/e1"' in page
+    for part in ("What changed", "So what", "Confidence", "Sources", "Safety signals", "Market reaction"):
+        assert part in page
+    # caveats: the disclaimer (twice: callout and footer), the rule-reading note, the AI authorship note
+    assert page.count("Not advice") >= 2
+    assert "rule-generated reading" in page and "not advice" in page and "written by Claude (an AI model)" in page
+    assert "drafted by a language model" not in page
+    assert "drafted by a language model" in render_html({**BRIEF, "summary_source": "llm"})
+    assert "No stories this week" in render_html({**BRIEF, "items": []})
+    # a javascript: URL from a source never becomes a link target
+    bad = {**BRIEF, "items": [{**BRIEF["items"][0], "sources": [{"publisher": "x", "url": "javascript:alert(1)"}]}]}
+    assert "javascript:" not in render_html(bad)
 
 
 class FakeLlmSession:

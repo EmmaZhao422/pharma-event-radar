@@ -186,6 +186,137 @@ def markdown_to_html(md: str) -> str:
     return "\n".join(out)
 
 
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December")
+_ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' "
+         "height='32' rx='4' fill='%2314221c'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f1f4ee' "
+         "stroke-width='2'/%3E%3Ccircle cx='21' cy='11' r='3.5' fill='%23e0a030'/%3E%3C/svg%3E")
+
+
+def _nice_date(iso: str) -> str:
+    try:
+        y, m, d = (int(x) for x in iso[:10].split("-"))
+        return f"{d} {_MONTHS[m - 1]} {y}"
+    except (ValueError, IndexError):
+        return iso
+
+
+def render_html(b: dict[str, Any], *, site_root: str = "../") -> str:
+    """The brief as one printable page in the dashboard's design system.
+
+    The page links the dashboard's own stylesheet (``<site_root>style.css``; the file
+    is published next to the dashboard as ``brief/latest.html``) and reuses its
+    classes, so it follows the site's type, colours, dark mode and print rules. It
+    needs no script to be read: the only script restores the reader's stored theme.
+    Opened on its own, away from the stylesheet (the copy under ``data/derived``), it
+    degrades to plain semantic HTML. Every caveat of the Markdown version is kept:
+    the disclaimer, the note on rule-generated readings, the provenance of an
+    LLM-drafted summary, and the limits stated in the signal and event-study notes.
+    """
+    e = html.escape
+    root = site_root
+
+    def link(url: str, text: str) -> str:
+        safe = url if re.match(r"https?://", url or "") else "#"
+        return f'<a href="{e(safe)}" rel="noopener">{e(text)}</a>'
+
+    disclaimer = str(b.get("disclaimer") or DISCLAIMER)
+    head, _, rest = disclaimer.partition(". ")
+    items = []
+    for i, it in enumerate(b.get("items") or [], 1):
+        imp = it.get("importance")
+        meter = (f'<span class="imp" title="Importance {imp:.0f} of 100"><span class="vh">Importance </span>{imp:.0f}'
+                 f'<i style="--v:{max(0.0, min(100.0, imp)):.0f}%"></i></span>') if imp is not None else ""
+        sources = ", ".join(link(src.get("url", ""), src.get("publisher", "source")) for src in it.get("sources") or [])
+        permalink = (f'<a href="{e(root)}#event/{e(str(it["event_id"]))}">Record, classification and score on the '
+                     "dashboard</a>") if it.get("event_id") else ""
+        items.append(
+            f'<article class="brief-item" id="story-{i}"><span class="rank" aria-hidden="true">{i}</span>'
+            f"<h3>{e(it['title'])}</h3>"
+            f'<p class="byline"><time datetime="{e(it["date"])}">{e(_nice_date(it["date"]))}</time>'
+            f'<span class="chip type">{e(_label(it["type"]))}</span>{meter}</p>'
+            f"<dl><div><dt>What changed</dt><dd>{e(it['what_changed'])}</dd></div>"
+            f"<div><dt>So what</dt><dd>{e(it['so_what'])}</dd></div>"
+            f"<div><dt>Confidence</dt><dd>{e(it['confidence'][:1].upper() + it['confidence'][1:])}</dd></div>"
+            f'<div><dt>Sources</dt><dd class="sans">{sources or "none recorded"}'
+            f"{' · ' + permalink if permalink else ''}</dd></div></dl></article>")
+    stories = "".join(items) or ('<div class="empty" style="margin-top:1rem"><h3>No stories this week</h3>'
+                                 "<p>No in-market event was recorded between the two dates above.</p></div>")
+    llm_note = ('<p class="dateline" style="margin-top:.5rem">The summary paragraph was drafted by a language model '
+                "from the items below.</p>") if b.get("summary_source") == "llm" else ""
+    title = f"{b['market']}: weekly brief, {_nice_date(b['week_start'])} to {_nice_date(b['week_end'])}"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} · Pharma Event Radar</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{_ICON}">
+<link rel="stylesheet" href="{e(root)}style.css">
+<script>try{{var t=localStorage.getItem("radar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+</head>
+<body class="brief-page">
+<a class="skip" href="#brief">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <p class="brand"><a class="wordmark" href="{e(root)}#briefing">Pharma Event Radar</a> <span class="market">{e(b['market'])}</span></p>
+    <nav id="tabs" aria-label="Sections">
+      <ul>
+        <li><a href="{e(root)}#briefing">Briefing</a></li>
+        <li><a href="{e(root)}#stream">Stream</a></li>
+        <li><a href="{e(root)}#signals">Safety signals</a></li>
+        <li><a href="{e(root)}#eventstudy">Event study</a></li>
+        <li><a href="{e(root)}#brief" aria-current="page">Weekly brief</a></li>
+        <li><a href="{e(root)}#sources">Sources</a></li>
+        <li><a href="{e(root)}#quality">Quality</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="brief" class="wrap">
+<header class="page-head">
+  <p class="dateline">{e(b['market'])}, week of {e(_nice_date(b['week_start']))} to {e(_nice_date(b['week_end']))}</p>
+  <h1>Weekly brief</h1>
+  <p class="standfirst">{e(b['summary'])}</p>{llm_note}
+  <p class="dateline" style="margin-top:.6rem">Generated {e(b['generated_at'][:16].replace('T', ' '))} UTC · printable page ·
+    <a href="latest.md">Markdown</a> · <a href="{e(root)}#brief">dashboard view</a></p>
+</header>
+<section class="band" aria-labelledby="h-read"><div class="row"><h2 class="label" id="h-read">Read this first</h2>
+  <div class="callout"><h2>{e(head)}.</h2><ul>
+    <li>{e(rest)}</li>
+    <li>"So what" is a rule-generated reading of who an event helps or hurts. It is not analysis and not advice.</li>
+    <li>"Confidence" says how the type was decided and how many sources carried the story, not how likely the story is to be true.</li>
+    <li>The ranking is an importance score built from judged weights; a thin week ranks thin stories first.</li>
+  </ul></div>
+</div></section>
+<section class="band" aria-labelledby="h-top"><div class="row"><h2 class="label" id="h-top">Top stories<small>ranked by importance</small></h2>
+  <div style="border-top:2px solid var(--ink)">{stories}</div>
+</div></section>
+<section class="band" aria-labelledby="h-sig"><div class="row"><h2 class="label" id="h-sig">Safety signals</h2>
+  <div class="prose"><p>{e(b['signals_note'])}</p><p class="byline"><a href="{e(root)}#signals">Open the signal table and its caveats</a></p></div>
+</div></section>
+<section class="band" aria-labelledby="h-mkt"><div class="row"><h2 class="label" id="h-mkt">Market reaction</h2>
+  <div class="prose"><p>{e(b['eventstudy_note'])}</p><p class="byline"><a href="{e(root)}#eventstudy">Open the event study</a></p></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-notes">
+      <p>{e(disclaimer)}</p>
+      <p>The code, the labels and this page were written by Claude (an AI model) at Emma Zhao's direction and have not yet been reviewed line by line by a person.</p>
+    </div>
+    <div class="foot-links">
+      <p><a href="{e(root)}">Dashboard</a><span class="sep" aria-hidden="true">/</span><a href="latest.md">This brief as Markdown</a><span class="sep" aria-hidden="true">/</span><a href="{e(root)}feed.xml">RSS</a></p>
+      <p><a href="{e(root)}#quality">What has been measured about these labels</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
 def stage_brief(s: Settings) -> dict[str, Any]:
     store = s.store()
     b = build_brief(s)
@@ -195,9 +326,5 @@ def stage_brief(s: Settings) -> dict[str, Any]:
     path.mkdir(exist_ok=True)
     (path / f"{b['week_end']}.md").write_text(md, "utf-8")
     (path / "latest.md").write_text(md, "utf-8")
-    body = markdown_to_html(md)
-    (path / "latest.html").write_text(
-        f"<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>{html.escape(b['market'])} weekly brief"
-        f"</title><body style=\"max-width:46rem;margin:2rem auto;font:16px/1.5 system-ui,sans-serif\">{body}</body></html>",
-        "utf-8")
+    (path / "latest.html").write_text(render_html(b), "utf-8")
     return {"week_end": b["week_end"], "items": len(b["items"]), "summary_source": b["summary_source"]}

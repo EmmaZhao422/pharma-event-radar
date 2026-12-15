@@ -161,3 +161,27 @@ rebuilt on every run and git-ignored.
 * New committed table: `data/derived/signals_negative_controls.csv` (one row per drug
   and negative-control reaction: `a, n_drug, n_reaction, ror, ror_lo, ror_hi, ic025,
   screen_positive`), and `data/derived/heldout_eval.json`.
+
+## Additions of 2026-12-14 (review round 2) — additive, `schema_version` unchanged
+
+* New file **`rules.json`** (the front-end treats it as optional): `{decision_order:
+  [{method, text}], thresholds: {rules, model, structured}, label_model,
+  classifier_fingerprint, rules: [{name, votes_for, looks_at, pattern, also_requires,
+  unless}]}`. `rules[].name` are the keys of `Event.rule_votes`. The patterns are read
+  from the rule objects at build time, so the file cannot drift from the classifier.
+* `events.json` → `Event` gains `raw_uid` (id of the raw record in
+  `data/raw/<source_id>/`) and `fetched_at`.
+* `meta.json` gains `repository`; `entities[]` gain `aliases[]` (every name the linker
+  accepts), drugs also `route`, `in_faers`, companies also `pure_play`, `country`.
+* `signals.json` → `meta` gains `reproduce: {endpoint, window, drug_clause: {drug_id:
+  clause}, reaction_field, how, raw_records, table_csv}` (how to repeat a count against
+  openFDA; never contains a key) and `prior` gains `n_pairs_fitted`, `scope`.
+* `sources.json` → `health` gains `backoff_until`, `contact_configured` (a boolean; the
+  contact itself is never stored). A source that is backing off has `ok: false`, its
+  last `error`, and a `skipped_reason` that starts with "backing off until".
+* `brief/latest.html` is now a page in the site's design system that links
+  `../style.css` and `../#event/<id>`; `brief/latest.md` is unchanged.
+
+Front-end addresses (stable; safe to link to): `#event/<event id>`,
+`#entity/<drug or company id>[?window=6|12|all&type=<event type>]`, `#entity` (index),
+`#signal/<drug id>/<REACTION>`, and `#stream?q=&type=&entity=&pol=&from=&to=&sort=importance&all=1`.
