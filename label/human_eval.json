@@ -1,0 +1,18 @@
+{
+ "schema": "human-eval-summary/1",
+ "project": "pharma-event-radar",
+ "sheet_id": "heldout-obesity-20261212",
+ "n_sheet": 120,
+ "status": "none",
+ "display": "No human labels yet",
+ "labelers": [],
+ "primary": null,
+ "fields": {},
+ "inter_annotator": null,
+ "protocol": {
+  "classifier_fingerprint_unchanged": true,
+  "predictions_match_sealed": true,
+  "deviation": false
+ },
+ "note": "Agreement between a person's blind labels and the pipeline's stored labels. Written by scripts/score_human_labels.py; see docs/human_eval/report.md."
+}
