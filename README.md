@@ -277,7 +277,8 @@ memory by an AI and are marked unverified in the files.
   controls, not whether the list is right.
 * **Event study: per-event paths withheld pending a licence check of the price
   provider's terms (2026-12-14).** Aggregates and each event's CAR are published; daily
-  series, model parameters and day-0 returns are not. They remain in git history.
+  series, model parameters and day-0 returns are not. Their earlier versions were removed
+  from git history on 2026-12-14/15 (`docs/reviews/2026-12-14-round2.md`, "History rewrite").
 * **The SEC contact address is printed in public run logs** while it is stored as a
   repository variable; the workflow already prefers a secret of the same name.
 * **A follow-up report is a second story**: the same approval can appear twice in a

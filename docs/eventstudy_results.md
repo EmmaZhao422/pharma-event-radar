@@ -8,9 +8,9 @@ site's Event study page. This file is the reading of the first run.
 
 | | |
 |---|---|
-| Design fixed in | [`docs/eventstudy_preregistration.md`](eventstudy_preregistration.md), commit `3b0f4e2` (2026-12-15 03:17:44 UTC), before any real price was fetched |
-| First registered run | workflow run [49455653756](https://github.com/EmmaZhao422/pharma-event-radar/actions/runs/49455653756), 03:32 UTC, results commit `0e01321` |
-| Run these numbers are from | run [49456751390](https://github.com/EmmaZhao422/pharma-event-radar/actions/runs/49456751390), 03:41 UTC, commit `b795c0a` (same sample, same numbers; wording of the generated summary added in between) |
+| Design fixed in | [`docs/eventstudy_preregistration.md`](eventstudy_preregistration.md), commit `6e625b0` (2026-12-15 03:17:44 UTC), before any real price was fetched |
+| First registered run | workflow run [49455653756](https://github.com/EmmaZhao422/pharma-event-radar/actions/runs/49455653756), 03:32 UTC, results commit `970053c` |
+| Run these numbers are from | run [49456751390](https://github.com/EmmaZhao422/pharma-event-radar/actions/runs/49456751390), 03:41 UTC, commit `87096e3` (same sample, same numbers; wording of the generated summary added in between) |
 | Prices | Tiingo end-of-day API, adjusted closes, 2023-12-01 to 2026-12-14, 761 trading days for each of SPY, XBI, LLY, NVO, AMGN, PFE, RHHBY, AZN, VKTX, GPCR, HIMS. Raw prices are not in the repository |
 | Sample fingerprint | `7bbb837e5e3895d1` |
 
@@ -192,7 +192,7 @@ fetched Tiingo prices, and at 03:20 UTC it committed and published event-study n
 computed by the code that predates the registration (±1-day confound flag, unclustered
 bootstrap, canonical-item dates, prices from October 2025 only, 52 subject
 observations). They were on the site for roughly ten minutes, were removed in commit
-`de60f09`, and are not used anywhere. The session that wrote the registration, the
+`9d5b020`, and are not used anywhere. The session that wrote the registration, the
 study code and this file did not open them; it knows of them only through the other
 session's description quoted in this paragraph. So the registration predates every
 price fetch, and the registered analysis was written without sight of any real return,
@@ -208,8 +208,8 @@ ingest workflow no longer has the price key.
    per-event paths withheld pending a licence check of the price provider's terms**
    (also each event's alpha, betas, residual volatility, day-0 abnormal return and
    robustness-model CARs; presentation only, no number in this report changed; see the
-   deviations log, item 5). They remain in git history between the first registered
-   run and that change. Read the full terms page in a browser (it refused the automated
+   deviations log, item 5). Their earlier versions were removed from git history on
+   2026-12-14/15 (deviations log, item 6). Read the full terms page in a browser (it refused the automated
    client) and decide whether they can come back, whether per-event CARs may stay, and
    whether the history needs purging.
 2. **A second registration.** The Kolari–Pynnönen definition and the confounding rule

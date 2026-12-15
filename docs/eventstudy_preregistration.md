@@ -198,12 +198,12 @@ None at the time of writing.
 **2026-12-15, before the first registered run.**
 
 1. *An unregistered run happened.* This file was committed at 03:17:44 UTC (commit
-   `3b0f4e2`). At 03:18 UTC an `ingest` workflow run, dispatched by another session for
+   `6e625b0`). At 03:18 UTC an `ingest` workflow run, dispatched by another session for
    an unrelated test, fetched Tiingo prices (the secret had just been added and the
    ingest workflow still carried it) and at 03:20 UTC committed event-study output
    computed by the **old** code: ±1-day confound flag, unclustered bootstrap, canonical
    item dates, prices from October 2025 only. Those numbers were public for about ten
-   minutes. They were removed in commit `de60f09` and are not used. The session that
+   minutes. They were removed in commit `9d5b020` and are not used. The session that
    wrote this registration and the study code did not open them. Since then the ingest
    workflow has no price key, and results are kept only if they cite this registration.
 2. *The sample grew.* A new source (EU CTIS trial records) was added by another session
@@ -245,3 +245,31 @@ None at the time of writing.
    were public from the first registered run until this change and remain in git
    history. Made by the review session of 2026-12-14 at the lead's request, not by the
    session that wrote the registration.
+
+**2026-12-14/15: history rewrite (no analysis, no number and no registered text changed).**
+
+6. *2026-12-14/15: repository history rewritten at the owner's request to remove (a) the
+   ClinicalTrials.gov records fetched on 2026-12-12 despite robots.txt and what was built
+   from them, (b) the 88 off-topic feed records taken out of the raw files in review round
+   2, (c) every earlier version of the real-price event-study outputs that are withheld
+   now (per-event paths, per-event model parameters and robustness-model CARs, day-0
+   abnormal returns in the generated report, and the whole output of the unregistered run
+   of 2026-12-15 03:20 UTC) together with the first versions of three test fixtures, which
+   held real vendor prices, and (d) a personal e-mail address in one commit's author
+   field; commit hashes cited before this date were remapped; the pre-registration text is
+   unchanged; its original timestamp (2026-12-15T03:17:44Z) is preserved in the commit's
+   author date.* What this means for this file: the text above the "Deviations" heading is
+   byte-for-byte what was registered, so it still cites the events-file commit by its old
+   hash `1709b20`, which is now `5a230dd`. The hashes in items 1 to 5 of this log were
+   replaced by the new ones (the registration commit `3b0f4e2` is now `6e625b0`, the
+   withdrawal `de60f09` is now `9d5b020`). The order of events is unchanged and can still
+   be read from the commit dates, which the rewrite kept: registration 03:17:44 UTC,
+   unregistered output committed 03:20:59 UTC, first registered results 03:32:54 UTC. The
+   unregistered output named in item 1 and the values named in item 5 are no longer in the
+   history of `main` or `gh-pages`; items 1 and 5 are left as written and describe the
+   state at their dates. A rewrite cannot reach copies made before it, and the hosting
+   service may serve old commits by their full hash until its own clean-up. The same
+   rewrite removed the versions of test fixtures and data files that held third parties'
+   personal data before review round 1 redacted them. The full table of old and new hashes
+   is in `docs/reviews/2026-12-14-round2.md`. Done by Claude (AI) at the owner's request;
+   not reviewed by a human.

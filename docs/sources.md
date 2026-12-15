@@ -174,7 +174,8 @@ clearly labeled synthetic prices.
   robots.txt, and an HTML page served in its place, now mean "do not fetch".
   There is still no bypass.
 * **Data.** The 327 raw records, the snapshot state and the 386 derived events were
-  removed from `main` (they remain in git history at commit `6b435bd`).
+  removed from `main`, and from git history on 2026-12-14/15 (the ingest commit, formerly
+  `6b435bd`, is now `92bcda7` and no longer carries them).
   ClinicalTrials.gov data are public-domain; the issue was the access path, not the
   content. Whether to exempt the documented API is still the owner's decision
   (see "Sources blocked by robots.txt" above).
