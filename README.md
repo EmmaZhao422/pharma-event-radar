@@ -13,7 +13,9 @@ static dashboard, a weekly brief and feeds.
 > **Status (2026-12-12).** Research prototype. The first version of the code was
 > written by an AI assistant in one day and has not been reviewed line by line by a
 > human. Real data are in `data/` (714 events, 24 months); the safety-signal table is
-> real; **the event study has not yet been run on real prices**; ClinicalTrials.gov
+> real; **the event study first ran on real prices on 2026-12-15 under a pre-registered
+> design and found nothing statistically significant**
+> ([`docs/eventstudy_results.md`](docs/eventstudy_results.md)); ClinicalTrials.gov
 > is not ingested. See [Honest limitations](#honest-limitations) and
 > [`docs/first_results.md`](docs/first_results.md).
 >
@@ -122,7 +124,7 @@ Optional environment variables (none is required):
 |---|---|
 | `RADAR_CONTACT` / `RADAR_USER_AGENT` | contact or full User-Agent string |
 | `OPENFDA_API_KEY` | lifts openFDA's 1,000 requests/day-per-IP limit |
-| `TIINGO_API_KEY` | enables the price provider and therefore the event study |
+| `TIINGO_API_KEY` | enables the price provider and therefore the event study (in Actions: the `eventstudy` workflow only) |
 | `RADAR_NO_NETWORK=1` | every live request becomes an error (used by `make site` and the `site` workflow) |
 | `ANTHROPIC_API_KEY` + `--llm` | optional LLM adjudication of low-confidence labels and a drafted brief summary, with a call/spend cap (`RADAR_LLM_MAX_CALLS`, `RADAR_LLM_MAX_USD`). Off by default; the pipeline is complete without it |
 
@@ -136,6 +138,11 @@ Optional environment variables (none is required):
 * `.github/workflows/site.yml` — on pushes that change code, market config, gold
   labels or raw data: rebuild everything after ingest from the committed data with
   `RADAR_NO_NETWORK=1` and publish to `gh-pages`. It cannot fetch a source.
+* `.github/workflows/eventstudy.yml` — manual dispatch and once a week: fetch daily
+  prices from Tiingo with the secret `TIINGO_API_KEY`, run the pre-registered event
+  study, commit derived statistics only, publish the site. It is the only workflow
+  with the price key; `ingest` and `site` keep the committed event-study results.
+  To run it: Actions → eventstudy → Run workflow.
 * One setting is needed in practice: a contact for the User-Agent, stored as the
   repository **secret** `RADAR_CONTACT`. Without a contact that looks like an address SEC
   EDGAR answers 403 and SEC filings are not refreshed. Store it as a secret, not as a
@@ -187,10 +194,15 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
 
 ## Honest limitations
 
-* **Event study not yet run on real prices.** Stooq serves a browser check to
-  automated clients and Yahoo's chart host disallows all robots; the client honours
-  robots.txt and has no bypass. A Tiingo provider exists but is untested (no key).
-  All event-study numbers so far come from synthetic series.
+* **The event study is real since 2026-12-15, and it is a null result.** Daily adjusted
+  closes come from Tiingo (key held only by the `eventstudy` workflow; raw prices are
+  never committed). Under the pre-registered design, 82 of 251 analysable events remain
+  after the confounding rule and no event type, polarity-signed group or rival
+  spillover set is significant. The largest moves are real but mostly mislabeled or
+  flagged as confounded, the registered cross-correlation adjustment turned out far
+  too conservative, and an unregistered run was public for about ten minutes before the
+  registered one. All of this is in `docs/eventstudy_results.md` and the deviations log
+  of `docs/eventstudy_preregistration.md`. Event dates and types are AI-assigned.
 * **Trial registry coverage is EU/EEA only.** ClinicalTrials.gov's robots.txt disallows
   `/api/`; since 2026-12-14 (owner's decision) trial events come from the EU CTIS public
   search instead (`ctis`). Trials with no EU/EEA site (much US phase 1 work, all
@@ -241,6 +253,7 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
   cross-validation); the addendum in `docs/first_results.md` has the reproducible ones.
 * **The event study is still not real.** It is verified against textbook formulas on
   synthetic data and has never seen a market price; more tests do not change that.
+  *(Superseded on 2026-12-15: see the first limitation above.)*
 
 ## Who did what
 
@@ -264,7 +277,9 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
   3. The statistics: re-derive one PRR/ROR/IC row from `data/derived/signals.csv` by
      hand; read `signals/disproportionality.py` and `eventstudy/core.py` against
      `docs/methodology.md`; check the references (written from memory).
-  4. The Tiingo provider against real data, then the first real event-study table.
+  4. The first real event-study table (`docs/eventstudy_results.md`, AI-run on
+     2026-12-15): its "Decisions that are the owner's", and that each ticker is the
+     intended security.
   5. Decide the robots.txt question for ClinicalTrials.gov and the contact address
      for SEC (`docs/sources.md`, `docs/roadmap.md`).
   6. Licences in `DATA_LICENSE.md`, in particular the Nasdaq Nordic endpoint and the
