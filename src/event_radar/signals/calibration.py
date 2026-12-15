@@ -36,6 +36,24 @@
    per-drug counts would subtract it twice). Reports of other class members without D
    are in neither row.
 
+3. **Sensitivity to the negative-control list** (review round 2). The list is a
+   judgment (here: an AI reviewer's, not a clinician's), so every calibrated number is
+   conditional on it. Two perturbations show how much:
+
+   * *leave-one-out*: refit the null without each control in turn. The range of
+     ``exp(mu)`` and the control whose removal moves ``mu`` most show whether one
+     reaction carries the calibration;
+   * *random half-lists*: refit on ``n_sub`` random subsets holding half of the controls
+     (drawn without replacement) -- "what if the reviewer had written down half as many,
+     any half". For a pair of interest the share of half-lists under which its calibrated
+     lower bound stays above 1 is reported as ``cal_stability``; the pair's verdict is
+     called *robust* when it is the same under the full list, under every leave-one-out
+     list and under at least 95% of the half-lists.
+
+   This measures dependence on *which* of the listed controls are used. It cannot detect
+   a list that is wrong as a whole (for example, if every listed reaction were
+   under-reported for one drug for the same reason): only an independent list can.
+
 Both are still statistics of reports, not of patients; neither removes notoriety bias,
 duplicates or confounding by indication.
 """
@@ -67,7 +85,8 @@ class EmpiricalNull:
         return math.exp(self.mu)
 
 
-def fit_empirical_null(log_ror: Sequence[float], se: Sequence[float]) -> EmpiricalNull | None:
+def fit_empirical_null(log_ror: Sequence[float] | np.ndarray,
+                       se: Sequence[float] | np.ndarray) -> EmpiricalNull | None:
     """ML fit of ``theta_i ~ N(mu, tau^2 + s_i^2)``; ``None`` with fewer than five controls.
 
     For a given ``tau`` the ML estimate of ``mu`` is the inverse-variance weighted
@@ -112,6 +131,110 @@ def calibrate(log_ror: float, se: float, null: EmpiricalNull, level: float = 0.9
         ror=Estimate(math.exp(centre), math.exp(centre - q * sd), math.exp(centre + q * sd)),
         z=float(z), p_value=float(2 * stats.norm.sf(abs(z))),
     )
+
+
+# --------------------------------------------------------------------------- sensitivity to the control list
+
+ROBUST_SHARE = 0.95
+
+
+@dataclass(frozen=True)
+class NullFamily:
+    """The empirical null under the full control list and under perturbed lists."""
+
+    full: EmpiricalNull
+    names: tuple[str, ...]
+    leave_one_out: tuple[EmpiricalNull, ...]  # i-th entry: fitted without names[i]
+    half_lists: tuple[EmpiricalNull, ...]     # fitted on random halves of the list
+
+    @property
+    def loo_median_ror_range(self) -> tuple[float, float]:
+        vals = [n.median_ror for n in self.leave_one_out] or [self.full.median_ror]
+        return min(vals), max(vals)
+
+    @property
+    def most_influential(self) -> tuple[str, float]:
+        """Control whose removal moves ``mu`` most, and that shift ``mu_without - mu_full``."""
+        if not self.leave_one_out:
+            return "", 0.0
+        shifts = [n.mu - self.full.mu for n in self.leave_one_out]
+        i = int(np.argmax(np.abs(shifts)))
+        return self.names[i], float(shifts[i])
+
+    @property
+    def half_median_ror_interval(self) -> tuple[float, float]:
+        if not self.half_lists:
+            return float("nan"), float("nan")
+        lo, hi = np.percentile([n.median_ror for n in self.half_lists], [2.5, 97.5])
+        return float(lo), float(hi)
+
+
+def null_family(names: Sequence[str], log_ror: Sequence[float], se: Sequence[float], *, n_sub: int = 500,
+                seed: int = 0) -> NullFamily | None:
+    """Fit the empirical null on the full list, on every leave-one-out list and on random halves.
+
+    ``None`` when the full list has fewer than :data:`MIN_CONTROLS` usable controls. A
+    perturbed list is used only if it still has :data:`MIN_CONTROLS` controls, so with
+    exactly five controls there is no leave-one-out fit, and with fewer than ten there are
+    no half-lists (half of nine would be below the minimum).
+    """
+    theta = np.asarray(log_ror, dtype=float)
+    s = np.asarray(se, dtype=float)
+    ok = np.isfinite(theta) & np.isfinite(s) & (s > 0)
+    theta, s = theta[ok], s[ok]
+    kept = tuple(n for n, good in zip(names, ok, strict=True) if good)
+    full = fit_empirical_null(theta, s)
+    if full is None:
+        return None
+    n = theta.size
+    loo: list[EmpiricalNull] = []
+    if n - 1 >= MIN_CONTROLS:
+        for i in range(n):
+            mask = np.arange(n) != i
+            fit = fit_empirical_null(theta[mask], s[mask])
+            assert fit is not None
+            loo.append(fit)
+    halves: list[EmpiricalNull] = []
+    k = n // 2
+    if k >= MIN_CONTROLS:
+        rng = np.random.default_rng(seed)
+        for _ in range(n_sub):
+            idx = rng.choice(n, size=k, replace=False)
+            fit = fit_empirical_null(theta[idx], s[idx])
+            assert fit is not None
+            halves.append(fit)
+    return NullFamily(full=full, names=kept, leave_one_out=tuple(loo), half_lists=tuple(halves))
+
+
+@dataclass(frozen=True)
+class CalibrationStability:
+    """How one pair's calibrated result moves when the control list is perturbed."""
+
+    ror_cal_loo_min: float     # smallest / largest calibrated ROR over the leave-one-out lists
+    ror_cal_loo_max: float
+    lower_loo_min: float       # smallest calibrated lower bound over the leave-one-out lists
+    exceeds_full: bool         # calibrated lower bound > 1 under the full list
+    exceeds_all_loo: bool      # ... under every leave-one-out list
+    stability: float           # share of half-lists under which the lower bound is > 1 (nan if none)
+    robust: bool               # same verdict under the full list, every LOO list and >= 95% of half-lists
+
+
+def calibration_stability(log_ror: float, se: float, family: NullFamily, level: float = 0.95) -> CalibrationStability:
+    """Judge one estimate against every null of ``family`` (formulas in the module docstring)."""
+    full = calibrate(log_ror, se, family.full, level)
+    exceeds = full.ror.lower > 1.0
+    loo = [calibrate(log_ror, se, n, level).ror for n in family.leave_one_out]
+    half = [calibrate(log_ror, se, n, level).ror.lower > 1.0 for n in family.half_lists]
+    vals = [e.value for e in loo] or [full.ror.value]
+    lowers = [e.lower for e in loo] or [full.ror.lower]
+    all_loo = all(lo > 1.0 for lo in lowers)
+    any_loo = any(lo > 1.0 for lo in lowers)
+    share = float(np.mean(half)) if half else float("nan")
+    if exceeds:
+        robust = all_loo and (not half or share >= ROBUST_SHARE)
+    else:
+        robust = (not any_loo) and (not half or share <= 1.0 - ROBUST_SHARE)
+    return CalibrationStability(min(vals), max(vals), min(lowers), exceeds, all_loo, share, bool(robust))
 
 
 def class_excluded_table(a: float, n_drug: float, n_reaction: float, n_total: float,

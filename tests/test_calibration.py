@@ -138,3 +138,95 @@ def test_faers_adapter_fetches_class_counts_and_tops_up_old_snapshots(tmp_path, 
     n_requests = ctx.client.request_count - before
     assert n_requests == 2 + len(obesity.safety.watchlist_reactions) < full_requests / 3
     assert ctx.store.load_state("faers/obesity.json")["schema"] == 2
+
+
+# ---------------------------------------------------------------- sensitivity to the control list (round 2)
+
+
+def test_null_family_leave_one_out_by_hand() -> None:
+    """Equal standard errors and tau = 0: mu is the plain mean, so every leave-one-out mu is a mean of five."""
+    from event_radar.signals import null_family
+
+    theta = [0.10, 0.10, 0.10, 0.10, 0.10, 0.70]          # five identical controls and one outlier
+    se = [1.0] * 6                                         # so large that the ML estimate of tau is 0
+    fam = null_family(list("abcdef"), theta, se, n_sub=50, seed=1)
+    assert fam is not None and fam.full.tau == pytest.approx(0.0, abs=1e-6)
+    assert fam.full.mu == pytest.approx(0.2)               # (5 * 0.1 + 0.7) / 6
+    mus = [n.mu for n in fam.leave_one_out]
+    assert mus[:5] == pytest.approx([0.22] * 5)            # (4 * 0.1 + 0.7) / 5
+    assert mus[5] == pytest.approx(0.10)                   # without the outlier
+    name, shift = fam.most_influential
+    assert name == "f" and shift == pytest.approx(-0.10)
+    lo, hi = fam.loo_median_ror_range
+    assert (lo, hi) == pytest.approx((math.exp(0.10), math.exp(0.22)))
+    assert fam.half_lists == ()                            # half of six is below the five-control minimum
+    # exactly five controls: a null, but nothing to leave out
+    five = null_family(list("abcde"), theta[:5], se[:5])
+    assert five is not None and five.leave_one_out == () and five.most_influential == ("", 0.0)
+    assert null_family(list("abcd"), theta[:4], se[:4]) is None
+    # unusable controls (non-finite estimate) are dropped together with their names
+    odd = null_family(list("abcdefg"), [*theta, float("nan")], [*se, 1.0])
+    assert odd is not None and odd.names == tuple("abcdef")
+
+
+def test_half_lists_are_seeded_and_have_half_the_controls() -> None:
+    from event_radar.signals import null_family
+
+    rng = np.random.default_rng(0)
+    theta = rng.normal(-0.9, 0.3, 20)
+    se = np.full(20, 0.05)
+    names = [f"c{i}" for i in range(20)]
+    a, b = null_family(names, theta, se, n_sub=200, seed=7), null_family(names, theta, se, n_sub=200, seed=7)
+    assert a is not None and b is not None
+    assert [n.mu for n in a.half_lists] == [n.mu for n in b.half_lists] and len(a.half_lists) == 200
+    assert {n.n for n in a.half_lists} == {10} and {n.n for n in a.leave_one_out} == {19}
+    lo, hi = a.half_median_ror_interval
+    assert lo < a.full.median_ror < hi                      # half-lists scatter around the full fit ...
+    loo_lo, loo_hi = a.loo_median_ror_range
+    assert lo < loo_lo and loo_hi < hi                      # ... more widely than leave-one-out does
+
+
+def test_calibration_stability_separates_robust_from_fragile_verdicts() -> None:
+    from event_radar.signals import calibration_stability, null_family
+
+    rng = np.random.default_rng(1)
+    theta = rng.normal(0.0, 0.25, 20)                       # controls centred on ROR 1 with real spread
+    se = np.full(20, 0.05)
+    fam = null_family([f"c{i}" for i in range(20)], theta, se, n_sub=400, seed=0)
+    assert fam is not None
+    strong = calibration_stability(math.log(8.0), 0.05, fam)        # far above the null
+    assert strong.exceeds_full and strong.exceeds_all_loo and strong.stability == 1.0 and strong.robust
+    assert strong.ror_cal_loo_min <= math.exp(math.log(8.0) - fam.full.mu) <= strong.ror_cal_loo_max
+    null_like = calibration_stability(fam.full.mu, 0.05, fam)       # sits in the middle of the null
+    assert not null_like.exceeds_full and null_like.stability == 0.0 and null_like.robust
+    # an estimate placed exactly where the full-list lower bound is just above 1: fragile by construction
+    sd = math.sqrt(fam.full.tau ** 2 + 0.05 ** 2)
+    edge = calibration_stability(fam.full.mu + 1.959964 * sd + 0.01, 0.05, fam)
+    assert edge.exceeds_full and 0.0 < edge.stability < 1.0 and not edge.robust
+
+
+def test_signals_stage_reports_control_list_sensitivity(tmp_path, fixtures_dir, repo_root) -> None:
+    """End to end on the real FAERS captures: columns, per-drug summary and the generated caveat."""
+    import json
+
+    import pandas as pd
+
+    from event_radar.cli import main
+
+    args = ["--offline", "--data-dir", str(tmp_path / "data"), "--site-out", str(tmp_path / "site"),
+            "--markets-dir", str(repo_root / "markets"), "--fixtures", str(fixtures_dir),
+            "--gold-dir", str(repo_root / "gold")]
+    for stage in ("ingest", "signals"):
+        assert main([stage, *args, *(["--only", "faers"] if stage == "ingest" else [])]) == 0
+    table = pd.read_csv(tmp_path / "data" / "derived" / "signals.csv")
+    assert {"ror_cal_loo_min", "ror_cal_loo_max", "cal_stability", "cal_robust"} <= set(table.columns)
+    done = table[table["ror_cal"].notna()]
+    assert len(done) and (done["ror_cal_loo_min"] <= done["ror_cal"] + 1e-9).all()
+    assert (done["ror_cal"] <= done["ror_cal_loo_max"] + 1e-9).all()
+    meta = json.loads((tmp_path / "data" / "derived" / "signals_meta.json").read_text("utf-8"))
+    nc = meta["negative_controls"]
+    assert "leave-one-out" in nc["sensitivity_method"]
+    sens = [v["sensitivity"] for v in nc["per_drug"].values() if "sensitivity" in v]
+    assert sens and all(s["loo_median_ror"][0] <= s["loo_median_ror"][1] for s in sens)
+    assert all(s["watchlist_above_null_robust"] <= s["watchlist_above_null"] <= s["watchlist_pairs"] for s in sens)
+    assert any("Sensitivity to that list" in c for c in meta["caveats"])

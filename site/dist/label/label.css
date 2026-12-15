@@ -76,6 +76,8 @@
 .opts.long .opt { display: grid; grid-template-columns: 1.5rem minmax(0, 12.5rem) minmax(0, 1fr); width: 100%; border-width: 0 0 1px; border-radius: 0; padding: 0.36rem 0.4rem; }
 .opts.long li:first-child .opt { border-top-width: 1px; }
 @media (max-width: 44rem) { .opts.long .opt { grid-template-columns: 1.5rem minmax(0, 1fr); } .opts.long .odef { grid-column: 2; } }
+.opts.long .olabel:last-child { grid-column: 2 / -1; }
+.work { scroll-margin-top: 0.5rem; }
 .opt:hover { background: var(--wash); border-color: var(--muted); }
 .opt.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .olabel { font-weight: 620; overflow-wrap: anywhere; }

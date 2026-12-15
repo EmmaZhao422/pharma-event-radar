@@ -34,6 +34,7 @@ from .dedup import cluster_events, pairwise_scores
 from .entities import EntityLinker, merge_mentions
 from .eventstudy import (
     EventStudyConfig,
+    publish,
 )
 from .eventstudy.core import window_key
 from .importance import score_events
@@ -47,11 +48,12 @@ from .signals import (
     benjamini_hochberg,
     binomial_changepoint,
     calibrate,
+    calibration_stability,
     class_excluded_table,
     classify_trend,
-    fit_empirical_null,
     information_component,
     log_ror_se,
+    null_family,
     ror,
     sliced_ic,
     to_quarter,
@@ -544,6 +546,7 @@ def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict
     # ---- 1. empirical null per drug from the negative-control reactions
     controls = [t.upper() for t in market.safety.negative_control_reactions]
     nulls: dict[str, Any] = {}
+    families: dict[str, Any] = {}
     control_rows: list[dict[str, Any]] = []
     summary: dict[str, Any] = {}
     for rec in by_kind["faers_drug_reactions"]:
@@ -552,7 +555,7 @@ def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict
         results = rec.payload["results"]
         counts = {r["term"]: float(r["count"]) for r in results}
         list_is_complete = len(results) < FaersCounts.COUNT_LIMIT  # shorter than the cut-off: absent means zero
-        thetas, ses, skipped = [], [], []
+        thetas, ses, skipped, used = [], [], [], []
         for term in controls:
             a = _sum(pair_dates[(drug, term)]) if (drug, term) in pair_dates else counts.get(term)
             if a is None and list_is_complete:
@@ -568,16 +571,20 @@ def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict
             est = ror(t)
             theta, se = log_ror_se(t)
             thetas.append(theta)
+            used.append(term)
             ses.append(se)
             ic025 = information_component(t).lower
             control_rows.append({"drug": drug, "reaction": term, "a": a, "n_drug": n_drug, "n_reaction": bg[term],
                                  "ror": est.value, "ror_lo": est.lower, "ror_hi": est.upper, "ic025": ic025,
                                  # the table's own screening rule (the BH condition never binds at this N)
                                  "screen_positive": bool(a >= 3 and ic025 > 0)})
-        null = fit_empirical_null(thetas, ses) if controls else None
+        family = null_family(used, thetas, ses) if controls else None
+        null = family.full if family is not None else None
         n_pos = sum(1 for row in control_rows if row["drug"] == drug and row["screen_positive"])
         if null is not None:
             nulls[drug] = null
+            assert family is not None
+            families[drug] = family
             summary[drug] = {"n_controls": null.n, "n_screen_positive": n_pos,
                              "mu": null.mu, "tau": null.tau, "median_ror": null.median_ror,
                              "null_ror_lo": math.exp(null.mu - 1.96 * null.tau),
@@ -585,7 +592,9 @@ def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict
         elif controls:
             summary[drug] = {"n_controls": len(thetas), "skipped": skipped,
                              "note": "fewer than 5 negative controls with known counts: no calibration"}
-    cal_cols: dict[str, list[float]] = {k: [] for k in ("ror_cal", "ror_cal_lo", "ror_cal_hi", "p_cal")}
+    cal_cols: dict[str, list[Any]] = {k: [] for k in ("ror_cal", "ror_cal_lo", "ror_cal_hi", "p_cal",
+                                                        "ror_cal_loo_min", "ror_cal_loo_max", "cal_stability",
+                                                        "cal_robust")}
     for r in table.itertuples(index=False):
         null = nulls.get(str(r.drug))
         if null is None:
@@ -594,11 +603,31 @@ def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict
             continue
         theta, se = log_ror_se(Contingency(float(r.a), float(r.b), float(r.c), float(r.d)))
         c = calibrate(theta, se, null)
+        st = calibration_stability(theta, se, families[str(r.drug)])
         for name, value in (("ror_cal", c.ror.value), ("ror_cal_lo", c.ror.lower), ("ror_cal_hi", c.ror.upper),
-                            ("p_cal", c.p_value)):
+                            ("p_cal", c.p_value), ("ror_cal_loo_min", st.ror_cal_loo_min),
+                            ("ror_cal_loo_max", st.ror_cal_loo_max), ("cal_stability", st.stability),
+                            ("cal_robust", st.robust)):
             cal_cols[name].append(value)
     for name, column in cal_cols.items():
         table[name] = column
+    # ---- 1b. how much the calibration depends on the control list (review round 2)
+    for drug, fam in families.items():
+        lo, hi = fam.loo_median_ror_range
+        h_lo, h_hi = fam.half_median_ror_interval
+        name, shift = fam.most_influential
+        rows_d = table[(table["drug"] == drug) & ~table["reaction"].isin(controls)]
+        watch_d = rows_d[rows_d["reaction"].isin({t.upper() for t in market.safety.watchlist_reactions})]
+        exceed = watch_d[watch_d["ror_cal_lo"] > 1]
+        summary[drug]["sensitivity"] = {
+            "loo_median_ror": [lo, hi], "half_list_median_ror_95": [h_lo, h_hi],
+            "n_leave_one_out": len(fam.leave_one_out), "n_half_lists": len(fam.half_lists),
+            "most_influential_control": name, "mu_shift_without_it": shift,
+            "watchlist_pairs": len(watch_d), "watchlist_above_null": len(exceed),
+            "watchlist_above_null_robust": int(exceed["cal_robust"].astype(bool).sum()) if len(exceed) else 0,
+            "all_pairs_above_null": int((rows_d["ror_cal_lo"] > 1).sum()),
+            "all_pairs_above_null_robust": int(((rows_d["ror_cal_lo"] > 1) & rows_d["cal_robust"].astype(bool)).sum()),
+        }
     table["is_negative_control"] = table["reaction"].isin(controls)
     if controls:
         out["negative_controls"] = {
@@ -606,6 +635,10 @@ def _signal_sensitivity(table: pd.DataFrame, market: MarketConfig, by_kind: dict
             "method": "empirical null log ROR ~ N(mu, tau^2) by ML (Schuemie et al. 2014); calibrated ROR = "
                       "ROR / exp(mu) with interval widened by tau",
             "selected_by": "AI reviewer, 2026-12-12; not reviewed by a clinician",
+            "sensitivity_method": ("the null is refitted without each control in turn (leave-one-out) and on 500 "
+                                   "random halves of the list; a pair is 'robust' when its calibrated lower bound is "
+                                   "on the same side of 1 under the full list, every leave-one-out list and at least "
+                                   "95% of the half-lists"),
         }
         out["control_rows"] = control_rows
 
@@ -665,6 +698,11 @@ def _pair_caveat(r: dict[str, Any]) -> str:
         elif raw > 1 and lo <= 1 and bool(r.get("signal")):
             notes.append(f"not distinguishable from unrelated reactions after negative-control calibration "
                          f"(calibrated ROR {cal:.2f}, {lo:.2f}-{hi:.2f})")
+    stab = num("cal_stability")
+    if math.isfinite(cal) and r.get("cal_robust") is False and not bool(r.get("is_negative_control")):
+        side = "above" if lo > 1 else "not above"
+        notes.append(f"the calibrated verdict ({side} the null) changes with the choice of negative controls"
+                     + (f" (lower bound above 1 under {stab:.0%} of random half-lists)" if math.isfinite(stab) else ""))
     if bool(r.get("is_negative_control")):
         notes.append("negative-control reaction (no known link); shown to illustrate reporting bias")
     return "; ".join(notes)
@@ -707,6 +745,17 @@ def _generated_caveats(meta: dict[str, Any], table: pd.DataFrame) -> list[str]:
             f"Typical value per drug: {parts}. A ROR below 1 is therefore not reassurance and a ROR "
             "above 1 is not by itself a signal; the 'calibrated ROR' columns in signals.json rescale each pair by its "
             "drug's negative-control level. The control list was chosen by an AI reviewer and has not been checked by a clinician.")
+        sens = {d: v["sensitivity"] for d, v in fitted.items() if v.get("sensitivity")}
+        if sens:
+            n_above = sum(v["watchlist_above_null"] for v in sens.values())
+            n_rob = sum(v["watchlist_above_null_robust"] for v in sens.values())
+            ranges = ", ".join(f"{d} {v['loo_median_ror'][0]:.2f} to {v['loo_median_ror'][1]:.2f}" for d, v in sens.items())
+            out.append(
+                "Sensitivity to that list: leaving out any one control moves the typical no-effect ROR within these "
+                f"ranges: {ranges}. Of the {n_above} watch-list pairs whose calibrated lower bound is above 1, {n_rob} "
+                "stay above 1 under every leave-one-out list and under at least 95% of random half-lists; the others "
+                "depend on which controls are used and are marked in the pair's page. This tests the choice among the "
+                "listed controls, not whether the list as a whole is right.")
     cb = meta.get("class_background")
     if cb:
         out.append(
@@ -775,12 +824,21 @@ def stage_eventstudy(s: Settings, cfg: EventStudyConfig | None = None) -> dict[s
     status.update({"synthetic_prices": bool(synthetic),
                    "prices": {"providers": providers, "adjusted": True, "symbols": coverage,
                               "note": "raw prices are not committed or published; only derived statistics are"}})
-    pd.DataFrame(out.event_rows).to_csv(store.derived("eventstudy_events.csv"), index=False)
+    # Real prices: per-event series and model parameters stay on this machine
+    # (eventstudy/publish.py). Synthetic demo prices: everything is written.
+    event_rows, paths, results = out.event_rows, out.paths, out.results
+    if not synthetic:
+        event_rows, paths, results = publish.withhold_rows(event_rows), {}, publish.withhold_results(results)
+        status["withheld"] = publish.status_note()
+    pd.DataFrame(event_rows).to_csv(store.derived("eventstudy_events.csv"), index=False)
     out.summary.to_csv(store.derived("eventstudy_summary.csv"), index=False)
-    store.write_json("eventstudy_paths.json", out.paths)
-    store.write_json("eventstudy_results.json", out.results)
+    if paths:
+        store.write_json("eventstudy_paths.json", paths)
+    else:
+        (store.derived_dir / "eventstudy_paths.json").unlink(missing_ok=True)
+    store.write_json("eventstudy_results.json", results)
     store.write_json("eventstudy_status.json", status)
-    store.derived("eventstudy_report.md").write_text(study.render_report(out.results, status), "utf-8")
+    store.derived("eventstudy_report.md").write_text(study.render_report(results, status), "utf-8")
     log.info("eventstudy: %d subject observations (%d primary), %d rival", status["n_subject"],
              status["n_subject_unconfounded"], status["n_rival"])
     return status

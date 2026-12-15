@@ -93,11 +93,13 @@ both free and permitted:
   full terms-of-use page (`app.tiingo.com/terms`) answers automated clients with a
   browser check and **was not read**. Consequences here: raw prices are never
   committed, cached or uploaded as an artifact (they exist only on the runner during
-  the `eventstudy` job); the repository publishes derived statistics only. Note that
-  the per-event abnormal-return paths on the Event study page, together with the
-  published alpha and betas, would let a reader approximate 21 daily returns around
-  each event; whether that is acceptable under "internal use" is the owner's call
-  (see `docs/eventstudy_results.md`, "Decisions").
+  the `eventstudy` job); the repository publishes derived statistics only. The
+  per-event abnormal-return paths, which together with the published alpha and betas
+  would have let a reader approximate 21 daily returns around each event, are
+  **withheld since 2026-12-14 pending a licence check of the provider's terms**, as
+  are each event's alpha, betas, residual volatility, day-0 abnormal return and
+  robustness-model CARs (`event_radar/eventstudy/publish.py`). Whether they may come
+  back is the owner's call (see `docs/eventstudy_results.md`, "Decisions").
 * **CSV**: drop files into `data/prices/<SYMBOL>.csv`
   (`date,open,high,low,close,adj_close,volume`).
 

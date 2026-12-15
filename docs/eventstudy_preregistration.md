@@ -227,3 +227,21 @@ None at the time of writing.
 4. *Wording added to the generated summary* (no change to any number): counts of types
    with BMP p < 0.05 and with a clustered interval excluding zero, the note in item 3
    and the disclosure in item 1.
+
+**2026-12-14 (US Eastern) / 2026-12-15 UTC, after the results: presentation only.**
+
+5. *Per-event paths withheld pending a licence check of the price provider's terms.*
+   The provider's individual plans are described as internal use only and the full
+   terms have not been read. Until the owner has read them, no committed or published
+   output carries anything from which daily returns could be approximated: the daily
+   abnormal-return and CAR series around each event, each event's market-model alpha,
+   betas, residual volatility and R², its day-0 abnormal return (the direction-check
+   table now shows the window CAR only) and its CARs under the two robustness models.
+   The study still computes all of them; `event_radar/eventstudy/publish.py` removes
+   them where results are written and where the site is built. **No analysis changed and
+   no registered number changed**: every aggregate table, statistic, interval and
+   q-value is byte-for-byte what the first registered run produced, and each event's
+   registered CAR with its standard error, t and p is still shown. The withheld values
+   were public from the first registered run until this change and remain in git
+   history. Made by the review session of 2026-12-14 at the lead's request, not by the
+   session that wrote the registration.

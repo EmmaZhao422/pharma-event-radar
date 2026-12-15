@@ -116,5 +116,23 @@
    }
   },
   "note": "raw prices are not committed or published; only derived statistics are"
+ },
+ "withheld": {
+  "since": "2026-12-14",
+  "fields": [
+   "alpha",
+   "ar",
+   "ar_day0",
+   "ar_path",
+   "beta_mkt",
+   "beta_sector",
+   "car_m2",
+   "car_m3",
+   "car_path",
+   "r2",
+   "sigma"
+  ],
+  "paths": true,
+  "note": "Per-event paths withheld pending a licence check of the price provider's terms; 2026-12-14. Also withheld: each event's market-model alpha, betas and residual volatility, its day-0 abnormal return and its robustness-model CARs. The analysis is unchanged; aggregates and each event's registered CAR with its test statistics are shown."
  }
 }

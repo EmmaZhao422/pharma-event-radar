@@ -802,17 +802,25 @@ def render_report(res: dict[str, Any], status: dict[str, Any]) -> str:
                   f"{n.get('n', 0)} placebo dates ({n.get('dropped_near_real_event', 0)} dropped for being near a "
                   f"real event, {n.get('insufficient_history', 0)} without enough history).", "",
                   *_table(rows, q, with_q=False), ""]
+    # The day-0 abnormal return of a single event is withheld from published results on
+    # real prices (eventstudy/publish.py); the column is shown only when the values are there.
+    day0 = any("ar_day0" in c for c in res["sanity_checks"])
     lines += ["## Direction checks named in the pre-registration", "",
-              "| Event | Reported direction | CAR[-1,+1] | Abnormal return on day 0 | Agrees | Label and flags |",
-              "|---|---|---|---|---|---|"]
+              "| Event | Reported direction | CAR[-1,+1] | " + ("Abnormal return on day 0 | " if day0 else "")
+              + "Agrees | Label and flags |",
+              "|---|---|---|---|---|" + ("---|" if day0 else "")]
     for c in res["sanity_checks"]:
         if not c.get("found"):
             lines.append(f"| {c['label']} ({c['event_date']}, {c['symbol']}) | {c['expected']} | not in the sample | "
-                         "– | – | – |")
+                         + ("– | " if day0 else "") + "– | – |")
             continue
         lines.append(f"| {c['label']} ({c['event_date']}, {c['symbol']}) | {c['expected']} | {_pct(c['car'])} | "
-                     f"{_pct(c.get('ar_day0'))} | {'yes' if c['agrees'] else 'NO'} | {_label(c['event_type'])}, "
+                     + (f"{_pct(c.get('ar_day0'))} | " if day0 else "")
+                     + f"{'yes' if c['agrees'] else 'NO'} | {_label(c['event_type'])}, "
                      f"polarity {c['polarity']:+d}{', ' + ', '.join(c['flags']) if c['flags'] else ''} |")
+    if not day0 and res["sanity_checks"]:
+        lines += ["", "Per-event paths and day-0 abnormal returns are withheld pending a licence check of the price "
+                  "provider's terms (2026-12-14); the CAR over the window is shown."]
     lines += ["", "The reported directions are the AI author's recollection of public reporting; the magnitudes "
               "above are this study's estimates and were not compared with any published figure.", ""]
     return "\n".join(lines)

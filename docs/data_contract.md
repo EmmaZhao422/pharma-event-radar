@@ -90,6 +90,14 @@ members sorted by authority.
   inferential` (false below 5 events: test fields empty), `q_value`
   (Benjamini–Hochberg within `family`), `family`.
 * `paths`: `{"<event_id>:<symbol>": {event_id, symbol, day0, days, car, ar, sigma}}`.
+  **Empty (`{}`) in every build on real prices since 2026-12-14**: per-event paths
+  withheld pending a licence check of the price provider's terms. For the same reason
+  `events[]` in such builds has no `alpha, beta_mkt, beta_sector, sigma, r2, car_m2,
+  car_m3`, and `results.sanity_checks[]` no `ar_day0`; `status.withheld: {since,
+  fields[], paths, note}` says so in the data, and `note` must be shown where the chart
+  used to be. Demo builds on synthetic prices carry all of these. The rule lives in
+  `event_radar/eventstudy/publish.py` and is applied when results are written and
+  again when the site is built.
 * `results` (null when the study did not run): the pre-registered analysis as
   structured tables: `preregistration, design, sample_sha256, flow` (counts from
   observations to the primary sample), `by_type: {raw_primary, signed_primary,
@@ -131,7 +139,7 @@ events; `guid`/`id` is the event id, `category`/`tags` carry the event type.
 
 `events.jsonl.gz` (full `Event` objects), `signals.csv`, `signals_quarterly.csv`,
 `signals_meta.json`, `eventstudy_events.csv`, `eventstudy_summary.csv`,
-`eventstudy_paths.json`, `eventstudy_status.json`, `eventstudy_results.json`,
+`eventstudy_paths.json` (demo builds only; never written or committed for real prices), `eventstudy_status.json`, `eventstudy_results.json`,
 `eventstudy_report.md` (the tables of the latest run as Markdown), `classifier_report.json`,
 `gold_eval.json`, `clusters.json`, `brief.json`, `brief/*.md`. `radar.sqlite`
 (tables `events`, `event_entities`, `event_polarity`, `signals`, `eventstudy`) is
@@ -176,6 +184,15 @@ rebuilt on every run and git-ignored.
 * `signals.json` → `meta` gains `reproduce: {endpoint, window, drug_clause: {drug_id:
   clause}, reaction_field, how, raw_records, table_csv}` (how to repeat a count against
   openFDA; never contains a key) and `prior` gains `n_pairs_fitted`, `scope`.
+* `signals.json` → `pairs[]` gains `ror_cal_loo_min, ror_cal_loo_max` (calibrated ROR
+  with any one negative control left out), `cal_stability` (share of random half-lists
+  under which the calibrated lower bound is above 1) and `cal_robust` (boolean; null
+  without a calibration); `meta.negative_controls` gains `sensitivity_method` and
+  `per_drug[<drug>].sensitivity: {loo_median_ror: [lo, hi], half_list_median_ror_95,
+  n_leave_one_out, n_half_lists, most_influential_control, mu_shift_without_it,
+  watchlist_pairs, watchlist_above_null, watchlist_above_null_robust,
+  all_pairs_above_null, all_pairs_above_null_robust}`. `caveat` may now end with a
+  sentence saying that the calibrated verdict depends on the choice of controls.
 * `sources.json` → `health` gains `backoff_until`, `contact_configured` (a boolean; the
   contact itself is never stored). A source that is backing off has `ok: false`, its
   last `error`, and a `skipped_reason` that starts with "backing off until".

@@ -20,6 +20,7 @@ from typing import Any
 
 import pandas as pd
 
+from ..eventstudy import publish
 from ..pipeline import Settings
 from ..schema import Event
 from ..sources import ALL_SOURCES
@@ -282,16 +283,25 @@ def stage_build_site(s: Settings) -> dict[str, Any]:
 
     # ---- event study
     es_status = store.read_json("eventstudy_status.json", {"available": False, "reason": "event-study stage not run"})
+    es_paths = store.read_json("eventstudy_paths.json", {}) or {}
+    es_results = store.read_json("eventstudy_results.json", None)
+    if es_status.get("available") and not es_status.get("synthetic_prices"):
+        # Real prices: nothing that approximates a daily return is published, whatever the
+        # files on disk contain (eventstudy/publish.py). Demo builds on synthetic prices keep all.
+        es_rows = publish.withhold_rows(es_rows)
+        es_paths = {}
+        es_results = publish.withhold_results(es_results) if es_results else es_results
+        es_status = {**es_status, "withheld": es_status.get("withheld") or publish.status_note()}
     titles = {e.event_id: e.title for e in events}
     for r in es_rows:
         r["title"] = titles.get(r["event_id"], "")
     write_json(data / "eventstudy.json", {
         "schema_version": SCHEMA_VERSION, "status": es_status, "events": es_rows,
         "summary": _records(store.derived_dir / "eventstudy_summary.csv"),
-        "paths": store.read_json("eventstudy_paths.json", {}) or {},
+        "paths": es_paths,
         # the pre-registered analysis (event_radar.study): tables by event type, largest moves,
         # rival spillovers, robustness, direction checks, generated plain-language statements
-        "results": store.read_json("eventstudy_results.json", None)})
+        "results": es_results})
 
     # ---- sources / health
     src = []

@@ -14,9 +14,10 @@
   "EBGM/EB05 use one gamma prior (mean 1.42) fitted to 2581 pairs: every reaction among each watched drug's most-reported terms whose database total is known, not only the 418 pairs shown. That is wider than the table but still only the watched drugs and frequently reported reactions, not the whole database as in FDA's MGPS, and a single gamma rather than a mixture of two; 'EB05 >= 2' here is therefore not FDA's threshold.",
   "With 12,437,931 reports almost any difference is statistically significant: chi-square p- and q-values measure sample size, not importance, and the q < 0.05 condition removes no pair that IC025 > 0 keeps. The pairs were also selected for being frequent, which FDR control does not account for.",
   "Negative-control check: for reactions with no known link to these drugs (colds, sprains, toothache...) the ROR is not 1, and 13 of 79 such drug-reaction pairs still meet this page's screening rule (a false-positive rate of 16% on reactions that should show nothing). Typical value per drug: semaglutide 1.02 (95% of the null between 0.62 and 1.68; 20 controls), tirzepatide 0.40 (95% of the null between 0.23 and 0.69; 20 controls), liraglutide 1.21 (95% of the null between 0.78 and 1.90; 19 controls), orforglipron 0.23 (95% of the null between 0.11 and 0.48; 20 controls). A ROR below 1 is therefore not reassurance and a ROR above 1 is not by itself a signal; the 'calibrated ROR' columns in signals.json rescale each pair by its drug's negative-control level. The control list was chosen by an AI reviewer and has not been checked by a clinician.",
+  "Sensitivity to that list: leaving out any one control moves the typical no-effect ROR within these ranges: semaglutide 1.00 to 1.06, tirzepatide 0.39 to 0.41, liraglutide 1.18 to 1.24, orforglipron 0.18 to 0.25. Of the 28 watch-list pairs whose calibrated lower bound is above 1, 27 stay above 1 under every leave-one-out list and under at least 95% of random half-lists; the others depend on which controls are used and are marked in the pair's page. This tests the choice among the listed controls, not whether the list as a whole is right.",
   "Masking check: 315,323 reports name at least one of the watched drugs and 3,581 name two or more. The 'no-class' ROR compares each drug with reports that name none of them, because class members otherwise sit in each other's background and hide one another."
  ],
- "generated_at": "2026-12-15T03:45:03.313175+00:00",
+ "generated_at": "2026-12-15T03:50:50.743560+00:00",
  "window_start": "20180101",
  "n_total_reports": 12437931.0,
  "n_pairs": 418,
@@ -70,7 +71,26 @@
     "median_ror": 1.0229117826263057,
     "null_ror_lo": 0.6240680439921661,
     "null_ror_hi": 1.6766577380604695,
-    "skipped": []
+    "skipped": [],
+    "sensitivity": {
+     "loo_median_ror": [
+      0.9978523900087728,
+      1.0618887022929135
+     ],
+     "half_list_median_ror_95": [
+      0.9177060701739741,
+      1.1425695326913805
+     ],
+     "n_leave_one_out": 20,
+     "n_half_lists": 500,
+     "most_influential_control": "EPISTAXIS",
+     "mu_shift_without_it": 0.03739586796775406,
+     "watchlist_pairs": 10,
+     "watchlist_above_null": 8,
+     "watchlist_above_null_robust": 8,
+     "all_pairs_above_null": 51,
+     "all_pairs_above_null_robust": 47
+    }
    },
    "tirzepatide": {
     "n_controls": 20,
@@ -80,7 +100,26 @@
     "median_ror": 0.39861432903006644,
     "null_ror_lo": 0.23075395219127473,
     "null_ror_hi": 0.6885835835062164,
-    "skipped": []
+    "skipped": [],
+    "sensitivity": {
+     "loo_median_ror": [
+      0.38612333250616454,
+      0.4141407667762249
+     ],
+     "half_list_median_ror_95": [
+      0.34946177661371697,
+      0.4525606506668005
+     ],
+     "n_leave_one_out": 20,
+     "n_half_lists": 500,
+     "most_influential_control": "EPISTAXIS",
+     "mu_shift_without_it": 0.0382115768734288,
+     "watchlist_pairs": 10,
+     "watchlist_above_null": 9,
+     "watchlist_above_null_robust": 9,
+     "all_pairs_above_null": 77,
+     "all_pairs_above_null_robust": 71
+    }
    },
    "liraglutide": {
     "n_controls": 19,
@@ -92,7 +131,26 @@
     "null_ror_hi": 1.8953728257726075,
     "skipped": [
      "TOOTH FRACTURE"
-    ]
+    ],
+    "sensitivity": {
+     "loo_median_ror": [
+      1.1773077140141504,
+      1.2429285393926066
+     ],
+     "half_list_median_ror_95": [
+      1.0648382602111717,
+      1.3686263765047597
+     ],
+     "n_leave_one_out": 19,
+     "n_half_lists": 500,
+     "most_influential_control": "LIGAMENT SPRAIN",
+     "mu_shift_without_it": -0.0295216157729134,
+     "watchlist_pairs": 10,
+     "watchlist_above_null": 7,
+     "watchlist_above_null_robust": 7,
+     "all_pairs_above_null": 52,
+     "all_pairs_above_null_robust": 44
+    }
    },
    "orforglipron": {
     "n_controls": 20,
@@ -102,11 +160,31 @@
     "median_ror": 0.22744292707248318,
     "null_ror_lo": 0.10703184180560876,
     "null_ror_hi": 0.4833167794052489,
-    "skipped": []
+    "skipped": [],
+    "sensitivity": {
+     "loo_median_ror": [
+      0.18066072754469506,
+      0.24537941701860022
+     ],
+     "half_list_median_ror_95": [
+      0.15187031483862487,
+      0.31566423269537836
+     ],
+     "n_leave_one_out": 20,
+     "n_half_lists": 500,
+     "most_influential_control": "TINNITUS",
+     "mu_shift_without_it": -0.2302784980444481,
+     "watchlist_pairs": 7,
+     "watchlist_above_null": 4,
+     "watchlist_above_null_robust": 3,
+     "all_pairs_above_null": 73,
+     "all_pairs_above_null_robust": 66
+    }
    }
   },
   "method": "empirical null log ROR ~ N(mu, tau^2) by ML (Schuemie et al. 2014); calibrated ROR = ROR / exp(mu) with interval widened by tau",
-  "selected_by": "AI reviewer, 2026-12-12; not reviewed by a clinician"
+  "selected_by": "AI reviewer, 2026-12-12; not reviewed by a clinician",
+  "sensitivity_method": "the null is refitted without each control in turn (leave-one-out) and on 500 random halves of the list; a pair is 'robust' when its calibrated lower bound is on the same side of 1 under the full list, every leave-one-out list and at least 95% of the half-lists"
  },
  "class_background": {
   "members": [

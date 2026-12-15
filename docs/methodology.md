@@ -345,3 +345,69 @@ tests: `tests/test_study.py`. The design is fixed in
   and, on this evidence, a poor one.
 
 Brown S., Warner J. (1985) Using daily stock returns: the case of event studies. *J Financ Econ* 14:3–31. (Written from memory by an AI; check before citing.)
+
+## Addendum 2026-12-14 (review round 2)
+
+Written by Claude (AI) as reviewer; not checked by a human. Review:
+`docs/reviews/2026-12-14-round2.md`.
+
+### E. Prior of the Gamma–Poisson shrinker (section 6; closes round 1, S4 as far as the data allow)
+
+The single-gamma prior was fitted to the displayed pairs (the 100 most-reported
+reactions per drug plus the watch-list), i.e. to pairs selected for a high count; its
+mean was 4.56 and the shrinkage correspondingly weak. It is now fitted, by the same
+zero-truncated likelihood, to **every pair whose four counts are in the snapshot**: each
+watched drug's reaction list up to the API's 999-term cut-off, restricted to reactions
+whose database total is known (2,581 pairs on FAERS 2026-10-28; prior mean 1.42,
+α = 0.712, β = 0.503). `analyze_pairs(..., prior_pairs=...)`;
+`tests/test_signals.py::test_prior_fitted_on_a_wider_set_shrinks_more_than_on_selected_pairs`
+recovers a generating prior of mean 1 from a wide set and shows the upward bias of a
+selected one. Effect on the table: EBGM changes by a median factor of 0.999 (largest
+change −39% for a pair with a handful of reports); `flag_eb05` changes for 2 pairs. The
+screening rule does not use EBGM, so the 257 flagged pairs are the same. Still not
+MGPS: the prior sees only the watched drugs' pairs, is left-truncated at each drug's
+999th reaction rather than at zero, and is one gamma, not a mixture of two.
+
+### F. Sensitivity of the negative-control calibration to the control list (addendum B)
+
+The calibrated ROR is conditional on a list of 20 reactions chosen by an AI. Two
+perturbations (`signals/calibration.py::null_family`, `calibration_stability`):
+
+* **Leave-one-out.** The null `N(mu, tau²)` is refitted without each control in turn.
+  Reported per drug: the range of `exp(mu)` and the control whose removal moves `mu`
+  most. Hand check in `tests/test_calibration.py`: with equal standard errors and
+  `tau = 0`, `mu` is the mean, so controls `0.1 ×5, 0.7` give `mu = 0.2`, `0.22` without
+  one of the five and `0.10` without the outlier.
+* **Random half-lists.** 500 subsets holding half of the usable controls, drawn without
+  replacement with a fixed seed; the null is refitted on each. For a pair, `cal_stability`
+  is the share of half-lists under which its calibrated lower bound exceeds 1.
+
+A pair's calibrated verdict (lower bound above 1, or not) is called **robust**
+(`cal_robust`) when it is the same under the full list, under every leave-one-out list
+and under at least 95% (verdict "above") or at most 5% (verdict "not above") of the
+half-lists. The 95% is a convention fixed before the numbers were looked at.
+
+Result on FAERS 2026-10-28: leaving out any one control moves the no-effect ROR within
+1.00–1.06 (semaglutide), 0.39–0.41 (tirzepatide), 1.18–1.24 (liraglutide) and 0.18–0.25
+(orforglipron, where one control, tinnitus, carries a fifth of `mu`). Of the 28
+watch-list pairs whose calibrated lower bound is above 1, 27 are robust; the exception
+is orforglipron / cholelithiasis (3 reports; above 1 under 51% of half-lists). The
+round-1 reading of tirzepatide / suicidal ideation (raw 0.81, calibrated 2.04) holds
+under every leave-one-out list and 96% of half-lists. Liraglutide / suicidal ideation
+(calibrated 1.15, not above the null) is the one watch-list "not above" that a
+different half of the list would occasionally (5%) overturn.
+
+What this does not show: that the list is right. If all listed reactions were
+under-reported for a drug for a shared reason, every sub-list would agree and be wrong
+together. An independently drawn list (a clinician's) is the real test. Reference for
+the calibration itself: Schuemie et al. 2014, cited in addendum B.
+
+### G. Operational rules added in round 2
+
+* A source that refuses the client three runs in a row (HTTP 401/403/451 or robots.txt)
+  is asked again only every seven days (`pipeline.BACKOFF_AFTER`, `BACKOFF_DAYS`).
+* Credentials sent as URL parameters are replaced by `REDACTED` in stored provenance and
+  in error texts (`privacy.redact_url`).
+* Event study: per-event paths, model parameters and day-0 abnormal returns are withheld
+  from committed and published outputs on real prices pending a licence check of the
+  price provider's terms (2026-12-14; `eventstudy/publish.py`). No analysis change.

@@ -2,10 +2,14 @@
 
 from .calibration import (
     Calibrated,
+    CalibrationStability,
     EmpiricalNull,
+    NullFamily,
     calibrate,
+    calibration_stability,
     class_excluded_table,
     fit_empirical_null,
+    null_family,
 )
 from .disproportionality import (
     Contingency,
@@ -25,15 +29,18 @@ from .timeslice import ChangePoint, binomial_changepoint, classify_trend, sliced
 
 __all__ = [
     "Calibrated",
+    "CalibrationStability",
     "ChangePoint",
     "Contingency",
     "EmpiricalNull",
     "Estimate",
     "GammaPoissonPrior",
+    "NullFamily",
     "analyze_pairs",
     "benjamini_hochberg",
     "binomial_changepoint",
     "calibrate",
+    "calibration_stability",
     "chi_square",
     "class_excluded_table",
     "classify_trend",
@@ -42,6 +49,7 @@ __all__ = [
     "fit_gamma_poisson",
     "information_component",
     "log_ror_se",
+    "null_family",
     "prr",
     "ror",
     "sliced_ic",
