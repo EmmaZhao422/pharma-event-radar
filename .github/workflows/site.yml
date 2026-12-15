@@ -48,7 +48,22 @@ jobs:
           assert not m["demo"], "refusing to publish a demo build"
           print("publishing", m["generated_at"], m["counts"])
           PY
+      - name: Skip publishing if newer data has landed on main
+        id: fresh
+        run: |
+          # An ingest commit that landed after this push is published by the ingest
+          # workflow itself (rebuilt on top of this push, see scripts/commit_ingest.sh).
+          # Publishing this older build afterwards would roll the live data back.
+          git fetch -q origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ] && \
+             git diff --name-only "$GITHUB_SHA" FETCH_HEAD | grep -q '^data/raw/'; then
+            echo "main has newer raw data than $GITHUB_SHA; leaving the publish to the newer run"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Publish to gh-pages
+        if: steps.fresh.outputs.publish == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

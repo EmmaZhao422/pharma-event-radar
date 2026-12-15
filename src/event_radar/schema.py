@@ -197,3 +197,8 @@ class SourceHealth(BaseModel):
     skipped_reason: str | None = None
     last_success_at: datetime | None = None
     consecutive_failures: int = 0
+    # Back-off after repeated refusals (HTTP 401/403/451, robots.txt): the source is not
+    # asked again before this time. ``contact_configured`` records whether the run sent an
+    # operator contact, so that configuring one triggers an immediate retry.
+    backoff_until: datetime | None = None
+    contact_configured: bool | None = None

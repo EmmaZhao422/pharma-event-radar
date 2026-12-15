@@ -111,6 +111,37 @@ def make_client(s: Settings, store: DataStore) -> Client:
 
 # =========================================================================== ingest
 
+# A source that refuses this client BACKOFF_AFTER runs in a row (HTTP 401/403/451 or a
+# robots.txt disallow) is asked again only every BACKOFF_DAYS days: repeating a refused
+# request twice a day is impolite and tells us nothing new (review round 2, H1).
+# Transient failures (5xx, timeouts) are not refusals and are retried on every run.
+BACKOFF_AFTER = 3
+BACKOFF_DAYS = 7
+_REFUSAL = ("HTTP 401", "HTTP 403", "HTTP 451", "blocked by robots.txt")
+
+
+def is_refusal(error: str | None) -> bool:
+    """True if a stored error text says the host refused us (as opposed to failing)."""
+    return bool(error) and any(marker in str(error) for marker in _REFUSAL)
+
+
+def _backoff_until(prev: SourceHealth | None, contact_now: bool) -> datetime | None:
+    """When a repeatedly refused source may be tried again; ``None`` = try now."""
+    if prev is None or prev.ok or prev.consecutive_failures < BACKOFF_AFTER or not is_refusal(prev.error):
+        return None
+    if contact_now and not prev.contact_configured:
+        return None  # the operator has just configured a contact: the refusal may be gone
+    # health files written before this rule have no back-off time: count from the last run
+    return prev.backoff_until or (prev.run_at + timedelta(days=BACKOFF_DAYS))
+
+
+def _backoff_hint(source_id: str, contact: bool, error: str | None = None) -> str:
+    if "robots.txt" in (error or ""):
+        return " (the host's robots.txt is read again then)"
+    if source_id.startswith("sec_") and not contact:
+        return " (SEC asks for a contact in the User-Agent: set RADAR_CONTACT and the next run retries at once)"
+    return " (run `radar ingest --only " + source_id + "` to retry now)"
+
 
 def stage_ingest(s: Settings) -> dict[str, SourceHealth]:
     """Fetch every enabled source. One failing source never fails the run."""
@@ -125,13 +156,25 @@ def stage_ingest(s: Settings) -> dict[str, SourceHealth]:
     ctx = FetchContext(client=client, market=market, store=store, now=s.now, since=s.ingest_since,
                        linker=linker, offline=s.offline, options=options)
     health = store.load_health()
+    contact = bool(os.environ.get("RADAR_CONTACT") or os.environ.get("RADAR_USER_AGENT"))
     for adapter in enabled_sources(market):
         if s.only_sources and adapter.id not in s.only_sources:
             continue
         prev = health.get(adapter.id)
         h = SourceHealth(source_id=adapter.id, run_at=s.now, ok=False,
                          last_success_at=prev.last_success_at if prev else None,
-                         consecutive_failures=prev.consecutive_failures if prev else 0)
+                         consecutive_failures=prev.consecutive_failures if prev else 0,
+                         contact_configured=contact)
+        until = None if s.offline or s.only_sources else _backoff_until(prev, contact)
+        if prev is not None and until is not None and s.now < until:
+            # The host keeps refusing this client: stop knocking twice a day.
+            h.error, h.backoff_until = prev.error, until
+            h.contact_configured = prev.contact_configured
+            h.skipped_reason = (f"backing off until {until:%Y-%m-%d} after {prev.consecutive_failures} consecutive "
+                                "refusals; no request was made" + _backoff_hint(adapter.id, contact, prev.error))
+            health[adapter.id] = h
+            log.info("ingest %-20s skipped: %s", adapter.id, h.skipped_reason)
+            continue
         before = getattr(client, "request_count", 0)
         try:
             records = list(adapter.fetch(ctx))
@@ -149,6 +192,8 @@ def stage_ingest(s: Settings) -> dict[str, SourceHealth]:
             h.consecutive_failures += 1
             log.warning("source %s failed: %s", adapter.id, h.error)
         h.requests = getattr(client, "request_count", 0) - before
+        if is_refusal(h.error) and h.consecutive_failures >= BACKOFF_AFTER:
+            h.backoff_until = s.now + timedelta(days=BACKOFF_DAYS)
         health[adapter.id] = h
         log.info("ingest %-20s ok=%s new=%d seen=%d req=%d %s", adapter.id, h.ok, h.records_new,
                  h.records_seen, h.requests, h.error or h.skipped_reason or "")
