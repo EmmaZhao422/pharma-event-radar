@@ -1,0 +1,84 @@
+{
+ "checked_at": "2026-12-15T03:31:55.481458+00:00",
+ "requested_from": "2023-12-01",
+ "requested_to": "2026-12-15",
+ "symbols": {
+  "AMGN": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "AZN": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "GPCR": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "HIMS": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "LLY": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "NVO": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "PFE": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "RHHBY": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "SPY": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "VKTX": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  },
+  "XBI": {
+   "first": "2023-12-01",
+   "last": "2026-12-14",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 761
+  }
+ }
+}

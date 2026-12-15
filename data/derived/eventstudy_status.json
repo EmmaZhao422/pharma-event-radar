@@ -1,6 +1,6 @@
 {
- "available": false,
- "generated_at": "2026-12-15T03:26:42.187494+00:00",
+ "available": true,
+ "generated_at": "2026-12-15T03:32:13.673499+00:00",
  "config": {
   "estimation_window": [
    -250,
@@ -20,6 +20,101 @@
   "sector": "XBI",
   "min_est_obs": 100
  },
- "reason": "being recomputed under the pre-registered design",
- "note": "An ingest run on 2026-12-15 (03:20 UTC) computed event-study numbers on real prices with the code that predates the pre-registration (events flagged within one day instead of two, unclustered bootstrap, prices from October 2025 only) and they were on this page for a short time. They are withdrawn and not used. The registered analysis (docs/eventstudy_preregistration.md) replaces them when its workflow has run."
+ "n_observations": 2241,
+ "n_subject": 251,
+ "n_subject_unconfounded": 82,
+ "n_rival": 1990,
+ "skipped": {
+  "insufficient_history_or_window_incomplete": 31
+ },
+ "symbols_without_prices": [],
+ "factors": [
+  "mkt",
+  "sector"
+ ],
+ "price_range": [
+  "2023-12-01",
+  "2026-12-14"
+ ],
+ "preregistration": {
+  "path": "docs/eventstudy_preregistration.md",
+  "commit": "3b0f4e2"
+ },
+ "sample_sha256": "7bbb837e5e3895d170a5aa2959de5d97d7ea229dc3d54270258c230f3e2679e7",
+ "synthetic_prices": false,
+ "prices": {
+  "providers": [
+   "tiingo"
+  ],
+  "adjusted": true,
+  "symbols": {
+   "SPY": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "XBI": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "NVO": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "LLY": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "AMGN": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "PFE": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "RHHBY": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "AZN": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "VKTX": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "GPCR": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   },
+   "HIMS": {
+    "resolved": true,
+    "rows": 761,
+    "first": "2023-12-01",
+    "last": "2026-12-14"
+   }
+  },
+  "note": "raw prices are not committed or published; only derived statistics are"
+ }
 }

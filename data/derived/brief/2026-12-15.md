@@ -1,6 +1,6 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T03:26Z
+Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T03:32Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
@@ -47,7 +47,7 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T03:26Z
 
 **So what.** Rule-based reading: neutral for semaglutide (type default for other); neutral for Novo Nordisk (type default for other (same sponsor as subject)).
 
-**Confidence.** no rule or model was confident (confidence 0.69); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.76); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
@@ -61,7 +61,7 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T03:26Z
 
 **So what.** Rule-based reading: neutral for AstraZeneca (type default for other).
 
-**Confidence.** no rule or model was confident (confidence 0.27); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
@@ -69,13 +69,13 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T03:26Z
 
 ### 5. OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO
 
-*2026-12-11 · other · importance 29/100*
+*2026-12-11 · other · importance 28/100*
 
 **What changed.** The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.
 
 **So what.** No market entity is linked to this item, so no entity-level reading is offered.
 
-**Confidence.** no rule or model was confident (confidence 0.65); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.76); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
@@ -87,4 +87,4 @@ FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening
 
 ## Market reaction
 
-Event study not available: being recomputed under the pre-registered design.
+Event study covers 251 subject-company observations (82 unconfounded).

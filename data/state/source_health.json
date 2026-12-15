@@ -240,14 +240,14 @@
  "prices": {
   "backoff_until": null,
   "consecutive_failures": 0,
-  "contact_configured": true,
+  "contact_configured": false,
   "error": null,
-  "last_success_at": "2026-12-15T03:18:14.129632Z",
+  "last_success_at": "2026-12-15T03:31:55.481458Z",
   "ok": true,
   "records_new": 11,
   "records_seen": 11,
   "requests": 12,
-  "run_at": "2026-12-15T03:18:14.129632Z",
+  "run_at": "2026-12-15T03:31:55.481458Z",
   "skipped_reason": null,
   "source_id": "prices"
  },
