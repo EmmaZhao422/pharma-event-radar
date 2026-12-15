@@ -2,7 +2,7 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-08",
  "week_end": "2026-12-15",
- "generated_at": "2026-12-15T02:00:19.821378+00:00",
+ "generated_at": "2026-12-15T03:24:37.580136+00:00",
  "summary": "6 items in 5 stories entered the radar between 2026-12-08 and 2026-12-15. Most frequent types: other (3), regulatory approval (2).",
  "summary_source": "template",
  "items": [
@@ -98,6 +98,6 @@
   }
  ],
  "signals_note": "FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening rule (a >= 3 and IC025 > 0 and BH q-value < 0.05). These are reporting-disproportionality screens on spontaneous reports, not estimates of risk.",
- "eventstudy_note": "Event study not available: no price data: no price provider is available without configuration (see docs/sources.md, 'Prices').",
+ "eventstudy_note": "Event study covers 52 subject-company observations (29 unconfounded).",
  "disclaimer": "Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong."
 }

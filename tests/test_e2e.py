@@ -168,3 +168,22 @@ def test_events_query_command(demo, capsys) -> None:
     assert "0 stories" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         main([*base, "--entity", "not-a-drug"])
+
+
+def test_skip_keeps_the_committed_event_study_when_prices_are_absent(demo, tmp_path) -> None:
+    """The site workflow has no prices: it must publish the event study as committed, not delete it."""
+    import shutil
+
+    root, _ = demo
+    data = tmp_path / "data"
+    shutil.copytree(root / "data", data)
+    shutil.rmtree(data / "prices", ignore_errors=True)
+    before = (data / "derived" / "eventstudy_events.csv").read_bytes()
+    args = ["run-all", "--data-dir", str(data), "--from-stage", "signals", "--site-out", str(tmp_path / "site"),
+            "--now", "2026-12-12T12:00:00+00:00"]
+    assert main([*args, "--skip", "eventstudy"]) == 0
+    assert (data / "derived" / "eventstudy_events.csv").read_bytes() == before
+    assert json.loads((tmp_path / "site" / "data" / "eventstudy.json").read_text("utf-8"))["status"]["available"]
+    # without --skip the stage runs, finds no prices and withdraws its outputs (the old site.yml behaviour)
+    assert main(args) == 0
+    assert not (data / "derived" / "eventstudy_events.csv").exists()

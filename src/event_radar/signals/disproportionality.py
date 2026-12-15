@@ -278,8 +278,15 @@ def analyze_pairs(
     *,
     min_reports: int = 3,
     fdr: float = 0.05,
+    prior_pairs: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Compute all disproportionality measures for a table of pairs.
+
+    ``prior_pairs`` (columns ``a, n_drug, n_reaction, n_total``) is the set of pairs
+    the Gamma-Poisson prior is fitted to. It should be as wide and as unselected as
+    the data allow: fitting the prior to the displayed pairs themselves, which were
+    chosen for being frequently reported, centres it far above 1 and weakens the
+    shrinkage (review round 1, S4). Without it the displayed pairs are used.
 
     ``pairs`` needs columns ``drug, reaction, a, n_drug, n_reaction, n_total``.
     Pairs with an impossible table (negative cell, e.g. because marginal totals come
@@ -320,7 +327,12 @@ def analyze_pairs(
         return pd.DataFrame(columns=SIGNAL_COLUMNS)
     df = pd.DataFrame(rows)
     df["q_value"] = benjamini_hochberg(df["p_value"])
-    prior = fit_gamma_poisson(df["a"].to_numpy(), df["expected"].to_numpy(), truncated=True)
+    if prior_pairs is not None and len(prior_pairs) >= 5:
+        pp = prior_pairs
+        exp_prior = pp["n_drug"].to_numpy(float) * pp["n_reaction"].to_numpy(float) / pp["n_total"].to_numpy(float)
+        prior = fit_gamma_poisson(pp["a"].to_numpy(float), exp_prior, truncated=True)
+    else:
+        prior = fit_gamma_poisson(df["a"].to_numpy(), df["expected"].to_numpy(), truncated=True)
     eb = [ebgm(o, e, prior) for o, e in zip(df["a"], df["expected"], strict=True)]
     df["ebgm"] = [x.value for x in eb]
     df["eb05"] = [x.lower for x in eb]

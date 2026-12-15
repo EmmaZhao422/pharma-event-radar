@@ -31,8 +31,8 @@ run:              ## live run, last 30 days -> data/ and site/dist (fetches the 
 backfill:         ## live run from a start date: make backfill SINCE=2024-12-01
 	$(RADAR) run-all -v --since $(SINCE)
 
-site:             ## rebuild derived data, brief and site/dist from data/raw; never fetches
-	RADAR_NO_NETWORK=1 $(RADAR) run-all --from-stage normalize -v
+site:             ## rebuild derived data, brief and site/dist from data/raw; never fetches; keeps the committed event study
+	RADAR_NO_NETWORK=1 $(RADAR) run-all --from-stage normalize --skip eventstudy -v
 
 serve:            ## preview the real build (site/dist) at http://127.0.0.1:8000
 	$(PY) -m http.server 8000 --bind 127.0.0.1 --directory site/dist

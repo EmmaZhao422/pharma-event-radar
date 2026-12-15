@@ -3,8 +3,9 @@ name: ingest
 # Daily "git scraping": fetch sources, append raw records, rebuild derived tables and
 # the static site, commit the data back to main and publish the site to gh-pages.
 # No secrets are required. Optional settings (Settings -> Secrets and variables -> Actions):
-#   variable RADAR_CONTACT     contact e-mail or URL sent in the User-Agent (SEC EDGAR asks for one;
-#                              defaults to this repository's URL)
+#   secret   RADAR_CONTACT     contact e-mail or URL sent in the User-Agent (SEC EDGAR asks for one;
+#                              defaults to this repository's URL). Store it as a SECRET, not as a
+#                              variable: variables are printed in clear text in the run log.
 #   secret   OPENFDA_API_KEY   lifts openFDA's 1,000 requests/day-per-IP limit on shared runners
 #   secret   TIINGO_API_KEY    free end-of-day price API; without it the event study is skipped
 on:
@@ -47,7 +48,10 @@ jobs:
           restore-keys: prices-
       - name: Run pipeline
         env:
-          RADAR_CONTACT: ${{ vars.RADAR_CONTACT }}
+          # Prefer the SECRET: GitHub prints a step's env block in the (public) run log and
+          # masks secrets but not variables, so a contact stored as a variable is published
+          # with every run (review round 2, H3). The variable is only a fallback.
+          RADAR_CONTACT: ${{ secrets.RADAR_CONTACT || vars.RADAR_CONTACT }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
           SINCE: ${{ github.event.inputs.since }}

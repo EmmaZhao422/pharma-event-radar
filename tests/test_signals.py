@@ -239,3 +239,27 @@ def test_neg_log10_p_matches_p_value_and_survives_underflow() -> None:
     assert neg_log10_p_chi2(0.0) == pytest.approx(0.0)
     big = neg_log10_p_chi2(200_000.0)  # the plain p-value is exactly 0.0 here
     assert math.isfinite(big) and big > 40_000
+
+
+def test_prior_fitted_on_a_wider_set_shrinks_more_than_on_selected_pairs() -> None:
+    """Review round 1, S4: a prior fitted to pairs chosen for being frequent is centred too high."""
+    rng = np.random.default_rng(5)
+    n_total, n_drug = 1_000_000.0, 20_000.0
+    n_reaction = rng.integers(200, 20_000, size=600).astype(float)
+    lam = rng.gamma(shape=1.0, scale=1.0, size=600)                 # true relative reporting rates, mean 1
+    a = rng.poisson(lam * n_drug * n_reaction / n_total).astype(float)
+    wide = pd.DataFrame({"drug": "d", "reaction": [f"r{i}" for i in range(600)], "a": a, "n_drug": n_drug,
+                         "n_reaction": n_reaction, "n_total": n_total})
+    wide = wide[wide["a"] > 0]
+    shown = wide.sort_values("a", ascending=False).head(60)         # "top reactions": selected on the outcome
+    selected = analyze_pairs(shown)
+    widened = analyze_pairs(shown, prior_pairs=wide)
+    p_sel, p_wide = selected.attrs["prior"], widened.attrs["prior"]
+    assert p_wide.n_pairs == len(wide) and p_sel.n_pairs == 60
+    assert p_wide.mean == pytest.approx(1.0, abs=0.25)              # recovers the generating mean
+    assert p_sel.mean > p_wide.mean                                 # selection pushes the prior up
+    # the other columns do not depend on the prior
+    cols = ["prr", "ror", "ic", "ic025", "q_value", "signal"]
+    pd.testing.assert_frame_equal(selected[cols], widened[cols])
+    # fewer than five prior pairs: fall back to the displayed pairs
+    assert analyze_pairs(shown, prior_pairs=wide.head(3)).attrs["prior"].n_pairs == 60

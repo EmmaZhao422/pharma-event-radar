@@ -40,7 +40,10 @@ jobs:
         env:
           RADAR_NO_NETWORK: "1"
         run: |
-          radar run-all --market obesity --from-stage normalize --site-out build/site -v
+          # The event-study stage is skipped: vendor prices are not committed (DATA_LICENSE.md),
+          # so this job cannot recompute it and would otherwise delete the committed results.
+          # Its outputs under data/derived/ are published as the ingest run left them.
+          radar run-all --market obesity --from-stage normalize --skip eventstudy --site-out build/site -v
           test -f build/site/index.html && test -f build/site/data/events.json
           python - <<'PY'
           import json

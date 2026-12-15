@@ -1,6 +1,6 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T02:00Z
+Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T03:24Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
@@ -87,4 +87,4 @@ FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening
 
 ## Market reaction
 
-Event study not available: no price data: no price provider is available without configuration (see docs/sources.md, 'Prices').
+Event study covers 52 subject-company observations (29 unconfounded).

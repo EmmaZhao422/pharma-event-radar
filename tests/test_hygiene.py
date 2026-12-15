@@ -111,3 +111,67 @@ def test_published_site_contains_no_email_addresses() -> None:
     problems = [f"{p.relative_to(ROOT)}: {m}" for p in _text_files(site)
                 for m in set(EMAIL.findall(p.read_text("utf-8", errors="replace"))) - ALLOWED_EMAILS]
     assert not problems, "\n".join(problems[:20])
+
+
+def test_copyrighted_feeds_store_only_market_relevant_short_excerpts(repo_root: Path) -> None:
+    """Review round 1, M5 (closed in round 2): no off-topic article of a copyrighted feed is
+    kept in ``data/raw``, and no stored excerpt exceeds the adapter's cap."""
+    from event_radar.entities import EntityLinker
+    from event_radar.market import find_market
+    from event_radar.sources import ALL_SOURCES
+    from event_radar.storage import DataStore
+
+    store = DataStore(repo_root / "data")
+    linkers: dict[str, EntityLinker] = {}
+    checked = 0
+    for cls in ALL_SOURCES:
+        if not getattr(cls, "copyrighted", False) or not getattr(cls, "relevance_filter", True):
+            continue
+        for rec in store.iter_raw(cls.id):
+            if rec.market not in linkers:
+                linkers[rec.market] = EntityLinker(find_market(rec.market, repo_root / "markets"))
+            title, desc = rec.payload.get("title", ""), rec.payload.get("description") or ""
+            assert linkers[rec.market].is_relevant(title, desc), f"off-topic record stored: {cls.id} {rec.record_id}"
+            assert len(desc) <= cls.PRESS_EXCERPT_CHARS, f"excerpt too long: {cls.id} {rec.record_id}"
+            checked += 1
+    assert checked or not (repo_root / "data" / "raw" / "statnews").exists()
+
+
+def test_credentials_in_urls_never_reach_stored_provenance_or_health(tmp_path: Path, monkeypatch) -> None:
+    """Review round 2, H2: openFDA takes its key as a URL parameter; the URL is stored with
+    every raw record and quoted in errors that land in the public source-health file."""
+    from datetime import UTC, datetime
+
+    from event_radar import pipeline
+    from event_radar.net import Response
+    from event_radar.privacy import redact_url
+    from event_radar.sources.openfda import DrugsFda
+
+    assert redact_url("https://api.fda.gov/x.json?search=a:b&api_key=SECRET123&limit=1") == \
+        "https://api.fda.gov/x.json?search=a:b&api_key=REDACTED&limit=1"
+    assert redact_url("HTTP 500 for https://h/p?token=abc after 4 attempts") == "HTTP 500 for https://h/p?token=REDACTED after 4 attempts"
+    assert redact_url("https://h/p?monkey=1&q=key") == "https://h/p?monkey=1&q=key"
+
+    class Client:
+        request_count = 0
+
+        def get(self, url: str, **kw: object) -> Response:
+            self.request_count += 1
+            assert "api_key=SECRET123" in url  # the key is sent ...
+            if "drugsfda" in url:
+                return Response(url, 500, b"boom")
+            return Response(url, 200, b'{"results": []}')
+
+    monkeypatch.setenv("OPENFDA_API_KEY", "SECRET123")
+    monkeypatch.setattr(pipeline, "make_client", lambda s, store: Client())
+    monkeypatch.setattr(pipeline, "enabled_sources", lambda market: [DrugsFda()])
+    s = pipeline.Settings(data_dir=tmp_path / "data", markets_dir=ROOT / "markets",
+                          now=datetime(2026, 12, 14, tzinfo=UTC))
+    health = pipeline.stage_ingest(s)
+    stored = (tmp_path / "data" / "state" / "source_health.json").read_text("utf-8")
+    assert health["openfda_drugsfda"].error and "SECRET123" not in stored  # ... but never written down
+    rec = DrugsFda().record(pipeline.FetchContext(client=Client(), market=s.market(), store=s.store(), now=s.now,
+                                                  since=s.ingest_since, linker=None),  # type: ignore[arg-type]
+                            Response("https://api.fda.gov/drug/drugsfda.json?search=x&api_key=SECRET123", 200, b"{}"),
+                            "id1", "kind", {"a": 1})
+    assert "SECRET123" not in rec.model_dump_json() and "api_key=REDACTED" in rec.provenance.request_url

@@ -104,7 +104,8 @@ offline demo uses clearly labeled synthetic prices.
   mentions a market drug or keyword; earnings releases (Item 2.02) of incumbents are
   always kept because they confound event windows. 6-Ks of issuers covered by Nasdaq
   Nordic are skipped (same news, better headlines there). SEC asks for a contact in
-  the User-Agent: set the repository variable `RADAR_CONTACT`.
+  the User-Agent: set the repository secret `RADAR_CONTACT` (a secret, because a
+  variable's value is printed in the public run log).
 * **Nasdaq Nordic.** Undocumented JSON service behind Nasdaq's public news pages, terms
   not reviewed. Housekeeping categories (buy-backs, managers' transactions, AGM
   notices) are dropped; "Inside information" items are always kept.
@@ -162,6 +163,14 @@ offline demo uses clearly labeled synthetic prices.
   with a contact address; the workflow sends the repository URL unless the repository
   variable `RADAR_CONTACT` is set. Until the owner sets it, SEC filings are not
   refreshed by the scheduled run (the Source health page shows the failure).
+  *2026-12-14:* the owner set a contact and both SEC sources answer 200 from the
+  runner, so the 403 was the User-Agent, not the runner's address range. The repository
+  URL alone as contact is still refused (checked from the review sandbox). The workflow
+  now prefers a **secret** of the same name; see review round 2, H3.
+* **Back-off.** A source that refuses this client three runs in a row (HTTP 401, 403,
+  451 or a robots.txt disallow) is asked again only every seven days, at once when a
+  contact is newly configured, or on `radar ingest --only <id>`. Transient failures
+  (5xx, timeouts) are retried on every run. `pipeline.BACKOFF_AFTER`, `BACKOFF_DAYS`.
 * **Data minimisation.** `event_radar/privacy.py` drops personal fields (reviewer and
   contact names, phone numbers, bylines) and e-mail addresses before a raw record is
   stored, and removes e-mail addresses from event titles and summaries. A future

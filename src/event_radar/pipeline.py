@@ -45,6 +45,7 @@ from .eventstudy.design import collapse_same_day
 from .importance import score_events
 from .market import MarketConfig, find_market
 from .net import Client, FixtureMissing, PoliteClient, ReplayClient, RobotsDisallowed
+from .privacy import redact_url
 from .schema import Event, SourceHealth, stable_hash
 from .signals import (
     Contingency,
@@ -181,14 +182,14 @@ def stage_ingest(s: Settings) -> dict[str, SourceHealth]:
             h.records_seen, h.records_new = store.append_raw(adapter.id, records, s.now.date())
             h.ok, h.last_success_at, h.consecutive_failures = True, s.now, 0
         except SourceSkipped as exc:
-            h.skipped_reason = str(exc)[:300]
+            h.skipped_reason = redact_url(str(exc))[:300]
         except FixtureMissing as exc:
             h.skipped_reason = f"no offline fixture for {str(exc)[:120]}"
         except RobotsDisallowed as exc:
-            h.error = f"blocked by robots.txt: {str(exc)[:160]}"
+            h.error = f"blocked by robots.txt: {redact_url(str(exc))[:160]}"
             h.consecutive_failures += 1
         except Exception as exc:  # isolation boundary: log and carry on with the next source
-            h.error = f"{type(exc).__name__}: {str(exc)[:300]}"
+            h.error = f"{type(exc).__name__}: {redact_url(str(exc))[:300]}"
             h.consecutive_failures += 1
             log.warning("source %s failed: %s", adapter.id, h.error)
         h.requests = getattr(client, "request_count", 0) - before
@@ -446,7 +447,21 @@ def stage_signals(s: Settings) -> dict[str, Any]:
             if term in bg and a > 0:
                 rows.append({"drug": drug, "reaction": term, "a": a, "n_drug": n_drug,
                              "n_reaction": bg[term], "n_total": n_total})
-    table = analyze_pairs(pd.DataFrame(rows)) if rows else pd.DataFrame()
+    # Prior for the EBGM shrinker: every pair whose four counts are known, not only the
+    # displayed top-N per drug. That is each drug's full reaction list (up to the API's
+    # 999-term cut-off) restricted to reactions with a known database total.
+    prior_rows: list[dict[str, Any]] = []
+    for rec in by_kind["faers_drug_reactions"]:
+        drug = rec.payload["drug"]
+        n_drug = _sum(drug_dates.get(drug, []))
+        if n_drug <= 0:
+            continue
+        for r in rec.payload["results"]:
+            if r["term"] in bg and float(r["count"]) > 0:
+                prior_rows.append({"a": float(r["count"]), "n_drug": n_drug, "n_reaction": bg[r["term"]],
+                                   "n_total": n_total})
+    prior_pairs = pd.DataFrame(prior_rows) if len(prior_rows) > len(rows) else None
+    table = analyze_pairs(pd.DataFrame(rows), prior_pairs=prior_pairs) if rows else pd.DataFrame()
     quarterly_rows: list[pd.DataFrame] = []
     trend: dict[tuple[str, str], dict[str, Any]] = {}
     q_total = to_quarter(all_dates)
@@ -497,7 +512,10 @@ def stage_signals(s: Settings) -> dict[str, Any]:
         "drugs": {d: _sum(v) for d, v in drug_dates.items()},
         "background": "all FAERS reports received in the window (any drug)",
         "drug_match": "patient.drug.activesubstance.activesubstancename, any role (suspect or concomitant)",
-        "prior": {"alpha": prior.alpha, "beta": prior.beta, "converged": prior.converged} if prior else None,
+        "prior": {"alpha": prior.alpha, "beta": prior.beta, "converged": prior.converged,
+                  "n_pairs_fitted": prior.n_pairs,
+                  "scope": ("all pairs with known counts" if prior_pairs is not None else "displayed pairs")}
+                 if prior else None,
         "signal_rule": "a >= 3 and IC025 > 0 and BH q-value < 0.05",
         "synthetic": synthetic,
         "negative_controls": sensitivity.get("negative_controls"),
@@ -661,10 +679,19 @@ def _generated_caveats(meta: dict[str, Any], table: pd.DataFrame) -> list[str]:
     out: list[str] = []
     prior = meta.get("prior")
     if prior and prior.get("beta"):
-        out.append(
-            f"EBGM/EB05 use one gamma prior fitted to the {meta.get('n_pairs')} pairs in this table (prior mean "
-            f"{prior['alpha'] / prior['beta']:.1f}), not to the whole database as FDA's MGPS does; the pairs were "
-            "chosen because they are frequently reported, so the shrinkage is weak and 'EB05 >= 2' here is not FDA's threshold.")
+        mean = prior["alpha"] / prior["beta"]
+        if prior.get("scope") == "all pairs with known counts":
+            out.append(
+                f"EBGM/EB05 use one gamma prior (mean {mean:.2f}) fitted to {prior.get('n_pairs_fitted')} pairs: every "
+                "reaction among each watched drug's most-reported terms whose database total is known, not only the "
+                f"{meta.get('n_pairs')} pairs shown. That is wider than the table but still only the watched drugs and "
+                "frequently reported reactions, not the whole database as in FDA's MGPS, and a single gamma rather than "
+                "a mixture of two; 'EB05 >= 2' here is therefore not FDA's threshold.")
+        else:
+            out.append(
+                f"EBGM/EB05 use one gamma prior fitted to the {meta.get('n_pairs')} pairs in this table (prior mean "
+                f"{mean:.1f}), not to the whole database as FDA's MGPS does; the pairs were "
+                "chosen because they are frequently reported, so the shrinkage is weak and 'EB05 >= 2' here is not FDA's threshold.")
     if not table.empty and meta.get("n_total_reports"):
         out.append(
             f"With {meta['n_total_reports']:,.0f} reports almost any difference is statistically significant: "

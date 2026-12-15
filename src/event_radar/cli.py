@@ -78,6 +78,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--now", type=datetime.fromisoformat, default=None, help="freeze the clock (ISO timestamp)")
     p.add_argument("--only", action="append", default=None, metavar="SOURCE_ID", help="ingest only this source")
     p.add_argument("--from-stage", choices=STAGES, default=None, help="run-all: resume from this stage")
+    p.add_argument("--skip", action="append", choices=STAGES, default=None, metavar="STAGE",
+                   help="run-all: leave this stage out and keep its committed output (repeatable). The site "
+                        "workflow skips 'eventstudy': prices are not in the repository, so only the ingest "
+                        "run can recompute it")
     p.add_argument("--llm", action="store_true", help="enable the optional LLM hook (needs ANTHROPIC_API_KEY)")
     p.add_argument("-v", "--verbose", action="store_true")
     q = p.add_argument_group("events query (radar events ...)")
@@ -187,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
     todo = STAGES if args.command == "run-all" else [args.command]
     if args.command == "run-all" and args.from_stage:
         todo = STAGES[STAGES.index(args.from_stage):]
+    if args.command == "run-all" and args.skip:
+        todo = [name for name in todo if name not in args.skip]
     for name in todo:
         try:
             result = RUNNERS[name](s)

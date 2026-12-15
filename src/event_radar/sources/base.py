@@ -23,7 +23,7 @@ from typing import Any, ClassVar, Literal
 from ..entities import EntityLinker
 from ..market import MarketConfig
 from ..net import Client, Response
-from ..privacy import scrub_text, strip_personal
+from ..privacy import redact_url, scrub_text, strip_personal
 from ..schema import Event, Provenance, RawRecord, content_hash, stable_hash
 from ..storage import DataStore
 from ..taxonomy import EventType, SourceTier
@@ -100,7 +100,7 @@ class SourceAdapter(ABC):
             market=ctx.market.id,
             synthetic=resp.synthetic,
             provenance=Provenance(
-                request_url=resp.url, fetched_at=resp.fetched_at, http_status=resp.status,
+                request_url=redact_url(resp.url), fetched_at=resp.fetched_at, http_status=resp.status,
                 content_hash=resp.content_hash, from_cache=resp.from_cache, from_fixture=resp.from_fixture,
                 etag=resp.etag, last_modified=resp.last_modified,
             ),

@@ -136,9 +136,14 @@ Optional environment variables (none is required):
 * `.github/workflows/site.yml` — on pushes that change code, market config, gold
   labels or raw data: rebuild everything after ingest from the committed data with
   `RADAR_NO_NETWORK=1` and publish to `gh-pages`. It cannot fetch a source.
-* No secrets needed. One setting is needed in practice: the repository **variable**
-  `RADAR_CONTACT` (a contact for the User-Agent). Without it SEC EDGAR answers 403 to
-  the runner and SEC filings are not refreshed.
+* One setting is needed in practice: a contact for the User-Agent, stored as the
+  repository **secret** `RADAR_CONTACT`. Without a contact that looks like an address SEC
+  EDGAR answers 403 and SEC filings are not refreshed. Store it as a secret, not as a
+  variable: GitHub prints variables in clear text in the public run log (the workflow
+  reads the secret first and falls back to a variable of the same name). Everything else
+  runs without secrets.
+* A source that refuses the client three runs in a row (HTTP 401/403/451 or robots.txt)
+  is asked again only once a week; the Sources page says so.
 
 ## What is in the box
 
@@ -224,7 +229,8 @@ No Python changes are needed; `tests/test_e2e.py` runs the second market to prov
   reassurance. Calibrated and class-excluded ratios are in `signals.json`; the
   negative-control list was chosen by an AI and needs a clinician.
 * **SEC filings are not refreshed by the scheduled run** until `RADAR_CONTACT` is set
-  (HTTP 403 from the runner).
+  (HTTP 403 from the runner). *Update 2026-12-14: set by the owner; the SEC sources
+  answer 200 since the run of 2026-12-15 03:17 UTC (review round 2).*
 * **robots.txt was once not honoured**: a standard-library parser bug on Python 3.12
   let the first Actions run fetch ClinicalTrials.gov's API. Fixed, data removed, see
   the review (C1).

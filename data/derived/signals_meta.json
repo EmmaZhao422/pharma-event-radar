@@ -11,12 +11,12 @@
   "Drug-name matching relies on openFDA harmonization; compounded and misattributed products are mixed in.",
   "Masking: a very frequently reported drug-reaction pair in the background can hide signals for other drugs.",
   "Many pairs are tested; q-values control the false discovery rate under assumptions that correlated reaction terms only approximately satisfy.",
-  "EBGM/EB05 use one gamma prior fitted to the 418 pairs in this table (prior mean 4.6), not to the whole database as FDA's MGPS does; the pairs were chosen because they are frequently reported, so the shrinkage is weak and 'EB05 >= 2' here is not FDA's threshold.",
+  "EBGM/EB05 use one gamma prior (mean 1.42) fitted to 2581 pairs: every reaction among each watched drug's most-reported terms whose database total is known, not only the 418 pairs shown. That is wider than the table but still only the watched drugs and frequently reported reactions, not the whole database as in FDA's MGPS, and a single gamma rather than a mixture of two; 'EB05 >= 2' here is therefore not FDA's threshold.",
   "With 12,437,931 reports almost any difference is statistically significant: chi-square p- and q-values measure sample size, not importance, and the q < 0.05 condition removes no pair that IC025 > 0 keeps. The pairs were also selected for being frequent, which FDR control does not account for.",
   "Negative-control check: for reactions with no known link to these drugs (colds, sprains, toothache...) the ROR is not 1, and 13 of 79 such drug-reaction pairs still meet this page's screening rule (a false-positive rate of 16% on reactions that should show nothing). Typical value per drug: semaglutide 1.02 (95% of the null between 0.62 and 1.68; 20 controls), tirzepatide 0.40 (95% of the null between 0.23 and 0.69; 20 controls), liraglutide 1.21 (95% of the null between 0.78 and 1.90; 19 controls), orforglipron 0.23 (95% of the null between 0.11 and 0.48; 20 controls). A ROR below 1 is therefore not reassurance and a ROR above 1 is not by itself a signal; the 'calibrated ROR' columns in signals.json rescale each pair by its drug's negative-control level. The control list was chosen by an AI reviewer and has not been checked by a clinician.",
   "Masking check: 315,323 reports name at least one of the watched drugs and 3,581 name two or more. The 'no-class' ROR compares each drug with reports that name none of them, because class members otherwise sit in each other's background and hide one another."
  ],
- "generated_at": "2026-12-15T02:00:19.821378+00:00",
+ "generated_at": "2026-12-15T03:24:37.580136+00:00",
  "window_start": "20180101",
  "n_total_reports": 12437931.0,
  "n_pairs": 418,
@@ -30,9 +30,11 @@
  "background": "all FAERS reports received in the window (any drug)",
  "drug_match": "patient.drug.activesubstance.activesubstancename, any role (suspect or concomitant)",
  "prior": {
-  "alpha": 0.622110226591988,
-  "beta": 0.1364345974368442,
-  "converged": true
+  "alpha": 0.7124923826274564,
+  "beta": 0.5034068313337652,
+  "converged": true,
+  "n_pairs_fitted": 2581,
+  "scope": "all pairs with known counts"
  },
  "signal_rule": "a >= 3 and IC025 > 0 and BH q-value < 0.05",
  "synthetic": false,

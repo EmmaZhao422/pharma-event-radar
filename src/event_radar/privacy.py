@@ -34,6 +34,18 @@ PERSONAL_KEYS = frozenset({
 })
 
 
+# Query parameters that carry a credential. openFDA and several price APIs take their
+# key in the URL; a URL is stored as provenance in every raw record and quoted in error
+# messages that end up in the public source-health file, so the value must never survive.
+_SECRET_PARAM = re.compile(r"(?i)([?&](?:api[_-]?key|apikey|access[_-]?token|token|key|secret|password)=)[^&#\s]+")
+SECRET_PLACEHOLDER = "REDACTED"
+
+
+def redact_url(text: str) -> str:
+    """Replace credential values in URLs (anywhere in ``text``) with ``REDACTED``."""
+    return _SECRET_PARAM.sub(lambda m: m.group(1) + SECRET_PLACEHOLDER, text) if "=" in text else text
+
+
 def _norm(key: str) -> str:
     return re.sub(r"[^a-z]", "", key.lower())
 

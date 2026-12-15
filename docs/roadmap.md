@@ -9,7 +9,9 @@ Ordered by value for the research question, not by effort.
    event-study table. Until then the event study has only been run on synthetic prices.
 2. **ClinicalTrials.gov.** Decide how to treat `Disallow: /api/` (see `docs/sources.md`).
    The differ is ready and tested on real responses.
-3. **Contact for SEC.** Set the repository variable `RADAR_CONTACT`.
+3. **Contact for SEC.** Done 2026-12-14 as a repository variable; move it to a repository
+   *secret* named `RADAR_CONTACT` and delete the variable (a variable is printed in the
+   public run log; `docs/reviews/2026-12-14-round2.md`, H3).
 4. **Human pass over the gold set** (`gold/README.md`): 37 events and the dedup pairs.
 
 ## Next, in order
