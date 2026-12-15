@@ -12,7 +12,7 @@ make test        # pytest (all offline, ~15 s); e2e test runs `radar run-all --o
 make lint        # ruff check .
 make typecheck   # mypy (clean; keep it clean)
 make demo        # offline pipeline on tests/fixtures -> build/demo-site (never touches site/dist)
-make site        # rebuild derived data + site/dist from data/raw, RADAR_NO_NETWORK=1
+make site        # rebuild derived data + site/dist from data/raw, RADAR_NO_NETWORK=1; keeps the committed event study
 radar events --entity retatrutide --from 2026-07-01   # query stored events
 radar sources    # list adapters and their verification status
 radar <stage> --data-dir <dir> -v   # ingest normalize classify dedup signals eventstudy score brief build-site
@@ -29,9 +29,9 @@ src/event_radar/
   sources/                          one module per source family; registry in __init__.py
   classify/                         lfs.py (rules) label_model.py model.py evaluate.py polarity.py pipeline.py
   dedup.py importance.py            story clustering, importance score
-  signals/                          disproportionality.py timeslice.py calibration.py
+  signals/                          disproportionality.py timeslice.py calibration.py (incl. control-list sensitivity)
   robots.py privacy.py              RFC 9309 robots rules; data minimisation at ingest
-  eventstudy/                       core.py crosssection.py design.py
+  eventstudy/                       core.py crosssection.py design.py publish.py (what may be published)
   study.py                          the PRE-REGISTERED event study (sample, tests, spillovers, report)
   pipeline.py cli.py                stages and the `radar` CLI
   brief.py llm.py prompts/          weekly brief, optional LLM hook
@@ -75,6 +75,19 @@ markets/*.yaml   gold/   tests/ (fixtures are real captures)   docs/   data/ (gi
     change `StudyDesign` defaults, windows or tests without appending to the
     registration's deviations log, and never give another workflow the price key.
 
+12. **Nothing that approximates a daily return of a real price series is committed or
+    published** (`eventstudy/publish.py`, since 2026-12-14, pending a licence check):
+    no per-event paths, alpha/betas, sigma, day-0 abnormal return or robustness-model
+    CARs. `tests/test_eventstudy_publish.py` enforces it. Do not relax it without the
+    owner's word.
+13. **Secrets and contacts never reach a committed file or a log.** URLs are stored
+    through `privacy.redact_url`; `RADAR_CONTACT` belongs in a repository *secret* (a
+    variable is printed in the run log). Never print its value.
+14. **Generated files are never merged.** `scripts/commit_ingest.sh` rebuilds them on
+    top of `main`; locally, on a conflict in `data/derived` or `site/dist`, take
+    `main`'s version and run `make site`. `make site` and `site.yml` skip the
+    event-study stage (no prices there) and keep its committed output.
+
 ## Style
 
 Python ≥ 3.11, type hints everywhere, pydantic models at I/O boundaries, dataclasses
@@ -106,4 +119,13 @@ by a human.
 
 An independent review on the same day (also by an AI) is in
 `docs/reviews/2026-12-12-round1.md`; read its "Decisions that are the owner's".
+
+A second review (2026-12-14) is in `docs/reviews/2026-12-14-round2.md`. It added the
+event, entity and pair pages (`#event/<id>`, `#entity/<id>`, `#signal/<drug>/<REACTION>`),
+`data/rules.json`, the back-off for refused sources, the control-list sensitivity
+analysis and the weak-label diagnostics (`classify/diagnostics.py`, a new file that is
+deliberately outside the held-out fingerprint). After a front-end change run
+`python scripts/site_walkthrough.py <url>` (needs playwright and Chrome): thirteen
+reader tasks that must keep working. Several sessions may push at once: always
+`git pull --rebase` before pushing.
 

@@ -25,6 +25,13 @@ static dashboard, a weekly brief and feeds.
 > All quality numbers are **development-set numbers on AI-assigned labels**; a frozen
 > held-out sheet is waiting for a human ([`gold/heldout/`](gold/heldout/README.md)).
 >
+> A second independent review (2026-12-14, also by an AI) checked two days of scheduled
+> runs, closed most of round 1's open items and tested the live site with three kinds
+> of reader: [`docs/reviews/2026-12-14-round2.md`](docs/reviews/2026-12-14-round2.md).
+> It found that the label model over-rates two duplicated rules and that the safety
+> screen's calibration is robust to the choice of control reactions for 27 of 28
+> watch-list pairs.
+>
 > Not medical advice. Not investment advice.
 
 ## Why, and for whom
@@ -254,6 +261,30 @@ memory by an AI and are marked unverified in the files.
 * **Single-author, single-day code.** Tests cover the core logic but not
   every path; two endpoints used are undocumented (EDGAR full-text search, Nasdaq
   Nordic) and can change without notice.
+
+### Added by the review of 2026-12-14
+
+* **The label model's accuracy estimates are not accuracies.** Two approval rules are
+  near-duplicates; the model counts them as independent, rates them 0.97 and the
+  label-change rule they outvote 0.16. Against the types that source structure fixes it
+  is 0.39 / 0.40 and 1.00. Labels of registry records are unaffected (structure decides
+  first); a news headline saying "FDA approves" about a label supplement would be
+  mislabelled. The rules stay frozen until the held-out sheet is scored. Quality page,
+  `docs/methodology.md` addendum H.
+* **The calibrated safety ratios depend on an AI-chosen control list.** Leaving out any
+  one control or using a random half of the list changes the verdict for 1 of the 28
+  watch-list pairs that sit above the null. That tests the choice among the listed
+  controls, not whether the list is right.
+* **Event study: per-event paths withheld pending a licence check of the price
+  provider's terms (2026-12-14).** Aggregates and each event's CAR are published; daily
+  series, model parameters and day-0 returns are not. They remain in git history.
+* **The SEC contact address is printed in public run logs** while it is stored as a
+  repository variable; the workflow already prefers a secret of the same name.
+* **A follow-up report is a second story**: the same approval can appear twice in a
+  week's brief. Round-ups still reach the stream.
+* **Coverage is still thin.** "What happened to CagriSema in six months" returns three
+  papers and one trial registration; the pages now say that a short list is a coverage
+  gap, not a quiet period.
 
 ### Added by the review of 2026-12-12
 
