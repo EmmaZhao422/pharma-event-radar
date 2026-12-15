@@ -134,7 +134,7 @@ Optional environment variables (none is required):
 * `.github/workflows/ingest.yml` — twice a day and on manual dispatch (with an optional
   backfill date): fetch the sources, commit `data/` and `site/dist/` back to `main`,
   publish `site/dist` to the `gh-pages` branch with the built-in `GITHUB_TOKEN`. It is
-  the **only** workflow that contacts a data source, and it has no push trigger.
+  the only workflow that contacts an event source (prices: `eventstudy`, below), and it has no push trigger.
 * `.github/workflows/site.yml` — on pushes that change code, market config, gold
   labels or raw data: rebuild everything after ingest from the committed data with
   `RADAR_NO_NETWORK=1` and publish to `gh-pages`. It cannot fetch a source.
