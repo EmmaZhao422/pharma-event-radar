@@ -3,13 +3,13 @@
  "by_method": {
   "rules": 82,
   "structured": 570,
-  "model": 3,
-  "none": 63
+  "model": 4,
+  "none": 62
  },
  "by_type": {
   "regulatory_rejection_crl": 3,
-  "other": 79,
-  "trial_readout_positive": 28,
+  "other": 78,
+  "trial_readout_positive": 29,
   "financial_guidance": 78,
   "deal_licensing_mna": 16,
   "regulatory_approval": 42,
@@ -106,19 +106,19 @@
    "scientific_publication",
    "other"
   ],
-  "accuracy": 0.9620253164556962,
-  "macro_f1": 0.7751928633671328,
+  "accuracy": 0.9641350210970464,
+  "macro_f1": 0.7828856328856328,
   "per_class": {
    "regulatory_approval": {
-    "precision": 1.0,
+    "precision": 0.9285714285714286,
     "recall": 1.0,
-    "f1": 1.0,
+    "f1": 0.9629629629629629,
     "support": 13
    },
    "trial_readout_positive": {
-    "precision": 0.8518518518518519,
-    "recall": 0.8846153846153846,
-    "f1": 0.8679245283018868,
+    "precision": 0.8461538461538461,
+    "recall": 0.8461538461538461,
+    "f1": 0.8461538461538461,
     "support": 26
    },
    "trial_status_change": {
@@ -128,9 +128,9 @@
     "support": 5
    },
    "deal_licensing_mna": {
-    "precision": 0.7058823529411765,
-    "recall": 0.75,
-    "f1": 0.7272727272727273,
+    "precision": 0.7368421052631579,
+    "recall": 0.875,
+    "f1": 0.8,
     "support": 16
    },
    "pricing_access_policy": {
@@ -140,9 +140,9 @@
     "support": 8
    },
    "financial_guidance": {
-    "precision": 0.8918918918918919,
+    "precision": 0.9041095890410958,
     "recall": 0.9850746268656716,
-    "f1": 0.9361702127659575,
+    "f1": 0.9428571428571428,
     "support": 67
    },
    "scientific_publication": {
@@ -152,9 +152,9 @@
     "support": 328
    },
    "other": {
-    "precision": 0.875,
+    "precision": 1.0,
     "recall": 0.6363636363636364,
-    "f1": 0.7368421052631579,
+    "f1": 0.7777777777777778,
     "support": 11
    }
   },
@@ -170,8 +170,8 @@
     0
    ],
    [
-    0,
-    23,
+    1,
+    22,
     0,
     0,
     0,
@@ -193,11 +193,11 @@
     0,
     0,
     0,
-    12,
+    14,
     0,
-    3,
+    2,
     0,
-    1
+    0
    ],
    [
     0,
@@ -240,67 +240,60 @@
     7
    ]
   ],
-  "brier": 0.07386803134769056,
-  "ece": 0.07409555083237403,
+  "brier": 0.07133480006089209,
+  "ece": 0.08746180699628635,
   "reliability": [
-   {
-    "bin_lo": 0.2,
-    "bin_hi": 0.30000000000000004,
-    "n": 5,
-    "mean_confidence": 0.28680158147101664,
-    "accuracy": 0.8
-   },
    {
     "bin_lo": 0.30000000000000004,
     "bin_hi": 0.4,
     "n": 10,
-    "mean_confidence": 0.35171357047034113,
-    "accuracy": 0.5
+    "mean_confidence": 0.3707527227866583,
+    "accuracy": 0.7
    },
    {
     "bin_lo": 0.4,
     "bin_hi": 0.5,
-    "n": 17,
-    "mean_confidence": 0.4403967331023549,
-    "accuracy": 0.5882352941176471
+    "n": 9,
+    "mean_confidence": 0.45211398360470245,
+    "accuracy": 0.4444444444444444
    },
    {
     "bin_lo": 0.5,
     "bin_hi": 0.6000000000000001,
-    "n": 13,
-    "mean_confidence": 0.5555047238331607,
-    "accuracy": 0.8461538461538461
+    "n": 9,
+    "mean_confidence": 0.5458243461215341,
+    "accuracy": 0.6666666666666666
    },
    {
     "bin_lo": 0.6000000000000001,
     "bin_hi": 0.7000000000000001,
-    "n": 11,
-    "mean_confidence": 0.6668098491890104,
-    "accuracy": 0.9090909090909091
+    "n": 18,
+    "mean_confidence": 0.6550663119049547,
+    "accuracy": 0.8888888888888888
    },
    {
     "bin_lo": 0.7000000000000001,
     "bin_hi": 0.8,
-    "n": 14,
-    "mean_confidence": 0.75303594267441,
-    "accuracy": 0.8571428571428571
+    "n": 18,
+    "mean_confidence": 0.7473815881540772,
+    "accuracy": 0.8888888888888888
    },
    {
     "bin_lo": 0.8,
     "bin_hi": 0.9,
-    "n": 36,
-    "mean_confidence": 0.8543748029217715,
-    "accuracy": 1.0
+    "n": 62,
+    "mean_confidence": 0.8624338055166494,
+    "accuracy": 0.967741935483871
    },
    {
     "bin_lo": 0.9,
     "bin_hi": 1.0,
-    "n": 368,
-    "mean_confidence": 0.9581096602639143,
+    "n": 348,
+    "mean_confidence": 0.9318311058912281,
     "accuracy": 1.0
    }
   ],
-  "kappa": 0.9230290400281469,
+  "kappa": 0.9273438767965665,
   "notes": [
    "classes excluded from CV (too few examples): manufacturing_capacity, regulatory_rejection_crl, trial_readout_negative",
    "5-fold stratified CV, out-of-fold predictions",

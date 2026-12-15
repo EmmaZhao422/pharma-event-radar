@@ -2,7 +2,7 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-08",
  "week_end": "2026-12-15",
- "generated_at": "2026-12-15T03:24:37.580136+00:00",
+ "generated_at": "2026-12-15T03:26:42.187494+00:00",
  "summary": "6 items in 5 stories entered the radar between 2026-12-08 and 2026-12-15. Most frequent types: other (3), regulatory approval (2).",
  "summary_source": "template",
  "items": [
@@ -53,7 +53,7 @@
    "importance": 45.33,
    "what_changed": "NIH will study Novo Nordisk's GLP-1 drug semaglutide as a therapy to target inflammation in long Covid.",
    "so_what": "Rule-based reading: neutral for semaglutide (type default for other); neutral for Novo Nordisk (type default for other (same sponsor as subject)).",
-   "confidence": "no rule or model was confident (confidence 0.76); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.69); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "STAT",
@@ -70,7 +70,7 @@
    "importance": 40.38,
    "what_changed": "AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals, which would complement its ongoing development efforts for anti-obesity GLP-1 drugs",
    "so_what": "Rule-based reading: neutral for AstraZeneca (type default for other).",
-   "confidence": "no rule or model was confident (confidence 0.46); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.27); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "STAT",
@@ -87,7 +87,7 @@
    "importance": 28.54,
    "what_changed": "The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
-   "confidence": "no rule or model was confident (confidence 0.71); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.65); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "BioPharma Dive",
@@ -98,6 +98,6 @@
   }
  ],
  "signals_note": "FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening rule (a >= 3 and IC025 > 0 and BH q-value < 0.05). These are reporting-disproportionality screens on spontaneous reports, not estimates of risk.",
- "eventstudy_note": "Event study covers 52 subject-company observations (29 unconfounded).",
+ "eventstudy_note": "Event study not available: being recomputed under the pre-registered design.",
  "disclaimer": "Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong."
 }
