@@ -1,0 +1,101 @@
+name: eventstudy
+
+# The pre-registered event study on real daily prices (docs/eventstudy_preregistration.md).
+#
+# This is the ONLY workflow that holds the Tiingo key and the only one that computes
+# event-study numbers. It fetches adjusted daily closes for the market's symbols into the
+# runner's disk, runs the study, commits DERIVED statistics only (abnormal returns, CARs,
+# test statistics, which symbols resolved) and republishes the site.
+#
+# Raw vendor prices never leave the runner: data/prices/ is git-ignored, and this
+# workflow uses neither actions/cache nor an artifact for them (both can be read by
+# other people on a public repository). Each run downloads the series again: one request
+# per symbol, about a dozen.
+#
+# Triggers: manual dispatch and one weekly run. No push trigger: a code push must never
+# fetch a source (CLAUDE.md rule 10).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * 6"   # Saturdays 03:41 UTC, after Friday's US close
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingest            # shared with the ingest workflow: both commit data/ and site/dist
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e .
+      - name: Fetch daily prices from Tiingo (the only step with network access to a source)
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+          RADAR_PRICE_PROVIDERS: tiingo
+          RADAR_PRICE_START: "2023-12-01"
+        run: |
+          if [ -z "$TIINGO_API_KEY" ]; then
+            echo "::error::The repository secret TIINGO_API_KEY is not set (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          radar ingest --market obesity --only prices -v
+          python - <<'PY'
+          import json, sys, yaml
+          market = yaml.safe_load(open("markets/obesity.yaml", encoding="utf-8"))
+          status = json.load(open("data/state/prices_status.json", encoding="utf-8"))
+          health = json.load(open("data/state/source_health.json", encoding="utf-8")).get("prices", {})
+          print("requested", status["requested_from"], "to", status["requested_to"])
+          for sym, v in sorted(status["symbols"].items()):   # dates and row counts only, never a price
+              print(f"  {sym:6s}", f"{v['first']} to {v['last']}, {v['rows']} days ({v['provider']})"
+                    if v.get("resolved") else f"UNRESOLVED: {v.get('reason', '')}")
+          bench = status["symbols"].get(market["benchmark_symbol"], {})
+          if not bench.get("resolved"):
+              print("::error::no prices for the benchmark; price source said:",
+                    health.get("error") or health.get("skipped_reason") or "nothing")
+              sys.exit(1)
+          PY
+      - name: Run the study and rebuild derived data and the site (no network)
+        env:
+          RADAR_NO_NETWORK: "1"
+        run: |
+          radar run-all --market obesity --from-stage normalize -v
+          python - <<'PY'
+          import json
+          st = json.load(open("data/derived/eventstudy_status.json", encoding="utf-8"))
+          assert st["available"], st.get("reason")
+          assert not st["synthetic_prices"], "synthetic prices in a real run"
+          assert st["preregistration"]["commit"], "results must cite the pre-registration"
+          print("subject observations", st["n_subject"], "primary", st["n_subject_unconfounded"],
+                "rival", st["n_rival"], "prices", st["price_range"], "skipped", st["skipped"])
+          PY
+          cat data/derived/eventstudy_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit derived statistics and the site snapshot (no raw price is tracked)
+        env:
+          COMMIT_MSG: "data: event study on real prices (pre-registered design)"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-files --error-unmatch data/prices >/dev/null 2>&1 || ! git check-ignore -q data/prices/SPY.csv; then
+            echo "::error::data/prices must stay untracked and ignored"; exit 1
+          fi
+          # Same script as ingest: if main moved during the run it resets to main and
+          # rebuilds offline (the prices are still on this runner's disk), never merging
+          # generated files.
+          bash scripts/commit_ingest.sh obesity origin main
+      - name: Publish site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site/dist
+          publish_branch: gh-pages
+          commit_message: "site (event study): ${{ github.sha }}"

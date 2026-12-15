@@ -27,7 +27,7 @@ MARKET="${1:-obesity}"
 REMOTE="${2:-origin}"
 BRANCH="${3:-main}"
 REBUILD_CMD="${REBUILD_CMD:-python -m event_radar run-all --market $MARKET --from-stage normalize}"
-MSG="data: ingest $(date -u +%Y-%m-%dT%H:%MZ)"
+MSG="${COMMIT_MSG:-data: ingest} $(date -u +%Y-%m-%dT%H:%MZ)"
 
 commit_if_changed() {
   git add data site/dist
