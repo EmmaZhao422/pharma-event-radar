@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-07 to 2026-12-14 · generated 2026-12-14T07:59Z
+Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T02:00Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-4 items in 3 stories entered the radar between 2026-12-07 and 2026-12-14. Most frequent types: other (2), regulatory approval (1).
+6 items in 5 stories entered the radar between 2026-12-08 and 2026-12-15. Most frequent types: other (3), regulatory approval (2).
 
 ## Top stories
 
@@ -25,7 +25,21 @@ Week 2026-12-07 to 2026-12-14 · generated 2026-12-14T07:59Z
 - [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-adults-with-type-2-diabetes-302964861.html)
 - [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-lilly-s-foundayo-orforglipron-once-daily-glp-1-pill-adults-type-2-diabetes-6959.html)
 
-### 2. STAT+: NIH to study Ozempic as long Covid treatment
+### 2. STAT+: Lilly’s GLP-1 pill wins another FDA approval
+
+*2026-12-14 · regulatory approval · importance 74/100*
+
+**What changed.** On Friday, the FDA approved Eli Lilly’s GLP-1 pill, Foundayo, for Type 2 diabetes — opening up a massive market for the obesity drug.
+
+**So what.** Rule-based reading: positive for Eli Lilly (type default for regulatory_approval); positive for orforglipron (type default for regulatory_approval (same sponsor as subject)).
+
+**Confidence.** type assigned by labeling rules (confidence 0.75); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/?utm_campaign=rss)
+
+### 3. STAT+: NIH to study Ozempic as long Covid treatment
 
 *2026-12-11 · other · importance 45/100*
 
@@ -39,7 +53,21 @@ Week 2026-12-07 to 2026-12-14 · generated 2026-12-14T07:59Z
 
 - [STAT](https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss)
 
-### 3. OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO
+### 4. STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more
+
+*2026-12-14 · other · importance 40/100*
+
+**What changed.** AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals, which would complement its ongoing development efforts for anti-obesity GLP-1 drugs
+
+**So what.** Rule-based reading: neutral for AstraZeneca (type default for other).
+
+**Confidence.** no rule or model was confident (confidence 0.46); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/?utm_campaign=rss)
+
+### 5. OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO
 
 *2026-12-11 · other · importance 29/100*
 
