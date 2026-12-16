@@ -1,9 +1,9 @@
 {
  "market": "Obesity / GLP-1 & incretins",
- "week_start": "2026-12-08",
- "week_end": "2026-12-15",
- "generated_at": "2026-12-15T13:59:45.114861+00:00",
- "summary": "10 items in 9 stories entered the radar between 2026-12-08 and 2026-12-15. Most frequent types: other (4), regulatory approval (2), deal licensing mna (2), pricing access policy (1).",
+ "week_start": "2026-12-09",
+ "week_end": "2026-12-16",
+ "generated_at": "2026-12-16T02:26:42.928765+00:00",
+ "summary": "15 items in 11 stories entered the radar between 2026-12-09 and 2026-12-16. Most frequent types: other (4), deal licensing mna (3), regulatory approval (2), pricing access policy (2).",
  "summary_source": "template",
  "items": [
   {
@@ -33,7 +33,7 @@
    "date": "2026-12-14",
    "title": "STAT+: Lilly’s GLP-1 pill wins another FDA approval",
    "type": "regulatory_approval",
-   "importance": 73.49,
+   "importance": 73.47,
    "what_changed": "On Friday, the FDA approved Eli Lilly’s GLP-1 pill, Foundayo, for Type 2 diabetes — opening up a massive market for the obesity drug.",
    "so_what": "Rule-based reading: positive for Eli Lilly (type default for regulatory_approval); positive for orforglipron (type default for regulatory_approval (same sponsor as subject)).",
    "confidence": "type assigned by labeling rules (confidence 0.75); best source tier: trade press; 1 independent source(s).",
@@ -50,7 +50,7 @@
    "date": "2026-12-15",
    "title": "AstraZeneca 6-K: AstraZeneca to acquire Rhythm Pharmaceuticals 15 December 2026 AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity…",
    "type": "deal_licensing_mna",
-   "importance": 62.61,
+   "importance": 62.7,
    "what_changed": "AstraZeneca to acquire Rhythm Pharmaceuticals 15 December 2026 AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity AstraZeneca will pay approximately $10.1 billion in cash upfront and a contingent value right (CVR) entitling holders to a potential payment of approximately $1.1 billion Rhythm has pioneered in MC4R pathway diseases that cause rare obesity and is advancing additional next-generation agonists offering potential expansion across existing and new indications in the neuroendocrine field Acquisition adds sustainable, multi-billion dollar revenue opportunity, powered by Alexion, AstraZeneca Rare Disease’s global reach AstraZeneca and…",
    "so_what": "Rule-based reading: positive for AstraZeneca (cue words (+3/-0)).",
    "confidence": "type assigned by labeling rules (confidence 0.72); best source tier: company filing; 1 independent source(s).",
@@ -67,7 +67,7 @@
    "date": "2026-12-15",
    "title": "STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront",
    "type": "deal_licensing_mna",
-   "importance": 61.52,
+   "importance": 61.62,
    "what_changed": "AstraZeneca is buying Rhythm Pharmaceuticals, the maker of a drug for rare forms of obesity, for $10.1 billion, expanding its rare disease portfolio.",
    "so_what": "Rule-based reading: positive for AstraZeneca (cue words (+1/-0)).",
    "confidence": "type assigned by labeling rules (confidence 0.72); best source tier: trade press; 1 independent source(s).",
@@ -80,11 +80,45 @@
    ]
   },
   {
+   "event_id": "6f83c97adebe953f",
+   "date": "2026-12-15",
+   "title": "STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more",
+   "type": "deal_licensing_mna",
+   "importance": 56.08,
+   "what_changed": "AstraZeneca agreed to acquire Rhythm Pharmaceuticals, which makes a medicine for rare forms of obesity, for $10.1 billion",
+   "so_what": "Rule-based reading: neutral for AstraZeneca (no directional cue).",
+   "confidence": "type assigned by the text model (confidence 0.82); best source tier: trade press; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "STAT",
+     "url": "https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss",
+     "title": "STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more"
+    }
+   ]
+  },
+  {
+   "event_id": "ce70e22f04a1015c",
+   "date": "2026-12-15",
+   "title": "STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors",
+   "type": "pricing_access_policy",
+   "importance": 48.96,
+   "what_changed": "The government is on track to spend billions to offer weight loss drugs in a Medicare pilot program.",
+   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
+   "confidence": "type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "STAT",
+     "url": "https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss",
+     "title": "STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors"
+    }
+   ]
+  },
+  {
    "event_id": "d1a5a658e7a698a7",
    "date": "2026-12-15",
    "title": "Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan",
    "type": "pricing_access_policy",
-   "importance": 49.26,
+   "importance": 47.51,
    "what_changed": "The Trump administration needs to fix Medicare’s approach to obesity drugs, a policy expert writes.",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
    "confidence": "type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).",
@@ -118,10 +152,10 @@
    "date": "2026-12-14",
    "title": "STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more",
    "type": "other",
-   "importance": 40.38,
+   "importance": 40.45,
    "what_changed": "AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals, which would complement its ongoing development efforts for anti-obesity GLP-1 drugs",
    "so_what": "Rule-based reading: neutral for AstraZeneca (type default for other).",
-   "confidence": "no rule or model was confident (confidence 0.25); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.24); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "STAT",
@@ -135,10 +169,10 @@
    "date": "2026-12-15",
    "title": "Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act",
    "type": "other",
-   "importance": 37.58,
+   "importance": 37.59,
    "what_changed": "The Food and Drug Administration (FDA, the Agency, or we) is proposing to amend the list of bulk drug substances that can be used in compounding under section 503A of the Federal Food, Drug, and Cosmetic Act (FD&C Act) (the 503A Bulks List). Based on the results of FDA's scientific evaluations of information available at this time, and consultation with the Pharmacy Compounding Advisory Committee (PCAC) and the United States Pharmacopeia (USP) Convention, Incorporated, this proposed rule would add two substances to the 503A Bulks List, remove two substances, not include seventeen others, and… Matched text: “acid for the prevention of neural tube defects?,” J. Perinat. Med., 41(5):469-483, 2013, 10.1515/jpm-2012-0256. 208. Ogru, E., J.C. Wilson, M. Heffernan, W.J. Jiang, D.K. Chalmers, R. Libinaki, and F. Ng, “The conformational and biological analysis of a cyclic anti-obesity peptide from the…”",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
-   "confidence": "no rule or model was confident (confidence 0.70); best source tier: regulator; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.65); best source tier: regulator; 1 independent source(s).",
    "sources": [
     {
      "publisher": "Federal Register (Food and Drug Administration)",
@@ -155,7 +189,7 @@
    "importance": 28.44,
    "what_changed": "The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
-   "confidence": "no rule or model was confident (confidence 0.72); best source tier: trade press; 1 independent source(s).",
+   "confidence": "no rule or model was confident (confidence 0.74); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
      "publisher": "BioPharma Dive",

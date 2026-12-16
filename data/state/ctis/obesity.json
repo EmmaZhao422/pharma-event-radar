@@ -1736,8 +1736,8 @@
    "Placebo to match LY3298176 injection",
    "Tirzepatide"
   ],
-  "last_publication_update": "2026-12-12",
-  "last_update_posted": "2026-12-11",
+  "last_publication_update": "2026-12-16",
+  "last_update_posted": "2026-12-15",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -2457,7 +2457,7 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-10-21",
+  "last_publication_update": "2026-12-16",
   "last_update_posted": "2026-10-20",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
@@ -3309,13 +3309,13 @@
   "enrollment": 372,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2025-06-02",
-  "global_end_date": null,
+  "global_end_date": "2026-12-15",
   "has_results": false,
   "interventions": [
    "Placebo to match LY",
    "TIRZEPATIDE"
   ],
-  "last_publication_update": "2026-12-11",
+  "last_publication_update": "2026-12-16",
   "last_update_posted": "2026-12-10",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
@@ -3731,7 +3731,7 @@
   "conditions": "Urinary Incontinence, Stress",
   "countries": {
    "Czechia": 5,
-   "Poland": 4,
+   "Poland": 5,
    "Romania": 5
   },
   "enrollment": 295,
@@ -3743,7 +3743,7 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-09",
+  "last_publication_update": "2026-12-16",
   "last_update_posted": "2026-12-07",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4020,8 +4020,8 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-15",
-  "last_update_posted": "2026-07-28",
+  "last_publication_update": "2026-12-16",
+  "last_update_posted": "2026-12-15",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4762,7 +4762,7 @@
    "Germany": 4,
    "Hungary": 4,
    "Ireland": 4,
-   "Italy": 2,
+   "Italy": 4,
    "Poland": 4,
    "Romania": 3,
    "Spain": 4
@@ -4777,7 +4777,7 @@
    "Petrelintide Placebo 0mg/0.75mL",
    "RO7895515"
   ],
-  "last_publication_update": "2026-12-12",
+  "last_publication_update": "2026-12-16",
   "last_update_posted": "2026-12-11",
   "lead_sponsor": "F. Hoffmann-La Roche AG",
   "lead_sponsor_class": "INDUSTRY",
@@ -5153,8 +5153,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "survodutide",
-   "Survodutide"
+   "Survodutide",
+   "survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",
