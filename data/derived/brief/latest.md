@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
+Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T17:21Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-15 items in 11 stories entered the radar between 2026-12-09 and 2026-12-16. Most frequent types: other (4), deal licensing mna (3), regulatory approval (2), pricing access policy (2).
+18 items in 13 stories entered the radar between 2026-12-09 and 2026-12-16. Most frequent types: other (4), regulatory approval (3), deal licensing mna (3), pricing access policy (3).
 
 ## Top stories
 
@@ -25,9 +25,24 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 - [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-adults-with-type-2-diabetes-302964861.html)
 - [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-lilly-s-foundayo-orforglipron-once-daily-glp-1-pill-adults-type-2-diabetes-6959.html)
 
-### 2. STAT+: Lilly’s GLP-1 pill wins another FDA approval
+### 2. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
 
-*2026-12-14 · regulatory approval · importance 73/100*
+*2026-12-16 · regulatory approval · importance 78/100*
+
+**What changed.** Adults taking orforglipron lost an average of 12.4 kg (27.3 lbs) on the highest dose among those who stayed on treatment, and 11.3 kg (24.9 lbs) regardless of trial completion, in the ATTAIN-1 clinical trial at 72 weeks1,2,3 In the ACHIEVE head-to-head trials, orforglipron demonstrated...
+
+**So what.** Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval).
+
+**Confidence.** type assigned by labeling rules (confidence 0.97); best source tier: company pr; 1 independent source(s).
+
+**Sources.**
+
+- [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969356.html)
+- [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-the-first-non-peptide-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969338.html)
+
+### 3. STAT+: Lilly’s GLP-1 pill wins another FDA approval
+
+*2026-12-14 · regulatory approval · importance 74/100*
 
 **What changed.** On Friday, the FDA approved Eli Lilly’s GLP-1 pill, Foundayo, for Type 2 diabetes — opening up a massive market for the obesity drug.
 
@@ -39,7 +54,7 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 - [STAT](https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/?utm_campaign=rss)
 
-### 3. AstraZeneca 6-K: AstraZeneca to acquire Rhythm Pharmaceuticals 15 December 2026 AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity…
+### 4. AstraZeneca 6-K: AstraZeneca to acquire Rhythm Pharmaceuticals 15 December 2026 AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity…
 
 *2026-12-15 · deal licensing mna · importance 63/100*
 
@@ -53,7 +68,7 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 - [AstraZeneca (SEC filing)](https://www.sec.gov/Archives/edgar/data/901832/000165495426010534/a3226h.htm)
 
-### 4. STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront
+### 5. STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront
 
 *2026-12-15 · deal licensing mna · importance 62/100*
 
@@ -67,7 +82,7 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 - [STAT](https://www.statnews.com/2026/12/15/astrazeneca-acquires-rhythm-pharmaceuticals-obesity-imcivree/?utm_campaign=rss)
 
-### 5. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
+### 6. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
 
 *2026-12-15 · deal licensing mna · importance 56/100*
 
@@ -75,13 +90,13 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 **So what.** Rule-based reading: neutral for AstraZeneca (no directional cue).
 
-**Confidence.** type assigned by the text model (confidence 0.82); best source tier: trade press; 1 independent source(s).
+**Confidence.** type assigned by the text model (confidence 0.81); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss)
 
-### 6. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
+### 7. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
 
 *2026-12-15 · pricing access policy · importance 49/100*
 
@@ -95,7 +110,7 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss)
 
-### 7. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
+### 8. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
 
 *2026-12-15 · pricing access policy · importance 48/100*
 
@@ -109,7 +124,7 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-obesity-drugs-coverage-glp-1-bridge-program/?utm_campaign=rss)
 
-### 8. STAT+: NIH to study Ozempic as long Covid treatment
+### 9. STAT+: NIH to study Ozempic as long Covid treatment
 
 *2026-12-11 · other · importance 45/100*
 
@@ -117,13 +132,27 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 **So what.** Rule-based reading: neutral for semaglutide (type default for other); neutral for Novo Nordisk (type default for other (same sponsor as subject)).
 
-**Confidence.** no rule or model was confident (confidence 0.78); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.80); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
 - [STAT](https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss)
 
-### 9. STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more
+### 10. STAT+: Medicare’s obesity drug pilot is taking off, but unequally
+
+*2026-12-16 · pricing access policy · importance 42/100*
+
+**What changed.** From July until the end of November, 1.1 million seniors filled 3.6 million prescriptions for GLP-1 weight loss drugs, according to the new data.
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/2026/12/16/biotech-news-medicare-obesity-drug-program-takes-off-but-unequally/?utm_campaign=rss)
+
+### 11. STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more
 
 *2026-12-14 · other · importance 40/100*
 
@@ -131,13 +160,13 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 **So what.** Rule-based reading: neutral for AstraZeneca (type default for other).
 
-**Confidence.** no rule or model was confident (confidence 0.24); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.25); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/?utm_campaign=rss)
 
-### 10. Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act
+### 12. Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act
 
 *2026-12-15 · other · importance 38/100*
 
@@ -145,25 +174,11 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T08:38Z
 
 **So what.** No market entity is linked to this item, so no entity-level reading is offered.
 
-**Confidence.** no rule or model was confident (confidence 0.65); best source tier: regulator; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.62); best source tier: regulator; 1 independent source(s).
 
 **Sources.**
 
 - [Federal Register (Food and Drug Administration)](https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound)
-
-### 11. OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO
-
-*2026-12-11 · other · importance 28/100*
-
-**What changed.** The combination between Pinnacle and Artiva adds to a banner year for biotech reverse mergers. Elsewhere, Alumis turned to layoffs while MBX scored with its monthly obesity drug.
-
-**So what.** No market entity is linked to this item, so no entity-level reading is offered.
-
-**Confidence.** no rule or model was confident (confidence 0.74); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [BioPharma Dive](https://www.biopharmadive.com/news/orbimed-backed-pinnacle-reverse-merges-novo-foundation-taps-new-ceo/877071/)
 
 ## Safety signals
 
