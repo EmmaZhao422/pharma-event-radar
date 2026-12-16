@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
+Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T02:26Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-10 items in 9 stories entered the radar between 2026-12-08 and 2026-12-15. Most frequent types: other (4), regulatory approval (2), deal licensing mna (2), pricing access policy (1).
+15 items in 11 stories entered the radar between 2026-12-09 and 2026-12-16. Most frequent types: other (4), deal licensing mna (3), regulatory approval (2), pricing access policy (2).
 
 ## Top stories
 
@@ -67,9 +67,37 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
 
 - [STAT](https://www.statnews.com/2026/12/15/astrazeneca-acquires-rhythm-pharmaceuticals-obesity-imcivree/?utm_campaign=rss)
 
-### 5. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
+### 5. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
+
+*2026-12-15 · deal licensing mna · importance 56/100*
+
+**What changed.** AstraZeneca agreed to acquire Rhythm Pharmaceuticals, which makes a medicine for rare forms of obesity, for $10.1 billion
+
+**So what.** Rule-based reading: neutral for AstraZeneca (no directional cue).
+
+**Confidence.** type assigned by the text model (confidence 0.82); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss)
+
+### 6. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
 
 *2026-12-15 · pricing access policy · importance 49/100*
+
+**What changed.** The government is on track to spend billions to offer weight loss drugs in a Medicare pilot program.
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss)
+
+### 7. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
+
+*2026-12-15 · pricing access policy · importance 48/100*
 
 **What changed.** The Trump administration needs to fix Medicare’s approach to obesity drugs, a policy expert writes.
 
@@ -81,7 +109,7 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-obesity-drugs-coverage-glp-1-bridge-program/?utm_campaign=rss)
 
-### 6. STAT+: NIH to study Ozempic as long Covid treatment
+### 8. STAT+: NIH to study Ozempic as long Covid treatment
 
 *2026-12-11 · other · importance 45/100*
 
@@ -95,7 +123,7 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
 
 - [STAT](https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss)
 
-### 7. STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more
+### 9. STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more
 
 *2026-12-14 · other · importance 40/100*
 
@@ -103,13 +131,13 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
 
 **So what.** Rule-based reading: neutral for AstraZeneca (type default for other).
 
-**Confidence.** no rule or model was confident (confidence 0.25); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.24); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/?utm_campaign=rss)
 
-### 8. Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act
+### 10. Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act
 
 *2026-12-15 · other · importance 38/100*
 
@@ -117,13 +145,13 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
 
 **So what.** No market entity is linked to this item, so no entity-level reading is offered.
 
-**Confidence.** no rule or model was confident (confidence 0.70); best source tier: regulator; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.65); best source tier: regulator; 1 independent source(s).
 
 **Sources.**
 
 - [Federal Register (Food and Drug Administration)](https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound)
 
-### 9. OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO
+### 11. OrbiMed-backed Pinnacle reverse merges; Novo Foundation taps new CEO
 
 *2026-12-11 · other · importance 28/100*
 
@@ -131,7 +159,7 @@ Week 2026-12-08 to 2026-12-15 · generated 2026-12-15T13:59Z
 
 **So what.** No market entity is linked to this item, so no entity-level reading is offered.
 
-**Confidence.** no rule or model was confident (confidence 0.72); best source tier: trade press; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.74); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
