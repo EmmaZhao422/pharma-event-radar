@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-16T17:21:40.068555+00:00",
- "requested_from": "2025-10-12",
- "requested_to": "2026-12-16",
+ "checked_at": "2026-12-17T00:10:26.803627+00:00",
+ "requested_from": "2025-10-13",
+ "requested_to": "2026-12-17",
  "symbols": {
   "AMGN": {
    "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
@@ -36,7 +36,7 @@
    "resolved": false
   },
   "SPY": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); RobotsDisallowed: https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1760227200&period2=1797465600&interval=1d&events=div%2Csplits; RobotsDisallowed: https://stooq.com/q/d/l/?s=spy.us&i=d",
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); RobotsDisallowed: https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1760313600&period2=1797552000&interval=1d&events=div%2Csplits; RobotsDisallowed: https://stooq.com/q/d/l/?s=spy.us&i=d",
    "resolved": false
   },
   "VKTX": {

@@ -1,33 +1,35 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T17:21Z
+Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-18 items in 13 stories entered the radar between 2026-12-09 and 2026-12-16. Most frequent types: other (4), regulatory approval (3), deal licensing mna (3), pricing access policy (3).
+20 items in 14 stories entered the radar between 2026-12-10 and 2026-12-17. Most frequent types: other (5), regulatory approval (3), deal licensing mna (3), pricing access policy (3).
 
 ## Top stories
 
-### 1. FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes
+### 1. FDA approves efficacy supplement S-2 for Foundayo (orforglipron calcium), NDA220934
 
-*2026-12-11 · regulatory approval · importance 85/100*
+*2026-12-11 · regulatory approval · importance 89/100*
 
-**What changed.** In two head-to-head Phase 3 trials in adults with type 2 diabetes, Foundayo 9 mg and 17.2 mg delivered superior A1C reduction and greater weight loss than Rybelsus® (oral semaglutide 7 mg and 14 mg), available as the Ozempic® pill, and Farxiga® (dapagliflozin 10 mg) Foundayo is now...
+**What changed.** Submission class: Efficacy. Review priority: STANDARD. Sponsor: ELI LILLY AND CO.
 
-**So what.** Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval); negative for semaglutide (rival: competitive transmission); negative for Novo Nordisk (rival: competitive transmission).
+**So what.** Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval (same sponsor as subject)).
 
-**Confidence.** type assigned by labeling rules (confidence 1.00); best source tier: company pr; 2 independent source(s).
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 3 independent source(s).
 
 **Sources.**
 
+- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002, s008ltr.pdf)
+- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002, s008ltr.pdf)
 - [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-adults-with-type-2-diabetes-302964861.html)
 - [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-lilly-s-foundayo-orforglipron-once-daily-glp-1-pill-adults-type-2-diabetes-6959.html)
 
 ### 2. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
 
-*2026-12-16 · regulatory approval · importance 78/100*
+*2026-12-16 · regulatory approval · importance 80/100*
 
 **What changed.** Adults taking orforglipron lost an average of 12.4 kg (27.3 lbs) on the highest dose among those who stayed on treatment, and 11.3 kg (24.9 lbs) regardless of trial completion, in the ATTAIN-1 clinical trial at 72 weeks1,2,3 In the ACHIEVE head-to-head trials, orforglipron demonstrated...
 
@@ -42,7 +44,7 @@ Week 2026-12-09 to 2026-12-16 · generated 2026-12-16T17:21Z
 
 ### 3. STAT+: Lilly’s GLP-1 pill wins another FDA approval
 
-*2026-12-14 · regulatory approval · importance 74/100*
+*2026-12-14 · regulatory approval · importance 75/100*
 
 **What changed.** On Friday, the FDA approved Eli Lilly’s GLP-1 pill, Foundayo, for Type 2 diabetes — opening up a massive market for the obesity drug.
 

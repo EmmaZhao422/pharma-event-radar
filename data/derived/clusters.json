@@ -1,7 +1,7 @@
 {
  "summary": {
-  "n_events": 989,
-  "n_clusters": 761,
+  "n_events": 992,
+  "n_clusters": 762,
   "n_multi_member": 138,
   "largest": 13,
   "gold_pairs": {
@@ -527,6 +527,16 @@
    ]
   },
   {
+   "cluster_id": "c_61234673335744fa",
+   "canonical_id": "61234673335744fa",
+   "member_ids": [
+    "61234673335744fa",
+    "7f5ca0fde09797c8",
+    "91ea4011987c79c5",
+    "a1b634501f0de7c3"
+   ]
+  },
+  {
    "cluster_id": "c_626d4f849343dbc1",
    "canonical_id": "626d4f849343dbc1",
    "member_ids": [
@@ -666,14 +676,6 @@
     "4a65d5df32beadff",
     "7e5d20ae8e39adfb",
     "b88ded08fe2bfb10"
-   ]
-  },
-  {
-   "cluster_id": "c_7f5ca0fde09797c8",
-   "canonical_id": "7f5ca0fde09797c8",
-   "member_ids": [
-    "7f5ca0fde09797c8",
-    "a1b634501f0de7c3"
    ]
   },
   {
