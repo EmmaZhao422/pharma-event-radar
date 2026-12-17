@@ -659,8 +659,8 @@
   "global_end_date": "2025-08-08",
   "has_results": true,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Sodium bicarbonate - Placebo to match ly3502970"
   ],
   "last_publication_update": "2026-09-05",
@@ -2439,7 +2439,7 @@
    "Belgium": 4,
    "Bulgaria": 4,
    "Czechia": 4,
-   "France": 2,
+   "France": 4,
    "Germany": 4,
    "Hungary": 4,
    "Italy": 4,
@@ -2457,7 +2457,7 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-12-16",
+  "last_publication_update": "2026-12-17",
   "last_update_posted": "2026-10-20",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
@@ -2503,8 +2503,8 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-10-09",
-  "last_update_posted": "2026-10-01",
+  "last_publication_update": "2026-12-17",
+  "last_update_posted": "2026-12-16",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -2568,8 +2568,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-12",
@@ -2857,8 +2857,8 @@
    "AMG 133",
    "Placebo for Maridebart cafraglutide"
   ],
-  "last_publication_update": "2026-12-08",
-  "last_update_posted": "2026-12-07",
+  "last_publication_update": "2026-12-17",
+  "last_update_posted": "2026-12-16",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -3088,8 +3088,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Placebo to match LY"
   ],
   "last_publication_update": "2026-11-26",
@@ -4020,8 +4020,8 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-16",
-  "last_update_posted": "2026-12-15",
+  "last_publication_update": "2026-12-17",
+  "last_update_posted": "2026-12-16",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4439,8 +4439,8 @@
   "has_results": false,
   "interventions": [
    "DULAGLUTIDE",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-11-27",
   "last_update_posted": "2026-09-24",
@@ -4557,7 +4557,7 @@
    "Germany": 4,
    "Greece": 4,
    "Hungary": 4,
-   "Italy": 3,
+   "Italy": 4,
    "Poland": 4,
    "Portugal": 4,
    "Romania": 4,
@@ -4581,7 +4581,7 @@
    "semaglutide",
    "zenagamtide B 10176"
   ],
-  "last_publication_update": "2026-11-28",
+  "last_publication_update": "2026-12-17",
   "last_update_posted": "2026-11-27",
   "lead_sponsor": "Novo Nordisk A/S",
   "lead_sponsor_class": "INDUSTRY",
@@ -4683,6 +4683,78 @@
   "trial_id": "2026-525600-10-00",
   "why_stopped": null
  },
+ "2026-525650-10-00": {
+  "acronym": "GSBR-1290-12",
+  "completion_date": null,
+  "conditions": "Overweight, Obesity",
+  "countries": {
+   "Czechia": 2,
+   "Hungary": 2,
+   "Slovakia": 2
+  },
+  "enrollment": 245,
+  "enrollment_type": "AS_LISTED_IN_CTIS",
+  "first_posted": "2026-12-16",
+  "global_end_date": null,
+  "has_results": false,
+  "interventions": [
+   "Aleniglipron",
+   "Placebo to Aleniglipron (GSBR-1290)"
+  ],
+  "last_publication_update": "2026-12-17",
+  "last_update_posted": "2026-12-16",
+  "lead_sponsor": "Gasherbrum Bio Inc.",
+  "lead_sponsor_class": "INDUSTRY",
+  "lead_sponsor_type": "Pharmaceutical company",
+  "n_interventions": 2,
+  "overall_status": "Authorised, recruitment pending",
+  "phase_label": "Therapeutic confirmatory (Phase III)",
+  "phases": [
+   "PHASE3"
+  ],
+  "primary_completion_date": null,
+  "registry": "EU CTIS",
+  "start_date": null,
+  "status_code": 2,
+  "title": "A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term Efficacy and Safety of Multiple Maintenance Doses of Once Daily Oral Aleniglipron for Chronic Weight Management in Adults With Obesity or Overweight and a Weight-Related Comorbidity",
+  "trial_id": "2026-525650-10-00",
+  "why_stopped": null
+ },
+ "2026-526051-54-00": {
+  "acronym": "GSBR-1290-15",
+  "completion_date": null,
+  "conditions": "Type 2 Diabetes Mellitus, Obesity, Overweight",
+  "countries": {
+   "Czechia": 2
+  },
+  "enrollment": 29,
+  "enrollment_type": "AS_LISTED_IN_CTIS",
+  "first_posted": "2026-12-16",
+  "global_end_date": null,
+  "has_results": false,
+  "interventions": [
+   "Aleniglipron",
+   "Placebo to Aleniglipron (GSBR-1290)"
+  ],
+  "last_publication_update": "2026-12-17",
+  "last_update_posted": "2026-12-16",
+  "lead_sponsor": "Gasherbrum Bio Inc.",
+  "lead_sponsor_class": "INDUSTRY",
+  "lead_sponsor_type": "Pharmaceutical company",
+  "n_interventions": 2,
+  "overall_status": "Authorised, recruitment pending",
+  "phase_label": "Therapeutic confirmatory (Phase III)",
+  "phases": [
+   "PHASE3"
+  ],
+  "primary_completion_date": null,
+  "registry": "EU CTIS",
+  "start_date": null,
+  "status_code": 2,
+  "title": "A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy and Safety of Multiple Maintenance Doses of Oral Once Daily Aleniglipron for Chronic Weight Management in Adults with Obesity or Overweight and Type 2 Diabetes Mellitus",
+  "trial_id": "2026-526051-54-00",
+  "why_stopped": null
+ },
  "2026-526083-20-00": {
   "acronym": "NN9536-8797",
   "completion_date": null,
@@ -4757,8 +4829,8 @@
   "completion_date": null,
   "conditions": "Overweight or Obesity",
   "countries": {
-   "Denmark": 3,
-   "France": 2,
+   "Denmark": 4,
+   "France": 3,
    "Germany": 4,
    "Hungary": 4,
    "Ireland": 4,
@@ -4777,13 +4849,13 @@
    "Petrelintide Placebo 0mg/0.75mL",
    "RO7895515"
   ],
-  "last_publication_update": "2026-12-16",
+  "last_publication_update": "2026-12-17",
   "last_update_posted": "2026-12-11",
   "lead_sponsor": "F. Hoffmann-La Roche AG",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 3,
-  "overall_status": "Authorised, recruiting",
+  "overall_status": "Ongoing, recruiting",
   "phase_label": "Therapeutic confirmatory (Phase III)",
   "phases": [
    "PHASE3"
@@ -4791,7 +4863,7 @@
   "primary_completion_date": null,
   "registry": "EU CTIS",
   "start_date": "2026-11-11",
-  "status_code": 3,
+  "status_code": 4,
   "title": "A PHASE III, RANDOMIZED, DOUBLE-BLIND, PLACEBO-CONTROLLED, PARALLEL GROUP STUDY TO EVALUATE THE EFFICACY AND SAFETY OF ONCE WEEKLY PETRELINTIDE VS. PLACEBO IN PARTICIPANTS WITH OVERWEIGHT OR OBESITY",
   "trial_id": "2026-526188-39-00",
   "why_stopped": null
@@ -5111,7 +5183,7 @@
   "completion_date": null,
   "conditions": "Obesity",
   "countries": {
-   "Germany": 2
+   "Germany": 4
   },
   "enrollment": 126,
   "enrollment_type": "AS_LISTED_IN_CTIS",
@@ -5119,21 +5191,21 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [],
-  "last_publication_update": "2026-11-14",
+  "last_publication_update": "2026-12-17",
   "last_update_posted": "2026-11-13",
   "lead_sponsor": "Novo Nordisk A/S",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 0,
-  "overall_status": "Authorised, recruitment pending",
+  "overall_status": "Ongoing, recruiting",
   "phase_label": "Human Pharmacology (Phase I)- Bioequivalence Study",
   "phases": [
    "PHASE1"
   ],
   "primary_completion_date": null,
   "registry": "EU CTIS",
-  "start_date": null,
-  "status_code": 2,
+  "start_date": "2026-11-18",
+  "status_code": 4,
   "title": "A research study to compare blood levels of cagrilintide after multiple doses of different versions of cagrilintide in adults with overweight or obesity",
   "trial_id": "2026-527055-26-00",
   "why_stopped": null

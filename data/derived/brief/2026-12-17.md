@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
+Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T13:19Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-20 items in 14 stories entered the radar between 2026-12-10 and 2026-12-17. Most frequent types: other (5), regulatory approval (3), deal licensing mna (3), pricing access policy (3).
+23 items in 16 stories entered the radar between 2026-12-10 and 2026-12-17. Most frequent types: other (5), regulatory approval (3), deal licensing mna (3), pricing access policy (3).
 
 ## Top stories
 
@@ -98,7 +98,21 @@ Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss)
 
-### 7. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
+### 7. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
+
+*2026-12-16 · trial status change · importance 54/100*
+
+**What changed.** Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 245 (as listed in CTIS); 3 EU/EEA countries; sponsor code GSBR-1290-12. EU/EEA registry record: trials without an EU/EEA site are not covered.
+
+**So what.** Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
+
+### 8. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
 
 *2026-12-15 · pricing access policy · importance 49/100*
 
@@ -112,7 +126,7 @@ Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss)
 
-### 8. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
+### 9. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
 
 *2026-12-15 · pricing access policy · importance 48/100*
 
@@ -126,7 +140,21 @@ Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-obesity-drugs-coverage-glp-1-bridge-program/?utm_campaign=rss)
 
-### 9. STAT+: NIH to study Ozempic as long Covid treatment
+### 10. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00)
+
+*2026-12-16 · trial status change · importance 46/100*
+
+**What changed.** Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 29 (as listed in CTIS); 1 EU/EEA country; sponsor code GSBR-1290-15. EU/EEA registry record: trials without an EU/EEA site are not covered.
+
+**So what.** Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00)
+
+### 11. STAT+: NIH to study Ozempic as long Covid treatment
 
 *2026-12-11 · other · importance 45/100*
 
@@ -140,7 +168,7 @@ Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
 
 - [STAT](https://www.statnews.com/2026/12/11/biotech-news-nih-will-study-ozempic-as-long-covid-treatment/?utm_campaign=rss)
 
-### 10. STAT+: Medicare’s obesity drug pilot is taking off, but unequally
+### 12. STAT+: Medicare’s obesity drug pilot is taking off, but unequally
 
 *2026-12-16 · pricing access policy · importance 42/100*
 
@@ -153,34 +181,6 @@ Week 2026-12-10 to 2026-12-17 · generated 2026-12-17T00:10Z
 **Sources.**
 
 - [STAT](https://www.statnews.com/2026/12/16/biotech-news-medicare-obesity-drug-program-takes-off-but-unequally/?utm_campaign=rss)
-
-### 11. STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more
-
-*2026-12-14 · other · importance 40/100*
-
-**What changed.** AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals, which would complement its ongoing development efforts for anti-obesity GLP-1 drugs
-
-**So what.** Rule-based reading: neutral for AstraZeneca (type default for other).
-
-**Confidence.** no rule or model was confident (confidence 0.25); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [STAT](https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/?utm_campaign=rss)
-
-### 12. Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act
-
-*2026-12-15 · other · importance 38/100*
-
-**What changed.** The Food and Drug Administration (FDA, the Agency, or we) is proposing to amend the list of bulk drug substances that can be used in compounding under section 503A of the Federal Food, Drug, and Cosmetic Act (FD&C Act) (the 503A Bulks List). Based on the results of FDA's scientific evaluations of information available at this time, and consultation with the Pharmacy Compounding Advisory Committee (PCAC) and the United States Pharmacopeia (USP) Convention, Incorporated, this proposed rule would add two substances to the 503A Bulks List, remove two substances, not include seventeen others, and… Matched text: “acid for the prevention of neural tube defects?,” J. Perinat. Med., 41(5):469-483, 2013, 10.1515/jpm-2012-0256. 208. Ogru, E., J.C. Wilson, M. Heffernan, W.J. Jiang, D.K. Chalmers, R. Libinaki, and F. Ng, “The conformational and biological analysis of a cyclic anti-obesity peptide from the…”
-
-**So what.** No market entity is linked to this item, so no entity-level reading is offered.
-
-**Confidence.** no rule or model was confident (confidence 0.62); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [Federal Register (Food and Drug Administration)](https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound)
 
 ## Safety signals
 

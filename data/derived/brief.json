@@ -2,8 +2,8 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-10",
  "week_end": "2026-12-17",
- "generated_at": "2026-12-17T00:10:26.803627+00:00",
- "summary": "20 items in 14 stories entered the radar between 2026-12-10 and 2026-12-17. Most frequent types: other (5), regulatory approval (3), deal licensing mna (3), pricing access policy (3).",
+ "generated_at": "2026-12-17T13:19:44.164764+00:00",
+ "summary": "23 items in 16 stories entered the radar between 2026-12-10 and 2026-12-17. Most frequent types: other (5), regulatory approval (3), deal licensing mna (3), pricing access policy (3).",
  "summary_source": "template",
  "items": [
   {
@@ -11,7 +11,7 @@
    "date": "2026-12-11",
    "title": "FDA approves efficacy supplement S-2 for Foundayo (orforglipron calcium), NDA220934",
    "type": "regulatory_approval",
-   "importance": 89.45,
+   "importance": 89.44,
    "what_changed": "Submission class: Efficacy. Review priority: STANDARD. Sponsor: ELI LILLY AND CO.",
    "so_what": "Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval (same sponsor as subject)).",
    "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 3 independent source(s).",
@@ -116,7 +116,7 @@
    "date": "2026-12-15",
    "title": "STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more",
    "type": "deal_licensing_mna",
-   "importance": 56.1,
+   "importance": 56.11,
    "what_changed": "AstraZeneca agreed to acquire Rhythm Pharmaceuticals, which makes a medicine for rare forms of obesity, for $10.1 billion",
    "so_what": "Rule-based reading: neutral for AstraZeneca (no directional cue).",
    "confidence": "type assigned by the text model (confidence 0.81); best source tier: trade press; 1 independent source(s).",
@@ -125,6 +125,23 @@
      "publisher": "STAT",
      "url": "https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss",
      "title": "STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more"
+    }
+   ]
+  },
+  {
+   "event_id": "1c8c464dbfaa44c2",
+   "date": "2026-12-16",
+   "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)",
+   "type": "trial_status_change",
+   "importance": 53.76,
+   "what_changed": "Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 245 (as listed in CTIS); 3 EU/EEA countries; sponsor code GSBR-1290-12. EU/EEA registry record: trials without an EU/EEA site are not covered.",
+   "so_what": "Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).",
+   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "EU Clinical Trials Information System (CTIS)",
+     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
+     "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)"
     }
    ]
   },
@@ -163,6 +180,23 @@
    ]
   },
   {
+   "event_id": "df6f6abb143a15f4",
+   "date": "2026-12-16",
+   "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00)",
+   "type": "trial_status_change",
+   "importance": 45.73,
+   "what_changed": "Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 29 (as listed in CTIS); 1 EU/EEA country; sponsor code GSBR-1290-15. EU/EEA registry record: trials without an EU/EEA site are not covered.",
+   "so_what": "Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).",
+   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "EU Clinical Trials Information System (CTIS)",
+     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00",
+     "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00)"
+    }
+   ]
+  },
+  {
    "event_id": "5947112cd15fcd28",
    "date": "2026-12-11",
    "title": "STAT+: NIH to study Ozempic as long Covid treatment",
@@ -193,40 +227,6 @@
      "publisher": "STAT",
      "url": "https://www.statnews.com/2026/12/16/biotech-news-medicare-obesity-drug-program-takes-off-but-unequally/?utm_campaign=rss",
      "title": "STAT+: Medicare’s obesity drug pilot is taking off, but unequally"
-    }
-   ]
-  },
-  {
-   "event_id": "045f7a184409434d",
-   "date": "2026-12-14",
-   "title": "STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more",
-   "type": "other",
-   "importance": 40.49,
-   "what_changed": "AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals, which would complement its ongoing development efforts for anti-obesity GLP-1 drugs",
-   "so_what": "Rule-based reading: neutral for AstraZeneca (type default for other).",
-   "confidence": "no rule or model was confident (confidence 0.25); best source tier: trade press; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "STAT",
-     "url": "https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/?utm_campaign=rss",
-     "title": "STAT+: Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more"
-    }
-   ]
-  },
-  {
-   "event_id": "3908e1f24231cf06",
-   "date": "2026-12-15",
-   "title": "Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act",
-   "type": "other",
-   "importance": 37.61,
-   "what_changed": "The Food and Drug Administration (FDA, the Agency, or we) is proposing to amend the list of bulk drug substances that can be used in compounding under section 503A of the Federal Food, Drug, and Cosmetic Act (FD&C Act) (the 503A Bulks List). Based on the results of FDA's scientific evaluations of information available at this time, and consultation with the Pharmacy Compounding Advisory Committee (PCAC) and the United States Pharmacopeia (USP) Convention, Incorporated, this proposed rule would add two substances to the 503A Bulks List, remove two substances, not include seventeen others, and… Matched text: “acid for the prevention of neural tube defects?,” J. Perinat. Med., 41(5):469-483, 2013, 10.1515/jpm-2012-0256. 208. Ogru, E., J.C. Wilson, M. Heffernan, W.J. Jiang, D.K. Chalmers, R. Libinaki, and F. Ng, “The conformational and biological analysis of a cyclic anti-obesity peptide from the…”",
-   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
-   "confidence": "no rule or model was confident (confidence 0.62); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "Federal Register (Food and Drug Administration)",
-     "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25439/amendments-to-the-final-rule-regarding-the-list-of-bulk-drug-substances-that-can-be-used-to-compound",
-     "title": "Proposed Rule: Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act"
     }
    ]
   }
