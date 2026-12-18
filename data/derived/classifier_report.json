@@ -1,15 +1,15 @@
 {
- "n_events": 1002,
+ "n_events": 1004,
  "by_method": {
   "rules": 93,
   "structured": 840,
   "model": 4,
-  "none": 65
+  "none": 67
  },
  "by_type": {
   "regulatory_rejection_crl": 3,
   "trial_status_change": 270,
-  "other": 81,
+  "other": 83,
   "trial_readout_positive": 28,
   "financial_guidance": 78,
   "deal_licensing_mna": 19,
@@ -23,36 +23,36 @@
   "shortage_supply": 7
  },
  "lf_coverage": {
-  "approval_verb": 0.08083832335329341,
-  "approval_noun": 0.001996007984031936,
-  "approval_in_region": 0.00998003992015968,
-  "approval_fda_approves": 0.07784431137724551,
-  "crl": 0.0029940119760479044,
+  "approval_verb": 0.08067729083665338,
+  "approval_noun": 0.00199203187250996,
+  "approval_in_region": 0.0099601593625498,
+  "approval_fda_approves": 0.07768924302788845,
+  "crl": 0.00298804780876494,
   "rejects": 0.0,
-  "label_change": 0.04790419161676647,
+  "label_change": 0.04780876494023904,
   "safety_comm": 0.0,
   "safety_warns": 0.0,
   "safety_risk_terms": 0.0,
-  "recall": 0.07684630738522955,
-  "shortage": 0.006986027944111776,
-  "shortage_compounding": 0.0029940119760479044,
-  "readout_positive": 0.018962075848303395,
-  "readout_positive_verbs": 0.021956087824351298,
-  "readout_negative_endpoint": 0.0029940119760479044,
-  "readout_negative": 0.0029940119760479044,
+  "recall": 0.07669322709163347,
+  "shortage": 0.0069721115537848604,
+  "shortage_compounding": 0.00298804780876494,
+  "readout_positive": 0.018924302788844622,
+  "readout_positive_verbs": 0.021912350597609563,
+  "readout_negative_endpoint": 0.00298804780876494,
+  "readout_negative": 0.00298804780876494,
   "readout_mixed": 0.0,
-  "trial_status": 0.05788423153692615,
-  "deal": 0.014970059880239521,
-  "pricing": 0.0029940119760479044,
-  "compounding_policy": 0.0029940119760479044,
-  "access_policy": 0.00998003992015968,
+  "trial_status": 0.05776892430278884,
+  "deal": 0.014940239043824702,
+  "pricing": 0.00298804780876494,
+  "compounding_policy": 0.00298804780876494,
+  "access_policy": 0.0099601593625498,
   "litigation": 0.0,
-  "manufacturing": 0.000998003992015968,
-  "financial": 0.03293413173652695,
-  "publication": 0.18762475049900199,
-  "other_financing": 0.00499001996007984,
-  "other_people": 0.00499001996007984,
-  "other_commentary": 0.000998003992015968
+  "manufacturing": 0.00099601593625498,
+  "financial": 0.03286852589641434,
+  "publication": 0.18725099601593626,
+  "other_financing": 0.0049800796812749,
+  "other_people": 0.0049800796812749,
+  "other_commentary": 0.00099601593625498
  },
  "lf_accuracy_est": {
   "approval_verb": 0.9709640988357229,
@@ -240,49 +240,49 @@
     6
    ]
   ],
-  "brier": 0.046332167301572504,
-  "ece": 0.053488689632374166,
+  "brier": 0.04633216730157252,
+  "ece": 0.05348868963237418,
   "reliability": [
    {
     "bin_lo": 0.2,
     "bin_hi": 0.30000000000000004,
     "n": 4,
-    "mean_confidence": 0.24520546786419442,
+    "mean_confidence": 0.2452054678641944,
     "accuracy": 0.25
    },
    {
     "bin_lo": 0.30000000000000004,
     "bin_hi": 0.4,
     "n": 6,
-    "mean_confidence": 0.3469755428070822,
+    "mean_confidence": 0.34697554280708204,
     "accuracy": 0.6666666666666666
    },
    {
     "bin_lo": 0.4,
     "bin_hi": 0.5,
     "n": 18,
-    "mean_confidence": 0.4520237053613187,
+    "mean_confidence": 0.4520237053613188,
     "accuracy": 0.5555555555555556
    },
    {
     "bin_lo": 0.5,
     "bin_hi": 0.6000000000000001,
     "n": 21,
-    "mean_confidence": 0.5446946580355799,
+    "mean_confidence": 0.5446946580355798,
     "accuracy": 0.8095238095238095
    },
    {
     "bin_lo": 0.6000000000000001,
     "bin_hi": 0.7000000000000001,
     "n": 13,
-    "mean_confidence": 0.6508986979329238,
+    "mean_confidence": 0.6508986979329237,
     "accuracy": 0.8461538461538461
    },
    {
     "bin_lo": 0.7000000000000001,
     "bin_hi": 0.8,
     "n": 21,
-    "mean_confidence": 0.7529316035829877,
+    "mean_confidence": 0.7529316035829875,
     "accuracy": 1.0
    },
    {

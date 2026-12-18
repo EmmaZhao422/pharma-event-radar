@@ -1,8 +1,8 @@
 {
- "n_events": 1002,
+ "n_events": 1004,
  "n_rules": 30,
- "coverage_any": 0.5379241516966068,
- "coverage_two_or_more": 0.10179640718562874,
+ "coverage_any": 0.5368525896414342,
+ "coverage_two_or_more": 0.10159362549800798,
  "conflict_among_multi_vote": 0.4215686274509804,
  "n_multi_vote": 102,
  "n_conflicted": 43,
@@ -10,7 +10,7 @@
   {
    "name": "approval_verb",
    "n_fired": 81,
-   "coverage": 0.08083832335329341,
+   "coverage": 0.08067729083665338,
    "overlap": 0.9753086419753086,
    "conflict": 0.4691358024691358,
    "votes_for": "regulatory_approval",
@@ -28,7 +28,7 @@
   {
    "name": "approval_noun",
    "n_fired": 2,
-   "coverage": 0.001996007984031936,
+   "coverage": 0.00199203187250996,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "regulatory_approval",
@@ -43,7 +43,7 @@
   {
    "name": "approval_in_region",
    "n_fired": 10,
-   "coverage": 0.00998003992015968,
+   "coverage": 0.0099601593625498,
    "overlap": 0.4,
    "conflict": 0.0,
    "votes_for": "regulatory_approval",
@@ -58,7 +58,7 @@
   {
    "name": "approval_fda_approves",
    "n_fired": 78,
-   "coverage": 0.07784431137724551,
+   "coverage": 0.07768924302788845,
    "overlap": 1.0,
    "conflict": 0.47435897435897434,
    "votes_for": "regulatory_approval",
@@ -76,7 +76,7 @@
   {
    "name": "crl",
    "n_fired": 3,
-   "coverage": 0.0029940119760479044,
+   "coverage": 0.00298804780876494,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "regulatory_rejection_crl",
@@ -106,7 +106,7 @@
   {
    "name": "label_change",
    "n_fired": 48,
-   "coverage": 0.04790419161676647,
+   "coverage": 0.04780876494023904,
    "overlap": 0.7708333333333334,
    "conflict": 0.7708333333333334,
    "votes_for": "label_change",
@@ -169,7 +169,7 @@
   {
    "name": "recall",
    "n_fired": 77,
-   "coverage": 0.07684630738522955,
+   "coverage": 0.07669322709163347,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "recall",
@@ -187,7 +187,7 @@
   {
    "name": "shortage",
    "n_fired": 7,
-   "coverage": 0.006986027944111776,
+   "coverage": 0.0069721115537848604,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "shortage_supply",
@@ -205,7 +205,7 @@
   {
    "name": "shortage_compounding",
    "n_fired": 3,
-   "coverage": 0.0029940119760479044,
+   "coverage": 0.00298804780876494,
    "overlap": 1.0,
    "conflict": 1.0,
    "votes_for": "shortage_supply",
@@ -220,7 +220,7 @@
   {
    "name": "readout_positive",
    "n_fired": 19,
-   "coverage": 0.018962075848303395,
+   "coverage": 0.018924302788844622,
    "overlap": 0.6842105263157895,
    "conflict": 0.0,
    "votes_for": "trial_readout_positive",
@@ -238,7 +238,7 @@
   {
    "name": "readout_positive_verbs",
    "n_fired": 22,
-   "coverage": 0.021956087824351298,
+   "coverage": 0.021912350597609563,
    "overlap": 0.5909090909090909,
    "conflict": 0.0,
    "votes_for": "trial_readout_positive",
@@ -256,7 +256,7 @@
   {
    "name": "readout_negative_endpoint",
    "n_fired": 3,
-   "coverage": 0.0029940119760479044,
+   "coverage": 0.00298804780876494,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "trial_readout_negative",
@@ -271,7 +271,7 @@
   {
    "name": "readout_negative",
    "n_fired": 3,
-   "coverage": 0.0029940119760479044,
+   "coverage": 0.00298804780876494,
    "overlap": 0.3333333333333333,
    "conflict": 0.3333333333333333,
    "votes_for": "trial_readout_negative",
@@ -304,7 +304,7 @@
   {
    "name": "trial_status",
    "n_fired": 58,
-   "coverage": 0.05788423153692615,
+   "coverage": 0.05776892430278884,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "trial_status_change",
@@ -322,7 +322,7 @@
   {
    "name": "deal",
    "n_fired": 15,
-   "coverage": 0.014970059880239521,
+   "coverage": 0.014940239043824702,
    "overlap": 0.06666666666666667,
    "conflict": 0.06666666666666667,
    "votes_for": "deal_licensing_mna",
@@ -340,7 +340,7 @@
   {
    "name": "pricing",
    "n_fired": 3,
-   "coverage": 0.0029940119760479044,
+   "coverage": 0.00298804780876494,
    "overlap": 0.6666666666666666,
    "conflict": 0.0,
    "votes_for": "pricing_access_policy",
@@ -355,7 +355,7 @@
   {
    "name": "compounding_policy",
    "n_fired": 3,
-   "coverage": 0.0029940119760479044,
+   "coverage": 0.00298804780876494,
    "overlap": 1.0,
    "conflict": 1.0,
    "votes_for": "pricing_access_policy",
@@ -370,7 +370,7 @@
   {
    "name": "access_policy",
    "n_fired": 10,
-   "coverage": 0.00998003992015968,
+   "coverage": 0.0099601593625498,
    "overlap": 0.2,
    "conflict": 0.0,
    "votes_for": "pricing_access_policy",
@@ -400,7 +400,7 @@
   {
    "name": "manufacturing",
    "n_fired": 1,
-   "coverage": 0.000998003992015968,
+   "coverage": 0.00099601593625498,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "manufacturing_capacity",
@@ -415,7 +415,7 @@
   {
    "name": "financial",
    "n_fired": 33,
-   "coverage": 0.03293413173652695,
+   "coverage": 0.03286852589641434,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "financial_guidance",
@@ -433,7 +433,7 @@
   {
    "name": "publication",
    "n_fired": 188,
-   "coverage": 0.18762475049900199,
+   "coverage": 0.18725099601593626,
    "overlap": 0.010638297872340425,
    "conflict": 0.010638297872340425,
    "votes_for": "scientific_publication",
@@ -451,7 +451,7 @@
   {
    "name": "other_financing",
    "n_fired": 5,
-   "coverage": 0.00499001996007984,
+   "coverage": 0.0049800796812749,
    "overlap": 0.0,
    "conflict": 0.0,
    "votes_for": "other",
@@ -469,7 +469,7 @@
   {
    "name": "other_people",
    "n_fired": 5,
-   "coverage": 0.00499001996007984,
+   "coverage": 0.0049800796812749,
    "overlap": 0.4,
    "conflict": 0.2,
    "votes_for": "other",
@@ -484,7 +484,7 @@
   {
    "name": "other_commentary",
    "n_fired": 1,
-   "coverage": 0.000998003992015968,
+   "coverage": 0.00099601593625498,
    "overlap": 1.0,
    "conflict": 0.0,
    "votes_for": "other",
@@ -503,7 +503,7 @@
    "b": "approval_fda_approves",
    "n_both": 76,
    "agreement": 1.0,
-   "lift": 12.05318138651472,
+   "lift": 12.07723963279519,
    "same_type": true
   },
   {
@@ -511,7 +511,7 @@
    "b": "label_change",
    "n_both": 37,
    "agreement": 0.0,
-   "lift": 9.90224358974359,
+   "lift": 9.922008547008547,
    "same_type": false
   },
   {
@@ -519,7 +519,7 @@
    "b": "label_change",
    "n_both": 37,
    "agreement": 0.0,
-   "lift": 9.535493827160494,
+   "lift": 9.554526748971194,
    "same_type": false
   },
   {
@@ -527,7 +527,7 @@
    "b": "readout_positive_verbs",
    "n_both": 13,
    "agreement": 1.0,
-   "lift": 31.16267942583732,
+   "lift": 31.22488038277512,
    "same_type": true
   }
  ],
@@ -613,7 +613,7 @@
    "b": "approval_fda_approves",
    "n_both": 76,
    "agreement": 1.0,
-   "lift": 12.05318138651472,
+   "lift": 12.07723963279519,
    "same_type": true
   },
   {
@@ -621,7 +621,7 @@
    "b": "readout_positive_verbs",
    "n_both": 13,
    "agreement": 1.0,
-   "lift": 31.16267942583732,
+   "lift": 31.22488038277512,
    "same_type": true
   }
  ],
@@ -632,7 +632,7 @@
  ],
  "text_events_decided_between_conflicting_rules": {
   "n": 4,
-  "n_text_events": 162,
+  "n_text_events": 164,
   "examples": [
    {
     "id": "acd292dbfe10e4c8",

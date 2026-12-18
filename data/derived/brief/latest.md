@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T12:56Z
+Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-28 items in 20 stories entered the radar between 2026-12-11 and 2026-12-18. Most frequent types: regulatory approval (7), other (5), deal licensing mna (3), pricing access policy (3).
+30 items in 22 stories entered the radar between 2026-12-11 and 2026-12-18. Most frequent types: regulatory approval (7), other (7), deal licensing mna (3), pricing access policy (3).
 
 ## Top stories
 
