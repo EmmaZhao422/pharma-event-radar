@@ -622,8 +622,8 @@
    "DAPAGLIFLOZIN",
    "EMPAGLIFLOZIN",
    "ERTUGLIFLOZIN",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-07-14",
   "last_update_posted": "2026-07-10",
@@ -2503,8 +2503,8 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-12-17",
-  "last_update_posted": "2026-12-16",
+  "last_publication_update": "2026-12-18",
+  "last_update_posted": "2026-12-17",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -2604,8 +2604,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [],
-  "last_publication_update": "2026-07-17",
-  "last_update_posted": "2025-11-25",
+  "last_publication_update": "2026-12-18",
+  "last_update_posted": "2026-12-17",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -3624,7 +3624,7 @@
    "Mounjaro 7.5 mg solution for injection in pre-filled pen",
    "Placebo to match LY3298176"
   ],
-  "last_publication_update": "2026-12-08",
+  "last_publication_update": "2026-12-18",
   "last_update_posted": "2026-12-07",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
@@ -3856,7 +3856,7 @@
    "Czechia": 4,
    "France": 2,
    "Germany": 4,
-   "Hungary": 3,
+   "Hungary": 4,
    "Poland": 3,
    "Spain": 4
   },
@@ -3869,7 +3869,7 @@
    "AMG 133",
    "Placebo for Maridebart cafraglutide (AMG 133)"
   ],
-  "last_publication_update": "2026-11-03",
+  "last_publication_update": "2026-12-18",
   "last_update_posted": "2026-11-02",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4020,7 +4020,7 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-17",
+  "last_publication_update": "2026-12-18",
   "last_update_posted": "2026-12-16",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4119,7 +4119,7 @@
   "conditions": "T2DM inadequately controlled with metformin, with or without a sodium-glucose cotransporter-2 (SGLT-2) inhibitor",
   "countries": {
    "Czechia": 4,
-   "Germany": 3,
+   "Germany": 4,
    "Greece": 4,
    "Hungary": 4,
    "Poland": 4,
@@ -4134,7 +4134,7 @@
    "AMG 133",
    "SEMAGLUTIDE"
   ],
-  "last_publication_update": "2026-12-15",
+  "last_publication_update": "2026-12-18",
   "last_update_posted": "2026-11-20",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4392,7 +4392,7 @@
    "Czechia": 4,
    "Germany": 3,
    "Hungary": 4,
-   "Italy": 3,
+   "Italy": 4,
    "Poland": 3
   },
   "enrollment": 361,
@@ -4404,7 +4404,7 @@
    "AMG 133",
    "Placebo for AMG 133 (maridebart cafraglutide)"
   ],
-  "last_publication_update": "2026-11-26",
+  "last_publication_update": "2026-12-18",
   "last_update_posted": "2026-10-09",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4484,7 +4484,7 @@
    "AMG 133",
    "Placebo for AMG 133"
   ],
-  "last_publication_update": "2026-11-25",
+  "last_publication_update": "2026-12-18",
   "last_update_posted": "2026-11-20",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4689,10 +4689,11 @@
   "conditions": "Overweight, Obesity",
   "countries": {
    "Czechia": 2,
+   "Germany": 2,
    "Hungary": 2,
    "Slovakia": 2
   },
-  "enrollment": 245,
+  "enrollment": 375,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2026-12-16",
   "global_end_date": null,
@@ -4701,8 +4702,8 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-17",
-  "last_update_posted": "2026-12-16",
+  "last_publication_update": "2026-12-18",
+  "last_update_posted": "2026-12-17",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4725,9 +4726,10 @@
   "completion_date": null,
   "conditions": "Type 2 Diabetes Mellitus, Obesity, Overweight",
   "countries": {
-   "Czechia": 2
+   "Czechia": 2,
+   "Germany": 2
   },
-  "enrollment": 29,
+  "enrollment": 65,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2026-12-16",
   "global_end_date": null,
@@ -4736,8 +4738,8 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-17",
-  "last_update_posted": "2026-12-16",
+  "last_publication_update": "2026-12-18",
+  "last_update_posted": "2026-12-17",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -5225,8 +5227,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "Survodutide",
-   "survodutide"
+   "survodutide",
+   "Survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",
