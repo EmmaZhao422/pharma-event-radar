@@ -1,6 +1,6 @@
 {
  "available": true,
- "generated_at": "2026-12-15T03:41:10.611972+00:00",
+ "generated_at": "2026-12-19T09:38:43.736032+00:00",
  "config": {
   "estimation_window": [
    -250,
@@ -20,12 +20,12 @@
   "sector": "XBI",
   "min_est_obs": 100
  },
- "n_observations": 2241,
- "n_subject": 251,
+ "n_observations": 2250,
+ "n_subject": 252,
  "n_subject_unconfounded": 82,
- "n_rival": 1990,
+ "n_rival": 1998,
  "skipped": {
-  "insufficient_history_or_window_incomplete": 31
+  "insufficient_history_or_window_incomplete": 40
  },
  "symbols_without_prices": [],
  "factors": [
@@ -34,13 +34,13 @@
  ],
  "price_range": [
   "2023-12-01",
-  "2026-12-14"
+  "2026-12-18"
  ],
  "preregistration": {
   "path": "docs/eventstudy_preregistration.md",
   "commit": "6e625b0"
  },
- "sample_sha256": "7bbb837e5e3895d170a5aa2959de5d97d7ea229dc3d54270258c230f3e2679e7",
+ "sample_sha256": "71b15e557abdf0fc2de7a3443942faa38b4066de520006c9af035fab05ff2f75",
  "synthetic_prices": false,
  "prices": {
   "providers": [
@@ -50,69 +50,69 @@
   "symbols": {
    "SPY": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "XBI": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "NVO": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "LLY": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "AMGN": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "PFE": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "RHHBY": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "AZN": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "VKTX": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "GPCR": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    },
    "HIMS": {
     "resolved": true,
-    "rows": 761,
+    "rows": 765,
     "first": "2023-12-01",
-    "last": "2026-12-14"
+    "last": "2026-12-18"
    }
   },
   "note": "raw prices are not committed or published; only derived statistics are"

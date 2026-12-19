@@ -1,33 +1,16 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
+Week 2026-12-12 to 2026-12-19 · generated 2026-12-19T09:38Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-30 items in 22 stories entered the radar between 2026-12-11 and 2026-12-18. Most frequent types: regulatory approval (7), other (7), deal licensing mna (3), pricing access policy (3).
+23 items in 19 stories entered the radar between 2026-12-12 and 2026-12-19. Most frequent types: regulatory approval (6), other (5), deal licensing mna (3), pricing access policy (3).
 
 ## Top stories
 
-### 1. FDA approves efficacy supplement S-2 for Foundayo (orforglipron calcium), NDA220934
-
-*2026-12-11 · regulatory approval · importance 89/100*
-
-**What changed.** Submission class: Efficacy. Review priority: STANDARD. Sponsor: ELI LILLY AND CO.
-
-**So what.** Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 3 independent source(s).
-
-**Sources.**
-
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002, s008ltr.pdf)
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220934Orig1s002, s008ltr.pdf)
-- [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-adults-with-type-2-diabetes-302964861.html)
-- [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-lilly-s-foundayo-orforglipron-once-daily-glp-1-pill-adults-type-2-diabetes-6959.html)
-
-### 2. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
+### 1. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
 
 *2026-12-16 · regulatory approval · importance 80/100*
 
@@ -42,7 +25,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 - [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969356.html)
 - [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-the-first-non-peptide-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969338.html)
 
-### 3. FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss
+### 2. FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss
 
 *2026-12-16 · regulatory approval · importance 76/100*
 
@@ -56,7 +39,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-glemway-semaglutide-cagrilintide-dual-glp-1-amylin-peptide-combination-weight-loss-6966.html)
 
-### 4. FDA approves Novo's Glemway®, the first combination GLP-1 RA and amylin analog treatment for adults with obesity
+### 3. FDA approves Novo's Glemway®, the first combination GLP-1 RA and amylin analog treatment for adults with obesity
 
 *2026-12-17 · regulatory approval · importance 75/100*
 
@@ -70,7 +53,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html)
 
-### 5. STAT+: Lilly’s GLP-1 pill wins another FDA approval
+### 4. STAT+: Lilly’s GLP-1 pill wins another FDA approval
 
 *2026-12-14 · regulatory approval · importance 75/100*
 
@@ -84,7 +67,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [STAT](https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/?utm_campaign=rss)
 
-### 6. FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss
+### 5. FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss
 
 *2026-12-17 · regulatory approval · importance 74/100*
 
@@ -98,7 +81,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [Novo Nordisk (company announcement)](https://view.news.eu.nasdaq.com/view?id=b955faaa9785afe4c27f2e0ca9cdbdd83&lang=en&src=listed)
 
-### 7. STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk
+### 6. STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk
 
 *2026-12-17 · regulatory approval · importance 73/100*
 
@@ -112,7 +95,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [STAT](https://www.statnews.com/2026/12/17/fda-approves-cagrisema-weight-loss-treatment-glemway/?utm_campaign=rss)
 
-### 8. AstraZeneca 6-K: AstraZeneca to acquire Rhythm Pharmaceuticals 15 December 2026 AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity…
+### 7. AstraZeneca 6-K: AstraZeneca to acquire Rhythm Pharmaceuticals 15 December 2026 AstraZeneca to acquire Rhythm Pharmaceuticals, expanding its rare disease platform to rare obesity…
 
 *2026-12-15 · deal licensing mna · importance 63/100*
 
@@ -126,7 +109,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [AstraZeneca (SEC filing)](https://www.sec.gov/Archives/edgar/data/901832/000165495426010534/a3226h.htm)
 
-### 9. STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront
+### 8. STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront
 
 *2026-12-15 · deal licensing mna · importance 62/100*
 
@@ -140,7 +123,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [STAT](https://www.statnews.com/2026/12/15/astrazeneca-acquires-rhythm-pharmaceuticals-obesity-imcivree/?utm_campaign=rss)
 
-### 10. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
+### 9. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
 
 *2026-12-15 · deal licensing mna · importance 56/100*
 
@@ -154,7 +137,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss)
 
-### 11. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
+### 10. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
 
 *2026-12-16 · trial status change · importance 54/100*
 
@@ -169,7 +152,7 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 
-### 12. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
+### 11. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
 
 *2026-12-15 · pricing access policy · importance 49/100*
 
@@ -183,10 +166,24 @@ Week 2026-12-11 to 2026-12-18 · generated 2026-12-18T22:03Z
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss)
 
+### 12. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
+
+*2026-12-15 · pricing access policy · importance 48/100*
+
+**What changed.** The Trump administration needs to fix Medicare’s approach to obesity drugs, a policy expert writes.
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/2026/12/15/medicare-obesity-drugs-coverage-glp-1-bridge-program/?utm_campaign=rss)
+
 ## Safety signals
 
 FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening rule (a >= 3 and IC025 > 0 and BH q-value < 0.05). These are reporting-disproportionality screens on spontaneous reports, not estimates of risk.
 
 ## Market reaction
 
-Event study covers 251 subject-company observations (82 unconfounded).
+Event study covers 252 subject-company observations (82 unconfounded).

@@ -1,51 +1,84 @@
 {
- "checked_at": "2026-12-18T22:03:45.338530+00:00",
- "requested_from": "2025-10-14",
- "requested_to": "2026-12-18",
+ "checked_at": "2026-12-19T09:38:25.671398+00:00",
+ "requested_from": "2023-12-01",
+ "requested_to": "2026-12-19",
  "symbols": {
   "AMGN": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "AZN": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "GPCR": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "HIMS": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "LLY": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "NVO": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "PFE": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "RHHBY": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "SPY": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); RobotsDisallowed: https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1760400000&period2=1797638400&interval=1d&events=div%2Csplits; RobotsDisallowed: https://stooq.com/q/d/l/?s=spy.us&i=d",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "VKTX": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   },
   "XBI": {
-   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
-   "resolved": false
+   "first": "2023-12-01",
+   "last": "2026-12-18",
+   "provider": "tiingo",
+   "resolved": true,
+   "rows": 765
   }
  }
 }

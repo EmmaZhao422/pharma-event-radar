@@ -240,15 +240,15 @@
  "prices": {
   "backoff_until": null,
   "consecutive_failures": 0,
-  "contact_configured": true,
+  "contact_configured": false,
   "error": null,
-  "last_success_at": "2026-12-15T03:40:01.035062Z",
-  "ok": false,
-  "records_new": 0,
-  "records_seen": 0,
-  "requests": 2,
-  "run_at": "2026-12-18T22:03:45.338530Z",
-  "skipped_reason": "no price provider available (tiingo: skipped: TIINGO_API_KEY not set; yahoo_chart: RobotsDisallowed: https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1760400000&period2=1797638400&interval=1d&events=div%2Csplits; stooq: RobotsDisallowed: https://stooq.com/q/d/l/?s=spy.us&i=d)",
+  "last_success_at": "2026-12-19T09:38:25.671398Z",
+  "ok": true,
+  "records_new": 11,
+  "records_seen": 11,
+  "requests": 12,
+  "run_at": "2026-12-19T09:38:25.671398Z",
+  "skipped_reason": null,
   "source_id": "prices"
  },
  "prnewswire_pharma": {
