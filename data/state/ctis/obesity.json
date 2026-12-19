@@ -622,8 +622,8 @@
    "DAPAGLIFLOZIN",
    "EMPAGLIFLOZIN",
    "ERTUGLIFLOZIN",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-07-14",
   "last_update_posted": "2026-07-10",
@@ -659,8 +659,8 @@
   "global_end_date": "2025-08-08",
   "has_results": true,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Sodium bicarbonate - Placebo to match ly3502970"
   ],
   "last_publication_update": "2026-09-05",
@@ -696,8 +696,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Sodium Bicarbonate - Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-15",
@@ -721,7 +721,7 @@
  },
  "2022-502922-41-00": {
   "acronym": "NN9536-4512",
-  "completion_date": "2026-10-19",
+  "completion_date": "2026-10-28",
   "conditions": "Obesity and overweight",
   "countries": {
    "Austria": 8,
@@ -745,7 +745,7 @@
    "Wegovy 1.7 mg FlexTouch solution for injection in pre-filled pen",
    "Wegovy 2.4 mg FlexTouch solution for injection in pre-filled pen"
   ],
-  "last_publication_update": "2026-12-12",
+  "last_publication_update": "2026-12-19",
   "last_update_posted": "2026-10-15",
   "lead_sponsor": "Novo Nordisk A/S",
   "lead_sponsor_class": "INDUSTRY",
@@ -804,28 +804,28 @@
  },
  "2023-503658-11-00": {
   "acronym": "J1I-MC-GZBK",
-  "completion_date": "2026-02-11",
+  "completion_date": null,
   "conditions": "Obesity, Type 2 Diabetes, Overweight",
   "countries": {
    "Romania": 8,
-   "Spain": 8
+   "Spain": 5
   },
   "enrollment": 235,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2023-08-21",
-  "global_end_date": "2026-06-16",
+  "global_end_date": null,
   "has_results": false,
   "interventions": [
    "Placebo injection",
    "Retatrutide"
   ],
-  "last_publication_update": "2026-09-30",
+  "last_publication_update": "2026-12-19",
   "last_update_posted": "2026-09-29",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 2,
-  "overall_status": "Ended",
+  "overall_status": "Ongoing, recruitment ended",
   "phase_label": "Therapeutic confirmatory (Phase III)",
   "phases": [
    "PHASE3"
@@ -833,37 +833,37 @@
   "primary_completion_date": null,
   "registry": "EU CTIS",
   "start_date": "2023-08-31",
-  "status_code": 8,
+  "status_code": 5,
   "title": "J1I-MC-GZBK: A Master Protocol to Investigate the Efficacy and Safety of LY3437943 Once Weekly in Participants with Type 2 Diabetes Mellitus Who Have Obesity or Overweight: A Randomized Double-Blind, Placebo-Controlled Trial (TRIUMPH-2)",
   "trial_id": "2023-503658-11-00",
   "why_stopped": null
  },
  "2023-503659-88-00": {
   "acronym": "J1I-MC-GZBM",
-  "completion_date": "2026-04-21",
+  "completion_date": null,
   "conditions": "Cardiovascular Disease, Obesity",
   "countries": {
    "Hungary": 8,
    "Poland": 8,
    "Slovakia": 8,
-   "Spain": 8
+   "Spain": 5
   },
   "enrollment": 389,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2023-08-22",
-  "global_end_date": "2026-05-14",
+  "global_end_date": null,
   "has_results": false,
   "interventions": [
    "Placebo Injection",
    "Retatrutide"
   ],
-  "last_publication_update": "2026-12-11",
+  "last_publication_update": "2026-12-19",
   "last_update_posted": "2026-06-25",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 2,
-  "overall_status": "Ended",
+  "overall_status": "Ongoing, recruitment ended",
   "phase_label": "Therapeutic confirmatory (Phase III)",
   "phases": [
    "PHASE3"
@@ -871,7 +871,7 @@
   "primary_completion_date": null,
   "registry": "EU CTIS",
   "start_date": "2023-09-05",
-  "status_code": 8,
+  "status_code": 5,
   "title": "J1I-MC-GZBM: A Randomized, Double-Blind, Phase 3 Study to Investigate the Efficacy and Safety of LY3437943 Once Weekly Compared to Placebo in Participants with Severe Obesity and Established Cardiovascular Disease (TRIUMPH-3)",
   "trial_id": "2023-503659-88-00",
   "why_stopped": null
@@ -1658,8 +1658,8 @@
   "interventions": [
    "DAPAGLIFLOZIN",
    "METFORMIN",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-11-06",
   "last_update_posted": "2026-06-15",
@@ -2503,8 +2503,8 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-12-18",
-  "last_update_posted": "2026-12-17",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -2568,8 +2568,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-12",
@@ -2796,7 +2796,7 @@
    "Spain": 5,
    "Sweden": 5
   },
-  "enrollment": 6002,
+  "enrollment": 5857,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2025-10-06",
   "global_end_date": null,
@@ -2805,8 +2805,8 @@
    "AMG 133",
    "Placebo for Maridebart cafraglutide"
   ],
-  "last_publication_update": "2026-12-09",
-  "last_update_posted": "2026-11-30",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -3088,8 +3088,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Placebo to match LY"
   ],
   "last_publication_update": "2026-11-26",
@@ -3624,8 +3624,8 @@
    "Mounjaro 7.5 mg solution for injection in pre-filled pen",
    "Placebo to match LY3298176"
   ],
-  "last_publication_update": "2026-12-18",
-  "last_update_posted": "2026-12-07",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -3779,8 +3779,8 @@
    "Orforglipron",
    "Placebo to match LY"
   ],
-  "last_publication_update": "2026-12-11",
-  "last_update_posted": "2026-12-10",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4020,8 +4020,8 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-18",
-  "last_update_posted": "2026-12-16",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4439,8 +4439,8 @@
   "has_results": false,
   "interventions": [
    "DULAGLUTIDE",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-11-27",
   "last_update_posted": "2026-09-24",
@@ -4509,7 +4509,7 @@
   "conditions": "Type 2 diabetes (T2D)",
   "countries": {
    "Germany": 4,
-   "Hungary": 4,
+   "Hungary": 5,
    "Poland": 5,
    "Romania": 5,
    "Slovakia": 4,
@@ -4526,7 +4526,7 @@
    "UBT251 A 10169",
    "UBT251 Placebo"
   ],
-  "last_publication_update": "2026-12-12",
+  "last_publication_update": "2026-12-19",
   "last_update_posted": "2026-09-02",
   "lead_sponsor": "Novo Nordisk A/S",
   "lead_sponsor_class": "INDUSTRY",
@@ -4691,9 +4691,11 @@
    "Czechia": 2,
    "Germany": 2,
    "Hungary": 2,
-   "Slovakia": 2
+   "Romania": 2,
+   "Slovakia": 2,
+   "Spain": 2
   },
-  "enrollment": 375,
+  "enrollment": 665,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2026-12-16",
   "global_end_date": null,
@@ -4702,8 +4704,8 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-18",
-  "last_update_posted": "2026-12-17",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4726,10 +4728,14 @@
   "completion_date": null,
   "conditions": "Type 2 Diabetes Mellitus, Obesity, Overweight",
   "countries": {
+   "Bulgaria": 2,
    "Czechia": 2,
-   "Germany": 2
+   "Germany": 2,
+   "Romania": 2,
+   "Slovakia": 2,
+   "Spain": 2
   },
-  "enrollment": 65,
+  "enrollment": 250,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2026-12-16",
   "global_end_date": null,
@@ -4738,8 +4744,8 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-18",
-  "last_update_posted": "2026-12-17",
+  "last_publication_update": "2026-12-19",
+  "last_update_posted": "2026-12-18",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",

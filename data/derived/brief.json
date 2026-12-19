@@ -2,8 +2,8 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-12",
  "week_end": "2026-12-19",
- "generated_at": "2026-12-19T09:38:43.736032+00:00",
- "summary": "23 items in 19 stories entered the radar between 2026-12-12 and 2026-12-19. Most frequent types: regulatory approval (6), other (5), deal licensing mna (3), pricing access policy (3).",
+ "generated_at": "2026-12-19T12:24:26.634257+00:00",
+ "summary": "27 items in 20 stories entered the radar between 2026-12-12 and 2026-12-19. Most frequent types: regulatory approval (6), other (5), deal licensing mna (3), pricing access policy (3).",
  "summary_source": "template",
  "items": [
   {
@@ -50,7 +50,7 @@
    "date": "2026-12-17",
    "title": "FDA approves Novo's Glemway®, the first combination GLP-1 RA and amylin analog treatment for adults with obesity",
    "type": "regulatory_approval",
-   "importance": 75.44,
+   "importance": 75.43,
    "what_changed": "Glemway® is a new obesity treatment, combining semaglutide and cagrilintide to help adults with obesity lose weight and keep it off, along with diet and exercise1 Average weight loss of ~23% (54 pounds) at 68 weeks in adults with obesity if all people stayed on treatment with Glemway®*...",
    "so_what": "Rule-based reading: positive for Novo Nordisk (type default for regulatory_approval); positive for cagrilintide (type default for regulatory_approval (same sponsor as subject)); positive for semaglutide (type default for regulatory_approval (same sponsor as subject)).",
    "confidence": "type assigned by labeling rules (confidence 1.00); best source tier: company pr; 1 independent source(s).",
@@ -84,7 +84,7 @@
    "date": "2026-12-17",
    "title": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss",
    "type": "regulatory_approval",
-   "importance": 74.26,
+   "importance": 74.27,
    "what_changed": "Exchange disclosure category: Inside information.",
    "so_what": "Rule-based reading: positive for cagrisema (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval).",
    "confidence": "type assigned by labeling rules (confidence 1.00); best source tier: company pr; 1 independent source(s).",
@@ -101,7 +101,7 @@
    "date": "2026-12-17",
    "title": "STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk",
    "type": "regulatory_approval",
-   "importance": 72.82,
+   "importance": 72.83,
    "what_changed": "A next-generation weight loss treatment from Novo Nordisk received FDA approval, making it the first approved obesity drug to target the amylin hormone.",
    "so_what": "Rule-based reading: positive for Novo Nordisk (type default for regulatory_approval).",
    "confidence": "type assigned by labeling rules (confidence 1.00); best source tier: trade press; 1 independent source(s).",
@@ -135,7 +135,7 @@
    "date": "2026-12-15",
    "title": "STAT+: AstraZeneca to buy Rhythm Pharmaceuticals for $10.1B upfront",
    "type": "deal_licensing_mna",
-   "importance": 61.68,
+   "importance": 61.67,
    "what_changed": "AstraZeneca is buying Rhythm Pharmaceuticals, the maker of a drug for rare forms of obesity, for $10.1 billion, expanding its rare disease portfolio.",
    "so_what": "Rule-based reading: positive for AstraZeneca (cue words (+1/-0)).",
    "confidence": "type assigned by labeling rules (confidence 0.72); best source tier: trade press; 1 independent source(s).",
@@ -182,6 +182,11 @@
     {
      "publisher": "EU Clinical Trials Information System (CTIS)",
      "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
+     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 375 → 665"
+    },
+    {
+     "publisher": "EU Clinical Trials Information System (CTIS)",
+     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
      "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 245 → 375"
     }
    ]
@@ -208,7 +213,7 @@
    "date": "2026-12-15",
    "title": "Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan",
    "type": "pricing_access_policy",
-   "importance": 47.52,
+   "importance": 47.51,
    "what_changed": "The Trump administration needs to fix Medicare’s approach to obesity drugs, a policy expert writes.",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
    "confidence": "type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).",
