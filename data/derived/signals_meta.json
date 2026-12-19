@@ -17,7 +17,7 @@
   "Sensitivity to that list: leaving out any one control moves the typical no-effect ROR within these ranges: semaglutide 1.00 to 1.06, tirzepatide 0.39 to 0.41, liraglutide 1.18 to 1.24, orforglipron 0.18 to 0.25. Of the 28 watch-list pairs whose calibrated lower bound is above 1, 27 stay above 1 under every leave-one-out list and under at least 95% of random half-lists; the others depend on which controls are used and are marked in the pair's page. This tests the choice among the listed controls, not whether the list as a whole is right.",
   "Masking check: 315,323 reports name at least one of the watched drugs and 3,581 name two or more. The 'no-class' ROR compares each drug with reports that name none of them, because class members otherwise sit in each other's background and hide one another."
  ],
- "generated_at": "2026-12-19T12:24:26.634257+00:00",
+ "generated_at": "2026-12-19T21:24:06.331024+00:00",
  "window_start": "20180101",
  "n_total_reports": 12437931.0,
  "n_pairs": 418,
