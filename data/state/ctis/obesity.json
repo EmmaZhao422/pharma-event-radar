@@ -950,29 +950,29 @@
  },
  "2023-504583-42-00": {
   "acronym": "J1I-MC-GZBU",
-  "completion_date": "2025-09-17",
+  "completion_date": null,
   "conditions": "Overweight or Obesity and Chronic Kidney Disease With or Without Type 2 Diabetes",
   "countries": {
-   "Italy": 8,
+   "Italy": 5,
    "Spain": 8
   },
   "enrollment": 18,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2023-11-14",
-  "global_end_date": "2025-10-22",
+  "global_end_date": null,
   "has_results": true,
   "interventions": [
    "IOHEXOL",
    "Placebo to match LY3437943",
    "Retatrutide"
   ],
-  "last_publication_update": "2026-11-03",
+  "last_publication_update": "2026-12-21",
   "last_update_posted": "2026-10-22",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 3,
-  "overall_status": "Ended",
+  "overall_status": "Ongoing, recruitment ended",
   "phase_label": "Therapeutic exploratory (Phase II)",
   "phases": [
    "PHASE2"
@@ -980,7 +980,7 @@
   "primary_completion_date": null,
   "registry": "EU CTIS",
   "start_date": "2024-05-07",
-  "status_code": 8,
+  "status_code": 5,
   "title": "J1I-MC-GZBU​ - A Phase 2b, Double-Blind Study to Investigate the Effect of LY3437943 on Renal Function in Participants With Overweight or Obesity and Chronic Kidney Disease With or Without Type 2 Diabetes",
   "trial_id": "2023-504583-42-00",
   "why_stopped": null
@@ -1658,8 +1658,8 @@
   "interventions": [
    "DAPAGLIFLOZIN",
    "METFORMIN",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-11-06",
   "last_update_posted": "2026-06-15",
@@ -3854,7 +3854,7 @@
   "conditions": "Moderate to severe obstructive sleep apnea (OSA) in adults living with overweight or obesity",
   "countries": {
    "Czechia": 4,
-   "France": 2,
+   "France": 4,
    "Germany": 4,
    "Hungary": 4,
    "Poland": 3,
@@ -3869,7 +3869,7 @@
    "AMG 133",
    "Placebo for Maridebart cafraglutide (AMG 133)"
   ],
-  "last_publication_update": "2026-12-18",
+  "last_publication_update": "2026-12-21",
   "last_update_posted": "2026-11-02",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4020,7 +4020,7 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-19",
+  "last_publication_update": "2026-12-21",
   "last_update_posted": "2026-12-18",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
@@ -5233,8 +5233,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "survodutide",
-   "Survodutide"
+   "Survodutide",
+   "survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",

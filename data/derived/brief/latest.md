@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-13 to 2026-12-20 · generated 2026-12-20T21:40Z
+Week 2026-12-14 to 2026-12-21 · generated 2026-12-21T15:38Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-27 items in 20 stories entered the radar between 2026-12-13 and 2026-12-20. Most frequent types: regulatory approval (6), other (5), deal licensing mna (3), pricing access policy (3).
+29 items in 22 stories entered the radar between 2026-12-14 and 2026-12-21. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (3).
 
 ## Top stories
 
@@ -123,7 +123,21 @@ Week 2026-12-13 to 2026-12-20 · generated 2026-12-20T21:40Z
 
 - [STAT](https://www.statnews.com/2026/12/15/astrazeneca-acquires-rhythm-pharmaceuticals-obesity-imcivree/?utm_campaign=rss)
 
-### 9. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
+### 9. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
+
+*2026-12-21 · deal licensing mna · importance 57/100*
+
+**What changed.** Agreement for GLP-1/GIP dual receptor agonists includes RAY1225, an investigational, potential best-in-class asset with extended half-life supporting once-every-two-week (Q2W) dosing RAY1225 demonstrated up to a 22.24% reduction in body weight from baseline with Q2W dosing at 52 weeks, in...
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** type assigned by labeling rules (confidence 0.72); best source tier: company pr; 1 independent source(s).
+
+**Sources.**
+
+- [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
+
+### 10. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
 
 *2026-12-15 · deal licensing mna · importance 56/100*
 
@@ -131,13 +145,13 @@ Week 2026-12-13 to 2026-12-20 · generated 2026-12-20T21:40Z
 
 **So what.** Rule-based reading: neutral for AstraZeneca (no directional cue).
 
-**Confidence.** type assigned by the text model (confidence 0.81); best source tier: trade press; 1 independent source(s).
+**Confidence.** type assigned by the text model (confidence 0.84); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss)
 
-### 10. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
+### 11. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
 
 *2026-12-16 · trial status change · importance 54/100*
 
@@ -153,7 +167,7 @@ Week 2026-12-13 to 2026-12-20 · generated 2026-12-20T21:40Z
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 
-### 11. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
+### 12. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
 
 *2026-12-15 · pricing access policy · importance 49/100*
 
@@ -166,20 +180,6 @@ Week 2026-12-13 to 2026-12-20 · generated 2026-12-20T21:40Z
 **Sources.**
 
 - [STAT](https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss)
-
-### 12. Opinion: Medicare will end coverage of obesity drugs after 2027. It needs a new plan
-
-*2026-12-15 · pricing access policy · importance 48/100*
-
-**What changed.** The Trump administration needs to fix Medicare’s approach to obesity drugs, a policy expert writes.
-
-**So what.** No market entity is linked to this item, so no entity-level reading is offered.
-
-**Confidence.** type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [STAT](https://www.statnews.com/2026/12/15/medicare-obesity-drugs-coverage-glp-1-bridge-program/?utm_campaign=rss)
 
 ## Safety signals
 
