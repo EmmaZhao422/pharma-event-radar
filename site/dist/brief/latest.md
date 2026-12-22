@@ -1,16 +1,46 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-14 to 2026-12-21 · generated 2026-12-21T15:38Z
+Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-29 items in 22 stories entered the radar between 2026-12-14 and 2026-12-21. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (3).
+33 items in 22 stories entered the radar between 2026-12-15 and 2026-12-22. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (3).
 
 ## Top stories
 
-### 1. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
+### 1. FDA approves Glemway (semaglutide, cagrilintide), original NDA NDA220573
+
+*2026-12-18 · regulatory approval · importance 86/100*
+
+**What changed.** Submission class: Labeling. Review priority: STANDARD. Sponsor: NOVO NORDISK INC.
+
+**So what.** Rule-based reading: positive for cagrilintide (type default for regulatory_approval); positive for semaglutide (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval (same sponsor as subject)).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 2 independent source(s).
+
+**Sources.**
+
+- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220573)
+- [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html)
+
+### 2. FDA approves efficacy supplement S-48 for Zepbound, Zepbound (Autoinjector), Zepbound Kwikpen (tirzepatide), NDA217806
+
+*2026-12-17 · regulatory approval · importance 80/100*
+
+**What changed.** Submission class: Efficacy. Review priority: STANDARD. Sponsor: ELI LILLY AND CO.
+
+**So what.** Rule-based reading: positive for tirzepatide (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval (same sponsor as subject)).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806)
+- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217806)
+
+### 3. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
 
 *2026-12-16 · regulatory approval · importance 80/100*
 
@@ -25,7 +55,7 @@ Week 2026-12-14 to 2026-12-21 · generated 2026-12-21T15:38Z
 - [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969356.html)
 - [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-the-first-non-peptide-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969338.html)
 
-### 2. FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss
+### 4. FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss
 
 *2026-12-16 · regulatory approval · importance 76/100*
 
@@ -38,34 +68,6 @@ Week 2026-12-14 to 2026-12-21 · generated 2026-12-21T15:38Z
 **Sources.**
 
 - [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-glemway-semaglutide-cagrilintide-dual-glp-1-amylin-peptide-combination-weight-loss-6966.html)
-
-### 3. FDA approves Novo's Glemway®, the first combination GLP-1 RA and amylin analog treatment for adults with obesity
-
-*2026-12-17 · regulatory approval · importance 75/100*
-
-**What changed.** Glemway® is a new obesity treatment, combining semaglutide and cagrilintide to help adults with obesity lose weight and keep it off, along with diet and exercise1 Average weight loss of ~23% (54 pounds) at 68 weeks in adults with obesity if all people stayed on treatment with Glemway®*...
-
-**So what.** Rule-based reading: positive for Novo Nordisk (type default for regulatory_approval); positive for cagrilintide (type default for regulatory_approval (same sponsor as subject)); positive for semaglutide (type default for regulatory_approval (same sponsor as subject)).
-
-**Confidence.** type assigned by labeling rules (confidence 1.00); best source tier: company pr; 1 independent source(s).
-
-**Sources.**
-
-- [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html)
-
-### 4. STAT+: Lilly’s GLP-1 pill wins another FDA approval
-
-*2026-12-14 · regulatory approval · importance 75/100*
-
-**What changed.** On Friday, the FDA approved Eli Lilly’s GLP-1 pill, Foundayo, for Type 2 diabetes — opening up a massive market for the obesity drug.
-
-**So what.** Rule-based reading: positive for Eli Lilly (type default for regulatory_approval); positive for orforglipron (type default for regulatory_approval (same sponsor as subject)).
-
-**Confidence.** type assigned by labeling rules (confidence 0.75); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [STAT](https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/?utm_campaign=rss)
 
 ### 5. FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss
 
