@@ -2,8 +2,8 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-15",
  "week_end": "2026-12-22",
- "generated_at": "2026-12-22T00:41:33.886821+00:00",
- "summary": "33 items in 22 stories entered the radar between 2026-12-15 and 2026-12-22. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (3).",
+ "generated_at": "2026-12-22T14:14:46.081118+00:00",
+ "summary": "36 items in 23 stories entered the radar between 2026-12-15 and 2026-12-22. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (4).",
  "summary_source": "template",
  "items": [
   {
@@ -78,7 +78,7 @@
    "title": "FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss",
    "type": "regulatory_approval",
    "importance": 75.76,
-   "what_changed": "PLAINSBORO, N.J., Dec. 17, 2026 /PRNewswire/ -- Today, Novo Nordisk, which launched the first GLP-1 for weight loss over a decade ago, announced that the US Food and Drug Administration (FDA) approved Glemway® (semaglutide and cagrilintide)...",
+   "what_changed": "PLAINSBORO, N.J., Dec. 17, 2026 /PRNewswire/ -- Today, Novo Nordisk, which launched the first GLP-1 for weight loss over a decade ago, announced that the US Food and Drug Administration (FDA) approved Glemway (semaglutide and cagrilintide) injection...",
    "so_what": "Rule-based reading: positive for cagrilintide (type default for regulatory_approval); positive for semaglutide (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval (same sponsor as subject)).",
    "confidence": "type assigned by labeling rules (confidence 1.00); best source tier: trade press; 1 independent source(s).",
    "sources": [
@@ -158,6 +158,23 @@
    ]
   },
   {
+   "event_id": "98a996df1aab0990",
+   "date": "2026-12-22",
+   "title": "Proposed Rule: Association Health Plans Under ERISA",
+   "type": "pricing_access_policy",
+   "importance": 57.82,
+   "what_changed": "This document contains a proposed regulation under Title I of the Employee Retirement Income Security Act (ERISA) that would clarify the criteria under ERISA section 3(5) for determining when employers who have joined together constitute a \"group or association of employers\" that is treated as the sole \"employer\" sponsor of a single multiple employer \"employee welfare benefit plan\" and \"group health plan\" as those terms are defined in Title I of ERISA. The Department of Labor (Department or DOL) seeks to clarify how the definition of \"employer\" under ERISA section 3(5) applies in determining… Matched text: “the medical cost growth trend to be as much as 9 percent in the group market and 8.5 percent in the individual market for both 2026 and 2027. 3 4 Employers and issuers alike attribute the increases to the rising cost of cancer treatments, unprecedented demand for anti-obesity drugs, and increased…”",
+   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
+   "confidence": "type assigned by labeling rules (confidence 0.79); best source tier: regulator; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "Federal Register (Employee Benefits Security Administration)",
+     "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa",
+     "title": "Proposed Rule: Association Health Plans Under ERISA"
+    }
+   ]
+  },
+  {
    "event_id": "31f40b3ce0b2b305",
    "date": "2026-12-21",
    "title": "AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline",
@@ -214,24 +231,12 @@
     {
      "publisher": "EU Clinical Trials Information System (CTIS)",
      "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
-     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 245 → 375"
-    }
-   ]
-  },
-  {
-   "event_id": "ce70e22f04a1015c",
-   "date": "2026-12-15",
-   "title": "STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors",
-   "type": "pricing_access_policy",
-   "importance": 49.03,
-   "what_changed": "The government is on track to spend billions to offer weight loss drugs in a Medicare pilot program.",
-   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
-   "confidence": "type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).",
-   "sources": [
+     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 665 → 1229"
+    },
     {
-     "publisher": "STAT",
-     "url": "https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss",
-     "title": "STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors"
+     "publisher": "EU Clinical Trials Information System (CTIS)",
+     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
+     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 245 → 375"
     }
    ]
   }

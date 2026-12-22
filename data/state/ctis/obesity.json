@@ -659,8 +659,8 @@
   "global_end_date": "2025-08-08",
   "has_results": true,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Sodium bicarbonate - Placebo to match ly3502970"
   ],
   "last_publication_update": "2026-09-05",
@@ -696,8 +696,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Sodium Bicarbonate - Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-15",
@@ -1658,8 +1658,8 @@
   "interventions": [
    "DAPAGLIFLOZIN",
    "METFORMIN",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-11-06",
   "last_update_posted": "2026-06-15",
@@ -2457,7 +2457,7 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-12-17",
+  "last_publication_update": "2026-12-22",
   "last_update_posted": "2026-10-20",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
@@ -2503,8 +2503,8 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-12-19",
-  "last_update_posted": "2026-12-18",
+  "last_publication_update": "2026-12-22",
+  "last_update_posted": "2026-12-21",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -2568,8 +2568,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-12",
@@ -3088,8 +3088,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Placebo to match LY"
   ],
   "last_publication_update": "2026-11-26",
@@ -3857,7 +3857,7 @@
    "France": 4,
    "Germany": 4,
    "Hungary": 4,
-   "Poland": 3,
+   "Poland": 4,
    "Spain": 4
   },
   "enrollment": 120,
@@ -3869,7 +3869,7 @@
    "AMG 133",
    "Placebo for Maridebart cafraglutide (AMG 133)"
   ],
-  "last_publication_update": "2026-12-21",
+  "last_publication_update": "2026-12-22",
   "last_update_posted": "2026-11-02",
   "lead_sponsor": "Amgen Inc.",
   "lead_sponsor_class": "INDUSTRY",
@@ -4020,8 +4020,8 @@
    "Orforglipron",
    "Placebo to match ly"
   ],
-  "last_publication_update": "2026-12-21",
-  "last_update_posted": "2026-12-18",
+  "last_publication_update": "2026-12-22",
+  "last_update_posted": "2026-12-21",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4439,8 +4439,8 @@
   "has_results": false,
   "interventions": [
    "DULAGLUTIDE",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-11-27",
   "last_update_posted": "2026-09-24",
@@ -4512,7 +4512,7 @@
    "Hungary": 5,
    "Poland": 5,
    "Romania": 5,
-   "Slovakia": 4,
+   "Slovakia": 5,
    "Spain": 4
   },
   "enrollment": 175,
@@ -4526,7 +4526,7 @@
    "UBT251 A 10169",
    "UBT251 Placebo"
   ],
-  "last_publication_update": "2026-12-19",
+  "last_publication_update": "2026-12-22",
   "last_update_posted": "2026-09-02",
   "lead_sponsor": "Novo Nordisk A/S",
   "lead_sponsor_class": "INDUSTRY",
@@ -4688,14 +4688,16 @@
   "completion_date": null,
   "conditions": "Overweight, Obesity",
   "countries": {
+   "Bulgaria": 2,
    "Czechia": 2,
    "Germany": 2,
    "Hungary": 2,
+   "Poland": 11,
    "Romania": 2,
    "Slovakia": 2,
    "Spain": 2
   },
-  "enrollment": 665,
+  "enrollment": 1229,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2026-12-16",
   "global_end_date": null,
@@ -4704,8 +4706,8 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-19",
-  "last_update_posted": "2026-12-18",
+  "last_publication_update": "2026-12-22",
+  "last_update_posted": "2026-12-21",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4731,11 +4733,13 @@
    "Bulgaria": 2,
    "Czechia": 2,
    "Germany": 2,
+   "Hungary": 2,
+   "Poland": 2,
    "Romania": 2,
    "Slovakia": 2,
    "Spain": 2
   },
-  "enrollment": 250,
+  "enrollment": 451,
   "enrollment_type": "AS_LISTED_IN_CTIS",
   "first_posted": "2026-12-16",
   "global_end_date": null,
@@ -4744,8 +4748,8 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-19",
-  "last_update_posted": "2026-12-18",
+  "last_publication_update": "2026-12-22",
+  "last_update_posted": "2026-12-21",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -5233,8 +5237,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "Survodutide",
-   "survodutide"
+   "survodutide",
+   "Survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",
@@ -5260,7 +5264,7 @@
   "completion_date": null,
   "conditions": "No medical condition.",
   "countries": {
-   "Portugal": 4
+   "Portugal": 5
   },
   "enrollment": 26,
   "enrollment_type": "AS_LISTED_IN_CTIS",
@@ -5268,13 +5272,13 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [],
-  "last_publication_update": "2026-12-04",
+  "last_publication_update": "2026-12-22",
   "last_update_posted": "2026-11-27",
   "lead_sponsor": "PHARMIDEA SIA",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 0,
-  "overall_status": "Ongoing, recruiting",
+  "overall_status": "Ongoing, recruitment ended",
   "phase_label": "Human Pharmacology (Phase I)- Bioequivalence Study",
   "phases": [
    "PHASE1"
@@ -5282,7 +5286,7 @@
   "primary_completion_date": null,
   "registry": "EU CTIS",
   "start_date": "2026-12-02",
-  "status_code": 4,
+  "status_code": 5,
   "title": "Comparative Pharmacokinetics and Bioequivalence of Semaglutide 0.5 mg Solution for Injection in Pre-filled Pen in Healthy Participants.",
   "trial_id": "2026-527959-25-00",
   "why_stopped": null

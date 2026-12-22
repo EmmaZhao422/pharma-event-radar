@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
+Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T14:14Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-33 items in 22 stories entered the radar between 2026-12-15 and 2026-12-22. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (3).
+36 items in 23 stories entered the radar between 2026-12-15 and 2026-12-22. Most frequent types: regulatory approval (6), other (6), deal licensing mna (4), pricing access policy (4).
 
 ## Top stories
 
@@ -59,7 +59,7 @@ Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
 
 *2026-12-16 · regulatory approval · importance 76/100*
 
-**What changed.** PLAINSBORO, N.J., Dec. 17, 2026 /PRNewswire/ -- Today, Novo Nordisk, which launched the first GLP-1 for weight loss over a decade ago, announced that the US Food and Drug Administration (FDA) approved Glemway® (semaglutide and cagrilintide)...
+**What changed.** PLAINSBORO, N.J., Dec. 17, 2026 /PRNewswire/ -- Today, Novo Nordisk, which launched the first GLP-1 for weight loss over a decade ago, announced that the US Food and Drug Administration (FDA) approved Glemway (semaglutide and cagrilintide) injection...
 
 **So what.** Rule-based reading: positive for cagrilintide (type default for regulatory_approval); positive for semaglutide (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval (same sponsor as subject)).
 
@@ -125,7 +125,21 @@ Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
 
 - [STAT](https://www.statnews.com/2026/12/15/astrazeneca-acquires-rhythm-pharmaceuticals-obesity-imcivree/?utm_campaign=rss)
 
-### 9. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
+### 9. Proposed Rule: Association Health Plans Under ERISA
+
+*2026-12-22 · pricing access policy · importance 58/100*
+
+**What changed.** This document contains a proposed regulation under Title I of the Employee Retirement Income Security Act (ERISA) that would clarify the criteria under ERISA section 3(5) for determining when employers who have joined together constitute a "group or association of employers" that is treated as the sole "employer" sponsor of a single multiple employer "employee welfare benefit plan" and "group health plan" as those terms are defined in Title I of ERISA. The Department of Labor (Department or DOL) seeks to clarify how the definition of "employer" under ERISA section 3(5) applies in determining… Matched text: “the medical cost growth trend to be as much as 9 percent in the group market and 8.5 percent in the individual market for both 2026 and 2027. 3 4 Employers and issuers alike attribute the increases to the rising cost of cancer treatments, unprecedented demand for anti-obesity drugs, and increased…”
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** type assigned by labeling rules (confidence 0.79); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [Federal Register (Employee Benefits Security Administration)](https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa)
+
+### 10. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
 
 *2026-12-21 · deal licensing mna · importance 57/100*
 
@@ -139,7 +153,7 @@ Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
 
-### 10. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
+### 11. STAT+: Pharmalittle: We’re reading about AstraZeneca buying Rhythm, a Bristol Myers setback, and more
 
 *2026-12-15 · deal licensing mna · importance 56/100*
 
@@ -153,7 +167,7 @@ Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/15/astrazeneca-buying-rhythm-bristol-myers-blood-thinner-milvexian-setback/?utm_campaign=rss)
 
-### 11. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
+### 12. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
 
 *2026-12-16 · trial status change · importance 54/100*
 
@@ -168,20 +182,7 @@ Week 2026-12-15 to 2026-12-22 · generated 2026-12-22T00:41Z
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 - [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
-
-### 12. STAT+: Medicare’s obesity drug pilot cost almost $900 million in five months, attracts 1.1 million seniors
-
-*2026-12-15 · pricing access policy · importance 49/100*
-
-**What changed.** The government is on track to spend billions to offer weight loss drugs in a Medicare pilot program.
-
-**So what.** No market entity is linked to this item, so no entity-level reading is offered.
-
-**Confidence.** type assigned by labeling rules (confidence 0.79); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [STAT](https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/?utm_campaign=rss)
+- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
 
 ## Safety signals
 
