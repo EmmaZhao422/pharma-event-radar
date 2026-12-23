@@ -622,8 +622,8 @@
    "DAPAGLIFLOZIN",
    "EMPAGLIFLOZIN",
    "ERTUGLIFLOZIN",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-07-14",
   "last_update_posted": "2026-07-10",
@@ -696,8 +696,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Sodium Bicarbonate - Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-15",
@@ -745,8 +745,8 @@
    "Wegovy 1.7 mg FlexTouch solution for injection in pre-filled pen",
    "Wegovy 2.4 mg FlexTouch solution for injection in pre-filled pen"
   ],
-  "last_publication_update": "2026-12-19",
-  "last_update_posted": "2026-10-15",
+  "last_publication_update": "2026-12-23",
+  "last_update_posted": "2026-12-22",
   "lead_sponsor": "Novo Nordisk A/S",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -805,7 +805,7 @@
  "2023-503658-11-00": {
   "acronym": "J1I-MC-GZBK",
   "completion_date": null,
-  "conditions": "Obesity, Type 2 Diabetes, Overweight",
+  "conditions": "Type 2 Diabetes, Overweight, Obesity",
   "countries": {
    "Romania": 8,
    "Spain": 5
@@ -819,8 +819,8 @@
    "Placebo injection",
    "Retatrutide"
   ],
-  "last_publication_update": "2026-12-19",
-  "last_update_posted": "2026-09-29",
+  "last_publication_update": "2026-12-23",
+  "last_update_posted": "2026-12-22",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -966,8 +966,8 @@
    "Placebo to match LY3437943",
    "Retatrutide"
   ],
-  "last_publication_update": "2026-12-21",
-  "last_update_posted": "2026-10-22",
+  "last_publication_update": "2026-12-23",
+  "last_update_posted": "2026-12-22",
   "lead_sponsor": "Eli Lilly & Co.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -4964,10 +4964,10 @@
  },
  "2026-526307-30-00": {
   "acronym": "1404-0145",
-  "completion_date": null,
+  "completion_date": "2026-12-15",
   "conditions": "Healthy",
   "countries": {
-   "Germany": 4
+   "Germany": 8
   },
   "enrollment": 44,
   "enrollment_type": "AS_LISTED_IN_CTIS",
@@ -4975,13 +4975,13 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [],
-  "last_publication_update": "2026-10-08",
+  "last_publication_update": "2026-12-23",
   "last_update_posted": "2026-10-07",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 0,
-  "overall_status": "Ongoing, recruiting",
+  "overall_status": "Ended",
   "phase_label": "Human Pharmacology (Phase I)- Bioequivalence Study",
   "phases": [
    "PHASE1"
@@ -4989,7 +4989,7 @@
   "primary_completion_date": null,
   "registry": "EU CTIS",
   "start_date": "2026-08-27",
-  "status_code": 4,
+  "status_code": 8,
   "title": "A study to compare how 2 different formulations of survodutide are taken up in the body when given by injection in healthy men and women with and without overweight or obesity",
   "trial_id": "2026-526307-30-00",
   "why_stopped": null
@@ -5237,8 +5237,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "Survodutide",
-   "survodutide"
+   "survodutide",
+   "Survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",

@@ -1,8 +1,8 @@
 {
  "summary": {
-  "n_events": 1029,
-  "n_clusters": 780,
-  "n_multi_member": 148,
+  "n_events": 1035,
+  "n_clusters": 782,
+  "n_multi_member": 147,
   "largest": 13,
   "gold_pairs": {
    "precision": 0.9090909090909091,
@@ -304,14 +304,6 @@
    ]
   },
   {
-   "cluster_id": "c_24e71f1aaf838441",
-   "canonical_id": "24e71f1aaf838441",
-   "member_ids": [
-    "24e71f1aaf838441",
-    "730cca91f07e8c2d"
-   ]
-  },
-  {
    "cluster_id": "c_297f388d74a9423d",
    "canonical_id": "297f388d74a9423d",
    "member_ids": [
@@ -534,7 +526,10 @@
    "canonical_id": "5ec269c8d1c7139b",
    "member_ids": [
     "05cf9a0a52eaeba2",
-    "5ec269c8d1c7139b"
+    "24e71f1aaf838441",
+    "5ec269c8d1c7139b",
+    "730cca91f07e8c2d",
+    "eb23f40beae5c9b5"
    ]
   },
   {
@@ -1097,6 +1092,7 @@
    "cluster_id": "c_d16f1d6570cde15a",
    "canonical_id": "d16f1d6570cde15a",
    "member_ids": [
+    "2aa2579cec543cf8",
     "49398cbc00797911",
     "d16f1d6570cde15a"
    ]
@@ -1256,6 +1252,7 @@
    "canonical_id": "faeaee4e85f5ad1f",
    "member_ids": [
     "94af208491495aa5",
+    "eb444122d4d6111b",
     "faeaee4e85f5ad1f"
    ]
   },
