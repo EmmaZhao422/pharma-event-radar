@@ -622,8 +622,8 @@
    "DAPAGLIFLOZIN",
    "EMPAGLIFLOZIN",
    "ERTUGLIFLOZIN",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-07-14",
   "last_update_posted": "2026-07-10",
@@ -659,8 +659,8 @@
   "global_end_date": "2025-08-08",
   "has_results": true,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Sodium bicarbonate - Placebo to match ly3502970"
   ],
   "last_publication_update": "2026-09-05",
@@ -1658,8 +1658,8 @@
   "interventions": [
    "DAPAGLIFLOZIN",
    "METFORMIN",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-11-06",
   "last_update_posted": "2026-06-15",
@@ -2568,8 +2568,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-12",
@@ -3088,8 +3088,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Placebo to match LY"
   ],
   "last_publication_update": "2026-11-26",
@@ -4439,8 +4439,8 @@
   "has_results": false,
   "interventions": [
    "DULAGLUTIDE",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-11-27",
   "last_update_posted": "2026-09-24",
