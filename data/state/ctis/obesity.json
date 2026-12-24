@@ -2503,8 +2503,8 @@
    "BI 456906",
    "Placebo for BI 456906"
   ],
-  "last_publication_update": "2026-12-22",
-  "last_update_posted": "2026-12-21",
+  "last_publication_update": "2026-12-24",
+  "last_update_posted": "2026-12-23",
   "lead_sponsor": "Boehringer Ingelheim International GmbH",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
@@ -2568,8 +2568,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-12",
@@ -3088,8 +3088,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Placebo to match LY"
   ],
   "last_publication_update": "2026-11-26",
@@ -4688,12 +4688,12 @@
   "completion_date": null,
   "conditions": "Overweight, Obesity",
   "countries": {
-   "Bulgaria": 2,
+   "Bulgaria": 3,
    "Czechia": 2,
    "Germany": 2,
-   "Hungary": 2,
+   "Hungary": 3,
    "Poland": 11,
-   "Romania": 2,
+   "Romania": 3,
    "Slovakia": 2,
    "Spain": 2
   },
@@ -4706,21 +4706,21 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-22",
+  "last_publication_update": "2026-12-24",
   "last_update_posted": "2026-12-21",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 2,
-  "overall_status": "Authorised, recruitment pending",
+  "overall_status": "Authorised, recruiting",
   "phase_label": "Therapeutic confirmatory (Phase III)",
   "phases": [
    "PHASE3"
   ],
   "primary_completion_date": null,
   "registry": "EU CTIS",
-  "start_date": null,
-  "status_code": 2,
+  "start_date": "2026-12-22",
+  "status_code": 3,
   "title": "A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term Efficacy and Safety of Multiple Maintenance Doses of Once Daily Oral Aleniglipron for Chronic Weight Management in Adults With Obesity or Overweight and a Weight-Related Comorbidity",
   "trial_id": "2026-525650-10-00",
   "why_stopped": null
@@ -4730,12 +4730,12 @@
   "completion_date": null,
   "conditions": "Type 2 Diabetes Mellitus, Obesity, Overweight",
   "countries": {
-   "Bulgaria": 2,
+   "Bulgaria": 3,
    "Czechia": 2,
    "Germany": 2,
-   "Hungary": 2,
-   "Poland": 2,
-   "Romania": 2,
+   "Hungary": 3,
+   "Poland": 3,
+   "Romania": 3,
    "Slovakia": 2,
    "Spain": 2
   },
@@ -4748,21 +4748,21 @@
    "Aleniglipron",
    "Placebo to Aleniglipron (GSBR-1290)"
   ],
-  "last_publication_update": "2026-12-22",
+  "last_publication_update": "2026-12-24",
   "last_update_posted": "2026-12-21",
   "lead_sponsor": "Gasherbrum Bio Inc.",
   "lead_sponsor_class": "INDUSTRY",
   "lead_sponsor_type": "Pharmaceutical company",
   "n_interventions": 2,
-  "overall_status": "Authorised, recruitment pending",
+  "overall_status": "Authorised, recruiting",
   "phase_label": "Therapeutic confirmatory (Phase III)",
   "phases": [
    "PHASE3"
   ],
   "primary_completion_date": null,
   "registry": "EU CTIS",
-  "start_date": null,
-  "status_code": 2,
+  "start_date": "2026-12-22",
+  "status_code": 3,
   "title": "A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy and Safety of Multiple Maintenance Doses of Oral Once Daily Aleniglipron for Chronic Weight Management in Adults with Obesity or Overweight and Type 2 Diabetes Mellitus",
   "trial_id": "2026-526051-54-00",
   "why_stopped": null
@@ -5237,8 +5237,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "survodutide",
-   "Survodutide"
+   "Survodutide",
+   "survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",

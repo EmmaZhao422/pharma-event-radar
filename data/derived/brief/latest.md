@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
+Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T14:00Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-35 items in 19 stories entered the radar between 2026-12-16 and 2026-12-23. Most frequent types: other (6), regulatory approval (4), label change (4), pricing access policy (2).
+30 items in 14 stories entered the radar between 2026-12-17 and 2026-12-24. Most frequent types: other (5), label change (4), regulatory approval (3), pricing access policy (1).
 
 ## Top stories
 
@@ -40,22 +40,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [Novo Nordisk (company announcement)](https://view.news.eu.nasdaq.com/view?id=b955faaa9785afe4c27f2e0ca9cdbdd83&lang=en&src=listed)
 
-### 3. European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults
-
-*2026-12-16 · regulatory approval · importance 80/100*
-
-**What changed.** Adults taking orforglipron lost an average of 12.4 kg (27.3 lbs) on the highest dose among those who stayed on treatment, and 11.3 kg (24.9 lbs) regardless of trial completion, in the ATTAIN-1 clinical trial at 72 weeks1,2,3 In the ACHIEVE head-to-head trials, orforglipron demonstrated...
-
-**So what.** Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval).
-
-**Confidence.** type assigned by labeling rules (confidence 0.97); best source tier: company pr; 1 independent source(s).
-
-**Sources.**
-
-- [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969356.html)
-- [PR Newswire](https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-the-first-non-peptide-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969338.html)
-
-### 4. STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk
+### 3. STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk
 
 *2026-12-17 · regulatory approval · importance 73/100*
 
@@ -69,7 +54,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [STAT](https://www.statnews.com/2026/12/17/fda-approves-cagrisema-weight-loss-treatment-glemway/?utm_campaign=rss)
 
-### 5. FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866
+### 4. FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866
 
 *2026-12-18 · label change · importance 59/100*
 
@@ -83,7 +68,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866)
 
-### 6. Proposed Rule: Association Health Plans Under ERISA
+### 5. Proposed Rule: Association Health Plans Under ERISA
 
 *2026-12-22 · pricing access policy · importance 58/100*
 
@@ -97,7 +82,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [Federal Register (Employee Benefits Security Administration)](https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa)
 
-### 7. FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583
+### 6. FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583
 
 *2026-12-18 · label change · importance 58/100*
 
@@ -111,7 +96,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583)
 
-### 8. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
+### 7. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
 
 *2026-12-21 · deal licensing mna · importance 57/100*
 
@@ -125,7 +110,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
 
-### 9. FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321
+### 8. FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321
 
 *2026-12-18 · label change · importance 57/100*
 
@@ -139,7 +124,7 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321)
 
-### 10. FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637
+### 9. FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637
 
 *2026-12-18 · label change · importance 55/100*
 
@@ -153,39 +138,47 @@ Week 2026-12-16 to 2026-12-23 · generated 2026-12-23T23:02Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637)
 
-### 11. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)
+### 10. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
 
-*2026-12-16 · trial status change · importance 54/100*
+*2026-12-21 · other · importance 44/100*
 
-**What changed.** Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 245 (as listed in CTIS); 3 EU/EEA countries; sponsor code GSBR-1290-12. EU/EEA registry record: trials without an EU/EEA site are not covered.
+**What changed.** A deal with Raynovent Biotech gives AbbVie rights to a medicine that works similarly to Lilly’s popular drug, but could be dosed every other week.
 
-**So what.** Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).
+**So what.** Rule-based reading: neutral for tirzepatide (type default for other); neutral for Eli Lilly (type default for other (same sponsor as subject)).
 
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00)
-
-### 12. Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00)
-
-*2026-12-16 · trial status change · importance 46/100*
-
-**What changed.** Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 29 (as listed in CTIS); 1 EU/EEA country; sponsor code GSBR-1290-15. EU/EEA registry record: trials without an EU/EEA site are not covered.
-
-**So what.** Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.64); best source tier: trade press; 1 independent source(s).
 
 **Sources.**
 
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00)
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00)
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00)
-- [EU Clinical Trials Information System (CTIS)](https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00)
+- [BioPharma Dive](https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/)
+
+### 11. Novo to undercut Lilly on price with new obesity drug
+
+*2026-12-18 · other · importance 44/100*
+
+**What changed.** Glemway, which the FDA approved Thursday, couldn’t match Zepbound in a high-stakes head-to-head trial. Novo hopes a lower price will help it gain market share.
+
+**So what.** Rule-based reading: neutral for Novo Nordisk (type default for other); neutral for Eli Lilly (type default for other); neutral for tirzepatide (type default for other (same sponsor as subject)).
+
+**Confidence.** no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [BioPharma Dive](https://www.biopharmadive.com/news/fda-approve-novo-obesity-drug-glemway-cagrisema/886281/)
+
+### 12. STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more
+
+*2026-12-18 · other · importance 40/100*
+
+**What changed.** A next-generation weight loss treatment from Novo Nordisk received U.S. approval, giving the company a chance to regain its footing in the obesity market
+
+**So what.** Rule-based reading: neutral for Novo Nordisk (type default for other).
+
+**Confidence.** no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/pharmalot/2026/12/18/novo-new-obesity-pill-approved-340b-program-changes/?utm_campaign=rss)
 
 ## Safety signals
 

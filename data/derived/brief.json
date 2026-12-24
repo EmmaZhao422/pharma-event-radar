@@ -1,9 +1,9 @@
 {
  "market": "Obesity / GLP-1 & incretins",
- "week_start": "2026-12-16",
- "week_end": "2026-12-23",
- "generated_at": "2026-12-23T23:02:11.448481+00:00",
- "summary": "35 items in 19 stories entered the radar between 2026-12-16 and 2026-12-23. Most frequent types: other (6), regulatory approval (4), label change (4), pricing access policy (2).",
+ "week_start": "2026-12-17",
+ "week_end": "2026-12-24",
+ "generated_at": "2026-12-24T14:00:16.993938+00:00",
+ "summary": "30 items in 14 stories entered the radar between 2026-12-17 and 2026-12-24. Most frequent types: other (5), label change (4), regulatory approval (3), pricing access policy (1).",
  "summary_source": "template",
  "items": [
   {
@@ -47,28 +47,6 @@
      "publisher": "Novo Nordisk (company announcement)",
      "url": "https://view.news.eu.nasdaq.com/view?id=b955faaa9785afe4c27f2e0ca9cdbdd83&lang=en&src=listed",
      "title": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss"
-    }
-   ]
-  },
-  {
-   "event_id": "7db4649fdfa77617",
-   "date": "2026-12-16",
-   "title": "European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults",
-   "type": "regulatory_approval",
-   "importance": 79.88,
-   "what_changed": "Adults taking orforglipron lost an average of 12.4 kg (27.3 lbs) on the highest dose among those who stayed on treatment, and 11.3 kg (24.9 lbs) regardless of trial completion, in the ATTAIN-1 clinical trial at 72 weeks1,2,3 In the ACHIEVE head-to-head trials, orforglipron demonstrated...",
-   "so_what": "Rule-based reading: positive for orforglipron (type default for regulatory_approval); positive for Eli Lilly (type default for regulatory_approval).",
-   "confidence": "type assigned by labeling rules (confidence 0.97); best source tier: company pr; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "PR Newswire",
-     "url": "https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969356.html",
-     "title": "European Commission approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill for weight management and type 2 diabetes in adults"
-    },
-    {
-     "publisher": "PR Newswire",
-     "url": "https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-the-first-non-peptide-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969338.html",
-     "title": "European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults"
     }
    ]
   },
@@ -192,66 +170,53 @@
    ]
   },
   {
-   "event_id": "1c8c464dbfaa44c2",
-   "date": "2026-12-16",
-   "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)",
-   "type": "trial_status_change",
-   "importance": 53.73,
-   "what_changed": "Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 245 (as listed in CTIS); 3 EU/EEA countries; sponsor code GSBR-1290-12. EU/EEA registry record: trials without an EU/EEA site are not covered.",
-   "so_what": "Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
+   "event_id": "a5f25f4c362db320",
+   "date": "2026-12-21",
+   "title": "AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger",
+   "type": "other",
+   "importance": 44.37,
+   "what_changed": "A deal with Raynovent Biotech gives AbbVie rights to a medicine that works similarly to Lilly’s popular drug, but could be dosed every other week.",
+   "so_what": "Rule-based reading: neutral for tirzepatide (type default for other); neutral for Eli Lilly (type default for other (same sponsor as subject)).",
+   "confidence": "no rule or model was confident (confidence 0.64); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
-     "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00)"
-    },
-    {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
-     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 375 → 665"
-    },
-    {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
-     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 665 → 1229"
-    },
-    {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-525650-10-00",
-     "title": "Gasherbrum Bio Inc. trial A Randomized, Double-Blind, Placebo-Controlled, Pivotal Phase 3 Study to Evaluate the Long-Term… (2026-525650-10-00): enrollment 245 → 375"
+     "publisher": "BioPharma Dive",
+     "url": "https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/",
+     "title": "AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger"
     }
    ]
   },
   {
-   "event_id": "df6f6abb143a15f4",
-   "date": "2026-12-16",
-   "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00)",
-   "type": "trial_status_change",
-   "importance": 45.72,
-   "what_changed": "Date of the first trial authorisation decision in CTIS. Status: Authorised, recruitment pending. Phase 3; products: Aleniglipron, Placebo to Aleniglipron (GSBR-1290); enrollment 29 (as listed in CTIS); 1 EU/EEA country; sponsor code GSBR-1290-15. EU/EEA registry record: trials without an EU/EEA site are not covered.",
-   "so_what": "Rule-based reading: positive for Structure Therapeutics (cue words (+1/-0)); positive for aleniglipron (cue words (+1/-0) (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
+   "event_id": "426e2763ba1de91f",
+   "date": "2026-12-18",
+   "title": "Novo to undercut Lilly on price with new obesity drug",
+   "type": "other",
+   "importance": 43.65,
+   "what_changed": "Glemway, which the FDA approved Thursday, couldn’t match Zepbound in a high-stakes head-to-head trial. Novo hopes a lower price will help it gain market share.",
+   "so_what": "Rule-based reading: neutral for Novo Nordisk (type default for other); neutral for Eli Lilly (type default for other); neutral for tirzepatide (type default for other (same sponsor as subject)).",
+   "confidence": "no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).",
    "sources": [
     {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00",
-     "title": "Gasherbrum Bio Inc. trial A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00): enrollment 250 → 451"
-    },
+     "publisher": "BioPharma Dive",
+     "url": "https://www.biopharmadive.com/news/fda-approve-novo-obesity-drug-glemway-cagrisema/886281/",
+     "title": "Novo to undercut Lilly on price with new obesity drug"
+    }
+   ]
+  },
+  {
+   "event_id": "105a4a73dc0d1f2f",
+   "date": "2026-12-18",
+   "title": "STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more",
+   "type": "other",
+   "importance": 39.58,
+   "what_changed": "A next-generation weight loss treatment from Novo Nordisk received U.S. approval, giving the company a chance to regain its footing in the obesity market",
+   "so_what": "Rule-based reading: neutral for Novo Nordisk (type default for other).",
+   "confidence": "no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).",
+   "sources": [
     {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00",
-     "title": "Gasherbrum Bio Inc. trial A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00): enrollment 29 → 65"
-    },
-    {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00",
-     "title": "Gasherbrum Bio Inc. registers Phase 3 trial in the EU: A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00)"
-    },
-    {
-     "publisher": "EU Clinical Trials Information System (CTIS)",
-     "url": "https://euclinicaltrials.eu/ctis-public/view/2026-526051-54-00",
-     "title": "Gasherbrum Bio Inc. trial A Long-Term Randomized, Double-Blind, Placebo-Controlled, Phase 3 Study to Evaluate the Efficacy… (2026-526051-54-00): enrollment 65 → 250"
+     "publisher": "STAT",
+     "url": "https://www.statnews.com/pharmalot/2026/12/18/novo-new-obesity-pill-approved-340b-program-changes/?utm_campaign=rss",
+     "title": "STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more"
     }
    ]
   }
