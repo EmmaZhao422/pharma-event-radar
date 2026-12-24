@@ -622,8 +622,8 @@
    "DAPAGLIFLOZIN",
    "EMPAGLIFLOZIN",
    "ERTUGLIFLOZIN",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-07-14",
   "last_update_posted": "2026-07-10",
@@ -659,8 +659,8 @@
   "global_end_date": "2025-08-08",
   "has_results": true,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Sodium bicarbonate - Placebo to match ly3502970"
   ],
   "last_publication_update": "2026-09-05",
@@ -696,8 +696,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "ORFORGLIPRON",
    "Orforglipron",
+   "ORFORGLIPRON",
    "Sodium Bicarbonate - Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-15",
@@ -1658,8 +1658,8 @@
   "interventions": [
    "DAPAGLIFLOZIN",
    "METFORMIN",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-11-06",
   "last_update_posted": "2026-06-15",
@@ -4439,8 +4439,8 @@
   "has_results": false,
   "interventions": [
    "DULAGLUTIDE",
-   "ORFORGLIPRON",
-   "Orforglipron"
+   "Orforglipron",
+   "ORFORGLIPRON"
   ],
   "last_publication_update": "2026-11-27",
   "last_update_posted": "2026-09-24",
@@ -5237,8 +5237,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "Survodutide",
-   "survodutide"
+   "survodutide",
+   "Survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",
