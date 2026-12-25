@@ -622,8 +622,8 @@
    "DAPAGLIFLOZIN",
    "EMPAGLIFLOZIN",
    "ERTUGLIFLOZIN",
-   "Orforglipron",
-   "ORFORGLIPRON"
+   "ORFORGLIPRON",
+   "Orforglipron"
   ],
   "last_publication_update": "2026-07-14",
   "last_update_posted": "2026-07-10",
@@ -2568,8 +2568,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Placebo to match LY3502970"
   ],
   "last_publication_update": "2026-12-12",
@@ -3088,8 +3088,8 @@
   "global_end_date": null,
   "has_results": false,
   "interventions": [
-   "Orforglipron",
    "ORFORGLIPRON",
+   "Orforglipron",
    "Placebo to match LY"
   ],
   "last_publication_update": "2026-11-26",
@@ -5237,8 +5237,8 @@
   "has_results": false,
   "interventions": [
    "Placebo matching Survodutite",
-   "Survodutide",
-   "survodutide"
+   "survodutide",
+   "Survodutide"
   ],
   "last_publication_update": "2026-11-24",
   "last_update_posted": "2026-11-23",
