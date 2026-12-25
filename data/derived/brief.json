@@ -1,72 +1,11 @@
 {
  "market": "Obesity / GLP-1 & incretins",
- "week_start": "2026-12-17",
- "week_end": "2026-12-24",
- "generated_at": "2026-12-24T22:59:50.001435+00:00",
- "summary": "30 items in 14 stories entered the radar between 2026-12-17 and 2026-12-24. Most frequent types: other (5), label change (4), regulatory approval (3), pricing access policy (1).",
+ "week_start": "2026-12-18",
+ "week_end": "2026-12-25",
+ "generated_at": "2026-12-25T13:58:15.374501+00:00",
+ "summary": "21 items in 11 stories entered the radar between 2026-12-18 and 2026-12-25. Most frequent types: other (5), label change (4), pricing access policy (1), deal licensing mna (1).",
  "summary_source": "template",
  "items": [
-  {
-   "event_id": "faeaee4e85f5ad1f",
-   "date": "2026-12-17",
-   "title": "FDA approves Glemway (semaglutide, cagrilintide), original NDA NDA220573",
-   "type": "regulatory_approval",
-   "importance": 89.85,
-   "what_changed": "Submission class: Type 1 - New Molecular Entity. Review priority: STANDARD. Sponsor: NOVO NORDISK INC.",
-   "so_what": "Rule-based reading: positive for cagrilintide (type default for regulatory_approval); positive for semaglutide (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 3 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (Drugs@FDA)",
-     "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220573Orig1s000ltr.pdf",
-     "title": "FDA approves Glemway (semaglutide, cagrilintide), original NDA NDA220573"
-    },
-    {
-     "publisher": "PR Newswire",
-     "url": "https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html",
-     "title": "FDA approves Novo's Glemway®, the first combination GLP-1 RA and amylin analog treatment for adults with obesity"
-    },
-    {
-     "publisher": "Drugs.com",
-     "url": "https://www.drugs.com/newdrugs/fda-approves-glemway-semaglutide-cagrilintide-dual-glp-1-amylin-peptide-combination-weight-loss-6966.html",
-     "title": "FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss"
-    }
-   ]
-  },
-  {
-   "event_id": "1d3b20e3b75bb950",
-   "date": "2026-12-17",
-   "title": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss",
-   "type": "regulatory_approval",
-   "importance": 81.02,
-   "what_changed": "Exchange disclosure category: Inside information.",
-   "so_what": "Rule-based reading: positive for cagrisema (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval).",
-   "confidence": "type assigned by labeling rules (confidence 1.00); best source tier: company pr; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "Novo Nordisk (company announcement)",
-     "url": "https://view.news.eu.nasdaq.com/view?id=b955faaa9785afe4c27f2e0ca9cdbdd83&lang=en&src=listed",
-     "title": "FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss"
-    }
-   ]
-  },
-  {
-   "event_id": "d458afd0a0115b5c",
-   "date": "2026-12-17",
-   "title": "STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk",
-   "type": "regulatory_approval",
-   "importance": 73.06,
-   "what_changed": "A next-generation weight loss treatment from Novo Nordisk received FDA approval, making it the first approved obesity drug to target the amylin hormone.",
-   "so_what": "Rule-based reading: positive for Novo Nordisk (type default for regulatory_approval).",
-   "confidence": "type assigned by labeling rules (confidence 1.00); best source tier: trade press; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "STAT",
-     "url": "https://www.statnews.com/2026/12/17/fda-approves-cagrisema-weight-loss-treatment-glemway/?utm_campaign=rss",
-     "title": "STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk"
-    }
-   ]
-  },
   {
    "event_id": "3ad764931e1db58b",
    "date": "2026-12-18",
@@ -89,7 +28,7 @@
    "date": "2026-12-22",
    "title": "Proposed Rule: Association Health Plans Under ERISA",
    "type": "pricing_access_policy",
-   "importance": 57.82,
+   "importance": 57.83,
    "what_changed": "This document contains a proposed regulation under Title I of the Employee Retirement Income Security Act (ERISA) that would clarify the criteria under ERISA section 3(5) for determining when employers who have joined together constitute a \"group or association of employers\" that is treated as the sole \"employer\" sponsor of a single multiple employer \"employee welfare benefit plan\" and \"group health plan\" as those terms are defined in Title I of ERISA. The Department of Labor (Department or DOL) seeks to clarify how the definition of \"employer\" under ERISA section 3(5) applies in determining… Matched text: “the medical cost growth trend to be as much as 9 percent in the group market and 8.5 percent in the individual market for both 2026 and 2027. 3 4 Employers and issuers alike attribute the increases to the rising cost of cancer treatments, unprecedented demand for anti-obesity drugs, and increased…”",
    "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
    "confidence": "type assigned by labeling rules (confidence 0.79); best source tier: regulator; 1 independent source(s).",
@@ -191,7 +130,7 @@
    "date": "2026-12-18",
    "title": "Novo to undercut Lilly on price with new obesity drug",
    "type": "other",
-   "importance": 43.65,
+   "importance": 43.64,
    "what_changed": "Glemway, which the FDA approved Thursday, couldn’t match Zepbound in a high-stakes head-to-head trial. Novo hopes a lower price will help it gain market share.",
    "so_what": "Rule-based reading: neutral for Novo Nordisk (type default for other); neutral for Eli Lilly (type default for other); neutral for tirzepatide (type default for other (same sponsor as subject)).",
    "confidence": "no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).",
@@ -217,6 +156,40 @@
      "publisher": "STAT",
      "url": "https://www.statnews.com/pharmalot/2026/12/18/novo-new-obesity-pill-approved-340b-program-changes/?utm_campaign=rss",
      "title": "STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more"
+    }
+   ]
+  },
+  {
+   "event_id": "d984bb70b23b0f49",
+   "date": "2026-12-20",
+   "title": "Ascletis Announces Initiation of U.S. Phase I Study of ASC36_37o FDC, a Potentially First-in-Class Once-Weekly Oral Quadruple Peptide Agonist Targeting Amylin Receptor, GLP-1R, GIPR and GCGR, for the Treatment of Obesity",
+   "type": "other",
+   "importance": 31.47,
+   "what_changed": "- ASC36_37o FDC is a potentially first-in-class once-weekly oral quadruple peptide agonist targeting four validated targets. - ASC36_37o FDC supports once-weekly oral dosing, as demonstrated in non-human primates (NHPs), with half-lives of up to 200 hours (approximately 8.3 days) for...",
+   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
+   "confidence": "no rule or model was confident (confidence 0.79); best source tier: company pr; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "PR Newswire",
+     "url": "https://www.prnewswire.com/news-releases/ascletis-announces-initiation-of-us-phase-i-study-of-asc3637o-fdc-a-potentially-first-in-class-once-weekly-oral-quadruple-peptide-agonist-targeting-amylin-receptor-glp-1r-gipr-and-gcgr-for-the-treatment-of-obesity-302971744.html",
+     "title": "Ascletis Announces Initiation of U.S. Phase I Study of ASC36_37o FDC, a Potentially First-in-Class Once-Weekly Oral Quadruple Peptide Agonist Targeting Amylin Receptor, GLP-1R, GIPR and GCGR, for the Treatment of Obesity"
+    }
+   ]
+  },
+  {
+   "event_id": "9c1b8967ddb0f171",
+   "date": "2026-12-22",
+   "title": "STAT+: AbbVie licenses obesity drug from Chinese company",
+   "type": "other",
+   "importance": 23.94,
+   "what_changed": "AbbVie has licensed a GLP-1/GIP-targeting drug from Guangdong Raynovent Biotech Co., the latest pharma company to look for obesity candidates in China.",
+   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
+   "confidence": "no rule or model was confident (confidence 0.56); best source tier: trade press; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "STAT",
+     "url": "https://www.statnews.com/2026/12/22/biotech-news-abbvie-licenses-obesity-drug-from-chinese-company/?utm_campaign=rss",
+     "title": "STAT+: AbbVie licenses obesity drug from Chinese company"
     }
    ]
   }

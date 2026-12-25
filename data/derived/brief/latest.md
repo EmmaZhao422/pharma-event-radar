@@ -1,60 +1,16 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
+Week 2026-12-18 to 2026-12-25 · generated 2026-12-25T13:58Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-30 items in 14 stories entered the radar between 2026-12-17 and 2026-12-24. Most frequent types: other (5), label change (4), regulatory approval (3), pricing access policy (1).
+21 items in 11 stories entered the radar between 2026-12-18 and 2026-12-25. Most frequent types: other (5), label change (4), pricing access policy (1), deal licensing mna (1).
 
 ## Top stories
 
-### 1. FDA approves Glemway (semaglutide, cagrilintide), original NDA NDA220573
-
-*2026-12-17 · regulatory approval · importance 90/100*
-
-**What changed.** Submission class: Type 1 - New Molecular Entity. Review priority: STANDARD. Sponsor: NOVO NORDISK INC.
-
-**So what.** Rule-based reading: positive for cagrilintide (type default for regulatory_approval); positive for semaglutide (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 3 independent source(s).
-
-**Sources.**
-
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/220573Orig1s000ltr.pdf)
-- [PR Newswire](https://www.prnewswire.com/news-releases/fda-approves-novos-glemway-the-first-combination-glp-1-ra-and-amylin-analog-treatment-for-adults-with-obesity-302971286.html)
-- [Drugs.com](https://www.drugs.com/newdrugs/fda-approves-glemway-semaglutide-cagrilintide-dual-glp-1-amylin-peptide-combination-weight-loss-6966.html)
-
-### 2. FDA approves Novo's Glemway® (CagriSema), the first dual GLP-1 and amylin peptide combination treatment for weight loss
-
-*2026-12-17 · regulatory approval · importance 81/100*
-
-**What changed.** Exchange disclosure category: Inside information.
-
-**So what.** Rule-based reading: positive for cagrisema (type default for regulatory_approval); positive for Novo Nordisk (type default for regulatory_approval).
-
-**Confidence.** type assigned by labeling rules (confidence 1.00); best source tier: company pr; 1 independent source(s).
-
-**Sources.**
-
-- [Novo Nordisk (company announcement)](https://view.news.eu.nasdaq.com/view?id=b955faaa9785afe4c27f2e0ca9cdbdd83&lang=en&src=listed)
-
-### 3. STAT+: FDA approves next-generation weight loss treatment from Novo Nordisk
-
-*2026-12-17 · regulatory approval · importance 73/100*
-
-**What changed.** A next-generation weight loss treatment from Novo Nordisk received FDA approval, making it the first approved obesity drug to target the amylin hormone.
-
-**So what.** Rule-based reading: positive for Novo Nordisk (type default for regulatory_approval).
-
-**Confidence.** type assigned by labeling rules (confidence 1.00); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [STAT](https://www.statnews.com/2026/12/17/fda-approves-cagrisema-weight-loss-treatment-glemway/?utm_campaign=rss)
-
-### 4. FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866
+### 1. FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866
 
 *2026-12-18 · label change · importance 59/100*
 
@@ -68,7 +24,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866)
 
-### 5. Proposed Rule: Association Health Plans Under ERISA
+### 2. Proposed Rule: Association Health Plans Under ERISA
 
 *2026-12-22 · pricing access policy · importance 58/100*
 
@@ -82,7 +38,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [Federal Register (Employee Benefits Security Administration)](https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa)
 
-### 6. FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583
+### 3. FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583
 
 *2026-12-18 · label change · importance 58/100*
 
@@ -96,7 +52,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583)
 
-### 7. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
+### 4. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
 
 *2026-12-21 · deal licensing mna · importance 57/100*
 
@@ -110,7 +66,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
 
-### 8. FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321
+### 5. FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321
 
 *2026-12-18 · label change · importance 57/100*
 
@@ -124,7 +80,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321)
 
-### 9. FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637
+### 6. FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637
 
 *2026-12-18 · label change · importance 55/100*
 
@@ -138,7 +94,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637)
 
-### 10. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
+### 7. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
 
 *2026-12-21 · other · importance 44/100*
 
@@ -152,7 +108,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [BioPharma Dive](https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/)
 
-### 11. Novo to undercut Lilly on price with new obesity drug
+### 8. Novo to undercut Lilly on price with new obesity drug
 
 *2026-12-18 · other · importance 44/100*
 
@@ -166,7 +122,7 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 
 - [BioPharma Dive](https://www.biopharmadive.com/news/fda-approve-novo-obesity-drug-glemway-cagrisema/886281/)
 
-### 12. STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more
+### 9. STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more
 
 *2026-12-18 · other · importance 40/100*
 
@@ -179,6 +135,34 @@ Week 2026-12-17 to 2026-12-24 · generated 2026-12-24T22:59Z
 **Sources.**
 
 - [STAT](https://www.statnews.com/pharmalot/2026/12/18/novo-new-obesity-pill-approved-340b-program-changes/?utm_campaign=rss)
+
+### 10. Ascletis Announces Initiation of U.S. Phase I Study of ASC36_37o FDC, a Potentially First-in-Class Once-Weekly Oral Quadruple Peptide Agonist Targeting Amylin Receptor, GLP-1R, GIPR and GCGR, for the Treatment of Obesity
+
+*2026-12-20 · other · importance 31/100*
+
+**What changed.** - ASC36_37o FDC is a potentially first-in-class once-weekly oral quadruple peptide agonist targeting four validated targets. - ASC36_37o FDC supports once-weekly oral dosing, as demonstrated in non-human primates (NHPs), with half-lives of up to 200 hours (approximately 8.3 days) for...
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** no rule or model was confident (confidence 0.79); best source tier: company pr; 1 independent source(s).
+
+**Sources.**
+
+- [PR Newswire](https://www.prnewswire.com/news-releases/ascletis-announces-initiation-of-us-phase-i-study-of-asc3637o-fdc-a-potentially-first-in-class-once-weekly-oral-quadruple-peptide-agonist-targeting-amylin-receptor-glp-1r-gipr-and-gcgr-for-the-treatment-of-obesity-302971744.html)
+
+### 11. STAT+: AbbVie licenses obesity drug from Chinese company
+
+*2026-12-22 · other · importance 24/100*
+
+**What changed.** AbbVie has licensed a GLP-1/GIP-targeting drug from Guangdong Raynovent Biotech Co., the latest pharma company to look for obesity candidates in China.
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** no rule or model was confident (confidence 0.56); best source tier: trade press; 1 independent source(s).
+
+**Sources.**
+
+- [STAT](https://www.statnews.com/2026/12/22/biotech-news-abbvie-licenses-obesity-drug-from-chinese-company/?utm_campaign=rss)
 
 ## Safety signals
 
