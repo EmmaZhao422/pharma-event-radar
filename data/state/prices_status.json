@@ -1,84 +1,51 @@
 {
- "checked_at": "2026-12-26T10:35:18.376690+00:00",
- "requested_from": "2023-12-01",
+ "checked_at": "2026-12-26T13:19:51.105828+00:00",
+ "requested_from": "2025-10-22",
  "requested_to": "2026-12-26",
  "symbols": {
   "AMGN": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "AZN": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "GPCR": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "HIMS": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "LLY": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "NVO": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "PFE": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "RHHBY": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "SPY": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); RobotsDisallowed: https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1761091200&period2=1798329600&interval=1d&events=div%2Csplits; RobotsDisallowed: https://stooq.com/q/d/l/?s=spy.us&i=d",
+   "resolved": false
   },
   "VKTX": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   },
   "XBI": {
-   "first": "2023-12-01",
-   "last": "2026-12-25",
-   "provider": "tiingo",
-   "resolved": true,
-   "rows": 770
+   "reason": "tiingo: skipped (TIINGO_API_KEY not set); yahoo_chart: not asked again after an earlier refusal in this run; stooq: not asked again after an earlier refusal in this run",
+   "resolved": false
   }
  }
 }
