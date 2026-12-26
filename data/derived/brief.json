@@ -1,28 +1,11 @@
 {
  "market": "Obesity / GLP-1 & incretins",
- "week_start": "2026-12-18",
- "week_end": "2026-12-25",
- "generated_at": "2026-12-25T22:59:32.387556+00:00",
- "summary": "21 items in 11 stories entered the radar between 2026-12-18 and 2026-12-25. Most frequent types: other (5), label change (4), pricing access policy (1), deal licensing mna (1).",
+ "week_start": "2026-12-19",
+ "week_end": "2026-12-26",
+ "generated_at": "2026-12-26T10:35:36.349236+00:00",
+ "summary": "9 items in 5 stories entered the radar between 2026-12-19 and 2026-12-26. Most frequent types: other (3), pricing access policy (1), deal licensing mna (1).",
  "summary_source": "template",
  "items": [
-  {
-   "event_id": "3ad764931e1db58b",
-   "date": "2026-12-18",
-   "title": "FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866",
-   "type": "label_change",
-   "importance": 58.89,
-   "what_changed": "Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: ELI LILLY AND CO.",
-   "so_what": "Rule-based reading: neutral for tirzepatide (no directional cue); neutral for Eli Lilly (no directional cue (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (Drugs@FDA)",
-     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866",
-     "title": "FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866"
-    }
-   ]
-  },
   {
    "event_id": "98a996df1aab0990",
    "date": "2026-12-22",
@@ -37,23 +20,6 @@
      "publisher": "Federal Register (Employee Benefits Security Administration)",
      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa",
      "title": "Proposed Rule: Association Health Plans Under ERISA"
-    }
-   ]
-  },
-  {
-   "event_id": "f8b55d7dc7750b9c",
-   "date": "2026-12-18",
-   "title": "FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583",
-   "type": "label_change",
-   "importance": 57.53,
-   "what_changed": "Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: NOVO.",
-   "so_what": "Rule-based reading: neutral for liraglutide (no directional cue); neutral for Novo Nordisk (no directional cue (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (Drugs@FDA)",
-     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583",
-     "title": "FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583"
     }
    ]
   },
@@ -75,40 +41,6 @@
    ]
   },
   {
-   "event_id": "2371fb9c21b7de6d",
-   "date": "2026-12-18",
-   "title": "FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321",
-   "type": "label_change",
-   "importance": 56.52,
-   "what_changed": "Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: NOVO.",
-   "so_what": "Rule-based reading: neutral for liraglutide (no directional cue); neutral for Novo Nordisk (no directional cue (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (Drugs@FDA)",
-     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321",
-     "title": "FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321"
-    }
-   ]
-  },
-  {
-   "event_id": "260ab635c3a93d4e",
-   "date": "2026-12-18",
-   "title": "FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637",
-   "type": "label_change",
-   "importance": 54.94,
-   "what_changed": "Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: NOVO.",
-   "so_what": "Rule-based reading: neutral for semaglutide (no directional cue); neutral for Novo Nordisk (no directional cue (same sponsor as subject)).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (Drugs@FDA)",
-     "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637",
-     "title": "FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637"
-    }
-   ]
-  },
-  {
    "event_id": "a5f25f4c362db320",
    "date": "2026-12-21",
    "title": "AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger",
@@ -122,40 +54,6 @@
      "publisher": "BioPharma Dive",
      "url": "https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/",
      "title": "AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger"
-    }
-   ]
-  },
-  {
-   "event_id": "426e2763ba1de91f",
-   "date": "2026-12-18",
-   "title": "Novo to undercut Lilly on price with new obesity drug",
-   "type": "other",
-   "importance": 43.64,
-   "what_changed": "Glemway, which the FDA approved Thursday, couldn’t match Zepbound in a high-stakes head-to-head trial. Novo hopes a lower price will help it gain market share.",
-   "so_what": "Rule-based reading: neutral for Novo Nordisk (type default for other); neutral for Eli Lilly (type default for other); neutral for tirzepatide (type default for other (same sponsor as subject)).",
-   "confidence": "no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "BioPharma Dive",
-     "url": "https://www.biopharmadive.com/news/fda-approve-novo-obesity-drug-glemway-cagrisema/886281/",
-     "title": "Novo to undercut Lilly on price with new obesity drug"
-    }
-   ]
-  },
-  {
-   "event_id": "105a4a73dc0d1f2f",
-   "date": "2026-12-18",
-   "title": "STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more",
-   "type": "other",
-   "importance": 39.58,
-   "what_changed": "A next-generation weight loss treatment from Novo Nordisk received U.S. approval, giving the company a chance to regain its footing in the obesity market",
-   "so_what": "Rule-based reading: neutral for Novo Nordisk (type default for other).",
-   "confidence": "no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "STAT",
-     "url": "https://www.statnews.com/pharmalot/2026/12/18/novo-new-obesity-pill-approved-340b-program-changes/?utm_campaign=rss",
-     "title": "STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more"
     }
    ]
   },
@@ -195,6 +93,6 @@
   }
  ],
  "signals_note": "FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening rule (a >= 3 and IC025 > 0 and BH q-value < 0.05). These are reporting-disproportionality screens on spontaneous reports, not estimates of risk.",
- "eventstudy_note": "Event study covers 252 subject-company observations (82 unconfounded).",
+ "eventstudy_note": "Event study covers 261 subject-company observations (80 unconfounded).",
  "disclaimer": "Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong."
 }

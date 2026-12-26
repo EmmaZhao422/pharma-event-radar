@@ -1,30 +1,16 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-18 to 2026-12-25 · generated 2026-12-25T22:59Z
+Week 2026-12-19 to 2026-12-26 · generated 2026-12-26T10:35Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-21 items in 11 stories entered the radar between 2026-12-18 and 2026-12-25. Most frequent types: other (5), label change (4), pricing access policy (1), deal licensing mna (1).
+9 items in 5 stories entered the radar between 2026-12-19 and 2026-12-26. Most frequent types: other (3), pricing access policy (1), deal licensing mna (1).
 
 ## Top stories
 
-### 1. FDA approves labeling supplement S-65 for Mounjaro, Mounjaro (Autoinjector), Mounjaro Kwikpen (tirzepatide), NDA215866
-
-*2026-12-18 · label change · importance 59/100*
-
-**What changed.** Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: ELI LILLY AND CO.
-
-**So what.** Rule-based reading: neutral for tirzepatide (no directional cue); neutral for Eli Lilly (no directional cue (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215866)
-
-### 2. Proposed Rule: Association Health Plans Under ERISA
+### 1. Proposed Rule: Association Health Plans Under ERISA
 
 *2026-12-22 · pricing access policy · importance 58/100*
 
@@ -38,21 +24,7 @@ Week 2026-12-18 to 2026-12-25 · generated 2026-12-25T22:59Z
 
 - [Federal Register (Employee Benefits Security Administration)](https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa)
 
-### 3. FDA approves labeling supplement S-31 for Xultophy 100/3.6 (insulin degludec, liraglutide), BLA208583
-
-*2026-12-18 · label change · importance 58/100*
-
-**What changed.** Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: NOVO.
-
-**So what.** Rule-based reading: neutral for liraglutide (no directional cue); neutral for Novo Nordisk (no directional cue (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=208583)
-
-### 4. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
+### 2. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
 
 *2026-12-21 · deal licensing mna · importance 57/100*
 
@@ -66,35 +38,7 @@ Week 2026-12-18 to 2026-12-25 · generated 2026-12-25T22:59Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
 
-### 5. FDA approves labeling supplement S-27 for Saxenda (liraglutide), NDA206321
-
-*2026-12-18 · label change · importance 57/100*
-
-**What changed.** Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: NOVO.
-
-**So what.** Rule-based reading: neutral for liraglutide (no directional cue); neutral for Novo Nordisk (no directional cue (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=206321)
-
-### 6. FDA approves labeling supplement S-47 for Ozempic (semaglutide), NDA209637
-
-*2026-12-18 · label change · importance 55/100*
-
-**What changed.** Submission class: Labeling. Review priority: 901 REQUIRED. Sponsor: NOVO.
-
-**So what.** Rule-based reading: neutral for semaglutide (no directional cue); neutral for Novo Nordisk (no directional cue (same sponsor as subject)).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [FDA (Drugs@FDA)](https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=209637)
-
-### 7. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
+### 3. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
 
 *2026-12-21 · other · importance 44/100*
 
@@ -108,35 +52,7 @@ Week 2026-12-18 to 2026-12-25 · generated 2026-12-25T22:59Z
 
 - [BioPharma Dive](https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/)
 
-### 8. Novo to undercut Lilly on price with new obesity drug
-
-*2026-12-18 · other · importance 44/100*
-
-**What changed.** Glemway, which the FDA approved Thursday, couldn’t match Zepbound in a high-stakes head-to-head trial. Novo hopes a lower price will help it gain market share.
-
-**So what.** Rule-based reading: neutral for Novo Nordisk (type default for other); neutral for Eli Lilly (type default for other); neutral for tirzepatide (type default for other (same sponsor as subject)).
-
-**Confidence.** no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [BioPharma Dive](https://www.biopharmadive.com/news/fda-approve-novo-obesity-drug-glemway-cagrisema/886281/)
-
-### 9. STAT+: Pharmalittle: We’re reading about Novo’s new obesity pill, 340B program changes, and more
-
-*2026-12-18 · other · importance 40/100*
-
-**What changed.** A next-generation weight loss treatment from Novo Nordisk received U.S. approval, giving the company a chance to regain its footing in the obesity market
-
-**So what.** Rule-based reading: neutral for Novo Nordisk (type default for other).
-
-**Confidence.** no rule or model was confident (confidence 0.44); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [STAT](https://www.statnews.com/pharmalot/2026/12/18/novo-new-obesity-pill-approved-340b-program-changes/?utm_campaign=rss)
-
-### 10. Ascletis Announces Initiation of U.S. Phase I Study of ASC36_37o FDC, a Potentially First-in-Class Once-Weekly Oral Quadruple Peptide Agonist Targeting Amylin Receptor, GLP-1R, GIPR and GCGR, for the Treatment of Obesity
+### 4. Ascletis Announces Initiation of U.S. Phase I Study of ASC36_37o FDC, a Potentially First-in-Class Once-Weekly Oral Quadruple Peptide Agonist Targeting Amylin Receptor, GLP-1R, GIPR and GCGR, for the Treatment of Obesity
 
 *2026-12-20 · other · importance 31/100*
 
@@ -150,7 +66,7 @@ Week 2026-12-18 to 2026-12-25 · generated 2026-12-25T22:59Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/ascletis-announces-initiation-of-us-phase-i-study-of-asc3637o-fdc-a-potentially-first-in-class-once-weekly-oral-quadruple-peptide-agonist-targeting-amylin-receptor-glp-1r-gipr-and-gcgr-for-the-treatment-of-obesity-302971744.html)
 
-### 11. STAT+: AbbVie licenses obesity drug from Chinese company
+### 5. STAT+: AbbVie licenses obesity drug from Chinese company
 
 *2026-12-22 · other · importance 24/100*
 
@@ -170,4 +86,4 @@ FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening
 
 ## Market reaction
 
-Event study covers 252 subject-company observations (82 unconfounded).
+Event study covers 261 subject-company observations (80 unconfounded).
