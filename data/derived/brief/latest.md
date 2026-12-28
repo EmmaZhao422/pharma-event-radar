@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-20 to 2026-12-27 · generated 2026-12-27T22:21Z
+Week 2026-12-21 to 2026-12-28 · generated 2026-12-28T16:52Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-9 items in 5 stories entered the radar between 2026-12-20 and 2026-12-27. Most frequent types: other (3), pricing access policy (1), deal licensing mna (1).
+9 items in 5 stories entered the radar between 2026-12-21 and 2026-12-28. Most frequent types: other (3), pricing access policy (1), deal licensing mna (1).
 
 ## Top stories
 
@@ -38,7 +38,21 @@ Week 2026-12-20 to 2026-12-27 · generated 2026-12-27T22:21Z
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
 
-### 3. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
+### 3. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
+
+*2026-12-28 · other · importance 56/100*
+
+**What changed.** Notice is hereby given that the U.S. International Trade Commission has received a complaint entitled Certain Semaglutide Compounds and Products Containing Same, DN 3961; the Commission is soliciting comments on any public interest issues raised by the complaint or complainant's filing pursuant to the Commission's Rules of Practice and Procedure. Matched text: “ACTION: Notice. SUMMARY: Notice is hereby given that the U.S. International Trade Commission has received a complaint entitled Certain Semaglutide Compounds and Products Containing Same, DN 3961; the Commission is soliciting comments on any public interest issues raised by the complaint or…”
+
+**So what.** Rule-based reading: neutral for semaglutide (type default for other); neutral for Novo Nordisk (type default for other (same sponsor as subject)).
+
+**Confidence.** no rule or model was confident (confidence 0.83); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [Federal Register (International Trade Commission)](https://www.federalregister.gov/documents/2026/12/28/2026-26363/notice-of-receipt-of-complaint-solicitation-of-comments-relating-to-the-public-interest)
+
+### 4. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
 
 *2026-12-21 · other · importance 44/100*
 
@@ -51,20 +65,6 @@ Week 2026-12-20 to 2026-12-27 · generated 2026-12-27T22:21Z
 **Sources.**
 
 - [BioPharma Dive](https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/)
-
-### 4. Ascletis Announces Initiation of U.S. Phase I Study of ASC36_37o FDC, a Potentially First-in-Class Once-Weekly Oral Quadruple Peptide Agonist Targeting Amylin Receptor, GLP-1R, GIPR and GCGR, for the Treatment of Obesity
-
-*2026-12-20 · other · importance 31/100*
-
-**What changed.** - ASC36_37o FDC is a potentially first-in-class once-weekly oral quadruple peptide agonist targeting four validated targets. - ASC36_37o FDC supports once-weekly oral dosing, as demonstrated in non-human primates (NHPs), with half-lives of up to 200 hours (approximately 8.3 days) for...
-
-**So what.** No market entity is linked to this item, so no entity-level reading is offered.
-
-**Confidence.** no rule or model was confident (confidence 0.79); best source tier: company pr; 1 independent source(s).
-
-**Sources.**
-
-- [PR Newswire](https://www.prnewswire.com/news-releases/ascletis-announces-initiation-of-us-phase-i-study-of-asc3637o-fdc-a-potentially-first-in-class-once-weekly-oral-quadruple-peptide-agonist-targeting-amylin-receptor-glp-1r-gipr-and-gcgr-for-the-treatment-of-obesity-302971744.html)
 
 ### 5. STAT+: AbbVie licenses obesity drug from Chinese company
 
