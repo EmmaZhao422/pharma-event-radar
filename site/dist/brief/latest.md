@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-21 to 2026-12-28 · generated 2026-12-28T16:52Z
+Week 2026-12-22 to 2026-12-29 · generated 2026-12-29T01:58Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-9 items in 5 stories entered the radar between 2026-12-21 and 2026-12-28. Most frequent types: other (3), pricing access policy (1), deal licensing mna (1).
+6 items in 3 stories entered the radar between 2026-12-22 and 2026-12-29. Most frequent types: other (2), pricing access policy (1).
 
 ## Top stories
 
@@ -24,21 +24,7 @@ Week 2026-12-21 to 2026-12-28 · generated 2026-12-28T16:52Z
 
 - [Federal Register (Employee Benefits Security Administration)](https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa)
 
-### 2. AbbVie Enters into Exclusive Licensing Agreement with Raynovent, Expanding Obesity Pipeline
-
-*2026-12-21 · deal licensing mna · importance 57/100*
-
-**What changed.** Agreement for GLP-1/GIP dual receptor agonists includes RAY1225, an investigational, potential best-in-class asset with extended half-life supporting once-every-two-week (Q2W) dosing RAY1225 demonstrated up to a 22.24% reduction in body weight from baseline with Q2W dosing at 52 weeks, in...
-
-**So what.** No market entity is linked to this item, so no entity-level reading is offered.
-
-**Confidence.** type assigned by labeling rules (confidence 0.72); best source tier: company pr; 1 independent source(s).
-
-**Sources.**
-
-- [PR Newswire](https://www.prnewswire.com/news-releases/abbvie-enters-into-exclusive-licensing-agreement-with-raynovent-expanding-obesity-pipeline-302972343.html)
-
-### 3. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
+### 2. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
 
 *2026-12-28 · other · importance 56/100*
 
@@ -52,21 +38,7 @@ Week 2026-12-21 to 2026-12-28 · generated 2026-12-28T16:52Z
 
 - [Federal Register (International Trade Commission)](https://www.federalregister.gov/documents/2026/12/28/2026-26363/notice-of-receipt-of-complaint-solicitation-of-comments-relating-to-the-public-interest)
 
-### 4. AbbVie boosts obesity drug portfolio with $2.2B deal for Zepbound challenger
-
-*2026-12-21 · other · importance 44/100*
-
-**What changed.** A deal with Raynovent Biotech gives AbbVie rights to a medicine that works similarly to Lilly’s popular drug, but could be dosed every other week.
-
-**So what.** Rule-based reading: neutral for tirzepatide (type default for other); neutral for Eli Lilly (type default for other (same sponsor as subject)).
-
-**Confidence.** no rule or model was confident (confidence 0.64); best source tier: trade press; 1 independent source(s).
-
-**Sources.**
-
-- [BioPharma Dive](https://www.biopharmadive.com/news/abbvie-raynovent-obesity-drug-deal-china-GLP1-GIP/886425/)
-
-### 5. STAT+: AbbVie licenses obesity drug from Chinese company
+### 3. STAT+: AbbVie licenses obesity drug from Chinese company
 
 *2026-12-22 · other · importance 24/100*
 
