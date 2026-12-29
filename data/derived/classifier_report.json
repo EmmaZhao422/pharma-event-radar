@@ -247,35 +247,35 @@
     "bin_lo": 0.2,
     "bin_hi": 0.30000000000000004,
     "n": 4,
-    "mean_confidence": 0.28320120595434206,
+    "mean_confidence": 0.2832012059543419,
     "accuracy": 0.0
    },
    {
     "bin_lo": 0.30000000000000004,
     "bin_hi": 0.4,
     "n": 6,
-    "mean_confidence": 0.35055085127900537,
+    "mean_confidence": 0.35055085127900526,
     "accuracy": 0.3333333333333333
    },
    {
     "bin_lo": 0.4,
     "bin_hi": 0.5,
     "n": 20,
-    "mean_confidence": 0.4496074071474302,
+    "mean_confidence": 0.44960740714743,
     "accuracy": 0.6
    },
    {
     "bin_lo": 0.5,
     "bin_hi": 0.6000000000000001,
     "n": 13,
-    "mean_confidence": 0.5484476480791917,
+    "mean_confidence": 0.5484476480791914,
     "accuracy": 0.8461538461538461
    },
    {
     "bin_lo": 0.6000000000000001,
     "bin_hi": 0.7000000000000001,
     "n": 15,
-    "mean_confidence": 0.6513984092299652,
+    "mean_confidence": 0.6513984092299651,
     "accuracy": 1.0
    },
    {
@@ -289,7 +289,7 @@
     "bin_lo": 0.8,
     "bin_hi": 0.9,
     "n": 28,
-    "mean_confidence": 0.8531043312555394,
+    "mean_confidence": 0.8531043312555395,
     "accuracy": 1.0
    },
    {
