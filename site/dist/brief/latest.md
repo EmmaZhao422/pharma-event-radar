@@ -1,16 +1,44 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-22 to 2026-12-29 · generated 2026-12-29T15:09Z
+Week 2026-12-22 to 2026-12-29 · generated 2026-12-29T23:42Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-6 items in 3 stories entered the radar between 2026-12-22 and 2026-12-29. Most frequent types: other (2), pricing access policy (1).
+8 items in 5 stories entered the radar between 2026-12-22 and 2026-12-29. Most frequent types: label change (2), other (2), pricing access policy (1).
 
 ## Top stories
 
-### 1. Proposed Rule: Association Health Plans Under ERISA
+### 1. Ozempic prescribing information updated (SPL version 24, Novo Nordisk Pharmaceutical Industries, LP)
+
+*2026-12-24 · label change · importance 63/100*
+
+**What changed.** Recent major changes: Warnings and Precautions, Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )………...…… 12/2026
+
+**So what.** Rule-based reading: neutral for Novo Nordisk (no directional cue); neutral for semaglutide (no directional cue).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [FDA (SPL label)](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79)
+
+### 2. Wegovy prescribing information updated (SPL version 21, Novo Nordisk Pharmaceutical Industries, LP)
+
+*2026-12-24 · label change · importance 62/100*
+
+**What changed.** Recent major changes: Dosage and Administration ( 2 )…………………………….……….….03/2026 Warnings and Precautions, Suicidal Behavior and Ideation (5.10)………..(Removed) 02/2026 Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )……..……...12/2026 Never Share WEGOVY FlexTouch Between Patients ( 5.12 )…………………………………….……………….06/2026
+
+**So what.** Rule-based reading: neutral for semaglutide (no directional cue); neutral for Novo Nordisk (no directional cue).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
+
+**Sources.**
+
+- [FDA (SPL label)](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b)
+
+### 3. Proposed Rule: Association Health Plans Under ERISA
 
 *2026-12-22 · pricing access policy · importance 58/100*
 
@@ -24,7 +52,7 @@ Week 2026-12-22 to 2026-12-29 · generated 2026-12-29T15:09Z
 
 - [Federal Register (Employee Benefits Security Administration)](https://www.federalregister.gov/documents/2026/12/22/2026-26032/association-health-plans-under-erisa)
 
-### 2. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
+### 4. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
 
 *2026-12-28 · other · importance 56/100*
 
@@ -38,7 +66,7 @@ Week 2026-12-22 to 2026-12-29 · generated 2026-12-29T15:09Z
 
 - [Federal Register (International Trade Commission)](https://www.federalregister.gov/documents/2026/12/28/2026-26363/notice-of-receipt-of-complaint-solicitation-of-comments-relating-to-the-public-interest)
 
-### 3. STAT+: AbbVie licenses obesity drug from Chinese company
+### 5. STAT+: AbbVie licenses obesity drug from Chinese company
 
 *2026-12-22 · other · importance 24/100*
 

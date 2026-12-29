@@ -2,10 +2,44 @@
  "market": "Obesity / GLP-1 & incretins",
  "week_start": "2026-12-22",
  "week_end": "2026-12-29",
- "generated_at": "2026-12-29T15:09:41.561072+00:00",
- "summary": "6 items in 3 stories entered the radar between 2026-12-22 and 2026-12-29. Most frequent types: other (2), pricing access policy (1).",
+ "generated_at": "2026-12-29T23:42:48.044512+00:00",
+ "summary": "8 items in 5 stories entered the radar between 2026-12-22 and 2026-12-29. Most frequent types: label change (2), other (2), pricing access policy (1).",
  "summary_source": "template",
  "items": [
+  {
+   "event_id": "42307a884e35f0ec",
+   "date": "2026-12-24",
+   "title": "Ozempic prescribing information updated (SPL version 24, Novo Nordisk Pharmaceutical Industries, LP)",
+   "type": "label_change",
+   "importance": 63.45,
+   "what_changed": "Recent major changes: Warnings and Precautions, Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )………...…… 12/2026",
+   "so_what": "Rule-based reading: neutral for Novo Nordisk (no directional cue); neutral for semaglutide (no directional cue).",
+   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "FDA (SPL label)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79",
+     "title": "Ozempic prescribing information updated (SPL version 24, Novo Nordisk Pharmaceutical Industries, LP)"
+    }
+   ]
+  },
+  {
+   "event_id": "dd915aa51be4a1ca",
+   "date": "2026-12-24",
+   "title": "Wegovy prescribing information updated (SPL version 21, Novo Nordisk Pharmaceutical Industries, LP)",
+   "type": "label_change",
+   "importance": 61.98,
+   "what_changed": "Recent major changes: Dosage and Administration ( 2 )…………………………….……….….03/2026 Warnings and Precautions, Suicidal Behavior and Ideation (5.10)………..(Removed) 02/2026 Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )……..……...12/2026 Never Share WEGOVY FlexTouch Between Patients ( 5.12 )…………………………………….……………….06/2026",
+   "so_what": "Rule-based reading: neutral for semaglutide (no directional cue); neutral for Novo Nordisk (no directional cue).",
+   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "FDA (SPL label)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+     "title": "Wegovy prescribing information updated (SPL version 21, Novo Nordisk Pharmaceutical Industries, LP)"
+    }
+   ]
+  },
   {
    "event_id": "98a996df1aab0990",
    "date": "2026-12-22",
