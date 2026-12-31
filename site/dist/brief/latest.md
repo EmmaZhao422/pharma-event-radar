@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-23 to 2026-12-30 · generated 2026-12-30T23:40Z
+Week 2026-12-24 to 2026-12-31 · generated 2026-12-31T14:41Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-6 items in 3 stories entered the radar between 2026-12-23 and 2026-12-30. Most frequent types: label change (2), other (1).
+4 items in 4 stories entered the radar between 2026-12-24 and 2026-12-31. Most frequent types: label change (2), other (2).
 
 ## Top stories
 
@@ -51,6 +51,20 @@ Week 2026-12-23 to 2026-12-30 · generated 2026-12-30T23:40Z
 **Sources.**
 
 - [Federal Register (International Trade Commission)](https://www.federalregister.gov/documents/2026/12/28/2026-26363/notice-of-receipt-of-complaint-solicitation-of-comments-relating-to-the-public-interest)
+
+### 4. This New Year, Lilly introduces new Zepbound (tirzepatide) savings offer to support healthy weight resolutions
+
+*2026-12-31 · other · importance 50/100*
+
+**What changed.** Concern about cost should not keep the conversations with a healthcare provider from happening Eligible new and returning self-pay patients can save $100 on each of their first two monthly fills of Zepbound from January 1 through March 31, 2027* INDIANAPOLIS, Dec. 31, 2026 /PRNewswire/ --...
+
+**So what.** Rule-based reading: neutral for tirzepatide (type default for other); neutral for Eli Lilly (type default for other).
+
+**Confidence.** no rule or model was confident (confidence 0.80); best source tier: company pr; 1 independent source(s).
+
+**Sources.**
+
+- [PR Newswire](https://www.prnewswire.com/news-releases/this-new-year-lilly-introduces-new-zepbound-tirzepatide-savings-offer-to-support-healthy-weight-resolutions-302976750.html)
 
 ## Safety signals
 
