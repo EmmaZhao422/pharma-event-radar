@@ -1,44 +1,16 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-24 to 2026-12-31 · generated 2026-12-31T23:40Z
+Week 2026-12-25 to 2027-01-01 · generated 2027-01-01T15:05Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-4 items in 4 stories entered the radar between 2026-12-24 and 2026-12-31. Most frequent types: label change (2), other (2).
+4 items in 4 stories entered the radar between 2026-12-25 and 2027-01-01. Most frequent types: other (2), scientific publication (2).
 
 ## Top stories
 
-### 1. Ozempic prescribing information updated (SPL version 24, Novo Nordisk Pharmaceutical Industries, LP)
-
-*2026-12-24 · label change · importance 63/100*
-
-**What changed.** Recent major changes: Warnings and Precautions, Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )………...…… 12/2026
-
-**So what.** Rule-based reading: neutral for Novo Nordisk (no directional cue); neutral for semaglutide (no directional cue).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [FDA (SPL label)](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79)
-
-### 2. Wegovy prescribing information updated (SPL version 21, Novo Nordisk Pharmaceutical Industries, LP)
-
-*2026-12-24 · label change · importance 62/100*
-
-**What changed.** Recent major changes: Dosage and Administration ( 2 )…………………………….……….….03/2026 Warnings and Precautions, Suicidal Behavior and Ideation (5.10)………..(Removed) 02/2026 Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )……..……...12/2026 Never Share WEGOVY FlexTouch Between Patients ( 5.12 )…………………………………….……………….06/2026
-
-**So what.** Rule-based reading: neutral for semaglutide (no directional cue); neutral for Novo Nordisk (no directional cue).
-
-**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).
-
-**Sources.**
-
-- [FDA (SPL label)](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b)
-
-### 3. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
+### 1. Notice: Notice of Receipt of Complaint; Solicitation of Comments Relating to the Public Interest
 
 *2026-12-28 · other · importance 56/100*
 
@@ -52,7 +24,21 @@ Week 2026-12-24 to 2026-12-31 · generated 2026-12-31T23:40Z
 
 - [Federal Register (International Trade Commission)](https://www.federalregister.gov/documents/2026/12/28/2026-26363/notice-of-receipt-of-complaint-solicitation-of-comments-relating-to-the-public-interest)
 
-### 4. This New Year, Lilly introduces new Zepbound (tirzepatide) savings offer to support healthy weight resolutions
+### 2. Predictors of Peak Body Weight Loss With Semaglutide in the SELECT Trial
+
+*2027-01-01 · scientific publication · importance 53/100*
+
+**What changed.** Lingvay I et al. Diabetes Care. Publication type: research-article; randomized controlled trial; journal article.
+
+**So what.** Rule-based reading: neutral for semaglutide (type default for scientific_publication); neutral for Novo Nordisk (type default for scientific_publication (same sponsor as subject)).
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: journal; 1 independent source(s).
+
+**Sources.**
+
+- [Diabetes Care](https://pubmed.ncbi.nlm.nih.gov/42782193/)
+
+### 3. This New Year, Lilly introduces new Zepbound (tirzepatide) savings offer to support healthy weight resolutions
 
 *2026-12-31 · other · importance 50/100*
 
@@ -65,6 +51,20 @@ Week 2026-12-24 to 2026-12-31 · generated 2026-12-31T23:40Z
 **Sources.**
 
 - [PR Newswire](https://www.prnewswire.com/news-releases/this-new-year-lilly-introduces-new-zepbound-tirzepatide-savings-offer-to-support-healthy-weight-resolutions-302976750.html)
+
+### 4. Respiratory adverse events of weight-loss drugs: a systematic review and meta-analysis
+
+*2027-01-01 · scientific publication · importance 34/100*
+
+**What changed.** Zeng L et al. Ann Am Thorac Soc. Publication type: meta-analysis; research-article; systematic review; journal article.
+
+**So what.** No market entity is linked to this item, so no entity-level reading is offered.
+
+**Confidence.** type follows from the source's own structure (confidence 0.97); best source tier: journal; 1 independent source(s).
+
+**Sources.**
+
+- [Ann Am Thorac Soc](https://pubmed.ncbi.nlm.nih.gov/42479131/)
 
 ## Safety signals
 

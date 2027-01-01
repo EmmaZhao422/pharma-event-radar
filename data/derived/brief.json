@@ -1,45 +1,11 @@
 {
  "market": "Obesity / GLP-1 & incretins",
- "week_start": "2026-12-24",
- "week_end": "2026-12-31",
- "generated_at": "2026-12-31T23:40:07.065813+00:00",
- "summary": "4 items in 4 stories entered the radar between 2026-12-24 and 2026-12-31. Most frequent types: label change (2), other (2).",
+ "week_start": "2026-12-25",
+ "week_end": "2027-01-01",
+ "generated_at": "2027-01-01T15:05:18.030473+00:00",
+ "summary": "4 items in 4 stories entered the radar between 2026-12-25 and 2027-01-01. Most frequent types: other (2), scientific publication (2).",
  "summary_source": "template",
  "items": [
-  {
-   "event_id": "42307a884e35f0ec",
-   "date": "2026-12-24",
-   "title": "Ozempic prescribing information updated (SPL version 24, Novo Nordisk Pharmaceutical Industries, LP)",
-   "type": "label_change",
-   "importance": 63.45,
-   "what_changed": "Recent major changes: Warnings and Precautions, Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )………...…… 12/2026",
-   "so_what": "Rule-based reading: neutral for Novo Nordisk (no directional cue); neutral for semaglutide (no directional cue).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (SPL label)",
-     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=adec4fd2-6858-4c99-91d4-531f5f2a2d79",
-     "title": "Ozempic prescribing information updated (SPL version 24, Novo Nordisk Pharmaceutical Industries, LP)"
-    }
-   ]
-  },
-  {
-   "event_id": "dd915aa51be4a1ca",
-   "date": "2026-12-24",
-   "title": "Wegovy prescribing information updated (SPL version 21, Novo Nordisk Pharmaceutical Industries, LP)",
-   "type": "label_change",
-   "importance": 61.98,
-   "what_changed": "Recent major changes: Dosage and Administration ( 2 )…………………………….……….….03/2026 Warnings and Precautions, Suicidal Behavior and Ideation (5.10)………..(Removed) 02/2026 Unilateral Decrease or Loss of Vision: Non-arteritic Anterior Ischemic Optic Neuropathy (NAION) ( 5.10 )……..……...12/2026 Never Share WEGOVY FlexTouch Between Patients ( 5.12 )…………………………………….……………….06/2026",
-   "so_what": "Rule-based reading: neutral for semaglutide (no directional cue); neutral for Novo Nordisk (no directional cue).",
-   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: regulator; 1 independent source(s).",
-   "sources": [
-    {
-     "publisher": "FDA (SPL label)",
-     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
-     "title": "Wegovy prescribing information updated (SPL version 21, Novo Nordisk Pharmaceutical Industries, LP)"
-    }
-   ]
-  },
   {
    "event_id": "59cf5ff2b6fce3b9",
    "date": "2026-12-28",
@@ -58,6 +24,23 @@
    ]
   },
   {
+   "event_id": "8191860a41ebd269",
+   "date": "2027-01-01",
+   "title": "Predictors of Peak Body Weight Loss With Semaglutide in the SELECT Trial",
+   "type": "scientific_publication",
+   "importance": 52.81,
+   "what_changed": "Lingvay I et al. Diabetes Care. Publication type: research-article; randomized controlled trial; journal article.",
+   "so_what": "Rule-based reading: neutral for semaglutide (type default for scientific_publication); neutral for Novo Nordisk (type default for scientific_publication (same sponsor as subject)).",
+   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: journal; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "Diabetes Care",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42782193/",
+     "title": "Predictors of Peak Body Weight Loss With Semaglutide in the SELECT Trial"
+    }
+   ]
+  },
+  {
    "event_id": "d430d53aa70c88f9",
    "date": "2026-12-31",
    "title": "This New Year, Lilly introduces new Zepbound (tirzepatide) savings offer to support healthy weight resolutions",
@@ -71,6 +54,23 @@
      "publisher": "PR Newswire",
      "url": "https://www.prnewswire.com/news-releases/this-new-year-lilly-introduces-new-zepbound-tirzepatide-savings-offer-to-support-healthy-weight-resolutions-302976750.html",
      "title": "This New Year, Lilly introduces new Zepbound (tirzepatide) savings offer to support healthy weight resolutions"
+    }
+   ]
+  },
+  {
+   "event_id": "ddf92f7d5f438923",
+   "date": "2027-01-01",
+   "title": "Respiratory adverse events of weight-loss drugs: a systematic review and meta-analysis",
+   "type": "scientific_publication",
+   "importance": 34.02,
+   "what_changed": "Zeng L et al. Ann Am Thorac Soc. Publication type: meta-analysis; research-article; systematic review; journal article.",
+   "so_what": "No market entity is linked to this item, so no entity-level reading is offered.",
+   "confidence": "type follows from the source's own structure (confidence 0.97); best source tier: journal; 1 independent source(s).",
+   "sources": [
+    {
+     "publisher": "Ann Am Thorac Soc",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42479131/",
+     "title": "Respiratory adverse events of weight-loss drugs: a systematic review and meta-analysis"
     }
    ]
   }
