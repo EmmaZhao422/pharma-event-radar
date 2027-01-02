@@ -1,12 +1,12 @@
 # Obesity / GLP-1 & incretins — weekly brief
 
-Week 2026-12-25 to 2027-01-01 · generated 2027-01-01T23:44Z
+Week 2026-12-26 to 2027-01-02 · generated 2027-01-02T10:49Z
 
 > Automatically generated from public sources. Not medical advice and not investment advice. Event types, polarity and importance are rule- and model-based labels and can be wrong.
 
 ## Summary
 
-4 items in 4 stories entered the radar between 2026-12-25 and 2027-01-01. Most frequent types: other (2), scientific publication (2).
+4 items in 4 stories entered the radar between 2026-12-26 and 2027-01-02. Most frequent types: other (2), scientific publication (2).
 
 ## Top stories
 
@@ -46,7 +46,7 @@ Week 2026-12-25 to 2027-01-01 · generated 2027-01-01T23:44Z
 
 **So what.** Rule-based reading: neutral for tirzepatide (type default for other); neutral for Eli Lilly (type default for other).
 
-**Confidence.** no rule or model was confident (confidence 0.80); best source tier: company pr; 1 independent source(s).
+**Confidence.** no rule or model was confident (confidence 0.81); best source tier: company pr; 1 independent source(s).
 
 **Sources.**
 
@@ -72,4 +72,4 @@ FAERS data version 2026-10-28: 257 of 418 drug-reaction pairs meet the screening
 
 ## Market reaction
 
-Event study covers 261 subject-company observations (80 unconfounded).
+Event study covers 269 subject-company observations (80 unconfounded).
